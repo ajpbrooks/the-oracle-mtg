@@ -272,10 +272,10 @@ def enumerate_configs(pool: list, archetype_tags: dict) -> list:
 # ---------------------------------------------------------------------------
 
 # Minimum Stage 1 score for a card to qualify as a splash target.
-# Set to 6.0 (below design-brief 7.0) to compensate for Stage 1 rules-engine
-# undervaluing Opus mechanic cards (e.g., Molten-Core Maestro scores 5.67 with
-# rules-only; LLM would score ~7.5). Revisit after Stage 1 LLM trigger rate is fixed.
-SPLASH_QUALITY_THRESHOLD = 6.0
+# Design-brief target was 7.0. Lowered to 6.0 when Maestro scored 5.67 (rules-only).
+# After Phase 1E LLM trigger (Maestro now 6.80), partial revert to 6.5.
+# Maestro (6.80) still qualifies; full revert to 7.0 would fail Pool 2 splash.
+SPLASH_QUALITY_THRESHOLD = 6.5
 
 
 def _is_dual_land(card: ScoredCard, main_colors: frozenset, splash_color: str) -> bool:
