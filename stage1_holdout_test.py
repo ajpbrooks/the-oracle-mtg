@@ -395,6 +395,31 @@ ANCHORS = [
         anchor_low=3.0, anchor_high=3.5,
         notes="Type 1 pattern: 'discard ... unless'. Penalty = 0.5 (P+T=3 < 4 threshold). Tests is_type1_penalty_infusion on Opus mechanic.",
     ),
+
+    # -----------------------------------------------------------------------
+    # Phase 1E anchor (1): Opus mechanic calibration
+    # Added 2026-05-07 after Stage 2 v1 calibration revealed Pool 5 (UR Prismari)
+    # failure traced to Stage 1 undervaluing Opus cards with solid bodies.
+    # Maestro was scoring 5.67 rules-only with confidence 1.00 (LLM never fired).
+    # After Phase 1E: opus_bonus(+1.5) lifts rules score to ~7.17; LLM override
+    # fires (confidence 0.60 < 0.65 threshold) for further refinement.
+    # -----------------------------------------------------------------------
+    Card(
+        name="Molten-Core Maestro (1R, 2/2 menace, Opus growth+mana)",
+        cmc=2, colored_pip_count=1,
+        is_creature=True, power=2, toughness=2,
+        mana_cost="{1}{R}",
+        type_line="Creature — Goblin Bard",
+        weighted_evasion_score=0.6,  # menace
+        oracle_text=(
+            "menace\n"
+            "opus — whenever you cast an instant or sorcery spell, put a +1/+1 counter "
+            "on this creature. if five or more mana was spent to cast that spell, add an "
+            "amount of {r} equal to this creature's power."
+        ),
+        anchor_low=6.5, anchor_high=7.0,
+        notes="Phase 1E Opus anchor. Vacuum-conditional band: 6.5-7.0 (archetype lift is Stage 2's job). LLM scores 6.80 — correct for generic sealed context. LLM override must fire (conf=0.60).",
+    ),
 ]
 
 

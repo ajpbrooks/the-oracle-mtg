@@ -253,6 +253,62 @@ def drawback_penalty(card):
 
 
 # ---------------------------------------------------------------------------
+# Phase 1E: Opus mechanic credit
+# Opus is the Prismari (UR) college mechanic — creatures with Opus trigger on
+# each instant/sorcery cast. Value is highly body-dependent: a solid 2/2+
+# survives long enough to accumulate counters/mana; a 1/1 or a card with an
+# ongoing discard-unless drawback captures far less of that upside.
+#
+# Muse Seeker (1/2 with "discard unless 5+ mana") is the archetypal low-value
+# Opus card: the draw is often cancelled by the discard rider, and
+# drawback_penalty already applies the structural cost.  A small +0.3 here
+# credits having the mechanic at all without overstating its value.
+#
+# Molten-Core Maestro (2/2 menace, no drawback) is the archetypal high-value
+# Opus card: survives typical early removal, grows every spell cast, and
+# generates mana once the 5+ threshold is reached.  Full +1.5 credit applies.
+# This card also triggers the LLM override pathway via difficulty_class_penalty()
+# so the model can refine the context-dependent trigger value.
+# ---------------------------------------------------------------------------
+def has_opus(card):
+    """True if oracle_text contains the Opus mechanic keyword marker."""
+    if not card.oracle_text:
+        return False
+    return bool(re.search(r"opus\s*[—\-:]", card.oracle_text, re.IGNORECASE))
+
+
+def opus_bonus(card):
+    """Opus mechanic credit, conditional on body quality and drawback presence.
+
+    Opus fires on each instant/sorcery cast; value scales with how long the
+    creature survives.  An ongoing discard-unless drawback (Type 1 Infusion)
+    means the draw is net-neutral on most casts — only minimal Opus credit
+    applies because drawback_penalty already captures the structural cost.
+    """
+    if not has_opus(card):
+        return 0.0
+
+    text = card.oracle_text.lower() if card.oracle_text else ""
+
+    # Type 1 ongoing drawback (e.g. Muse Seeker — discard unless 5+ mana):
+    # draw is net-neutral; Opus credit = 0.0 because drawback_penalty already
+    # captures the structural cost and the Opus upside can't materialize.
+    if _is_type1_penalty_infusion(text):
+        return 0.0
+
+    # Non-creature Opus (rare — spell or artifact carrying Opus text)
+    if not card.is_creature:
+        return 1.0
+
+    # Creature Opus: proxy body resilience via max(P, T).
+    body_size = max(card.power, card.toughness)
+    if body_size >= 2:
+        return 1.5   # survives most early removal; full Opus credit
+    else:
+        return 0.5   # 1/1 body; often dies before accumulating trigger value
+
+
+# ---------------------------------------------------------------------------
 # Phase 1C-C: CMC 1-2 Increment flat bonus
 # Phase 1C-A added +2/+2 P/T only for CMC ≥ 3 Increment creatures because at
 # low CMC the creature_rate denominator explodes: a 1/1→3/3 at CMC 1 produces
@@ -291,6 +347,7 @@ def creature_rate(card):
     rate += card.etb_activated_bonus
     rate -= small_body_penalty(card)
     rate += increment_creature_bonus(card)  # Phase 1C-C: flat bonus for CMC ≤ 2 Increment
+    rate += opus_bonus(card)               # Phase 1E: Opus mechanic credit
     rate -= drawback_penalty(card)
     return rate
 
@@ -411,6 +468,7 @@ def spell_rate(card):
     cmc_factor = (6 - eff) * 0.2  # negative for expensive spells — they need pattern bonuses
     pattern_bonus = compute_spell_pattern_bonus(card)
     rate = base + cmc_factor + pattern_bonus
+    rate += opus_bonus(card)               # Phase 1E: Opus on non-creature spells (rare)
     # Phase 1D-A Fix 5: sorcery-speed penalty.
     # Sorceries can't be cast on the opponent's turn — real value loss vs instants
     # (no combat tricks, no end-step flash, no opponent reaction). Anthony confirmed
@@ -573,6 +631,15 @@ def difficulty_class_penalty(card):
     # diff_pen > 0.35; bumped to 0.4 so the override actually fires.
     if re.search(r"deals 1 damage to target", text):
         return 0.4
+    # Phase 1E: Opus creature with a usable body and no ongoing drawback.
+    # Rules layer gives flat credit; LLM refines context-dependent trigger value
+    # (how often you can reach the 5+ mana threshold, deck density of spells, etc.).
+    # Cards with Type 1 drawback (Muse Seeker) are already handled correctly by
+    # rules layer and do NOT need LLM review.
+    if (has_opus(card) and card.is_creature
+            and max(card.power, card.toughness) >= 2
+            and not _is_type1_penalty_infusion(text)):
+        return 0.4
     return 0.0
 
 
@@ -619,6 +686,14 @@ def _describe_difficulty(card) -> str:
         reasons.append("format-warping mana doubler (lands-have ability not modeled)")
     if re.search(r"deals 1 damage to target", text):
         reasons.append("low-damage burn (removal_rate can't score by damage quantity)")
+    # Phase 1E: Opus creature trigger
+    if (has_opus(card) and card.is_creature
+            and max(card.power, card.toughness) >= 2
+            and not _is_type1_penalty_infusion(text)):
+        reasons.append(
+            "Opus creature with solid body (trigger value depends on deck spell density "
+            "and ability to reach 5+ mana threshold — context not modeled by rules layer)"
+        )
 
     return "; ".join(reasons) if reasons else "low confidence — rules layer flagged this card as an edge case"
 
