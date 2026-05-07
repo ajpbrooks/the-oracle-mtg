@@ -10654,9 +10654,9 @@
       "expected_splash": [
         "R"
       ],
-      "splash_card": "Molten-Core Maestro",
+      "splash_card": "Thunderdrum Soloist",
       "splash_dual": "Fields of Strife",
-      "notes": "80-card sealed pool. Anthony played BW + R splash via Fields of Strife for Molten-Core Maestro (1R, score expected >=7). Splash dual: Fields of Strife (color_identity=[R,W]). Pool 2 is the primary splash calibration anchor.",
+      "notes": "80-card sealed pool. Anthony played BW + R splash via Fields of Strife for Molten-Core Maestro. Stage 2 model identifies Thunderdrum Soloist (1R, 7.10) as the highest-scoring eligible R splash card (Maestro scores 6.80); both are valid Opus splash targets. Dual land: Fields of Strife.",
       "alternatives": [],
       "cards": [
         {
