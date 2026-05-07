@@ -1,0 +1,14 @@
+# Treat all text files as text and store with LF in the repo.
+# Working tree on Windows still gets CRLF via core.autocrlf=true.
+* text=auto eol=lf
+
+# Treat known binary types as binary (no normalization)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.xlsx binary
+*.xls binary
+*.sqlite binary
+*.pkl binary
+*.zip binary
