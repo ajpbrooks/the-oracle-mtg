@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ':*)",
+      "WebFetch(domain:api.scryfall.com)",
+      "Bash(python -c ':*)",
+      "Bash(python validate_3_synergies.py)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(pip install:*)",
+      "Bash(pip show:*)",
+      "Bash(python -c \"import hybrid_classifier, llm_classifier, config; print\\('imports ok'\\)\")",
+      "Bash(python -c \"import hybrid_classifier, llm_classifier, role_taxonomy; print\\('imports ok'\\)\")",
+      "Bash(python -c \"import sweep_mutagen; print\\('imports ok'\\)\")",
+      "Bash(python sweep_mutagen.py)",
+      "Bash(python -c \"import calibrate_mutagen; print\\('ok'\\)\")",
+      "Bash(python calibrate_mutagen.py)",
+      "Bash(python -c \"import json; f=open\\('default-cards.json','r',encoding='utf-8'\\); data=json.load\\(f\\); print\\(list\\(data[0].keys\\(\\)\\)[:20]\\); print\\('oracle_id' in data[0]\\); print\\(len\\(data\\)\\)\")",
+      "Bash(awk -F',' 'NR>1 {print $13}' \"C:/Users/ajpbr/OneDrive/Desktop/The Oracle MTG/landfall_sweep.csv\")",
+      "Bash(python -c \"import json; data=json.load\\(open\\(r'C:/Users/ajpbr/OneDrive/Desktop/The Oracle MTG/oracle_cards.json'\\)\\); [print\\(c.get\\('name'\\), '|', c.get\\('mana_cost'\\), '|', c.get\\('color_identity'\\)\\) for c in data if 'Raph' in c.get\\('name',''\\) or 'Sibling Rivals' in c.get\\('name',''\\)]\")",
+      "Bash(python audit_engine.py --all --exit-on-fail)",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(python -c ' *)",
+      "Bash(sort -k6 -r)"
+    ]
+  }
+}

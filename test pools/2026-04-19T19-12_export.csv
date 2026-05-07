@@ -1,0 +1,90 @@
+﻿name,tier,score,cmc,rarity,type_line
+"Michelangelo, Weirdness to 11",S,5.741,2,rare,Legendary Creature — Mutant Ninja Turtle
+"Lord Dregg, Insect Invader",A,2.808,4,uncommon,Legendary Creature — Insect Warrior
+"Rat King, Verminister",A,2.73,2,rare,Legendary Creature — Rat Avatar
+"Ray Fillet, Man Ray",B,2.313,4,uncommon,Legendary Creature — Fish Mutant
+"Donatello, Way with Machines",B,1.445,3,uncommon,Legendary Creature — Mutant Ninja Turtle
+Ice Cream Kitty,C,1.16,2,common,Artifact Creature — Food Cat Mutant
+"Splinter, Hamato Yoshi",C,1.137,2,uncommon,Legendary Creature — Mutant Ninja Rat
+Uneasy Alliance,C,1.05,2,common,Enchantment — Aura
+Mouser Foundry,C,0.65,2,common,Artifact
+Mouser Foundry,C,0.65,2,common,Artifact
+Mouser Foundry,C,0.65,2,common,Artifact
+Everything Pizza,C,0.585,2,uncommon,Artifact — Food
+Action News Crew,C,0.585,2,common,Creature — Human Citizen
+Courier of Comestibles,C,0.5,2,uncommon,Creature — Human Citizen
+Ooze Spill,C,0.5,3,uncommon,Instant
+Return to the Sewers,C,0.5,4,common,Instant
+Ooze Spill,C,0.5,3,uncommon,Instant
+Return to the Sewers,C,0.5,4,common,Instant
+Courier of Comestibles,C,0.5,2,uncommon,Creature — Human Citizen
+Return to the Sewers,C,0.5,4,common,Instant
+Putrid Pals,C,0.38,4,common,Creature — Human Ooze Mutant
+"April O'Neil, Kunoichi Trainee",noise,0.2,2,common,Legendary Creature — Human Ninja
+"Donatello, Turtle Techie",noise,0.2,4,common,Legendary Creature — Mutant Ninja Turtle
+Squirrelanoids,noise,0.2,1,common,Creature — Squirrel Mutant
+"April O'Neil, Kunoichi Trainee",noise,0.2,2,common,Legendary Creature — Human Ninja
+"Raphael, the Nightwatcher",noise,0.2,4,rare,Legendary Creature — Mutant Ninja Turtle
+"Karai, Future of the Foot",noise,0.2,3,uncommon,Legendary Creature — Human Ninja
+"Raph & Mikey, Troublemakers",noise,0.2,7,rare,Legendary Creature — Mutant Ninja Turtle
+"Raphael, Tough Turtle",noise,0.2,2,common,Legendary Creature — Mutant Ninja Turtle
+Foot Ninjas,noise,0.2,6,common,Creature — Human Ninja
+Insectoid Exterminator,noise,0.2,3,common,Creature — Insect Mutant
+"Jennika, Bad Apple Big Sister",noise,0.2,5,common,Legendary Creature — Mutant Ninja Turtle
+Null Group Biological Assets,noise,0.2,3,common,Creature — Mutant Mercenary
+"Venus, Torn Between Worlds",noise,0.2,5,uncommon,Legendary Creature — Mutant Frog Turtle
+High-Flying Ace,noise,0.2,3,common,Creature — Bird Mutant
+"Mona Lisa, Science Geek",noise,0.2,3,uncommon,Legendary Creature — Lizard Mutant
+Punk Frogs,noise,0.2,5,common,Creature — Frog Mutant Rebel
+Null Group Biological Assets,noise,0.2,3,common,Creature — Mutant Mercenary
+Insectoid Exterminator,noise,0.2,3,common,Creature — Insect Mutant
+High-Flying Ace,noise,0.2,3,common,Creature — Bird Mutant
+Squirrelanoids,noise,0.2,1,common,Creature — Squirrel Mutant
+"Leatherhead, Swamp Stalker",noise,0.2,4,rare,Legendary Creature — Crocodile Mutant Rogue
+"Raphael, Most Attitude",noise,0.2,4,uncommon,Legendary Creature — Mutant Ninja Turtle
+Donatello's Technique,noise,0,3,uncommon,Sorcery
+Make Your Move,noise,0,3,common,Instant
+Bot Bashing Time,noise,0,4,common,Sorcery
+Dimensional Exile,noise,0,2,uncommon,Enchantment — Aura
+Primordial Pachyderm,noise,0,4,common,Creature — Elephant Avatar
+"Zog, Triceraton Castaway",noise,0,5,common,Legendary Creature — Dinosaur Soldier
+Skateboard,noise,0,1,uncommon,Artifact — Equipment
+Shredder's Technique,noise,0,3,uncommon,Sorcery
+Hamato Guardian Stance,noise,0,1,common,Instant
+Illegitimate Business,noise,0,0,common,Land
+Retro-Mutation,noise,0,3,common,Enchantment — Aura
+Frog Butler,noise,0,2,common,Creature — Frog Spirit
+Omni-Cheese Pizza,noise,0,2,common,Artifact — Food
+East Wind Avatar,noise,0,4,common,Creature — Bird Spirit Avatar
+Frog Butler,noise,0,2,common,Creature — Frog Spirit
+Stomped by the Foot,noise,0,2,common,Instant
+Hamato Guardian Stance,noise,0,1,common,Instant
+Leonardo's Technique,noise,0,4,rare,Sorcery
+Make Your Move,noise,0,3,common,Instant
+Ragamuffin Raptor,noise,0,5,common,Creature — Dinosaur
+Mouser Mark III,noise,0,2,common,Artifact Creature — Robot
+Utrom Scientists,noise,0,3,common,Artifact Creature — Utrom Robot Scientist
+Guac & Marshmallow Pizza,noise,0,1,common,Artifact — Food
+Make Your Move,noise,0,3,common,Instant
+Escape Tunnel,noise,0,0,common,Land
+Nobody,noise,0,3,common,Artifact Creature — Human Hero
+Mutant Town,noise,0,0,common,Land
+Mouser Attack!,noise,0,2,common,Instant
+TCRI Building,noise,0,0,common,Land
+Stomped by the Foot,noise,0,2,common,Instant
+Nobody,noise,0,3,common,Artifact Creature — Human Hero
+Mutant Town,noise,0,0,common,Land
+Dimension X,noise,0,0,common,Land
+Shredder's Armor,noise,0,2,uncommon,Artifact — Equipment
+Anchovy & Banana Pizza,noise,0,4,common,Artifact — Food
+Dimension X,noise,0,0,common,Land
+Mouser Attack!,noise,0,2,common,Instant
+East Wind Avatar,noise,0,4,common,Creature — Bird Spirit Avatar
+Stomped by the Foot,noise,0,2,common,Instant
+Cowabunga!,noise,0,1,common,Sorcery
+Plains,noise,0,0,common,Basic Land — Plains
+Island,noise,0,0,common,Basic Land — Island
+Swamp,noise,0,0,common,Basic Land — Swamp
+Mountain,noise,0,0,common,Basic Land — Mountain
+Forest,noise,0,0,common,Basic Land — Forest
+Plains,noise,0,0,common,Basic Land — Plains

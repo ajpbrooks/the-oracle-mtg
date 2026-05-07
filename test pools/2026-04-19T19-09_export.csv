@@ -1,0 +1,90 @@
+﻿name,tier,score,cmc,rarity,type_line
+"Mutagen Man, Living Ooze",A,3.19,2,rare,Legendary Creature — Ooze Mutant
+"Lord Dregg, Insect Invader",A,2.808,4,uncommon,Legendary Creature — Insect Warrior
+"Donatello, Way with Machines",B,1.445,3,uncommon,Legendary Creature — Mutant Ninja Turtle
+"Don & Raph, Hard Science",B,1.25,3,rare,Legendary Creature — Mutant Ninja Turtle
+Ice Cream Kitty,C,1.16,2,common,Artifact Creature — Food Cat Mutant
+"Splinter, Hamato Yoshi",C,1.137,2,uncommon,Legendary Creature — Mutant Ninja Rat
+"Pizza Face, Gastromancer",C,0.7,5,uncommon,Legendary Artifact Creature — Food Mutant
+Slithering Cryptid,C,0.7,3,common,Creature — Fish Mutant
+Slithering Cryptid,C,0.7,3,common,Creature — Fish Mutant
+Zoo Escapees,C,0.65,2,common,Creature — Boar Rhino
+Mouser Foundry,C,0.65,2,common,Artifact
+Action News Crew,C,0.585,2,common,Creature — Human Citizen
+Courier of Comestibles,C,0.5,2,uncommon,Creature — Human Citizen
+Putrid Pals,C,0.38,4,common,Creature — Human Ooze Mutant
+"Bebop, Warthog Warrior",noise,0.2,5,common,Legendary Creature — Boar Mutant Warrior
+Foot Ninjas,noise,0.2,6,common,Creature — Human Ninja
+Foot Mystic,noise,0.2,4,common,Creature — Human Ninja Warlock
+Squirrelanoids,noise,0.2,1,common,Creature — Squirrel Mutant
+"Donatello, Turtle Techie",noise,0.2,4,common,Legendary Creature — Mutant Ninja Turtle
+Insectoid Exterminator,noise,0.2,3,common,Creature — Insect Mutant
+Punk Frogs,noise,0.2,5,common,Creature — Frog Mutant Rebel
+High-Flying Ace,noise,0.2,3,common,Creature — Bird Mutant
+Squirrelanoids,noise,0.2,1,common,Creature — Squirrel Mutant
+"Bebop, Warthog Warrior",noise,0.2,5,common,Legendary Creature — Boar Mutant Warrior
+Mechanized Ninja Cavalry,noise,0.2,2,common,Artifact Creature — Robot Ninja
+"Michelangelo, Game Master",noise,0.2,3,common,Legendary Creature — Mutant Ninja Turtle
+"Oroku Saki, Shredder Rising",noise,0.2,3,common,Legendary Creature — Human Ninja
+Foot Elite,noise,0.2,3,common,Creature — Human Ninja
+"Rocksteady, Crash Courser",noise,0.2,6,common,Legendary Creature — Rhino Mutant
+"Stockman, Mad Fly-entist",noise,0.2,5,common,Legendary Creature — Insect Mutant Scientist
+Punk Frogs,noise,0.2,5,common,Creature — Frog Mutant Rebel
+"Raph & Leo, Sibling Rivals",noise,0.2,3,rare,Legendary Creature — Mutant Ninja Turtle
+"Wingnut, Bat on the Belfry",noise,0.2,2,uncommon,Legendary Creature — Bat Mutant
+Insectoid Exterminator,noise,0.2,3,common,Creature — Insect Mutant
+Foot Mystic,noise,0.2,4,common,Creature — Human Ninja Warlock
+Null Group Biological Assets,noise,0.2,3,common,Creature — Mutant Mercenary
+"Michelangelo, Game Master",noise,0.2,3,common,Legendary Creature — Mutant Ninja Turtle
+"Michelangelo, Game Master",noise,0.2,3,common,Legendary Creature — Mutant Ninja Turtle
+"Bebop, Warthog Warrior",noise,0.2,5,common,Legendary Creature — Boar Mutant Warrior
+Anchovy & Banana Pizza,noise,0,4,common,Artifact — Food
+Mouser Attack!,noise,0,2,common,Instant
+Tenderize,noise,0,2,common,Instant
+Buzz Bots,noise,0,2,common,Artifact Creature — Robot Insect
+Anchovy & Banana Pizza,noise,0,4,common,Artifact — Food
+TCRI Building,noise,0,0,common,Land
+Paramecia Coloniex,noise,0,2,uncommon,Creature — Zombie Worm
+Brilliance Unleashed,noise,0,6,uncommon,Sorcery
+Frog Butler,noise,0,2,common,Creature — Frog Spirit
+Manhole Missile,noise,0,2,common,Instant
+"General Traag, Heart of Stone",noise,0,5,uncommon,Legendary Artifact Creature — Elemental Soldier
+Donatello's Technique,noise,0,3,uncommon,Sorcery
+Rock Soldiers,noise,0,4,common,Artifact Creature — Elemental Soldier
+Escape Tunnel,noise,0,0,common,Land
+Purple Dragon Punks,noise,0,2,common,Creature — Human Rogue
+EPF Point Squad,noise,0,3,common,Creature — Human Soldier
+Retro-Mutation,noise,0,3,common,Enchantment — Aura
+Paramecia Coloniex,noise,0,2,uncommon,Creature — Zombie Worm
+Mouser Attack!,noise,0,2,common,Instant
+Omni-Cheese Pizza,noise,0,2,common,Artifact — Food
+Spicy Oatmeal Pizza,noise,0,3,uncommon,Artifact — Food
+New Generation's Technique,noise,0,4,uncommon,Sorcery
+Brilliance Unleashed,noise,0,6,uncommon,Sorcery
+Illegitimate Business,noise,0,0,common,Land
+Manhole Missile,noise,0,2,common,Instant
+Dimension X,noise,0,0,common,Land
+Tenderize,noise,0,2,common,Instant
+East Wind Avatar,noise,0,4,common,Creature — Bird Spirit Avatar
+"April, Reporter of the Weird",noise,0,3,uncommon,Legendary Creature — Human Detective
+Hard-Won Jitte,noise,0,2,uncommon,Artifact — Equipment
+Escape Tunnel,noise,0,0,common,Land
+Cowabunga!,noise,0,1,common,Sorcery
+Stomped by the Foot,noise,0,2,common,Instant
+Tenderize,noise,0,2,common,Instant
+EPF Point Squad,noise,0,3,common,Creature — Human Soldier
+Negate,noise,0,2,common,Instant
+Illegitimate Business,noise,0,0,common,Land
+Michelangelo's Technique,noise,0,5,rare,Sorcery
+The Neutrinos,noise,0,4,uncommon,Legendary Creature — Elf Rebel
+Mutant Town,noise,0,0,common,Land
+Ragamuffin Raptor,noise,0,5,common,Creature — Dinosaur
+Manhole Missile,noise,0,2,common,Instant
+Henchbots,noise,0,4,uncommon,Artifact Creature — Robot
+Leonardo's Technique,noise,0,4,rare,Sorcery
+Plains,noise,0,0,common,Basic Land — Plains
+Island,noise,0,0,common,Basic Land — Island
+Swamp,noise,0,0,common,Basic Land — Swamp
+Mountain,noise,0,0,common,Basic Land — Mountain
+Forest,noise,0,0,common,Basic Land — Forest
+Mountain,noise,0,0,common,Basic Land — Mountain

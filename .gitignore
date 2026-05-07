@@ -1,0 +1,61 @@
+# Secrets — never commit
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+
+# Large Scryfall data (regenerable via refresh_data.py)
+oracle_cards.json
+default-cards.json
+
+# Backups folder (timestamped regenerable data — too large for git)
+backups/
+
+# SQLite caches (binary, regenerable)
+llm_cache.sqlite
+llm_cache_stage1.sqlite
+*.sqlite-journal
+
+# LLM usage logs
+llm_usage.jsonl
+llm_usage_stage1.jsonl
+
+# Generated survey output (regenerable from score_full_sos_pool.py)
+sos_pool_scores.csv
+sos_pool_scores.html
+
+# Synergy graphs (large pickled NetworkX objects, regenerable)
+*.pkl
+
+# Sweep CSVs (regenerable from sweep scripts)
+*_sweep.csv
+
+# Other generated/local output
+calibration_report.txt
+engine_validation_report.txt
+sealed_solver_errors.log
+streamlit_crash.log
+sealed_failing_lp_*.lp
+revival_candidates*.csv
+synergy_scores.json
+synergy_graph.json
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# OneDrive lock files
+*.lnk
+~$*
