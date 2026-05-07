@@ -357,7 +357,7 @@ ALPHA_THIN             = 0.80  # thinness penalty
 
 THIN_THRESHOLD = 20     # fewer eligible cards = penalized (lowered from 23 for non-sealed pools)
 HIGH_SCORE_THRESHOLD = 7.0
-ARCHETYPE_DEPTH_TARGET = 5  # 5+ archetype cards = full depth factor
+ARCHETYPE_DEPTH_TARGET = 7  # 7+ archetype cards = full depth factor
 
 
 def _eligible_cards(pool: list, main_colors: frozenset, splash_colors: frozenset) -> list:
@@ -386,15 +386,22 @@ def _color_alignment_factor(main_colors: frozenset, archetype: str) -> float:
     return 0.5 + 0.5 * (overlap / max_overlap)  # [0.5, 1.0]
 
 
-def _archetype_premium(top23: list, archetype_card_names: set, archetype: str) -> float:
+def _archetype_premium(top23: list, archetype_card_names: set, archetype: str, allowed_colors: frozenset) -> float:
     """
     Quality-weighted archetype density in the top 23.
     Two factors:
     1. avg_quality of archetype-tagged cards in top 23 (from brief)
     2. depth_factor = min(1.0, count / ARCHETYPE_DEPTH_TARGET) — rewards deeper engine
     Returns 0.0 if no archetype-tagged cards in top 23.
+
+    allowed_colors: main_colors | splash_colors — cards whose color identity falls
+    outside this set are excluded to prevent cross-color tag contamination.
     """
-    archetype_in_top23 = [c for c in top23 if c.name in archetype_card_names]
+    archetype_in_top23 = [
+        c for c in top23
+        if c.name in archetype_card_names
+        and (not c.color_identity or set(c.color_identity).issubset(allowed_colors))
+    ]
     if not archetype_in_top23:
         return 0.0
     count = len(archetype_in_top23)
@@ -459,7 +466,7 @@ def score_config(
 
     avg_top23 = (sum(c.base_quality for c in top23) / len(top23)) if top23 else 0.0
     archetype_card_names = archetype_tags.get(archetype, set())
-    arch_prem_raw = _archetype_premium(top23, archetype_card_names, archetype)
+    arch_prem_raw = _archetype_premium(top23, archetype_card_names, archetype, main_colors | splash_colors)
     alignment = _color_alignment_factor(main_colors, archetype)
     arch_prem = arch_prem_raw * alignment
 
