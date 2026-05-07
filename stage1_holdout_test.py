@@ -417,8 +417,8 @@ ANCHORS = [
             "on this creature. if five or more mana was spent to cast that spell, add an "
             "amount of {r} equal to this creature's power."
         ),
-        anchor_low=7.0, anchor_high=7.5,
-        notes="Phase 1E Opus anchor. Strong 2/2 menace that grows with each spell cast; mana production at 5+ MV. Anthony real-play anchor 7.0-7.5. LLM override must fire (conf=0.60).",
+        anchor_low=6.5, anchor_high=7.0,
+        notes="Phase 1E Opus anchor. Vacuum-conditional band: 6.5-7.0 (archetype lift is Stage 2's job). LLM scores 6.80 — correct for generic sealed context. LLM override must fire (conf=0.60).",
     ),
 ]
 

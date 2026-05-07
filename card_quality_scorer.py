@@ -291,9 +291,10 @@ def opus_bonus(card):
     text = card.oracle_text.lower() if card.oracle_text else ""
 
     # Type 1 ongoing drawback (e.g. Muse Seeker — discard unless 5+ mana):
-    # draw is net-neutral; small Opus credit only.
+    # draw is net-neutral; Opus credit = 0.0 because drawback_penalty already
+    # captures the structural cost and the Opus upside can't materialize.
     if _is_type1_penalty_infusion(text):
-        return 0.3
+        return 0.0
 
     # Non-creature Opus (rare — spell or artifact carrying Opus text)
     if not card.is_creature:
