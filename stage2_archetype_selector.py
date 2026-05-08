@@ -195,7 +195,7 @@ SOS_ENGINES = {
     "SOS Prismari Opus":        SOS_PRISMARI_OPUS_ENGINE,
     "SOS Quandrix Increment":   SOS_QUANDRIX_INCREMENT_ENGINE,
     "SOS Silverquill Repartee": SOS_SILVERQUILL_REPARTEE_ENGINE,
-    "SOS Witherbloom Infusion": SOS_WITHERBLOOM_INFUSION_ENGINE,
+    "SOS Witherbloom Lifegain": SOS_WITHERBLOOM_INFUSION_ENGINE,
     "goodstuff":                None,  # fallback; no engine
 }
 
@@ -205,7 +205,7 @@ ARCHETYPE_COLORS = {
     "SOS Prismari Opus":        frozenset(["U", "R"]),
     "SOS Quandrix Increment":   frozenset(["G", "U"]),
     "SOS Silverquill Repartee": frozenset(["W", "B"]),
-    "SOS Witherbloom Infusion": frozenset(["B", "G"]),
+    "SOS Witherbloom Lifegain": frozenset(["B", "G"]),
     "goodstuff":                frozenset(),
 }
 

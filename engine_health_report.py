@@ -306,7 +306,7 @@ CANARY_CARDS: dict[str, list[str]] = {
         "Spectacular Skywhale",           # Opus threshold payoff
         "Elemental Mascot",               # Opus enabler (mana accel toward threshold)
     ],
-    "SOS Witherbloom Infusion": [
+    "SOS Witherbloom Lifegain": [
         "Tragedy Feaster",                # ✓ smoke-test validated
         "Tenured Concocter",              # ✓ smoke-test validated
         "Efflorescence",                  # ✓ smoke-test validated
