@@ -6370,7 +6370,7 @@ SOS_PRISMARI_OPUS_ENGINE = EngineTemplate(
 # gained life this turn" template — it needs AT LEAST ONE lifegain event per
 # turn, not magnitude-scaling like Ajani's Pridemate.
 SOS_WITHERBLOOM_INFUSION_ENGINE = EngineTemplate(
-    name="SOS Witherbloom Infusion",
+    name="SOS Witherbloom Lifegain",
     set_tag="SOS",
     preferred_colors=["B", "G"],
     loop_description=(

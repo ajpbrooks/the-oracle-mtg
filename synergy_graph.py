@@ -271,7 +271,7 @@ COMPLEMENTARY_PAIRS: dict[str, dict[frozenset, float]] = {
         frozenset(["spell_mana_boost", "spell_cost_reduction"]):     0.6,
     },
 
-    "SOS Witherbloom Infusion": {
+    "SOS Witherbloom Lifegain": {
         # Infusion needs ANY lifegain event per turn; Pests are the main fuel
         frozenset(["infusion_payoff", "lifegain_event"]):            1.0,  # Core condition
         frozenset(["infusion_payoff", "pest_creator"]):              1.0,  # Pests = reliable lifegain
@@ -951,7 +951,7 @@ ROLE_LABELS: dict[str, str] = {
     "spell_mana_boost":        "Spell Mana Boost",
     "x_cost_spell":            "X-Cost Spell",
     "spell_cost_reduction":    "Spell Cost Reduction",
-    # SOS Witherbloom Infusion
+    # SOS Witherbloom Lifegain
     "infusion_payoff":         "Infusion Payoff",
     "lifegain_event":          "Lifegain Event",
     "pest_creator":            "Pest Creator",

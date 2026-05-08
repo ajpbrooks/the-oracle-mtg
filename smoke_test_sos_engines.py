@@ -42,7 +42,7 @@ TESTS = {
         # Universal staple — tightened pattern excludes Sol Ring (colorless mana)
         ("Sol Ring", ["noise"]),
     ],
-    "SOS Witherbloom Infusion": [
+    "SOS Witherbloom Lifegain": [
         # Infusion keyword creatures tier B/A depending on matcher depth
         ("Tragedy Feaster", ["B", "A"]),
         ("Tenured Concocter", ["B", "A"]),
