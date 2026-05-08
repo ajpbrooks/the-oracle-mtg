@@ -146,7 +146,7 @@ This breaks compatibility with the existing JSON's pool IDs:
 
 ## 6. Card-name normalization
 
-Scryfall bulk source: `default-cards.json` (already in the project root per file listing).
+Scryfall bulk source: **`oracle_cards.json`** (one entry per oracle ID; has full SOS coverage with 271 cards). NOT `default-cards.json` — that file has only 11 SOS cards and was incorrectly cited in an earlier draft of this brief. Confirmed via Phase 3 preflight 2026-05-08.
 
 Build a name index from Scryfall once, then resolve Excel names against it. Index must support:
 
@@ -207,11 +207,15 @@ Anthony confirms or overrides per sheet. Confirmations are written to `archetype
 
 ### 7.4 `correct_deck` (Stage 3)
 
-Stage 3 LP works on 23-card spell decks (`stage3_lp.py:614, 686` — `assert len(deck) == 23`). Therefore:
+Stage 3 LP outputs 23-card decks (`stage3_lp.py:614, 686`), but real-play sealed decks occasionally use a 22-spell + extra-land construction, especially when splashing. The rebuild captures what Anthony actually played, not an idealized 23.
 
 - Extract Column D entries from the sheet, expanding by quantity.
-- Filter out the 5 basic land names (`Plains`, `Island`, `Swamp`, `Mountain`, `Forest`).
-- The remaining list MUST have exactly 23 cards. If not, abort with an error identifying the sheet — the input data is wrong, not the rebuild logic.
+- Filter out **ALL lands**, not just basic land names. Use Scryfall's `type_line` field — any card whose type_line starts with `"Land"` (case-insensitive) is filtered. This catches basics (Plains, Island, etc.) AND non-basic lands (Fields of Strife, Forum of Amity, Titan's Grave, Paradox Gardens, etc.). Do NOT use a hardcoded list of basic names — that misses the non-basic lands in real decks.
+- Accept `correct_deck` length in the range **22–23 cards**.
+- Hard-abort only if the resulting length is outside [22, 23]. That indicates a real Excel entry error, not an intentional sealed construction.
+- For any sheet with `correct_deck` length 22, add a metadata note in the anchor: `"22 non-land cards — sealed build with extra land in mana base; Hamming gate may need adjustment in Phase 5"`. Specifically, this is known to apply to Sheet 2 (per Phase 3 preflight 2026-05-08).
+
+**Downstream impact (Phase 5 to handle, not Phase 3):** `stage3_lp.py`'s `hamming_distance()` function assumes both decks are exactly 23 cards — its integer-division-by-2 math breaks for unequal lengths. When the Hamming gate runs on a 22-card anchor in Phase 5, either the function needs updating to handle unequal lengths, or that anchor needs reclassification from `anchor_type: "a"` to `anchor_type: "b"`. Phase 3 just writes the correct data; the gate fix is Phase 5's problem.
 
 ### 7.5 `cards` (Stage 2 pool)
 
@@ -342,7 +346,7 @@ Before Phase 3 is declared done, the implementer MUST invoke the `oracle-validat
 1. `stage2_anchor_pools.json` exists, parses as valid JSON, and contains exactly 6 pools.
 2. Every pool in `stage2_anchor_pools.json` has `pool_id` matching `Pool_{1..6}`, non-empty `expected_main_colors` using only the codes W/U/B/R/G, a non-empty `expected_archetype` string, and a `cards_missed` array (which may legitimately be non-empty if Anthony reviewed and accepted the misses — the validator should INCONCLUSIVE rather than FAIL in that case and surface the names).
 3. `stage3_anchor_pools.json` exists, parses as valid JSON, and contains exactly 6 anchors.
-4. Every anchor in `stage3_anchor_pools.json` has `pool_id` matching one in the Stage 2 file, `correct_deck` length exactly 23, no entry in `correct_deck` matching the basic-land names (Plains, Island, Swamp, Mountain, Forest), and a `config_under_test.archetype` matching the Stage 2 pool's `expected_archetype`.
+4. Every anchor in `stage3_anchor_pools.json` has `pool_id` matching one in the Stage 2 file, `correct_deck` length in the range **22–23** (per §7.4 — Sheet 2's real-play deck is 22 cards), no entry in `correct_deck` whose Scryfall `type_line` starts with `"Land"` (this excludes both basics AND non-basic lands like Fields of Strife, Forum of Amity, Titan's Grave, Paradox Gardens), and a `config_under_test.archetype` matching the Stage 2 pool's `expected_archetype`.
 5. The backup directory `backups/2026-05-08_pre_anchor_rebuild/` exists and contains the prior versions of both JSON files.
 6. The schema-removed field `anthony_actual_record` is no longer present in any anchor in `stage3_anchor_pools.json`.
 7. The paper-over note "brief target amended to 5" is no longer present in `stage3_anchor_pools.json`'s `_notes` field.
