@@ -189,11 +189,11 @@ A real-play sealed pool paired with EITHER:
 Type (a) is the gold standard. Type (b) is the relief valve when Anthony's actual build had questionable choices on individual cards but the overall direction was right.
 
 ### Existing leverage
-The 6 Stage 2 anchor pools each have Anthony's actual build. They are the starting Stage 3 anchor set. **Honest caveat:** Anthony's tournament record across these pools was 4-12. Some actual builds were almost certainly suboptimal. Use these as starting anchors but expect annotations like "this pool's actual build was wrong, here's the corrected deck/critique."
+The 5 Stage 2 anchor pools each have Anthony's actual build. They are the starting Stage 3 anchor set. **Honest caveat:** Anthony's tournament record across these pools was 4-12. Some actual builds were almost certainly suboptimal. Use these as starting anchors but expect annotations like "this pool's actual build was wrong, here's the corrected deck/critique."
 
 ### Target count for v1
-- **Minimum (v1 launch):** 6 anchors (existing pools, with annotated correct builds or subset critiques).
-- **Target by v1 freeze:** 12–15 anchors.
+- **Minimum (v1 launch):** 5 anchors (existing pools, with annotated correct builds or subset critiques). *(Amended from 6: stage2_anchor_pools.json has always contained 5 pools — verified against full git history. There is no 6th pool to recover.)*
+- **Target by v1 freeze:** 10–12 anchors.
 - New anchors come from real sealed events Anthony plays during the v1 build window, with deliberate annotation.
 
 ### Anchor file structure
@@ -225,7 +225,7 @@ Fork existing anchor pool data into `stage3_anchor_pools.json`:
 **Hamming distance** between Stage 3's deck and `correct_deck`: count cards that differ. v1 acceptance threshold: ≤3 different cards out of 23 (≥87% match) is "passing." Threshold to be tuned empirically as anchors accumulate.
 
 ### Regression gate
-Original 6 anchor pools must produce decks within the Hamming threshold. Any change to LP coefficients that regresses average Hamming distance by more than 1 card across the 6 fails the gate.
+Original 5 anchor pools must produce decks within the Hamming threshold. Any change to LP coefficients that regresses average Hamming distance by more than 1 card across the 5 fails the gate.
 
 ### Held-out test
 New anchors collected during v1 calibration are held out from coefficient tuning. After v1 freeze, run held-out test and report match rate without further tuning.
@@ -249,14 +249,14 @@ Qualitative pass: for each anchor, Anthony reviews Stage 3's build vs. his actua
 | Lean axis (single global `aggro`/`midrange`/`defensive`) | Some archetypes have orthogonal axes (e.g., Lorehold Flashback "graveyard-heavy" vs. "midrange beats") | After v1 calibration if real pools show the axis is too coarse |
 | Rationale panel: templated → LLM polish | Sequencing: ship templated v1 first | After Mode A is end-to-end functional and templated panel is in use |
 | `archetype_premium` coefficient ranges | Need anchored signal for each archetype's premium spread | First calibration pass once 3–4 archetypes have anchor coverage |
-| Hamming distance acceptance threshold (v1 = 3) | Empirical, will tune as anchors accumulate | After v1 anchor target (12–15) is reached |
+| Hamming distance acceptance threshold (v1 = 3) | Empirical, will tune as anchors accumulate | After v1 anchor target (10–12) is reached |
 | `S_max` splash count cap (v1 = 2) | Currently fixed; should it scale with pool depth or fixing density? | If anchors show 3-card splashes are right in deep-fixing pools |
 
 ---
 
 ## 9. Implementation Phasing (within Stage 3)
 
-Phases are ordered to allow regression testing at each gate. Each phase ends with a validation pass against the existing 6 anchors.
+Phases are ordered to allow regression testing at each gate. Each phase ends with a validation pass against the existing 5 anchors.
 
 ### Phase 3A — LP scaffolding
 Build new file `stage3_lp.py` with:
@@ -266,7 +266,7 @@ Build new file `stage3_lp.py` with:
 **Gate:** smoke test passes, LP solves any pool, returns 23 valid cards.
 
 ### Phase 3B — Archetype premium
-Add `archetype_premium(card, archetype)` function. Calibrate against existing 6 anchors.
+Add `archetype_premium(card, archetype)` function. Calibrate against existing 5 anchors.
 
 **Gate:** Hamming distance does not worsen vs. Phase 3A on the regression set; ideally improves.
 
@@ -291,11 +291,11 @@ Build full output dict per §5 schema. Validate against templated rendering down
 **Gate:** schema-conformant output; downstream stages can consume.
 
 ### Phase 3G — Validation pass
-- Run regression gate on all 6 anchors.
-- Hold out 2–3 newer anchors for blind test.
+- Run regression gate on all 5 anchors.
+- Hold out 2–3 newer anchors for blind test once collected from real-play events.
 - Document calibration state.
 
-**Gate:** v1 ships when match rate ≥ 4/6 anchors pass Hamming threshold.
+**Gate:** v1 ships when match rate ≥ 4/5 anchors pass Hamming threshold.
 
 ---
 
