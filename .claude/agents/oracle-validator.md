@@ -1,6 +1,6 @@
 ---
 name: oracle-validator
-description: Verify specific claims about The Oracle MTG project's validators, gates, anchor data, and pipeline outputs. Use after any phase that ends with a "passed" or "working" claim. Read-only by design — gathers evidence and reports verdict; cannot fix failures, edit tests, or commit changes. Recommended invocation pattern: at the close of every implementation phase, the implementer invokes this agent with the specific claims it wants verified, before declaring the phase done.
+description: "Verify specific claims about The Oracle MTG project's validators, gates, anchor data, and pipeline outputs. Use after any phase that ends with a passed or working claim. Read-only by design — gathers evidence and reports verdict; cannot fix failures, edit tests, or commit changes. Recommended invocation pattern: at the close of every implementation phase, the implementer invokes this agent with the specific claims it wants verified, before declaring the phase done."
 tools: Bash, Read, Grep, Glob
 model: opus
 ---
