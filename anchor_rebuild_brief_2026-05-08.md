@@ -8,6 +8,7 @@
 **Backup target:** `backups/2026-05-08_pre_anchor_rebuild/`
 **Recommended model:** Sonnet 4.6 with extended thinking ("High") is sufficient — the brief is detailed enough that this is execution work, not design work. Escalate to Opus 4.6 only if §11 risks materialize and you need to diagnose (especially card-name resolution gaps that span multiple sheets, or DFC ambiguity cases).
 **Validation gate:** at the end of Phase 3, BEFORE declaring done, invoke the `oracle-validator` subagent with the §9 integrity claims as input. Do not self-certify; let the read-only validator independently confirm. See §13 below.
+**Tainted-rationale flag for Phase 4 (downstream):** Phase 1E commits (`065a81e`, `27dfd79`, `ba95e11`) adjusted Stage 2 coefficients partly in response to Pool 5's "low synergy density" — which we now know was caused by a JSON mislabel, not a real selector miss. Do NOT pre-emptively revert those commits during Phase 3. The rebuild fixes the data; Phase 4 (Stage 2 re-eval against corrected anchors) is the diagnostic that tells us whether those coefficients still produce correct rankings. If Phase 4 passes, the coefficients earned their place regardless of original rationale. If Phase 4 fails, those commits are candidates for re-examination. Phase 3 stays focused on data correction only.
 
 ---
 
