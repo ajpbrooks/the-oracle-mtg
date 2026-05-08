@@ -1,0 +1,246 @@
+{
+  "_schema_version": "1.1",
+  "_notes": "Stage 3 anchor pools for LP regression gate. Pool card data lives in stage2_anchor_pools.json (joined on pool_id). Built from test pools/SOS Sealed Decklists.xlsx, 6 anchors. correct_deck is 22-23 non-land spells; lands handled separately by the LP.",
+  "anchors": [
+    {
+      "pool_id": "Pool_1",
+      "anchor_type": "a",
+      "config_under_test": {
+        "colors": [
+          "B",
+          "W"
+        ],
+        "archetype": "SOS Silverquill Repartee",
+        "lean": "midrange"
+      },
+      "correct_deck": [
+        "Last Gasp",
+        "Requisition Raid",
+        "Locust Spray",
+        "Ascendant Dustspeaker",
+        "Elite Interceptor // Rejoinder",
+        "Erode",
+        "Informed Inkwright",
+        "Rapier Wit",
+        "Shattered Acolyte",
+        "Shattered Acolyte",
+        "Stand Up for Yourself",
+        "End of the Hunt",
+        "Eternal Student",
+        "Grave Researcher // Reanimate",
+        "Lecturing Scornmage",
+        "Melancholic Poet",
+        "Sneering Shadewriter",
+        "Wander Off",
+        "Wander Off",
+        "Inkling Mascot",
+        "Biblioplex Tomekeeper",
+        "Potioner's Trove",
+        "Potioner's Trove"
+      ],
+      "must_include": [],
+      "must_exclude": [],
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet1."
+    },
+    {
+      "pool_id": "Pool_2",
+      "anchor_type": "a",
+      "config_under_test": {
+        "colors": [
+          "B",
+          "W"
+        ],
+        "archetype": "SOS Silverquill Repartee",
+        "lean": "midrange",
+        "splash_color": "R"
+      },
+      "correct_deck": [
+        "Bitter Triumph",
+        "Rancorous Archaic",
+        "Ajani's Response",
+        "Dig Site Inventory",
+        "Dig Site Inventory",
+        "Group Project",
+        "Honorbound Page // Forum's Favor",
+        "Owlin Historian",
+        "Rapier Wit",
+        "Spiritcall Enthusiast // Scrollboost",
+        "Summoned Dromedary",
+        "Cheerful Osteomancer // Raise Dead",
+        "Cheerful Osteomancer // Raise Dead",
+        "Melancholic Poet",
+        "Sneering Shadewriter",
+        "Molten-Core Maestro",
+        "Abigale, Poet Laureate // Heroic Stanza",
+        "Fix What's Broken",
+        "Moment of Reckoning",
+        "Render Speechless",
+        "Scolding Administrator",
+        "Mage Tower Referee"
+      ],
+      "must_include": [],
+      "must_exclude": [],
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet2. 22 non-land cards — sealed build with extra land in mana base; Hamming gate may need adjustment in Phase 5"
+    },
+    {
+      "pool_id": "Pool_3",
+      "anchor_type": "a",
+      "config_under_test": {
+        "colors": [
+          "B",
+          "G"
+        ],
+        "archetype": "SOS Witherbloom Lifegain",
+        "lean": "midrange"
+      },
+      "correct_deck": [
+        "Giant Growth",
+        "Zombify",
+        "Knockout Maneuver",
+        "Sundering Archaic",
+        "Burrog Banemaker",
+        "Cheerful Osteomancer // Raise Dead",
+        "Dissection Practice",
+        "End of the Hunt",
+        "Leech Collector // Bloodletting",
+        "Send in the Pest",
+        "Hungry Graffalon",
+        "Lumaret's Favor",
+        "Noxious Newt",
+        "Noxious Newt",
+        "Pestbrood Sloth",
+        "Studious First-Year // Rampant Growth",
+        "Vastlands Scavenger // Bind to Life",
+        "Old-Growth Educator",
+        "Pest Mascot",
+        "Pest Mascot",
+        "Witherbloom, the Balancer",
+        "Potioner's Trove",
+        "Potioner's Trove"
+      ],
+      "must_include": [],
+      "must_exclude": [],
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet3."
+    },
+    {
+      "pool_id": "Pool_4",
+      "anchor_type": "a",
+      "config_under_test": {
+        "colors": [
+          "R",
+          "W"
+        ],
+        "archetype": "SOS Lorehold Flashback",
+        "lean": "midrange"
+      },
+      "correct_deck": [
+        "Burst Lightning",
+        "Repel Calamity",
+        "Bulk Up",
+        "Duty Beyond Death",
+        "Ascendant Dustspeaker",
+        "Elite Interceptor // Rejoinder",
+        "Elite Interceptor // Rejoinder",
+        "Emeritus of Truce // Swords to Plowshares",
+        "Harsh Annotation",
+        "Owlin Historian",
+        "Rehearsed Debater",
+        "Rehearsed Debater",
+        "Stirring Hopesinger",
+        "Stone Docent",
+        "Improvisation Capstone",
+        "Pigment Wrangler // Striking Palette",
+        "Strife Scholar // Awaken the Ages",
+        "Unsubtle Mockery",
+        "Molten Note",
+        "Pursue the Past",
+        "Spirit Mascot",
+        "Page, Loose Leaf",
+        "Flashback"
+      ],
+      "must_include": [],
+      "must_exclude": [],
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet4."
+    },
+    {
+      "pool_id": "Pool_5",
+      "anchor_type": "a",
+      "config_under_test": {
+        "colors": [
+          "R",
+          "U"
+        ],
+        "archetype": "SOS Prismari Opus",
+        "lean": "midrange"
+      },
+      "correct_deck": [
+        "Seize the Spoils",
+        "Ancestral Anger",
+        "Quick Study",
+        "Rancorous Archaic",
+        "Banishing Betrayal",
+        "Brush Off",
+        "Exhibition Tidecaller",
+        "Hydro-Channeler",
+        "Muse Seeker",
+        "Muse Seeker",
+        "Expressive Firedancer",
+        "Mica, Reader of Ruins",
+        "Rearing Embermare",
+        "Tackle Artist",
+        "Thunderdrum Soloist",
+        "Thunderdrum Soloist",
+        "Tome Blast",
+        "Unsubtle Mockery",
+        "Abstract Paintmage",
+        "Abstract Paintmage",
+        "Elemental Mascot",
+        "Stadium Tidalmage",
+        "Potioner's Trove"
+      ],
+      "must_include": [],
+      "must_exclude": [],
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet5."
+    },
+    {
+      "pool_id": "Pool_6",
+      "anchor_type": "a",
+      "config_under_test": {
+        "colors": [
+          "R",
+          "W"
+        ],
+        "archetype": "SOS Lorehold Flashback",
+        "lean": "midrange"
+      },
+      "correct_deck": [
+        "Antiquities on the Loose",
+        "Daydream",
+        "Elite Interceptor // Rejoinder",
+        "Elite Interceptor // Rejoinder",
+        "Group Project",
+        "Shattered Acolyte",
+        "Stand Up for Yourself",
+        "Stand Up for Yourself",
+        "Stone Docent",
+        "Charging Strifeknight",
+        "Choreographed Sparks",
+        "Duel Tactics",
+        "Heated Argument",
+        "Living History",
+        "Pigment Wrangler // Striking Palette",
+        "Pigment Wrangler // Striking Palette",
+        "Strife Scholar // Awaken the Ages",
+        "Aziza, Mage Tower Captain",
+        "Lorehold, the Historian",
+        "Spirit Mascot",
+        "Spirit Mascot",
+        "Biblioplex Tomekeeper",
+        "Mage Tower Referee"
+      ],
+      "must_include": [],
+      "must_exclude": [],
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet6."
+    }
+  ]
+}

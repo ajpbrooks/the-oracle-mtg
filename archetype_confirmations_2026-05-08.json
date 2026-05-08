@@ -1,0 +1,38 @@
+{
+  "Pool_1": {
+    "sheet": "Sheet1",
+    "proposed": "SOS Silverquill Repartee",
+    "confirmed": "SOS Silverquill Repartee",
+    "method": "accepted"
+  },
+  "Pool_2": {
+    "sheet": "Sheet2",
+    "proposed": "SOS Silverquill Repartee",
+    "confirmed": "SOS Silverquill Repartee",
+    "method": "accepted"
+  },
+  "Pool_3": {
+    "sheet": "Sheet3",
+    "proposed": "SOS Silverquill Repartee",
+    "confirmed": "SOS Witherbloom Lifegain",
+    "method": "overridden"
+  },
+  "Pool_4": {
+    "sheet": "Sheet4",
+    "proposed": "SOS Silverquill Repartee",
+    "confirmed": "SOS Lorehold Flashback",
+    "method": "overridden"
+  },
+  "Pool_5": {
+    "sheet": "Sheet5",
+    "proposed": "SOS Silverquill Repartee",
+    "confirmed": "SOS Prismari Opus",
+    "method": "overridden"
+  },
+  "Pool_6": {
+    "sheet": "Sheet6",
+    "proposed": "SOS Silverquill Repartee",
+    "confirmed": "SOS Lorehold Flashback",
+    "method": "overridden"
+  }
+}
