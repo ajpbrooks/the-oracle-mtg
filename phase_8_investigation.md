@@ -573,3 +573,37 @@ PASS count:  4/6    4/6    5/6    5/6    6/6
 - Total: 13/18 → 9/18 fails (5 curve + 0 removal + 4 density)
 
 This is still above the floor target (≤6/18). Achieving the floor requires resolving the structural escalations for curve and density. See D5 and D3.1 for escalation options.
+
+---
+
+## §4 Summary
+
+**Status:** 1D scans complete. One clean candidate found (removal). Two structural escalations blocking floor target. Combined re-check (§5) gated on Anthony's decisions on D3.1 and D5.
+
+### What the scans found
+
+**Removal — clean fix found.**
+`ROLE_BONUS_SCHEDULE["removal"]` first-tier = **4.0** fixes all 6 pools (6/6 PASS). Pool_2's third removal card joins at first=2.0; Pool_3's Knockout Maneuver (pseudo-removal, quality 2.55) joins at first=4.0 when the second-tier bonus (2.4) makes its effective value 4.95. No quality_sum regressions, no must_include failures at any tested value.
+
+**Curve — structural impossibility; escalation required (D5).**
+No `CURVE_PENALTY_WEIGHT` value in [0.05, 10.0] achieves max_bucket_ratio ≤1.50 for any of the 5 failing pools. The midrange `CURVE_TARGETS` bell curve itself has max adjacent-bucket ratio 2.00, so even a perfectly-calibrated deck violates the ≤1.50 measurement. Pool_5 (floor 1.75) and Pool_6 (floor 5.00) are pool-composition hard limits. Pool_3 *worsens* at weight ≥0.5 because the curve penalty forces it toward the target distribution, which is less flat than Pool_3's natural distribution. The quality_sum dual floor trips at weight=2.0 for Pool_1; safe weight ceiling is 1.0. **The target threshold and the CURVE_TARGETS are misaligned — this is a calibration error in the anchor data, not in the coefficient.**
+
+**Density — structural ceiling for 4 of 6 pools; escalation required (D3.1).**
+BW Silverquill pools (1 and 2) reach 60.9% at 3.0× tier scaling. The four non-Silverquill pools (3, 4, 5, 6) are frozen at their structural ceilings regardless of scale: the LP is already selecting every eligible on-archetype card in those pools and no additional on-archetype cards exist to pick. Ceilings: Pool_3=39.1%, Pool_4=52.2%, Pool_5=43.5%, Pool_6=47.8%. The 60% target is unachievable for these pools via tier scaling alone. **The universal 60% target is miscalibrated against pool compositions — same pattern as the D2 removal target.**
+
+### Proposed coefficient values
+
+| Axis | Current | Proposed | Rationale |
+|------|---------|---------|-----------|
+| `CURVE_PENALTY_WEIGHT` | 0.05 | **0.10** (hold pending D5) | Marginal improvement on Pool_1 (6.0→5.5); Pool_3 stays at 1.40 PASS; no quality regression |
+| `ARCHETYPE_TIER_MULTIPLIERS` | 1.0× dev | **3.0× dev** (pending D3.1) | Only scale that achieves any density passes (Pool_1+2 at 60.9%); no quality regression |
+| `ROLE_BONUS_SCHEDULE["removal"]` first-tier | 0.50 | **4.0** | Achieves 6/6 removal PASS; clean (no QS or MI failures) |
+
+### Pending decisions before §5
+
+| Decision | Question | Options | Recommended |
+|----------|----------|---------|-------------|
+| **D5** | Re-scope per-pool `max_bucket_ratio` targets to best-achievable values? | A: re-scope per-pool / B: fix CURVE_TARGETS / C: replace metric | **A** |
+| **D3.1** | Re-scope per-pool `min_archetype_density` targets to structural ceilings? | A: re-scope per-pool / B: investigate tagger / C: accept fails | **A** |
+
+If both D5-A and D3.1-A are approved, the re-scoped targets would make the 3.0× density and 0.10 curve weights effective, and the combined re-check (§5) would start from a much tighter failure count.
