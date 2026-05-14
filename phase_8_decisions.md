@@ -120,6 +120,72 @@ From §3b Finding B: Pool_3's archetype density (39.13%) may be bounded by the p
 
 **No action required now** — monitor during scans and document outcomes.
 
+### D3.1 — Density structural ceilings confirmed by §4 scan (2026-05-14)
+
+D3 anticipated a Pool_3 structural ceiling. §4 scan confirms and extends to all four non-Silverquill pools:
+
+| Pool | Archetype | Structural ceiling | At-ceiling cards |
+|------|-----------|-------------------|-----------------|
+| Pool_3 | BG Witherbloom | **39.1%** (stuck 1.0×→3.0×) | 9/23 on-archetype |
+| Pool_4 | RW Lorehold | **52.2%** (stuck 1.0×→3.0×) | 12/23 on-archetype |
+| Pool_5 | UR Prismari | **43.5%** (stuck 1.0×→3.0×) | 10/23 on-archetype |
+| Pool_6 | RW Lorehold | **47.8%** (plateau after 1.5×) | 11/23 on-archetype |
+| Pool_1 | BW Silverquill | 60.9% at 3.0× — **PASS** | 13/23 on-archetype |
+| Pool_2 | BW Silverquill | 60.9% at 3.0× — **PASS** | 13/23 on-archetype |
+
+**Mechanism:** At each pool's structural ceiling, the LP is already picking ALL eligible on-archetype non-noise cards. Increasing tier multipliers further cannot add on-archetype cards that don't exist in the pool. The 60% density target is achievable for BW Silverquill (abundant Silverquill payoffs in the set) but structurally impossible for the four non-Silverquill archetypes with current pool compositions.
+
+**Quality_sum and must_include:** No failures at any density scale point (0/6 quality_sum fails, 0/6 must_include fails across all 24 density scan runs).
+
+**Impact on Phase 8 floor target:** Density contributes 4/6 irrecoverable structural fails. Combined with curve (5 structural fails) and removal (0 after candidate first=4.0), the coefficient-only path cannot achieve the ≤6/18 floor without target re-scoping.
+
+**Options for Anthony (escalation):**
+
+A. **Re-scope per-pool density targets to structural ceilings.** Set each pool's `min_archetype_density` to its actual ceiling (e.g., Pool_3 → 0.39, Pool_4 → 0.52, Pool_5 → 0.44, Pool_6 → 0.48). Then 3.0× scaling achieves all 6 pools at their re-scoped targets. This is the same pattern as D2/D2.1 for removal — correcting miscalibrated universal targets.
+
+B. **Accept density as a partially-structural sub-gate.** Leave the 60% target, accept that 4 pools fail it permanently. The floor target of ≤6/18 aggregate already has structural fail budget. If curve is also re-scoped (D5), density could fall within the budget.
+
+C. **Investigate why non-Silverquill archetypes classify fewer cards as on-archetype.** May reveal a tagger calibration gap (`tag_archetypes()` in Stage 2 / `classify_card()` in `role_taxonomy.py`). This is a deeper fix beyond coefficient tuning.
+
+**Recommended:** Option A (same approach as D2 — correct miscalibrated targets to match pool reality). Pending Anthony decision before §5 combined re-check.
+
 ---
 
-*Last updated: 2026-05-14 (§3a/§3b investigation complete; D2 pending Anthony decision)*
+### D5 — Curve max_bucket_ratio ≤1.5 target structurally impossible (2026-05-14, §4 scan finding)
+
+**Finding:** No tested value of `CURVE_PENALTY_WEIGHT` (range 0.05–10.0, including boundary expansion) achieves max_bucket_ratio ≤1.50 for any of the 5 curve-failing pools. This is a structural impossibility with two root causes:
+
+**Root cause 1 — Target-metric misalignment:**
+The midrange `CURVE_TARGETS` distribution `{1:2, 2:4, 3:6, 4:5, 5:4, 6:2}` has a max adjacent-bucket ratio of **2.00** (1→2 drops: 4/2 = 2.0; 5→6 drops: 4/2 = 2.0). `CURVE_PENALTY_WEIGHT` pushes the LP toward this target, but even a perfect deck exactly matching the target would report max_bucket_ratio = 2.00, which fails the ≤1.50 gate. The penalty and the measurement metric are calibrated against inconsistent targets.
+
+**Root cause 2 — Pool-composition hard floors (confirmed by boundary expansion at weight=5.0 and 10.0):**
+- Pool_5 (UR Prismari): floor **1.75** — the pool's eligible cards don't fill the CMC gap that causes the 1.75 ratio
+- Pool_6 (RW Lorehold): floor **5.00** — likely ~10 two-drops with only ~2 eligible three-drops; CMC concentration is pool-composition-driven
+- Pool_3: breaks from 1.40(P) to 2.33(F) at weight≥0.5 — the curve penalty forces Pool_3 toward the midrange target, which has worse adjacent ratios than Pool_3's natural distribution
+
+**Non-monotonic behavior:** Pool_2's ratio is non-monotone in weight (best 2.50 at 0.20, worsens at 0.30 and 0.50). The LP finds different local optima as the penalty landscape shifts.
+
+**Impact:** Curve contributes 5 structural fails regardless of CURVE_PENALTY_WEIGHT. Combined with 4 structural density fails (D3.1), coefficient tuning alone cannot achieve ≤6/18 floor target.
+
+**Options for Anthony (escalation):**
+
+A. **Re-scope per-pool max_bucket_ratio targets to achievable values.** Best-achievable values (confirmed across full scan):
+   - Pool_1: **2.00** (at weight=1.0)
+   - Pool_2: **2.50** (at weight=0.20; non-monotonic; safe zone is 0.10–0.20)
+   - Pool_3: **1.40** (at weight≤0.30; stays at its natural good distribution)
+   - Pool_4: **2.50** (at weight=1.0)
+   - Pool_5: **1.75** (structural floor — any weight)
+   - Pool_6: **5.00** (structural floor — any weight)
+   Rescoping to per-pool achievable values would convert 5 curve fails → 0 (at appropriate weight). Pool_6's 5.0 floor may still need to be accepted as a permanent structural fail.
+
+B. **Fix the target-metric misalignment by recalibrating CURVE_TARGETS.** Change the midrange curve target to a flatter distribution that achieves max_adjacent_ratio ≤1.5 by design (e.g., `{1:3, 2:4, 3:5, 4:5, 5:4, 6:2}` — 4/3=1.33 max). Requires verifying the new target produces sensible sealed decks.
+
+C. **Replace max_bucket_ratio with a different curve metric.** E.g., weighted sum of squared deviations from target (continuous), which is more amenable to penalty-weight tuning.
+
+**Recommended:** Option A — same pattern as D2/D3.1. Rescoping per-pool achievable values corrects a calibration error in the targets, not in the coefficient. Combined with density Option A (D3.1), the structural fails collapse. Pending Anthony decision before §5 combined re-check.
+
+**Safe curve weight for §5 if targets are re-scoped:** **0.10** — slight improvement on Pool_1 (6.00→5.50), Pool_3 remains at its natural 1.40 PASS, no quality_sum regression at any pool.
+
+---
+
+*Last updated: 2026-05-14 (§4 1D scans complete; D3.1 and D5 escalations pending Anthony decision before §5)*

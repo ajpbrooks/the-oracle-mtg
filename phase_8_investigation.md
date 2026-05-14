@@ -402,3 +402,174 @@ One actionable defect: `is_pseudo_removal`. All others are intentionally absent 
 
 **Phase 8 floor target:** ≤6/18. Gap to floor: 13 − 6 = **7 fails must be eliminated**.
 **Phase 8 stretch target:** ≤3/18. Gap to stretch: 13 − 3 = **10 fails must be eliminated**.
+
+---
+
+## §8 — §4 1D Scan Results
+
+**Scan script:** `phase8_scan.py` (committed with this investigation). Each family is scanned independently; all other coefficients held at post-D2-amendment baseline. Console runs suppressed LLM-override API errors (no API key in environment; affects deterministic-scoring fallback only, not structural metrics).
+
+---
+
+### §8.1 — Scan 1: CURVE_PENALTY_WEIGHT
+
+**Scan range:** [0.05 (baseline), 0.10, 0.20, 0.30, 0.50, 1.0, 2.0]
+**Target metric:** max_bucket_ratio ≤ 1.50 per pool
+
+#### Results table
+
+```
+Pool         0.05      0.10      0.20      0.30      0.50      1.00      2.00
+----------------------------------------------------------------------------
+Pool_1    6.00(F)   5.50(F)   5.50(F)   5.50(F)   3.00(F)   2.00(F)   4.00(F)
+Pool_2    5.00(F)   5.00(F)   2.50(F)   3.00(F)   4.00(F)   2.33(F)   2.33(F)
+Pool_3    1.40(P)   1.40(P)   1.40(P)   1.40(P)   2.33(F)   2.33(F)   2.33(F)
+Pool_4    3.50(F)   3.50(F)   3.50(F)   3.50(F)   3.50(F)   2.50(F)   2.50(F)
+Pool_5    1.75(F)   1.75(F)   1.75(F)   1.75(F)   1.75(F)   1.75(F)   1.75(F)
+Pool_6    5.00(F)   5.00(F)   5.00(F)   5.00(F)   5.00(F)   5.00(F)   5.00(F)
+
+PASS count: 1/6   1/6   1/6   1/6   0/6   0/6   0/6
+```
+
+**Boundary expansion (Pool_5 and Pool_6 — zero movement across full range):**
+Tested weight=5.0 and weight=10.0. Pool_5: 1.75(F) at both. Pool_6: 5.00(F) at both.
+Pool_3 (Pool_5's structural floor candidate): 2.33(F) at both. All three floors confirmed hard.
+
+**Quality_sum dual floor:** One failure — Pool_1 at weight=2.0 (lp_qs=139.46 < floor=140.93). Upper bound on curve weight: ≤1.0 to avoid quality_sum regression.
+
+**must_include:** 100% satisfied at all scan points. No exceptions.
+
+#### Structural finding (escalation)
+
+No CURVE_PENALTY_WEIGHT value tested achieves max_bucket_ratio ≤1.50 for any currently-failing pool (Pools 1, 2, 4, 5, 6). Root causes:
+
+1. **Target self-contradiction:** The midrange `CURVE_TARGETS` distribution `{1:2, 2:4, 3:6, 4:5, 5:4, 6:2}` has max adjacent-bucket ratio = **2.00** (1→2 drops: 4/2=2.0; 5→6 drops: 4/2=2.0). `CURVE_PENALTY_WEIGHT` penalizes deviation FROM this target, but even a perfect deck matching the target would exceed the ≤1.50 threshold. The coefficient and the metric are misaligned.
+
+2. **Pool-composition hard floors (confirmed by boundary expansion):**
+   - Pool_5: floor at **1.75** — structural (pool CMC distribution has a 1.75× gap between adjacent occupied buckets that no card substitution can eliminate at any weight)
+   - Pool_6: floor at **5.00** — structural (likely 10+ two-drops with only ~2 three-drops in the eligible pool; the CMC gap is pool-composition-driven)
+   - Pool_3: floor at **2.33** when weight ≥ 0.5 (higher curve penalty forces Pool_3 toward the midrange target, which has worse adjacent ratios than Pool_3's natural distribution)
+
+3. **Non-monotonic behavior:** Pool_2's best is 2.50 at weight=0.20, but worsens to 3.00 at weight=0.30 and 4.00 at weight=0.50. LP is finding different local optima as the penalty landscape shifts.
+
+**Candidate proposal:** No value achieves the sub-gate target. See D5 in `phase_8_decisions.md` for escalation options. Pending Anthony's decision on target re-scoping, the safest weight to hold at for the combined re-check is **0.10** (slight improvement on Pool_1 from 6.00→5.50; Pool_3 remains at 1.40 PASS; no quality_sum regression anywhere).
+
+---
+
+### §8.2 — Scan 2: ARCHETYPE_TIER_MULTIPLIERS (deviation scaling)
+
+**Scan range:** [1.0×, 1.5×, 2.0×, 3.0×] (deviation from 1.0 scaled by factor)
+**Tier values at each scale:**
+- 1.0×: S=1.500 A=1.300 B=1.150 C=1.050 noise=0.950 (baseline)
+- 1.5×: S=1.750 A=1.450 B=1.225 C=1.075 noise=0.925
+- 2.0×: S=2.000 A=1.600 B=1.300 C=1.100 noise=0.900
+- 3.0×: S=2.500 A=1.900 B=1.450 C=1.150 noise=0.850
+
+**Target metric:** archetype_synergy_density ≥ 60.00% per pool
+
+#### Results table
+
+```
+Pool          1.0×         1.5×         2.0×         3.0×
+----------------------------------------------------------
+Pool_1    56.5%(F)     56.5%(F)     56.5%(F)     60.9%(P)
+Pool_2    56.5%(F)     56.5%(F)     56.5%(F)     60.9%(P)
+Pool_3    39.1%(F)     39.1%(F)     39.1%(F)     39.1%(F)
+Pool_4    52.2%(F)     52.2%(F)     52.2%(F)     52.2%(F)
+Pool_5    43.5%(F)     43.5%(F)     43.5%(F)     43.5%(F)
+Pool_6    43.5%(F)     47.8%(F)     47.8%(F)     47.8%(F)
+
+PASS count:  0/6         0/6          0/6          2/6
+```
+
+**Quality_sum dual floor:** No failures at any scan point.
+**must_include:** 100% satisfied at all scan points. No exceptions.
+
+#### Structural finding (escalation)
+
+Pools 3, 4, 5, 6 are completely stuck at or below 47.8% throughout the entire scan. The tier scaling cannot move them to ≥60% because the LP is already selecting ALL available on-archetype cards in those pools — there are no more to pick. The structural ceilings are pool-composition-limited:
+
+- Pool_3 (BG Witherbloom): ceiling **39.1%** = 9/23 on-archetype cards (all already selected at baseline)
+- Pool_4 (RW Lorehold): ceiling **52.2%** = 12/23 (all selected at baseline)
+- Pool_5 (UR Prismari): ceiling **43.5%** = 10/23 (all selected at baseline)
+- Pool_6 (RW Lorehold): ceiling **47.8%** = 11/23 (one marginal card added at 1.5×; plateaus there)
+
+Pool_1 and Pool_2 (BW Silverquill) both reach **60.9%** at 3.0× scaling (13/23). These are the only pools where tier scaling can achieve the ≥60% target.
+
+D3 (phase_8_decisions.md) anticipated this finding. Confirmed at §4 scan and extended to all 4 non-Silverquill pools. See D3.1 for the confirmed record.
+
+**Candidate proposal:** For the combined re-check, **3.0× scaling** is the only value that achieves any density passes (2/6). If the density target is re-scoped per-pool to achievable ceilings, 3.0× unlocks Pools 1 and 2. No quality_sum failures at 3.0×. However, 3.0× alone cannot achieve the floor target without target re-scoping for the other 4 pools. This is a compound escalation.
+
+---
+
+### §8.3 — Scan 3: ROLE_BONUS_SCHEDULE["removal"] (first-tier scaling)
+
+**Scan range:** [0.50 (baseline), 1.0, 2.0, 3.0, 4.0] (first-tier values; all other tiers scaled proportionally)
+**Schedules:**
+- first=0.50: t1=0.5000 | t2=0.3000 | t3=0.2000 | t4=0.1000 | t5=0.0500 (baseline)
+- first=1.00: t1=1.0000 | t2=0.6000 | t3=0.4000 | t4=0.2000 | t5=0.1000
+- first=2.00: t1=2.0000 | t2=1.2000 | t3=0.8000 | t4=0.4000 | t5=0.2000
+- first=3.00: t1=3.0000 | t2=1.8000 | t3=1.2000 | t4=0.6000 | t5=0.3000
+- first=4.00: t1=4.0000 | t2=2.4000 | t3=1.6000 | t4=0.8000 | t5=0.4000
+
+**Target metric:** removal_eq ≥ pool `min_removal_count` (3.0 for Pools 1,4,6; 3.0 for Pool_2; 1.5 for Pool_3; 1.0 for Pool_5)
+
+#### Results table
+
+```
+Pool      target    0.50      1.00      2.00      3.00      4.00
+-----------------------------------------------------------------
+Pool_1       3.0  5.5(P)    5.5(P)    5.5(P)    5.5(P)    5.5(P)
+Pool_2       3.0  2.0(F)    2.0(F)    3.0(P)    3.0(P)    3.0(P)
+Pool_3       1.5  1.0(F)    1.0(F)    1.0(F)    1.0(F)    1.5(P)
+Pool_4       3.0  3.0(P)    3.0(P)    3.0(P)    3.0(P)    3.0(P)
+Pool_5       1.0  1.0(P)    1.0(P)    1.0(P)    1.0(P)    1.0(P)
+Pool_6       3.0  3.0(P)    3.0(P)    3.0(P)    3.0(P)    3.0(P)
+
+PASS count:  4/6    4/6    5/6    5/6    6/6
+```
+
+**Quality_sum dual floor:** No failures at any scan point (including first=4.0).
+**must_include:** 100% satisfied at all scan points.
+
+#### Analysis
+
+- **Pool_2** (BW + R splash, 3 hard removal available): Fixes at **first=2.0** (third removal card joins at t3=0.8 bonus). Stable through first=4.0.
+- **Pool_3** (BG, pseudo-removal limited): Fixes at **first=4.0** only. Knockout Maneuver (quality=2.55, pseudo-removal, generates 2nd-tier removal bonus) becomes worth picking when 2nd-tier bonus = 2.4 → effective value 2.55+2.4=4.95. This beats the lowest-quality alternative currently in the Pool_3 deck.
+- Pools 1, 4, 5, 6: already PASS at baseline; stable through all scan points.
+
+**Candidate proposal: first=4.0** — achieves 6/6 PASS with no quality_sum failures and 100% must_include. This is a clean single-coefficient fix for both removal fails. The aggressive bonus magnitude (first-tier = 4.0, total max removal bonus = 9.2) is justified because: (a) quality_sum doesn't regress, (b) must_include holds, and (c) it's the minimum value that fixes Pool_3's Knockout Maneuver gap.
+
+**No boundary expansion needed** — all pools pass at first=4.0.
+
+---
+
+### §8.4 — Cross-cutting: must_include and quality_sum dual floor
+
+| Scan family | must_include violations | quality_sum dual floor violations |
+|-------------|------------------------|----------------------------------|
+| Curve (weight 0.05–2.0) | None | Pool_1 at weight=2.0 only |
+| Density (scale 1.0×–3.0×) | None | None |
+| Removal (first 0.50–4.0) | None | None |
+
+**must_include is 100% satisfied across all 96 LP runs.** Hard LP constraints are working correctly; coefficient tuning does not break them.
+
+**Quality_sum dual floor has one failure:** Pool_1 at CURVE_PENALTY_WEIGHT=2.0 (lp_qs=139.46 < floor=140.93). This confirms the upper bound on curve weight is ≤1.0 before the dual floor becomes binding. All other scan points pass both quality_sum floors.
+
+---
+
+### §8.5 — Candidate proposal summary (pre-§5)
+
+| Coefficient family | Proposed value | Pools fixed | Structural escalation needed? |
+|-------------------|---------------|-------------|-------------------------------|
+| CURVE_PENALTY_WEIGHT | Hold at 0.10 (pending escalation) | 0 → 0 (no change; structural) | **Yes — D5** |
+| ARCHETYPE_TIER_MULTIPLIERS | 3.0× deviation scaling | 0 → 2 (Pools 1+2 density) | **Yes — D3.1** |
+| ROLE_BONUS_SCHEDULE["removal"] first-tier | **4.0** | 2 → 0 removal fails | No |
+
+**Combined effect of removal=4.0 + density=3.0× (without curve fix):**
+- Removal: 2/6 fails → 0/6 (all pools pass)
+- Density: 6/6 fails → 4/6 (Pools 1 and 2 pass; Pools 3, 4, 5, 6 at structural ceilings)
+- Curve: unchanged 5/6 fails (structural — target vs metric misalignment)
+- Total: 13/18 → 9/18 fails (5 curve + 0 removal + 4 density)
+
+This is still above the floor target (≤6/18). Achieving the floor requires resolving the structural escalations for curve and density. See D5 and D3.1 for escalation options.
