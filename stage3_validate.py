@@ -196,9 +196,20 @@ def _check_must_include(deck: list, must_include: list) -> tuple:
     """
     Axis 1: every card in must_include appears in LP deck.
     Returns (passed, missing_cards).
+
+    DFC-aware: load_pool() stores DFCs by front-face name only, so match on
+    front face as well as full name (e.g. "Elite Interceptor" satisfies
+    "Elite Interceptor // Rejoinder").
     """
-    deck_set = set(deck)
-    missing = [c for c in must_include if c not in deck_set]
+    def _front(name: str) -> str:
+        return name.split(" // ")[0].strip()
+
+    deck_fronts = {_front(n) for n in deck}
+    deck_full   = set(deck)
+    missing = [
+        c for c in must_include
+        if c not in deck_full and _front(c) not in deck_fronts
+    ]
     return (len(missing) == 0), missing
 
 
@@ -373,7 +384,7 @@ def run_pool(anchor: dict, stage2_pools: dict) -> dict:
     exp_struct   = anchor.get("expected_structural", {})
 
     t0      = time.time()
-    result  = build_deck(scored_pool, config)
+    result  = build_deck(scored_pool, config, must_include=must_include)
     elapsed = round(time.time() - t0, 3)
 
     deck        = result.get("deck", [])

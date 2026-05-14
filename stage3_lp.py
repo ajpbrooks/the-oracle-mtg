@@ -303,14 +303,19 @@ def _curve_bucket(card: ScoredCard) -> int:
 # Main LP builder
 # ─────────────────────────────────────────────────────────────────────────────
 
-def build_deck(pool: list, config: dict) -> dict:
+def build_deck(pool: list, config: dict, must_include: Optional[list] = None) -> dict:
     """
     Build the optimal 23-spell deck for the given config using ILP (PuLP/CBC).
 
     Arguments:
-        pool:   list[ScoredCard] — full scored pool from load_pool()
-        config: dict — must contain 'colors', 'archetype', 'lean';
-                       optional 'splash_color'
+        pool:         list[ScoredCard] — full scored pool from load_pool()
+        config:       dict — must contain 'colors', 'archetype', 'lean';
+                             optional 'splash_color'
+        must_include: list[str] | None — card names that MUST appear in the deck.
+                      Each name gets a hard equality constraint (sum of decision
+                      variables for that name >= 1). Cards absent from eligible
+                      candidates are skipped — Gate 1 in stage3_validate.py will
+                      catch the miss post-solve rather than crashing the LP.
 
     Returns a dict matching the Stage 3 output schema (§5 of design brief).
     LP failure falls back to a greedy top-23-by-quality pick with a status note.
@@ -387,6 +392,33 @@ def build_deck(pool: list, config: dict) -> dict:
         splash_idxs = [i for i, c in enumerate(candidates) if c.name in splash_card_names]
         if splash_idxs:
             prob += pulp.lpSum(x[i] for i in splash_idxs) <= S_MAX, "splash_cap"
+
+    # ── 4b. Hard must_include constraints (Phase 7 Work Item A) ──────────────
+    # For each card name in must_include, force the LP to select at least one
+    # copy. Uses the per-name sum of decision variables >= 1. Cards missing from
+    # eligible candidates (wrong color identity, not in pool) are skipped — the
+    # LP won't be made infeasible by an impossible constraint, and Gate 1 in
+    # stage3_validate.py will report the miss after solve.
+    #
+    # DFC name matching: load_pool() stores DFC cards by front-face name only
+    # (e.g. "Elite Interceptor"), but must_include uses the full name
+    # ("Elite Interceptor // Rejoinder"). Match on front-face equality so the
+    # constraint fires correctly for double-faced cards.
+    def _dfc_front(name: str) -> str:
+        return name.split(" // ")[0].strip()
+
+    _must_include_names = set(must_include) if must_include else set()
+    for _k, _mi_name in enumerate(sorted(_must_include_names)):
+        _mi_front = _dfc_front(_mi_name)
+        _mi_idxs = [
+            i for i, c in enumerate(candidates)
+            if c.name == _mi_name or _dfc_front(c.name) == _mi_front
+        ]
+        if _mi_idxs:
+            prob += (
+                pulp.lpSum(x[i] for i in _mi_idxs) >= 1,
+                f"must_include_{_k}",
+            )
 
     # ── 5. Role coverage bonus terms (diminishing returns, §3 objective) ─────
     role_card_idxs: dict = {r: [] for r in ROLE_BONUS_SCHEDULE}
