@@ -152,12 +152,13 @@ def _score_deck_cards(deck_names: list, name_idx: dict) -> dict:
         except Exception:
             continue
         scored[name] = {
-            "base_quality": score_dict["base_quality"],
-            "is_removal":   card_obj.is_removal,
-            "ca_potential": card_obj.ca_potential,
-            "is_creature":  card_obj.is_creature,
-            "type_line":    card_obj.type_line or "",
-            "cmc":          card_obj.cmc,
+            "base_quality":      score_dict["base_quality"],
+            "is_removal":        card_obj.is_removal,
+            "is_pseudo_removal": card_obj.is_pseudo_removal,
+            "ca_potential":      card_obj.ca_potential,
+            "is_creature":       card_obj.is_creature,
+            "type_line":         card_obj.type_line or "",
+            "cmc":               card_obj.cmc,
         }
     return scored
 
@@ -287,8 +288,17 @@ def _check_structural(deck: list, rationale: dict, expected_structural: dict,
         f"{lp_ratio} / max {max_ratio_target}",
     ))
 
-    # 2. Removal count
-    lp_removal = rationale.get("role_coverage", {}).get("removal", 0)
+    # 2. Removal count: hard removal at 1.0, pseudo-removal at 0.5 fractional weight.
+    # Uses scored_by_name (Stage 1 flags) rather than LP rationale role_coverage,
+    # which only tracks hard is_removal. This ensures fight/bite cards count.
+    removal_eq = 0.0
+    for name in deck:
+        r = scored_by_name.get(name, {})
+        if r.get("is_removal", False):
+            removal_eq += 1.0
+        elif r.get("is_pseudo_removal", False):
+            removal_eq += 0.5
+    lp_removal = round(removal_eq, 1)
     min_removal = expected_structural["min_removal_count"]
     passed = lp_removal >= min_removal
     checks.append((
