@@ -88,6 +88,20 @@ C. **Expand scope to fix the structural gap:** Add `is_pseudo_removal` to `Score
 - Revised baseline after re-scoping: removal fails drop from 3/6 → 1/6 (Pool_2 only). Revised tunable-axis total: **12/18 fails** (5 curve + 1 removal + 6 density).
 - Pool_2 removal target remains 3.0 (3 hard removal cards exist in BW pool; LP currently picks 2; higher removal bonus should reach 3).
 
+### D4 — Scope expansion: plumb is_pseudo_removal through to LP (2026-05-14)
+
+**Finding:** Phase 7 added `is_pseudo_removal` classification at Stage 1 (`card_quality_scorer.py` / `stage1_card_loader.py`) but did not carry the field through `ScoredCard` (defined `stage2_archetype_selector.py:66`). The LP's `_detect_roles()` (`stage3_lp.py:258`) only checks `card.is_removal`. Fight/bite pseudo-removal cards (Knockout Maneuver in Pool_3, Chelonian Tackle in Pool_2) are classified by Stage 1 but invisible to the LP's removal role bonus.
+
+**Decision:** Add `is_pseudo_removal: bool = False` to `ScoredCard` and update `_detect_roles()` to fire on `is_removal OR is_pseudo_removal`. Equal weighting for Phase 8 — pseudo and hard removal get the same LP objective bonus. Differential weighting (pseudo at 0.5 vs hard at 1.0) deferred unless §4 results require it.
+
+**Scope change:** This is a code change beyond the brief's "coefficient-only" mandate. Cowork QA recommended path (a) — plumb the fix — over path (b) — defer to v1.1. Anthony approved.
+
+**Why it's right to fix now:** Without this plumbing, increasing the removal role bonus (§4 removal scan) cannot reach Knockout Maneuver or Chelonian Tackle regardless of how large the bonus becomes. The coefficient scan would be scanning against a broken baseline. Fixing the plumbing before scanning ensures the removal scan measures what it claims to measure.
+
+**Files changed:** `stage2_archetype_selector.py` (ScoredCard field + load_pool constructor), `stage3_lp.py` (_detect_roles).
+
+---
+
 ### D3 — Archetype density structural ceiling watch
 
 From §3b Finding B: Pool_3's archetype density (39.13%) may be bounded by the pool's actual card composition for Witherbloom Lifegain. During the §4 archetype density scan:

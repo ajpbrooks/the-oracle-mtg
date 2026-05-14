@@ -266,4 +266,104 @@ Pool_3 (BG Witherbloom Lifegain) has the lowest archetype density (39.13%). This
 
 ---
 
-*Investigation complete. Phase 8 §3a and §3b committed. Ready for §4 scan phase after phase_8_decisions.md escalations are resolved.*
+---
+
+## §6 QA follow-up (2026-05-14) — Three pre-scan items
+
+### §6a — "Option A re-scope" naming clarification (Task 1)
+
+The §3b summary and D2 decision entry used "Option A" in a context that collides with the brief's §4 scan-methodology vocabulary. Full resolution:
+
+**Brief §4 "Option A / Option B"** refers to two scan-methodology approaches proposed during brief authorship:
+- Option A: scan raw coefficient values directly (not normalizing).
+- Option B: normalize against quality weight (Q_raw), scan all other coefficients as fractions.
+
+The brief selected **Option B** as the methodology. This is what Phase 8 uses.
+
+**D2 escalation "Option A / Option B / Option C"** refers to three completely different choices about how to handle the Pool_3 / Pool_5 removal-target impossibility:
+- Option A: re-scope anchor targets to physical maxima.
+- Option B: accept as documented floors.
+- Option C: expand scope to plumb is_pseudo_removal.
+
+Anthony chose **D2 Option A** (re-scope). These are distinct decision contexts; there is no methodology defection.
+
+**Additional resolution — operational equivalence:** Because Q_raw = 1.0 (implicit; no explicit quality-weight constant exists in stage3_lp.py), brief §4 Option A (raw scans) and Option B (normalized scans) produce **numerically identical** results. Dividing by 1.0 leaves every coefficient value unchanged. The normalization is a documentation convention, not a numerical transformation. "Option B normalization" in Phase 8 means: report and scan coefficients as fractions of Q_raw=1.0 (i.e., unchanged values with interpretive labeling).
+
+No corrective action required. The scan methodology is Option B as the brief specifies.
+
+---
+
+### §6b — Phase 7 vs §3b removal fail count reconciliation (Task 2)
+
+**Reported discrepancy:** "Phase 7 reported Gate 3 removal floor at 3/6 fail. §3b baseline reports 1/6 fail."
+
+**Full reconciliation:**
+
+The numbers are identical at the same target threshold. The apparent delta is entirely due to the D2 Option A re-scope (Pool_3 and Pool_5 targets lowered from 3.0 → 1.0). No measurement change occurred.
+
+| Snapshot | Pool_2 removal_eq | Pool_3 removal_eq | Pool_5 removal_eq | Target | Fails |
+|----------|-----------------|-----------------|-----------------|--------|-------|
+| Phase 7 post-Work-Item-B | 2.0 | 1.0 | 1.0 | 3.0 (all pools) | 3/6 |
+| §3b pre-rescope baseline | 2.0 | 1.0 | 1.0 | 3.0 (all pools) | 3/6 |
+| §3b post-rescope (D2 Option A) | 2.0 | 1.0 | 1.0 | Pool_2=3.0; Pool_3=1.0; Pool_5=1.0 | 1/6 |
+
+The per-pool removal_eq values are identical across all three snapshots. The target changed; the metric did not.
+
+**Double-blessing check:** The harness `_check_structural()` counts `is_pseudo_removal` cards at 0.5 weight from `scored_by_name` regardless of whether the LP picked them for removal purposes or for quality. At §3b baseline:
+- Pool_3 LP deck: only End of the Hunt (is_removal=True, must_include) → 1.0 eq. Knockout Maneuver (is_pseudo_removal=True, quality=2.55) is **not in the LP deck** — confirmed by removal_eq=1.0 (not 1.5).
+- Pool_2 LP deck: Bitter Triumph + one other hard removal → 2.0 eq. Chelonian Tackle (is_pseudo_removal=True, fight mechanic) is **not in the LP deck** — confirmed by removal_eq=2.0 (not 2.5).
+
+No double-blessing in the §3b baseline. Pseudo-removal cards (Knockout Maneuver, Chelonian Tackle) are not appearing in LP decks because the LP has no removal-role incentive for them (ScoredCard lacked is_pseudo_removal pre-Task-3) and their base quality scores are too low to be natural quality picks (2.55 and lower respectively).
+
+After Task 3 (plumbing, §6c), pseudo-removal in LP decks will be intentional: the LP objective will weight them equally to hard removal via the role bonus. The double-blessing concern is moot post-plumbing: if a pseudo-removal card ends up in the deck after Task 3, the LP picked it for removal value.
+
+---
+
+### §6c — Stage 1 → ScoredCard field audit (Task 3 prerequisite)
+
+Complete audit of `Card` fields (defined `card_quality_scorer.py:21–51`) vs `ScoredCard` fields (defined `stage2_archetype_selector.py:66–78`):
+
+| Card field | In ScoredCard? | Notes |
+|------------|----------------|-------|
+| `name` | ✓ | |
+| `cmc` | ✓ | |
+| `colored_pip_count` | ✓ | |
+| `is_creature` | ✗ | Derivable from type_line; LP already does this inline |
+| `power`, `toughness` | ✗ | Not needed by LP role detection |
+| `has_wall_type` | ✗ | Not needed |
+| `is_removal` | ✓ | |
+| `removal_instant/exile/unconditional/rider/restriction` | ✗ | Stage 1 internals; LP doesn't need sub-removal flags |
+| `etb_activated_bonus` | ✗ | Stage 1 internal |
+| `weighted_evasion_score` | ✗ | LP uses own evasion regex on oracle_text |
+| `ca_potential` | ✗ | Harness uses for card_advantage role check; LP uses own card_draw regex — slight semantic diff but not blocking |
+| `modal_flex` | ✗ | Stage 1 internal |
+| `mana_sink_bonus` | ✗ | Stage 1 internal |
+| `mana_cost` | ✓ | |
+| `oracle_text` | ✓ | |
+| `type_line` | ✓ | |
+| `starting_loyalty` | ✗ | LP checks type_line for Planeswalker |
+| `is_counterspell` | ✗ | Could support defensive lean modifier; deferred to v1.1 |
+| **`is_pseudo_removal`** | **✗ — DEFECT** | **Phase 7 plumbing gap; fixing in §6c Task 3** |
+| `is_increment` | ✗ | SOS-specific; not used by LP |
+
+One actionable defect: `is_pseudo_removal`. All others are intentionally absent (Stage 1 internals) or deferred. The `ca_potential` gap is notable: the harness detects `card_advantage` using `ca_potential >= 1.4` while the LP detects `card_draw` using a regex on oracle_text. These measure slightly different things, but neither is broken — just inconsistent vocabulary between LP and harness. Flagged for future alignment; not fixing this phase.
+
+---
+
+## §7 Task 3: is_pseudo_removal plumbing — implementation
+
+**Scope expansion logged in phase_8_decisions.md §D4.**
+
+### Changes made
+
+**`stage2_archetype_selector.py`:**
+- Added `is_pseudo_removal: bool = False` field to `ScoredCard` dataclass (after `is_removal: bool`; before `cmc_raw: int = 0`).
+- Updated `load_pool()` to pass `is_pseudo_removal=card.is_pseudo_removal` in the `ScoredCard(...)` constructor call.
+- `_make_land_scored_card()` requires no change — lands always have `is_pseudo_removal=False` via the new default.
+
+**`stage3_lp.py`:**
+- Updated `_detect_roles()` to fire the "removal" role on `card.is_removal or card.is_pseudo_removal`. Equal weighting: pseudo and hard removal get the same role-bonus incentive in the LP objective. Differential weighting deferred unless §4 results require it.
+
+### Post-plumbing §3b baseline
+
+*(Populated after running the harness with plumbing fix in place — see below)*
