@@ -88,13 +88,22 @@ C. **Expand scope to fix the structural gap:** Add `is_pseudo_removal` to `Score
 - Revised baseline after re-scoping: removal fails drop from 3/6 → 1/6 (Pool_2 only). Revised tunable-axis total: **12/18 fails** (5 curve + 1 removal + 6 density).
 - Pool_2 removal target remains 3.0 (3 hard removal cards exist in BW pool; LP currently picks 2; higher removal bonus should reach 3).
 
+### D2.1 — Pool_3 min_removal_count corrected from 1.0 → 1.5 (2026-05-14, inline correction to D2)
+
+D2 stated "physical maxima" as the basis for Pool_3's revised target but recorded 1.0 — the current LP baseline achievement — instead of 1.5, the physical ceiling. This amendment corrects the target to match D2's own stated reasoning.
+
+- **Pool_3 min_removal_count:** 1.0 → **1.5** (End of the Hunt 1.0 hard + Knockout Maneuver 0.5 pseudo). Updated in `stage3_anchor_pools.json`.
+- **Pool_5 unchanged at 1.0** — Unsubtle Mockery is the only available removal; physical max = 1.0.
+- **Dissection Practice note:** Dissection Practice's -1/-1 trigger fires only on X/1 creatures; this is too conditional to count toward the removal calibration target. Excluded from the physical maximum count.
+- **Calibration implication:** Pool_3 removal now FAILS at baseline (1.0 achieved / 1.5 target). Post-amendment tunable-axis baseline: **13/18** (was 12/18). The §4 removal scan must push Pool_3's LP to also pick Knockout Maneuver to convert this FAIL to a PASS.
+
 ### D4 — Scope expansion: plumb is_pseudo_removal through to LP (2026-05-14)
 
 **Finding:** Phase 7 added `is_pseudo_removal` classification at Stage 1 (`card_quality_scorer.py` / `stage1_card_loader.py`) but did not carry the field through `ScoredCard` (defined `stage2_archetype_selector.py:66`). The LP's `_detect_roles()` (`stage3_lp.py:258`) only checks `card.is_removal`. Fight/bite pseudo-removal cards (Knockout Maneuver in Pool_3, Chelonian Tackle in Pool_2) are classified by Stage 1 but invisible to the LP's removal role bonus.
 
 **Decision:** Add `is_pseudo_removal: bool = False` to `ScoredCard` and update `_detect_roles()` to fire on `is_removal OR is_pseudo_removal`. Equal weighting for Phase 8 — pseudo and hard removal get the same LP objective bonus. Differential weighting (pseudo at 0.5 vs hard at 1.0) deferred unless §4 results require it.
 
-**Scope change:** This is a code change beyond the brief's "coefficient-only" mandate. Cowork QA recommended path (a) — plumb the fix — over path (b) — defer to v1.1. Anthony approved.
+**Scope change:** This is a code change beyond the brief's "coefficient-only" mandate. Cowork QA recommended path (a) — plumb the fix — over path (b) — defer to a new Phase 7.5 brief. Anthony approved.
 
 **Why it's right to fix now:** Without this plumbing, increasing the removal role bonus (§4 removal scan) cannot reach Knockout Maneuver or Chelonian Tackle regardless of how large the bonus becomes. The coefficient scan would be scanning against a broken baseline. Fixing the plumbing before scanning ensures the removal scan measures what it claims to measure.
 

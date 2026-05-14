@@ -383,3 +383,22 @@ One actionable defect: `is_pseudo_removal`. All others are intentionally absent 
 **Sanity check (acceptance criterion):** Does Pool_3's LP deck include ≥1 pseudo-removal card at baseline? **No** — Knockout Maneuver (is_pseudo_removal=True, quality=2.55) is not in the LP deck. End of the Hunt is the only removal card (must_include, hard removal, 1.0 eq). Plumbing is correct (Knockout Maneuver IS in the candidate list with is_pseudo_removal=True on ScoredCard), but the current removal bonus (second-removal tier = 0.30, giving Knockout Maneuver effective value 2.55+0.30=2.85) is insufficient to displace quality-3+ alternatives. This is the expected pre-§4-scan state; the §4 removal scan targets exactly this gap.
 
 **Baseline shifts from plumbing fix:** None. All metrics unchanged from pre-plumbing post-rescope baseline. Gates 1 and 2 remain 6/6 PASS.
+
+### §7.1 Post-D2-amendment baseline
+
+**Amendment (D2.1):** Pool_3 `min_removal_count` corrected from 1.0 → 1.5 (physical maximum: End of the Hunt 1.0 hard + Knockout Maneuver 0.5 pseudo). No harness re-run required — harness output is unchanged; only the target value changes, flipping Pool_3 removal from PASS → FAIL.
+
+| Pool | max_bucket_ratio | removal_eq / target | arch_density | Tunable fails |
+|------|-----------------|---------------------|--------------|---------------|
+| Pool_1 | 6.0 **FAIL** | 5.5 / 3.0 PASS | 56.52% **FAIL** | 2/3 |
+| Pool_2 | 5.0 **FAIL** | 2.0 / 3.0 **FAIL** | 56.52% **FAIL** | 3/3 |
+| Pool_3 | 1.4 PASS | 1.0 / 1.5 **FAIL** | 39.13% **FAIL** | **2/3** |
+| Pool_4 | 3.5 **FAIL** | 3.0 / 3.0 PASS | 52.17% **FAIL** | 2/3 |
+| Pool_5 | 1.75 **FAIL** | 1.0 / 1.0 PASS | 43.48% **FAIL** | 2/3 |
+| Pool_6 | 5.0 **FAIL** | 3.0 / 3.0 PASS | 43.48% **FAIL** | 2/3 |
+| **Total** | **5/6 fail** | **2/6 fail** | **6/6 fail** | **13/18** |
+
+**Change from §7 baseline:** Pool_3 removal flips PASS→FAIL (target 1.0→1.5; LP output 1.0 unchanged). Total tunable-axis fails: 12/18 → **13/18**. This is the authoritative pre-§4-scan baseline.
+
+**Phase 8 floor target:** ≤6/18. Gap to floor: 13 − 6 = **7 fails must be eliminated**.
+**Phase 8 stretch target:** ≤3/18. Gap to stretch: 13 − 3 = **10 fails must be eliminated**.

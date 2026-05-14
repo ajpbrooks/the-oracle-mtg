@@ -177,7 +177,7 @@ If Claim 1 PASSES and Claim 2 FAILS, the phase is still passed; Claim 2 only fla
 
 **Claim 4 — Gate 2 dual floor (REQUIRED).** For every pool: LP quality_sum ≥ Anthony's deck quality_sum, AND LP quality_sum ≥ 0.95 × (master-HEAD LP quality_sum from §3b baseline). Both must hold; the binding floor per pool is whichever is higher.
 
-**Claim 5 — Pool_3 removal (REQUIRED).** Pool_3's LP output picks ≥ 3 classified-as-removal cards. (Same claim Phase 7 FAILed; explicit success target of this brief.)
+**Claim 5 — Pool_3 removal (REQUIRED).** Pool_3's LP output achieves ≥1.5 removal_eq, requiring both End of the Hunt (hard removal, 1.0 eq) and Knockout Maneuver (pseudo-removal, 0.5 eq) in the deck. Rationale: post-D2-amendment, 1.5 is the physical-maximum removal_eq available in Pool_3; Pool_3 baseline is 1.0/1.5 FAIL and must reach 1.5/1.5 PASS.
 
 **Claim 6 — Hamming context (REQUIRED).** No pool's LP-output-to-Anthony's-deck Hamming distance exceeds 12. Context check; framework's threshold for human review.
 
