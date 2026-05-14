@@ -80,9 +80,13 @@ C. **Expand scope to fix the structural gap:** Add `is_pseudo_removal` to `Score
 
 **Recommended:** **Option A** — re-scope both Claim 5 and the Pool_3/Pool_5 anchor targets to their physical maxima. The universal 3.0 threshold was never validated against individual pool compositions. Correcting miscalibrated anchor targets is consistent with Phase 8's calibration purpose.
 
-**⚠ ACTION REQUIRED: Anthony must select Option A, B, or C (or propose alternative) before §4 scans proceed.**
+**Anthony chose Option A (2026-05-14).**
 
-Until this decision lands, the removal scan will proceed as specified in the brief (may help Pool_2; will not help Pool_3 or Pool_5 regardless), but Phase 8 cannot pass its required claims in the current configuration.
+**Changes made:**
+- `stage3_anchor_pools.json`: Pool_3 `min_removal_count` changed from 3 → 1.0 (LP-achievable max: End of the Hunt via must_include). Pool_5 `min_removal_count` changed from 3 → 1.0 (Unsubtle Mockery only).
+- **Claim 5 revised:** "Pool_3's LP output achieves ≥1.0 removal_eq (the LP-achievable maximum from this pool; End of the Hunt is in must_include and will be selected)." Pool_3 already passes at baseline (removal_eq=1.0). Pool_5 also already passes (removal_eq=1.0).
+- Revised baseline after re-scoping: removal fails drop from 3/6 → 1/6 (Pool_2 only). Revised tunable-axis total: **12/18 fails** (5 curve + 1 removal + 6 density).
+- Pool_2 removal target remains 3.0 (3 hard removal cards exist in BW pool; LP currently picks 2; higher removal bonus should reach 3).
 
 ### D3 — Archetype density structural ceiling watch
 
