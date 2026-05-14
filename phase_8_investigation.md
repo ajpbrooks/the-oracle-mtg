@@ -366,4 +366,20 @@ One actionable defect: `is_pseudo_removal`. All others are intentionally absent 
 
 ### Post-plumbing §3b baseline
 
-*(Populated after running the harness with plumbing fix in place — see below)*
+**Harness run with plumbing fix in place.** All quality_sum, Hamming, and structural numbers are identical to the pre-plumbing §3b baseline (expected — the plumbing enables the LP to VALUE pseudo-removal, but the current bonus level doesn't yet change which cards are selected).
+
+| Pool | quality_sum (LP / expected) | max_bucket_ratio | removal_eq / target | arch_density | raw_diff | Tunable fails |
+|------|----------------------------|-----------------|---------------------|--------------|----------|---------------|
+| Pool_1 | 147.04 / 140.93 | 6.0 **FAIL** | 5.5 / 3.0 PASS | 56.52% **FAIL** | 12 OK | 2/3 |
+| Pool_2 | 134.46 / 119.14 | 5.0 **FAIL** | 2.0 / 3.0 **FAIL** | 56.52% **FAIL** | 27 FLAG | 3/3 |
+| Pool_3 | 136.53 / 128.99 | 1.4 PASS | 1.0 / 1.0 PASS | 39.13% **FAIL** | 14 FLAG | 1/3 |
+| Pool_4 | 151.05 / 146.31 | 3.5 **FAIL** | 3.0 / 3.0 PASS | 52.17% **FAIL** | 16 FLAG | 2/3 |
+| Pool_5 | 143.09 / 128.93 | 1.75 **FAIL** | 1.0 / 1.0 PASS | 43.48% **FAIL** | 10 OK | 2/3 |
+| Pool_6 | 145.63 / 136.74 | 5.0 **FAIL** | 3.0 / 3.0 PASS | 43.48% **FAIL** | 18 FLAG | 2/3 |
+| **Total** | | **5/6 fail** | **1/6 fail** | **6/6 fail** | | **12/18** |
+
+**Phase 8 target:** ≤6/18 (floor), ≤3/18 (stretch). Current: 12/18 → need to eliminate ≥6 fails for floor, ≥9 for stretch.
+
+**Sanity check (acceptance criterion):** Does Pool_3's LP deck include ≥1 pseudo-removal card at baseline? **No** — Knockout Maneuver (is_pseudo_removal=True, quality=2.55) is not in the LP deck. End of the Hunt is the only removal card (must_include, hard removal, 1.0 eq). Plumbing is correct (Knockout Maneuver IS in the candidate list with is_pseudo_removal=True on ScoredCard), but the current removal bonus (second-removal tier = 0.30, giving Knockout Maneuver effective value 2.55+0.30=2.85) is insufficient to displace quality-3+ alternatives. This is the expected pre-§4-scan state; the §4 removal scan targets exactly this gap.
+
+**Baseline shifts from plumbing fix:** None. All metrics unchanged from pre-plumbing post-rescope baseline. Gates 1 and 2 remain 6/6 PASS.

@@ -266,8 +266,10 @@ def _detect_roles(card: ScoredCard) -> set:
     is_creature = "Creature" in type_line
     is_land = "Land" in type_line
 
-    # Removal: Stage 1 already computed this flag
-    if card.is_removal:
+    # Removal: hard removal (is_removal) and pseudo-removal (fight/bite, -3/-N debuffs).
+    # Phase 7 classified is_pseudo_removal at Stage 1; Phase 8 plumbs it through
+    # ScoredCard so the LP objective can incentivize both equally via the role bonus.
+    if card.is_removal or card.is_pseudo_removal:
         roles.add("removal")
 
     # Card draw / selection (cantrips, surveil, investigate count)
