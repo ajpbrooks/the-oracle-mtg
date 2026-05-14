@@ -152,12 +152,13 @@ def _score_deck_cards(deck_names: list, name_idx: dict) -> dict:
         except Exception:
             continue
         scored[name] = {
-            "base_quality": score_dict["base_quality"],
-            "is_removal":   card_obj.is_removal,
-            "ca_potential": card_obj.ca_potential,
-            "is_creature":  card_obj.is_creature,
-            "type_line":    card_obj.type_line or "",
-            "cmc":          card_obj.cmc,
+            "base_quality":      score_dict["base_quality"],
+            "is_removal":        card_obj.is_removal,
+            "is_pseudo_removal": card_obj.is_pseudo_removal,
+            "ca_potential":      card_obj.ca_potential,
+            "is_creature":       card_obj.is_creature,
+            "type_line":         card_obj.type_line or "",
+            "cmc":               card_obj.cmc,
         }
     return scored
 
@@ -196,9 +197,20 @@ def _check_must_include(deck: list, must_include: list) -> tuple:
     """
     Axis 1: every card in must_include appears in LP deck.
     Returns (passed, missing_cards).
+
+    DFC-aware: load_pool() stores DFCs by front-face name only, so match on
+    front face as well as full name (e.g. "Elite Interceptor" satisfies
+    "Elite Interceptor // Rejoinder").
     """
-    deck_set = set(deck)
-    missing = [c for c in must_include if c not in deck_set]
+    def _front(name: str) -> str:
+        return name.split(" // ")[0].strip()
+
+    deck_fronts = {_front(n) for n in deck}
+    deck_full   = set(deck)
+    missing = [
+        c for c in must_include
+        if c not in deck_full and _front(c) not in deck_fronts
+    ]
     return (len(missing) == 0), missing
 
 
@@ -276,8 +288,17 @@ def _check_structural(deck: list, rationale: dict, expected_structural: dict,
         f"{lp_ratio} / max {max_ratio_target}",
     ))
 
-    # 2. Removal count
-    lp_removal = rationale.get("role_coverage", {}).get("removal", 0)
+    # 2. Removal count: hard removal at 1.0, pseudo-removal at 0.5 fractional weight.
+    # Uses scored_by_name (Stage 1 flags) rather than LP rationale role_coverage,
+    # which only tracks hard is_removal. This ensures fight/bite cards count.
+    removal_eq = 0.0
+    for name in deck:
+        r = scored_by_name.get(name, {})
+        if r.get("is_removal", False):
+            removal_eq += 1.0
+        elif r.get("is_pseudo_removal", False):
+            removal_eq += 0.5
+    lp_removal = round(removal_eq, 1)
     min_removal = expected_structural["min_removal_count"]
     passed = lp_removal >= min_removal
     checks.append((
@@ -373,7 +394,7 @@ def run_pool(anchor: dict, stage2_pools: dict) -> dict:
     exp_struct   = anchor.get("expected_structural", {})
 
     t0      = time.time()
-    result  = build_deck(scored_pool, config)
+    result  = build_deck(scored_pool, config, must_include=must_include)
     elapsed = round(time.time() - t0, 3)
 
     deck        = result.get("deck", [])

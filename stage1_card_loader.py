@@ -83,6 +83,7 @@ _REMOVAL_PATTERNS = [
     r"exile all creatures",
     r"deals \d+ damage to target creature",              # fixed-damage burn
     r"deals x damage to target creature",               # X-cost burn (e.g. Shellshock)
+    r"target (?:\w+ )?opponent exiles? (?:a |an )?(?:\w+ )*(?:creature|planeswalker)",  # opponent forced-exile (End of the Hunt)
 ]
 
 
@@ -134,7 +135,10 @@ def _detect_removal(type_line, oracle_text):
     removal_instant = "Instant" in type_line
 
     # Exile vs. destroy: check whether the primary effect uses "exile target"
-    removal_exile = bool(re.search(r"exile target", text))
+    removal_exile = bool(
+        re.search(r"exile target", text)
+        or re.search(r"opponent exiles? (?:a |an )?(?:\w+ )*(?:creature|planeswalker)", text)
+    )
 
     # Unconditional: no qualifier words between "destroy/exile" and "target creature/permanent"
     # e.g. "Destroy target creature." → unconditional
@@ -663,16 +667,20 @@ def load_card_from_scryfall(scryfall_dict):
             and bool(re.search(r"counter target (?:\w+ )*spell", oracle_text, re.IGNORECASE))
         )
 
-        # Extension 5: conditional pseudo-removal detection.
-        # "-3/-3 or larger until end of turn" kills most small/medium creatures.
-        # Only fires on Instants/Sorceries that aren't already classified as removal.
+        # Extension 5 + Phase 7: pseudo-removal detection.
+        # Original: temporary -3/-3 or larger debuffs on Instants/Sorceries.
+        # Phase 7 adds: fight/bite mechanics (deals damage equal to power, or fights target).
+        # Guard: `and not is_removal` prevents double-flagging; pseudo-removal scores lower.
         _pt_text = oracle_text.lower()
         is_pseudo_removal = (
             ("Instant" in type_line or "Sorcery" in type_line)
             and not is_counterspell
+            and not is_removal
             and bool(
                 re.search(r"target (?:\w+ )*creature gets -[3-9]/-\d+ until end of turn", _pt_text)
                 or re.search(r"target (?:\w+ )*creature gets -\d+/-[3-9] until end of turn", _pt_text)
+                or re.search(r"deals damage equal to its power to target (?:\w+ )*creature", _pt_text)
+                or re.search(r"fights? (?:up to one )?target (?:\w+ )*creature (?:an )?(?:opponent|they) control", _pt_text)
             )
         )
 
