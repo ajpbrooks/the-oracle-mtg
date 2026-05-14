@@ -138,7 +138,7 @@ A prior version of this skill documented Pool_5 as an "honest selector miss" bec
 
 **Files:** `stage3_lp.py` (~27KB, Phases 3A–3F implemented), `stage3_validate.py` (validation harness with `--smoke-only` and `--pool` flags), `stage3_anchor_pools.json` (6 anchors, `correct_deck` populated; will gain `must_include` lists in the implementation brief that follows the calibration framework).
 
-**Current status:** v1 LP implementation merged to master via Phase 3 (commit `0f48086`). Validation harness runs cleanly.
+**Current status:** v1 LP implementation lives on master. The Phase 5 work (commit `cdf5556` on `claude/wonderful-burnell-858f86`) was originally committed on 2026-05-08 but its merge to master was missed at the time — only the anchor rebuild merge (`0f48086`) landed, NOT the LP code. The miss was caught during Phase 6.5 preflight on 2026-05-15 and the three files (`stage3_lp.py`, `stage3_validate.py`, `phase5_evaluation_report_2026-05-08.md`) were retroactively restored to master in a separate commit. Validation harness runs cleanly. Lesson logged: "Phase X complete" claims require verifying master state, not just feature-branch state.
 
 ### Phase 5 results (2026-05-08)
 - **3A LP smoke gate: 6/6 PASS.** All solvers return Optimal, 23-card outputs, sub-second solve times. The LP mechanically works.
