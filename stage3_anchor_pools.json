@@ -1,10 +1,10 @@
 {
-  "_schema_version": "1.1",
-  "_notes": "Stage 3 anchor pools for LP regression gate. Pool card data lives in stage2_anchor_pools.json (joined on pool_id). Built from test pools/SOS Sealed Decklists.xlsx, 6 anchors. correct_deck is 22-23 non-land spells; lands handled separately by the LP.",
+  "_schema_version": "1.2",
+  "_notes": "Stage 3 anchor pools for LP regression gate. Pool card data lives in stage2_anchor_pools.json (joined on pool_id). Built from test pools/SOS Sealed Decklists.xlsx, 6 anchors. correct_deck is 22-23 non-land spells; lands handled separately by the LP. Schema 1.2 (2026-05-14): anchor_type='hybrid', must_include (Anthony-confirmed, threshold 6.5 + manual overrides), must_exclude, expected_quality_sum, expected_structural added. Replaces retired Hamming-<=3 gate with four-axis calibration framework.",
   "anchors": [
     {
       "pool_id": "Pool_1",
-      "anchor_type": "a",
+      "anchor_type": "hybrid",
       "config_under_test": {
         "colors": [
           "B",
@@ -38,13 +38,33 @@
         "Potioner's Trove",
         "Potioner's Trove"
       ],
-      "must_include": [],
+      "must_include": [
+        "Erode",
+        "Stand Up for Yourself",
+        "Wander Off",
+        "Elite Interceptor // Rejoinder",
+        "Informed Inkwright",
+        "Last Gasp",
+        "Inkling Mascot"
+      ],
       "must_exclude": [],
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet1."
+      "expected_quality_sum": 140.93,
+      "expected_structural": {
+        "max_bucket_ratio": 1.5,
+        "min_removal_count": 3,
+        "min_archetype_density": 0.6,
+        "required_roles": [
+          "card_advantage",
+          "finisher",
+          "removal",
+          "threat"
+        ]
+      },
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet1. must_include: all 7 auto-proposed at threshold 6.5, accepted as-is."
     },
     {
       "pool_id": "Pool_2",
-      "anchor_type": "a",
+      "anchor_type": "hybrid",
       "config_under_test": {
         "colors": [
           "B",
@@ -78,13 +98,33 @@
         "Scolding Administrator",
         "Mage Tower Referee"
       ],
-      "must_include": [],
+      "must_include": [
+        "Bitter Triumph",
+        "Molten-Core Maestro",
+        "Owlin Historian",
+        "Abigale, Poet Laureate // Heroic Stanza",
+        "Summoned Dromedary",
+        "Scolding Administrator",
+        "Moment of Reckoning"
+      ],
       "must_exclude": [],
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet2. 22 non-land cards — sealed build with extra land in mana base; Hamming gate may need adjustment in Phase 5"
+      "expected_quality_sum": 119.14,
+      "expected_structural": {
+        "max_bucket_ratio": 1.5,
+        "min_removal_count": 3,
+        "min_archetype_density": 0.6,
+        "required_roles": [
+          "card_advantage",
+          "finisher",
+          "removal",
+          "threat"
+        ]
+      },
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet2. 22 non-land cards — sealed build with extra land in mana base. must_include: 5 auto-proposed at 6.5 + 2 manual overrides (Scolding Administrator 5.52, Moment of Reckoning 3.04 — high-impact despite restrictive cost). Molten-Core Maestro included as splash bomb regardless of score."
     },
     {
       "pool_id": "Pool_3",
-      "anchor_type": "a",
+      "anchor_type": "hybrid",
       "config_under_test": {
         "colors": [
           "B",
@@ -118,13 +158,31 @@
         "Potioner's Trove",
         "Potioner's Trove"
       ],
-      "must_include": [],
+      "must_include": [
+        "Vastlands Scavenger // Bind to Life",
+        "Hungry Graffalon",
+        "Witherbloom, the Balancer",
+        "Old-Growth Educator",
+        "Burrog Banemaker",
+        "Pestbrood Sloth"
+      ],
       "must_exclude": [],
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet3."
+      "expected_quality_sum": 128.99,
+      "expected_structural": {
+        "max_bucket_ratio": 1.5,
+        "min_removal_count": 3,
+        "min_archetype_density": 0.6,
+        "required_roles": [
+          "card_advantage",
+          "finisher",
+          "threat"
+        ]
+      },
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet3. Stage 2 failed to rank Witherbloom in Phase 4; Stage 3 receives correct archetype via config_under_test. must_include: 3 auto-proposed at 6.5 + 3 manual overrides (Old-Growth Educator 6.46, Burrog Banemaker 6.28, Pestbrood Sloth 5.95). required_roles omits 'removal': Stage 1 is_removal misses BG pseudo-removal (End of the Hunt, Knockout Maneuver) — internally consistent gap; harness and LP both use same flag."
     },
     {
       "pool_id": "Pool_4",
-      "anchor_type": "a",
+      "anchor_type": "hybrid",
       "config_under_test": {
         "colors": [
           "R",
@@ -158,13 +216,35 @@
         "Page, Loose Leaf",
         "Flashback"
       ],
-      "must_include": [],
+      "must_include": [
+        "Repel Calamity",
+        "Improvisation Capstone",
+        "Elite Interceptor // Rejoinder",
+        "Unsubtle Mockery",
+        "Emeritus of Truce // Swords to Plowshares",
+        "Owlin Historian",
+        "Stirring Hopesinger",
+        "Pigment Wrangler // Striking Palette",
+        "Molten Note"
+      ],
       "must_exclude": [],
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet4."
+      "expected_quality_sum": 146.31,
+      "expected_structural": {
+        "max_bucket_ratio": 1.5,
+        "min_removal_count": 3,
+        "min_archetype_density": 0.6,
+        "required_roles": [
+          "card_advantage",
+          "finisher",
+          "removal",
+          "threat"
+        ]
+      },
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet4. must_include: 8 auto-proposed at 6.5 (Harsh Annotation 7.65 dropped by Anthony) + 1 manual override (Molten Note 5.20)."
     },
     {
       "pool_id": "Pool_5",
-      "anchor_type": "a",
+      "anchor_type": "hybrid",
       "config_under_test": {
         "colors": [
           "R",
@@ -198,13 +278,33 @@
         "Stadium Tidalmage",
         "Potioner's Trove"
       ],
-      "must_include": [],
+      "must_include": [
+        "Unsubtle Mockery",
+        "Expressive Firedancer",
+        "Tackle Artist",
+        "Thunderdrum Soloist",
+        "Mica, Reader of Ruins",
+        "Exhibition Tidecaller",
+        "Brush Off"
+      ],
       "must_exclude": [],
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet5."
+      "expected_quality_sum": 128.93,
+      "expected_structural": {
+        "max_bucket_ratio": 1.5,
+        "min_removal_count": 3,
+        "min_archetype_density": 0.6,
+        "required_roles": [
+          "card_advantage",
+          "finisher",
+          "removal",
+          "threat"
+        ]
+      },
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet5. must_include: 5 auto-proposed at 6.5 + 2 manual overrides (Exhibition Tidecaller 6.20, Brush Off 6.20). Note: Elemental Mascot scored 9.13 rules-only but dropped below 6.5 after LLM override — not proposed."
     },
     {
       "pool_id": "Pool_6",
-      "anchor_type": "a",
+      "anchor_type": "hybrid",
       "config_under_test": {
         "colors": [
           "R",
@@ -238,9 +338,29 @@
         "Biblioplex Tomekeeper",
         "Mage Tower Referee"
       ],
-      "must_include": [],
+      "must_include": [
+        "Lorehold, the Historian",
+        "Stand Up for Yourself",
+        "Elite Interceptor // Rejoinder",
+        "Duel Tactics",
+        "Pigment Wrangler // Striking Palette",
+        "Charging Strifeknight",
+        "Antiquities on the Loose"
+      ],
       "must_exclude": [],
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet6."
+      "expected_quality_sum": 136.74,
+      "expected_structural": {
+        "max_bucket_ratio": 1.5,
+        "min_removal_count": 3,
+        "min_archetype_density": 0.6,
+        "required_roles": [
+          "card_advantage",
+          "finisher",
+          "removal",
+          "threat"
+        ]
+      },
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet6. must_include: 6 auto-proposed at 6.5 + 1 manual override (Antiquities on the Loose 5.86)."
     }
   ]
 }

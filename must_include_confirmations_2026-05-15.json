@@ -1,0 +1,173 @@
+{
+  "_generated": "2026-05-14",
+  "_phase": "Phase 6.5 — must_include generation and Anthony review",
+  "_threshold": 6.5,
+  "_notes": "Auto-proposals at threshold 6.5 (project-wide, lowered from brief's 7.0 after 5/6 pools fell below 6-card floor). Manual overrides documented per pool.",
+  "Pool_1": {
+    "auto_proposed": [
+      "Erode",
+      "Stand Up for Yourself",
+      "Wander Off",
+      "Elite Interceptor // Rejoinder",
+      "Informed Inkwright",
+      "Last Gasp",
+      "Inkling Mascot"
+    ],
+    "confirmed": [
+      "Erode",
+      "Stand Up for Yourself",
+      "Wander Off",
+      "Elite Interceptor // Rejoinder",
+      "Informed Inkwright",
+      "Last Gasp",
+      "Inkling Mascot"
+    ],
+    "removed": [],
+    "added": [],
+    "notes": "Accepted as-is. All 7 auto-proposed at threshold 6.5."
+  },
+  "Pool_2": {
+    "auto_proposed": [
+      "Bitter Triumph",
+      "Molten-Core Maestro",
+      "Owlin Historian",
+      "Abigale, Poet Laureate // Heroic Stanza",
+      "Summoned Dromedary"
+    ],
+    "confirmed": [
+      "Bitter Triumph",
+      "Molten-Core Maestro",
+      "Owlin Historian",
+      "Abigale, Poet Laureate // Heroic Stanza",
+      "Summoned Dromedary",
+      "Scolding Administrator",
+      "Moment of Reckoning"
+    ],
+    "removed": [],
+    "added": [
+      "Scolding Administrator",
+      "Moment of Reckoning"
+    ],
+    "scores": {
+      "Scolding Administrator": 5.52,
+      "Moment of Reckoning": 3.04
+    },
+    "notes": "Pool was below 6-card floor (5 cards). Added Scolding Administrator (5.52) and Moment of Reckoning (3.04, manual override — high-impact card despite restrictive 4WW cost). Molten-Core Maestro included as special case (R splash bomb) regardless of score."
+  },
+  "Pool_3": {
+    "auto_proposed": [
+      "Vastlands Scavenger // Bind to Life",
+      "Hungry Graffalon",
+      "Witherbloom, the Balancer"
+    ],
+    "confirmed": [
+      "Vastlands Scavenger // Bind to Life",
+      "Hungry Graffalon",
+      "Witherbloom, the Balancer",
+      "Old-Growth Educator",
+      "Burrog Banemaker",
+      "Pestbrood Sloth"
+    ],
+    "removed": [],
+    "added": [
+      "Old-Growth Educator",
+      "Burrog Banemaker",
+      "Pestbrood Sloth"
+    ],
+    "scores": {
+      "Old-Growth Educator": 6.46,
+      "Burrog Banemaker": 6.28,
+      "Pestbrood Sloth": 5.95
+    },
+    "notes": "Pool well below 6-card floor (3 cards at 6.5). Known Stage 1 calibration gap for BG Witherbloom archetype. Added Old-Growth Educator (6.46, just below threshold), Burrog Banemaker (6.28), and Pestbrood Sloth (5.95). required_roles omits 'removal' — Stage 1 is_removal misses BG pseudo-removal; documented gap, internally consistent."
+  },
+  "Pool_4": {
+    "auto_proposed": [
+      "Repel Calamity",
+      "Improvisation Capstone",
+      "Harsh Annotation",
+      "Elite Interceptor // Rejoinder",
+      "Unsubtle Mockery",
+      "Emeritus of Truce // Swords to Plowshares",
+      "Owlin Historian",
+      "Stirring Hopesinger",
+      "Pigment Wrangler // Striking Palette"
+    ],
+    "confirmed": [
+      "Repel Calamity",
+      "Improvisation Capstone",
+      "Elite Interceptor // Rejoinder",
+      "Unsubtle Mockery",
+      "Emeritus of Truce // Swords to Plowshares",
+      "Owlin Historian",
+      "Stirring Hopesinger",
+      "Pigment Wrangler // Striking Palette",
+      "Molten Note"
+    ],
+    "removed": [
+      "Harsh Annotation"
+    ],
+    "added": [
+      "Molten Note"
+    ],
+    "scores": {
+      "Molten Note": 5.20
+    },
+    "notes": "Dropped Harsh Annotation (7.65 auto-proposed). Added Molten Note (5.20, manual override — archetype-relevant card draw for Lorehold Flashback)."
+  },
+  "Pool_5": {
+    "auto_proposed": [
+      "Unsubtle Mockery",
+      "Expressive Firedancer",
+      "Tackle Artist",
+      "Thunderdrum Soloist",
+      "Mica, Reader of Ruins"
+    ],
+    "confirmed": [
+      "Unsubtle Mockery",
+      "Expressive Firedancer",
+      "Tackle Artist",
+      "Thunderdrum Soloist",
+      "Mica, Reader of Ruins",
+      "Exhibition Tidecaller",
+      "Brush Off"
+    ],
+    "removed": [],
+    "added": [
+      "Exhibition Tidecaller",
+      "Brush Off"
+    ],
+    "scores": {
+      "Exhibition Tidecaller": 6.20,
+      "Brush Off": 6.20
+    },
+    "notes": "Pool below 6-card floor (5 cards). Elemental Mascot dropped from 9.13 rules-score to below 6.5 after LLM override — not proposed. Added Exhibition Tidecaller (6.20) and Brush Off (6.20), both just below threshold."
+  },
+  "Pool_6": {
+    "auto_proposed": [
+      "Lorehold, the Historian",
+      "Stand Up for Yourself",
+      "Elite Interceptor // Rejoinder",
+      "Duel Tactics",
+      "Pigment Wrangler // Striking Palette",
+      "Charging Strifeknight"
+    ],
+    "confirmed": [
+      "Lorehold, the Historian",
+      "Stand Up for Yourself",
+      "Elite Interceptor // Rejoinder",
+      "Duel Tactics",
+      "Pigment Wrangler // Striking Palette",
+      "Charging Strifeknight",
+      "Antiquities on the Loose"
+    ],
+    "removed": [],
+    "added": [
+      "Antiquities on the Loose"
+    ],
+    "scores": {
+      "Antiquities on the Loose": 5.86
+    },
+    "notes": "6 auto-proposed at threshold (at floor exactly). Added Antiquities on the Loose (5.86, manual override — strong archetype card for Lorehold Flashback)."
+  }
+}
