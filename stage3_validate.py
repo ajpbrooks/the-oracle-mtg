@@ -14,7 +14,7 @@ Pass criteria (priority order):
   4. No pool with raw Hamming > 12 (context, flags for review) — soft gate
 
 Structural checks (4 per pool = 24 total):
-  a. Curve max_bucket_ratio <= 1.5
+  a. Curve max_bucket_ratio <= 2.0  (D5-B: matches CURVE_TARGETS midrange max adjacent ratio)
   b. Removal count >= min_removal_count
   c. Archetype density >= min_archetype_density
   d. Required roles satisfied (threat, removal, card_advantage, finisher)
