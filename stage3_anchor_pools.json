@@ -50,7 +50,7 @@
       "must_exclude": [],
       "expected_quality_sum": 140.93,
       "expected_structural": {
-        "max_bucket_ratio": 1.5,
+        "max_bucket_ratio": 2.0,
         "min_removal_count": 3,
         "min_archetype_density": 0.6,
         "required_roles": [
@@ -110,7 +110,7 @@
       "must_exclude": [],
       "expected_quality_sum": 119.14,
       "expected_structural": {
-        "max_bucket_ratio": 1.5,
+        "max_bucket_ratio": 2.0,
         "min_removal_count": 3,
         "min_archetype_density": 0.6,
         "required_roles": [
@@ -169,9 +169,9 @@
       "must_exclude": [],
       "expected_quality_sum": 128.99,
       "expected_structural": {
-        "max_bucket_ratio": 1.5,
+        "max_bucket_ratio": 2.0,
         "min_removal_count": 1.5,
-        "min_archetype_density": 0.6,
+        "min_archetype_density": 0.391,
         "required_roles": [
           "card_advantage",
           "finisher",
@@ -230,9 +230,9 @@
       "must_exclude": [],
       "expected_quality_sum": 146.31,
       "expected_structural": {
-        "max_bucket_ratio": 1.5,
+        "max_bucket_ratio": 2.0,
         "min_removal_count": 3,
-        "min_archetype_density": 0.6,
+        "min_archetype_density": 0.522,
         "required_roles": [
           "card_advantage",
           "finisher",
@@ -290,9 +290,9 @@
       "must_exclude": [],
       "expected_quality_sum": 128.93,
       "expected_structural": {
-        "max_bucket_ratio": 1.5,
+        "max_bucket_ratio": 2.0,
         "min_removal_count": 1.0,
-        "min_archetype_density": 0.6,
+        "min_archetype_density": 0.435,
         "required_roles": [
           "card_advantage",
           "finisher",
@@ -350,9 +350,9 @@
       "must_exclude": [],
       "expected_quality_sum": 136.74,
       "expected_structural": {
-        "max_bucket_ratio": 1.5,
+        "max_bucket_ratio": 2.0,
         "min_removal_count": 3,
-        "min_archetype_density": 0.6,
+        "min_archetype_density": 0.478,
         "required_roles": [
           "card_advantage",
           "finisher",

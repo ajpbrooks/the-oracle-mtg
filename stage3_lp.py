@@ -94,7 +94,7 @@ SPLASH_TAX_DEFAULT = 0.85
 # ─────────────────────────────────────────────────────────────────────────────
 
 ROLE_BONUS_SCHEDULE: dict[str, list[tuple[int, float]]] = {
-    "removal":   [(1, 0.50), (2, 0.30), (3, 0.20), (4, 0.10), (5, 0.05)],
+    "removal":   [(1, 4.00), (2, 2.40), (3, 1.60), (4, 0.80), (5, 0.40)],  # Phase 8 §5: first=4.0 (was 0.50); proportional scaling preserves t1:t2=0.60
     "card_draw": [(1, 0.30), (2, 0.15), (3, 0.05)],
     "evasion":   [(1, 0.20), (2, 0.10), (3, 0.05)],
     "fixer":     [(1, 0.15), (2, 0.10)],
@@ -119,7 +119,7 @@ DEFAULT_LEAN = "midrange"
 
 # Penalty weight per card of deviation from curve target per CMC bucket.
 # Low v1 value to avoid over-constraining the objective; calibration pending.
-CURVE_PENALTY_WEIGHT = 0.05
+CURVE_PENALTY_WEIGHT = 0.10  # Phase 8 §5: 0.05 → 0.10 (D5-B candidate; marginal Pool_1 improvement, no QS regression)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Archetype premium — role_taxonomy tier → objective multiplier mapping.
@@ -128,11 +128,13 @@ CURVE_PENALTY_WEIGHT = 0.05
 # ─────────────────────────────────────────────────────────────────────────────
 
 ARCHETYPE_TIER_MULTIPLIERS: dict[str, float] = {
-    "S":     1.50,  # key payoff; e.g. Witherbloom sacrifice payoff in Witherbloom deck
-    "A":     1.30,  # strong synergy card
-    "B":     1.15,  # supports the engine
-    "C":     1.05,  # tangential
-    "noise": 0.95,  # slight penalty: off-archetype filler crowds out better fits
+    # Phase 8 §5: 3.0× deviation scaling from 1.0 (D3.1-A candidate; §4 scan 3.0× row).
+    # new = 1.0 + (old - 1.0) * 3.0; no quality_sum regression at any scan point.
+    "S":     2.50,  # key payoff; e.g. Witherbloom sacrifice payoff in Witherbloom deck
+    "A":     1.90,  # strong synergy card
+    "B":     1.45,  # supports the engine
+    "C":     1.15,  # tangential
+    "noise": 0.85,  # off-archetype filler penalty
 }
 ARCHETYPE_NEUTRAL_MULTIPLIER = 1.0  # used for goodstuff / unknown archetype
 

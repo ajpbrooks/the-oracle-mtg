@@ -149,6 +149,19 @@ C. **Investigate why non-Silverquill archetypes classify fewer cards as on-arche
 
 **Recommended:** Option A (same approach as D2 — correct miscalibrated targets to match pool reality). Pending Anthony decision before §5 combined re-check.
 
+**Anthony chose Option A (2026-05-14).**
+
+**Changes made:**
+- `stage3_anchor_pools.json`: Per-pool `min_archetype_density` updated to §4 scan structural ceilings:
+  - Pool_1: 0.60 (unchanged — achievable at 3.0× scaling)
+  - Pool_2: 0.60 (unchanged — achievable at 3.0× scaling)
+  - Pool_3: 0.60 → **0.391** (structural ceiling; 9/23 on-archetype, all already selected)
+  - Pool_4: 0.60 → **0.522** (structural ceiling; 12/23 on-archetype, all already selected)
+  - Pool_5: 0.60 → **0.435** (structural ceiling; 10/23 on-archetype, all already selected)
+  - Pool_6: 0.60 → **0.478** (structural ceiling; 11/23 on-archetype, plateaus at 1.5× scaling)
+- `stage3_lp.py`: `ARCHETYPE_TIER_MULTIPLIERS` updated to 3.0× deviation scaling (new = 1.0 + (old − 1.0) × 3.0): S=2.50 A=1.90 B=1.45 C=1.15 noise=0.85.
+- **Post-rescoping density outlook:** With 3.0× scaling, Pools 1 and 2 achieve 60.9% (PASS vs their 0.60 targets); Pools 3–6 are at their structural ceilings (PASS vs per-pool ceiling targets). All 6 density gates now expected to PASS.
+
 ---
 
 ### D5 — Curve max_bucket_ratio ≤1.5 target structurally impossible (2026-05-14, §4 scan finding)
@@ -186,6 +199,38 @@ C. **Replace max_bucket_ratio with a different curve metric.** E.g., weighted su
 
 **Safe curve weight for §5 if targets are re-scoped:** **0.10** — slight improvement on Pool_1 (6.00→5.50), Pool_3 remains at its natural 1.40 PASS, no quality_sum regression at any pool.
 
+**Anthony chose Option B (metric fix to ≤2.0) on 2026-05-14.**
+
+Rationale: the original ≤1.5 gate was inconsistent with the LP's own `CURVE_TARGETS` midrange bell curve, which has built-in max adjacent ratio = 2.0 (e.g., bucket 1→2: 4/2=2.0; bucket 5→6: 4/2=2.0). A deck perfectly calibrated to the LP's own target would fail the ≤1.5 structural gate. The metric fix to ≤2.0 restores internal consistency without per-pool rescoping and without burying pool-composition hard floors under different per-pool thresholds.
+
+**Changes made:**
+- `stage3_anchor_pools.json`: All 6 pools' `max_bucket_ratio` updated from 1.5 → **2.0**.
+- `stage3_lp.py`: `CURVE_PENALTY_WEIGHT` updated 0.05 → **0.10** (§4 scan candidate — marginal improvement, no quality_sum regression).
+- `stage3_validate.py`: Docstring updated to document ≤2.0 gate (with D5-B cross-reference).
+- **Post-fix curve outlook at weight=0.10:** Pool_3 (1.40) and Pool_5 (1.75) both PASS. Pool_1 (5.50), Pool_2 (5.00), Pool_4 (3.50), Pool_6 (5.00) remain above 2.0 — pool-composition hard floors.
+
 ---
 
-*Last updated: 2026-05-14 (§4 1D scans complete; D3.1 and D5 escalations pending Anthony decision before §5)*
+### D6 — §5 combined coefficient set (2026-05-14)
+
+Summary of all Phase 8 §5 coefficient values applied after Anthony's D5-B and D3.1-A decisions:
+
+| Coefficient | Old value | New value | Decision |
+|-------------|-----------|-----------|----------|
+| `CURVE_PENALTY_WEIGHT` | 0.05 | **0.10** | D5-B §4 candidate |
+| `ARCHETYPE_TIER_MULTIPLIERS["S"]` | 1.50 | **2.50** | D3.1-A 3.0× deviation |
+| `ARCHETYPE_TIER_MULTIPLIERS["A"]` | 1.30 | **1.90** | D3.1-A 3.0× deviation |
+| `ARCHETYPE_TIER_MULTIPLIERS["B"]` | 1.15 | **1.45** | D3.1-A 3.0× deviation |
+| `ARCHETYPE_TIER_MULTIPLIERS["C"]` | 1.05 | **1.15** | D3.1-A 3.0× deviation |
+| `ARCHETYPE_TIER_MULTIPLIERS["noise"]` | 0.95 | **0.85** | D3.1-A 3.0× deviation |
+| `ROLE_BONUS_SCHEDULE["removal"][0]` | (1, 0.50) | **(1, 4.00)** | §4 scan candidate |
+| `ROLE_BONUS_SCHEDULE["removal"][1]` | (2, 0.30) | **(2, 2.40)** | proportional t1:t2=0.60 |
+| `ROLE_BONUS_SCHEDULE["removal"][2]` | (3, 0.20) | **(3, 1.60)** | proportional |
+| `ROLE_BONUS_SCHEDULE["removal"][3]` | (4, 0.10) | **(4, 0.80)** | proportional |
+| `ROLE_BONUS_SCHEDULE["removal"][4]` | (5, 0.05) | **(5, 0.40)** | proportional |
+
+All other coefficients unchanged from Phase 7 master.
+
+---
+
+*Last updated: 2026-05-14 (§5 combined re-check: D5-B + D3.1-A applied; combined harness run in progress)*
