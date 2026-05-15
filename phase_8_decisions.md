@@ -262,8 +262,12 @@ B. **Bind to raw_sym_diff.** 4 pools exceed 12 (Pool_2=25, Pool_3=14, Pool_4=16,
 
 **Impact on phase gate:** If Option A: Claim 6 PASS → all required claims PASS → phase gate PASS → proceed to merge sequence. If Option B: Claim 6 FAIL → triage as phase gate failure; decision needed whether to accept documented failures or re-scope.
 
-**Pending Anthony decision.**
+**Anthony chose Option A (2026-05-15).**
+
+Rationale: Claim 6 binds to `hamming_distance()` //2, which is the project's canonical Hamming metric. The brief's Claim 6 is explicitly labelled "Context check; framework's threshold for human review" — a soft informational gate, not a calibration hard-stop. All 6 pools have `hamming_distance()` //2 ≤ 12 (max = Pool_2 at 12, on undefined //2 arithmetic due to length asymmetry). The raw_sym_diff > 12 flags on 4 pools are expected, documented, and have been reviewed by Anthony. Claim 6 **PASS**. All 8 phase-gate claims now resolved; phase gate **PASS**.
+
+**Changes:** `phase_8_validator_report.md` Claim 6 updated to PASS. Phase gate cleared. Merge sequence proceeds.
 
 ---
 
-*Last updated: 2026-05-15 (§8 validator gate: 7/8 required claims PASS, Claim 6 INCONCLUSIVE pending D7 metric ruling)*
+*Last updated: 2026-05-15 (§8 validator gate PASS — D7 resolved; all required claims PASS; merge sequence in progress)*

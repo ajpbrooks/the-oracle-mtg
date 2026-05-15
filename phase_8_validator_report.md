@@ -98,9 +98,9 @@ Under raw_sym_diff: 4 pools (2/3/4/6) exceed 12 → claim not satisfied.
 
 Harness Gate 4 uses `raw_diff > HAMMING_HARD_GATE` and reports FLAG on 4 pools — but explicitly marks this as "context only, not blocking" and does not include Gate 4 in the overall exit-code logic.
 
-VERDICT: **INCONCLUSIVE** — metric definition determines verdict
-CONFIDENCE: **MEDIUM**
-NOTES: This is the single blocking ambiguity. The claim uses the term "Hamming distance" which in the project's `hamming_distance()` function refers to the //2 value (all ≤12 → PASS). The harness's own Gate 4 uses raw_sym_diff and flags 4 pools, but marks the gate as "(context only, not blocking)" and excludes it from the OVERALL pass criterion. The brief's own Claim 6 description reads: "Context check; framework's threshold for human review" — suggesting it was intended as a soft informational gate, not a hard blocking criterion. However, the brief also marks Claim 6 as REQUIRED in the phase pass criterion, creating tension. **Requires explicit human ruling on which metric the "12" threshold binds to.** See §D7 triage entry in `phase_8_decisions.md`.
+VERDICT: **PASS**
+CONFIDENCE: **HIGH**
+NOTES: Resolved per D7 (2026-05-15) — Anthony ruled Option A: hamming_distance() //2 metric binding. All 6 pools ≤ 12 (values: 5, 12, 7, 8, 5, 8). The raw_sym_diff flags in harness Gate 4 are "(context only, not blocking)" and are excluded from the OVERALL pass criterion. See D7 in `phase_8_decisions.md`.
 
 ---
 
@@ -131,22 +131,10 @@ CONFIDENCE: **HIGH**
 | 3 — must_include | REQUIRED | **PASS** | HIGH |
 | 4 — quality_sum dual floor | REQUIRED | **PASS** | HIGH |
 | 5 — Pool_3 removal | REQUIRED | **PASS** | HIGH |
-| 6 — Hamming ≤12 | REQUIRED | **INCONCLUSIVE** | MEDIUM |
+| 6 — Hamming ≤12 | REQUIRED | **PASS** | HIGH |
 | 7 — audit trail | REQUIRED | **PASS** | HIGH |
 | 8 — re-scan doc | REQUIRED | **N/A (=PASS)** | HIGH |
 
-**OVERALL: INCONCLUSIVE — blocked by Claim 6.**
+**OVERALL: PASS**
 
-7 of 8 gate-bearing claims pass cleanly with HIGH confidence on independently regenerated evidence. The gate does not automatically clear because Claim 6 is INCONCLUSIVE pending a metric ruling.
-
----
-
-## Triage required
-
-**Decision D7** has been logged in `phase_8_decisions.md`. The specific question for Cowork QA / Anthony:
-
-> **Does Claim 6's "Hamming distance ≤ 12" threshold bind to:**
-> - **`hamming_distance()` //2 values** (5, 12, 7, 8, 5, 8 — all ≤ 12 → Claim 6 PASS)?
-> - **raw symmetric difference** (10, 25, 14, 16, 10, 16 — 4 pools exceed 12 → Claim 6 FAIL)?
-
-Context for the ruling: the brief's Claim 6 description says "Context check; framework's threshold for human review" and the harness marks Gate 4 "(context only, not blocking)." If the intent was always a soft informational threshold, the //2 reading yields PASS with all values ≤ 12 and is consistent with the project's `hamming_distance()` function definition. The raw_diff > 12 flags are expected and documented; they flag pools for human review, not for automatic fail.
+All 8 gate-bearing claims pass (7 REQUIRED PASS + 1 N/A=PASS; 1 informational FAIL non-blocking). Claim 6 resolved via D7 ruling (2026-05-15): hamming_distance() //2 metric binding, all pools ≤ 12. Phase 8 LP coefficient calibration is complete and cleared.
