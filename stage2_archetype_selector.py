@@ -75,6 +75,7 @@ class ScoredCard:
     cmc: int
     colored_pip_count: float
     is_removal: bool
+    is_pseudo_removal: bool = False  # fight/bite or -3+/-N debuff (Phase 7 Stage 1 flag)
     cmc_raw: int = 0      # un-adjusted CMC for curve counting
 
     def pip_count_in_color(self, color: str) -> int:
@@ -181,6 +182,7 @@ def load_pool(scryfall_dicts: list) -> list:
             cmc=card.cmc,
             colored_pip_count=card.colored_pip_count,
             is_removal=card.is_removal,
+            is_pseudo_removal=card.is_pseudo_removal,
             cmc_raw=cmc_raw,
         ))
     return scored
