@@ -233,4 +233,37 @@ All other coefficients unchanged from Phase 7 master.
 
 ---
 
-*Last updated: 2026-05-14 (§5 combined re-check: D5-B + D3.1-A applied; combined harness run in progress)*
+---
+
+### D7 — Claim 6 metric ruling required (2026-05-15, validator gate triage)
+
+**Finding:** Validator returned INCONCLUSIVE on Claim 6 ("No pool's Hamming distance exceeds 12"). Two metric readings yield opposite verdicts:
+
+| Metric | Pool_1 | Pool_2 | Pool_3 | Pool_4 | Pool_5 | Pool_6 | Claim 6 result |
+|--------|--------|--------|--------|--------|--------|--------|---------------|
+| `hamming_distance()` //2 | 5 | 12\* | 7 | 8 | 5 | 8 | **All ≤ 12 → PASS** |
+| raw_sym_diff | 10 | 25 | 14 | 16 | 10 | 16 | **4 exceed 12 → FAIL** |
+
+\* Pool_2: LP=23 cards, correct_deck=22 cards; //2 arithmetic is undefined for unequal lengths.
+
+**Context:**
+- The brief's Claim 6 description: *"Context check; framework's threshold for human review."*
+- The harness's Gate 4 is a soft FLAG: `(context only, not blocking)` and is excluded from the harness OVERALL exit-code logic.
+- `hamming_distance()` in `stage3_lp.py` returns `//2` by construction.
+- The harness computes `hamming_violated = raw_diff > HAMMING_HARD_GATE` (raw_diff, not //2).
+
+**Options for Anthony:**
+
+A. **Bind to `hamming_distance()` //2.** All 6 pools ≤ 12. Claim 6 PASS. Consistent with the project's `hamming_distance()` function definition and with the brief's "context check" framing. Pool_2's 12 is at the boundary on undefined arithmetic — morally a wash.
+
+B. **Bind to raw_sym_diff.** 4 pools exceed 12 (Pool_2=25, Pool_3=14, Pool_4=16, Pool_6=16). Claim 6 FAIL on 4 pools. Consistent with the harness's `hamming_violated` logic and the harness note for Pool_2 ("Raw sym diff is the reliable metric"). Phase gate blocked; triage needed before merge.
+
+**Recommended:** Option A. Rationale: (a) the brief says "Hamming distance" not "raw symmetric difference"; (b) the brief's own description of Claim 6 calls it a "context check" and "threshold for human review" — not a hard calibration metric; (c) Gate 4 is explicitly soft in the harness; (d) if Anthony reviews the 4 flagged pools and approves the LP builds, the claim's purpose (human review trigger) is satisfied regardless of metric. The raw_diff > 12 flags are expected and documented; they exist to surface builds that diverge substantially from Anthony's deck, which has already been reviewed.
+
+**Impact on phase gate:** If Option A: Claim 6 PASS → all required claims PASS → phase gate PASS → proceed to merge sequence. If Option B: Claim 6 FAIL → triage as phase gate failure; decision needed whether to accept documented failures or re-scope.
+
+**Pending Anthony decision.**
+
+---
+
+*Last updated: 2026-05-15 (§8 validator gate: 7/8 required claims PASS, Claim 6 INCONCLUSIVE pending D7 metric ruling)*
