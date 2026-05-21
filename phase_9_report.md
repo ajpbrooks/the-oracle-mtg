@@ -1,6 +1,6 @@
-# Phase 9 — Decision Gate Report
+# Phase 9 -- Decision Gate Report
 
-**Phase:** Phase 9 — LLM Profiler Viability Test
+**Phase:** Phase 9 -- LLM Profiler Viability Test
 **Branch:** `phase-9-llm-profiler-viability`
 **Date completed:** _(fill in after validator passes)_
 **Brief:** `phase_9_llm_profiler_viability_brief.md`
@@ -15,22 +15,35 @@ Phase 9 tested whether an LLM set profiler can be used to automate SOS archetype
 
 **Few-shot context:** Witherbloom Lifegain (BG) and Lorehold Flashback (RW) shown as worked examples. Blind test covers Silverquill Repartee (BW), Prismari Opus (UR), Quandrix Increment (GU).
 
+**Completed runs:**
+- claude-opus-4-6: COMPLETED (1653.5s, valid JSON, 220 card assignments)
+- claude-sonnet-4-6: TIMED OUT x4 (all attempts exceeded 30-min CLI cap)
+- Grok: PENDING (Anthony runs via x.com paste; grok_input_part1.txt prepared)
+
 ---
 
 ## §2 Per-Model Accuracy Summary
 
-_(Generated from phase_9_comparison_report.md after all runs complete)_
+_Opus 4.6 data from phase_9_comparison_report.md. Sonnet timed out -- no output. Grok pending._
 
 | Metric | claude-sonnet-4-6 | claude-opus-4-6 | Grok | Threshold (build) |
 |---|---|---|---|---|
-| Archetypes identified | /5 | /5 | /5 | ≥4/5 |
-| Blind archetypes found | /3 | /3 | /3 | ≥3/3 |
-| Color pairs correct | /5 | /5 | /5 | ≥4/5 |
-| must_include recall (overall) | — | — | — | ≥60% |
-| must_include recall (blind only) | — | — | — | ≥60% |
-| Structural density error (avg) | — | — | — | ≤0.15 |
-| Structural removal error (avg) | — | — | — | ≤1.0 |
-| Training-data bias detected | Y/N | Y/N | Y/N | — |
+| Archetypes identified (by name) | TIMEOUT | 4/5 | pending | >=4/5 |
+| Archetypes identified (by color pair) | TIMEOUT | 5/5 | pending | >=4/5 |
+| Blind archetypes found | TIMEOUT | 3/3 | pending | >=3/3 |
+| Color pairs correct | TIMEOUT | 5/5 | pending | >=4/5 |
+| must_include recall (overall) | TIMEOUT | 32.4% | pending | >=60% |
+| must_include recall (blind only) | TIMEOUT | 21.4% | pending | >=60% |
+| Structural density error (blind avg) | TIMEOUT | 0.108 avg | pending | <=0.15 |
+| Structural removal error (blind avg) | TIMEOUT | 1.0 avg | pending | <=1.0 |
+| Training-data bias detected | TIMEOUT | YES (medium) | pending | -- |
+| Runtime | >30 min (unusable) | 27.6 min | pending | -- |
+
+**Notes:**
+- Opus density error (blind): avg of Silverquill (0.15) and Prismari (0.066) = 0.108.
+- Opus removal error (blind): avg of Silverquill (0.0) and Prismari (2.0) = 1.0 (right at threshold).
+- Prismari Opus removal error (2.0) is the single worst structural prior result.
+- Training-data bias = all 5 archetype names produced without "SOS " prefix.
 
 ---
 
@@ -40,98 +53,116 @@ _(Filled in by Anthony after edit passes complete)_
 
 | Model | Wall-clock time | Verdict tier |
 |---|---|---|
-| claude-sonnet-4-6 | _(Anthony fills in)_ | _(< 30min / 30-120min / 2-8hr / >8hr)_ |
-| claude-opus-4-6 | _(Anthony fills in)_ | _(same)_ |
-| Grok | _(Anthony fills in)_ | _(same)_ |
+| claude-sonnet-4-6 | N/A (timed out, no output) | N/A |
+| claude-opus-4-6 | _(Anthony fills in)_ | _(< 30min / 30-120min / 2-8hr / >8hr)_ |
+| Grok | _(Anthony fills in after run)_ | _(same)_ |
 
 ---
 
 ## §4 Failure Mode Clustering
 
-_(Summary derived from phase_9_investigation.md §3f after runs + edit passes complete)_
+_Derived from phase_9_investigation.md §3f._
 
-### Category 1: Subtle synergies missed
+### FM-1: must_include calibration mismatch (CRITICAL)
 
-_(Examples: lifegain payoffs without "lifegain" text; Infusion payoffs that require prior-turn setup)_
+The profiler finds archetype-best cards, not pool-constrained must_include cards. Must-include is determined by what's available in a specific sealed pool, not by universal archetype strength. The profiler nominated cards that are excellent in the archetype generally but missed the utility players (Wander Off, Summoned Dromedary, Stand Up for Yourself) that became must_include because of pool composition.
 
-**Severity:** _(high/medium/low — determined after edit passes)_
-**Frequency across models:** _(common / occasional / rare)_
-**Addressable via prompt engineering?** _(yes/no/partial)_
+**Evidence:** Prismari 0.0 recall (10 nominations, 0 matched Anthony's 7 GT cards). Silverquill 42.9%, Lorehold 42.9%.
 
-### Category 2: Cross-archetype bridges over-fired
+**Severity:** Critical for replacing per-pool calibration. Acceptable if profiler output is treated as a 3x nomination list (not near-final decisions).
 
-_(The Silverquill over-firing pattern: creatures with triggered abilities getting S-tier in too many archetypes)_
+**Addressable via prompt engineering?** Partially. Prompt can instruct "nominate 3x expected count as candidates, not final decisions." Cannot fully replace pool-context calibration.
 
-**Severity:** _(to be determined)_
-**Frequency:** _(to be determined)_
-**Addressable via prompt engineering?** _(The prompt explicitly addresses this — was it effective?)_
+**Frequency:** Consistent pattern across all archetypes tested.
 
-### Category 3: Anchor cards missed
+### FM-2: Archetype naming convention (MEDIUM)
 
-_(Core archetype payoffs the profiler failed to nominate as must_include candidates)_
+All 5 archetypes named without "SOS " prefix. Witherbloom named "Witherbloom Infusion" instead of "Witherbloom Lifegain" -- the Infusion keyword IS the BG mechanic, so this is technically accurate, but diverges from Oracle's canonical naming.
 
-**Severity:** _(to be determined)_
-**Frequency:** _(to be determined)_
+**Severity:** Medium. Naming mismatch breaks harness matching but is easily normalized in production via alias map.
 
-### Category 4: Mechanic-novel cards
+**Addressable via prompt engineering?** Yes. Add explicit instruction: "prefix all archetype names with the set code (e.g., 'SOS Silverquill Repartee', not 'Silverquill Repartee')." One prompt line should resolve this.
 
-_(Cards with SOS keywords — Repartee, Opus, Infusion, Increment — that were misunderstood)_
+### FM-3: Structural prior methodology errors (MEDIUM)
 
-**Severity:** _(to be determined)_
+Profiler defaults to generic structural assumptions rather than archetype-specific logic:
+- Prismari removal: 3 (estimated) vs 1.0 (GT). Prismari Opus is a non-removal deck; wins via chaining big Opus spells.
+- Silverquill density: 0.45 (estimated) vs 0.60 (GT). Repartee needs dense creature deployment for trigger frequency.
 
-### Category 5: Tier confusion
+**Severity:** Medium. These are fixable in the edit pass but require knowing the archetype's game plan.
 
-_(S↔A is acceptable; S↔C is a calibration failure)_
+**Addressable via prompt engineering?** Partially. Prompting for "archetype win condition" reasoning before structural estimates may improve this. However, removal targets specifically are pool-dependent (Pool 5 has almost no good removal -- GT removal target of 1.0 reflects availability, not archetype preference).
 
-**Worst-case tier errors found:** _(list examples)_
+### FM-4: Cross-archetype bridge over-assignment (LOW)
 
-### Category 6: Structural prior accuracy
+128/220 cards (58%) received multi-archetype affinities. Likely over-broad -- many generic cards assigned to 3-4 archetypes without strong justification. The prompt's bridge card guidance was partially effective (prevented worst-case over-firing) but did not constrain to the expected ~20-30% multi-affinity rate.
 
-_(Were density/removal/curve estimates close to Phase 8 calibrated values?)_
+**Severity:** Low. Safe direction (over- vs under-assign). Increases edit-pass time for bridge review.
 
-### Category 7: Training-data bias
+**Addressable via prompt engineering?** Yes. Add instruction: "require explicit justification for any card with 3+ archetype affinities."
 
-_(Did models appear to "know" SOS from training data rather than reasoning from card text?)_
+### FM-5: Mechanic accuracy (POSITIVE FINDING)
 
-**Signals:** _(exact oracle names used? tier matches community tier lists?)_
+All 5 archetype mechanics accurately described with correct SOS keyword identification (Repartee, Opus, Infusion, Flashback, Increment). No hallucinated keywords. This is likely training-data recall for a 4-week-old set, but the mechanic descriptions are sound.
+
+**Caveat:** Cannot distinguish training recall from in-context reasoning until tested on a post-cutoff set.
 
 ---
 
 ## §5 Best-Performing Model Assessment
 
-**Best model:** _(fill in after comparison)_
-**Rationale:** _(why this model performed best)_
+**Completed model:** claude-opus-4-6 (only model with valid output)
 
-**Decision-gate threshold assessment:**
+**Decision-gate threshold assessment (Opus 4.6):**
 
-| Criterion | Threshold | Best model result | PASS/FAIL |
+| Criterion | Threshold | Opus 4.6 result | Status |
 |---|---|---|---|
-| Archetype identification | ≥4/5 | | |
-| Card-tier accuracy (S/A correct) | ≥70% | | |
-| must_include recall | ≥60% | | |
-| Edit-pass time | < 2 hours | | |
-| Failure modes addressable | Prompt-engineerable | | |
+| Archetype identification | >=4/5 | 4/5 by name, 5/5 by color pair | PASS |
+| Blind archetypes found | >=3/3 | 3/3 | PASS |
+| must_include recall (overall) | >=60% | 32.4% | **FAIL** |
+| must_include recall (blind) | >=60% | 21.4% | **FAIL** |
+| Structural density error (blind) | <=0.15 | 0.108 avg | PASS |
+| Structural removal error (blind) | <=1.0 | 1.0 avg (Prismari 2.0) | BORDERLINE |
+| Edit-pass time | < 2 hours | Anthony fills in | PENDING |
+| Failure modes addressable | Prompt-engineerable | FM-2, FM-4: yes; FM-1, FM-3: partial | PARTIAL |
+
+**Summary:** Opus 4.6 PASSES on archetype identification and structural density but FAILS on the must_include recall threshold. The must_include failure is the primary blocking gate. The question for §6 is whether the 32.4% recall is a "build with adjusted expectations" result (treat nominations as a broad filter) or a "iterate before building" result.
 
 ---
 
 ## §6 Recommendation: Build / Iterate / Pivot
 
-_(Anthony fills in final recommendation — AI tiebreaking prohibited per Rule 4)_
+_(Anthony fills in final recommendation -- AI tiebreaking prohibited per Rule 4)_
 
 **Recommendation:** _(Build / Iterate / Pivot)_
 
 **Rationale:**
 _(3-5 sentences explaining the recommendation based on the data above)_
 
+**Framing for Anthony's decision:**
+
+The viability question is not "does the profiler replace calibration?" -- it clearly does not (32.4% must_include recall). The question is "does the profiler accelerate calibration enough to make new-set support commercially viable?"
+
+Key inputs:
+- Archetype scaffolding (names, mechanics, mechanic summaries): EXCELLENT. Zero work needed.
+- Card tier nominations as 3x filter: If Opus nominates ~10 candidates per archetype and Anthony picks from those, this could cut calibration scope significantly vs. reviewing all 220 cards.
+- Structural priors: Density estimates are reasonable starting points; removal requires archetype-specific reasoning. Useful as a starting point, not final values.
+- Sonnet 4.6 unusable at current prompt size: If Opus is required, runtime cost (~28 min per set) is a factor.
+
 ### If Build (Phase 10):
-Key risks to address in Phase 10 brief:
-- _(list identified failure modes that need prompt engineering fixes)_
-- _(estimated edit-pass discipline needed)_
-- _(plan for validating on a brand-new set to check generalization)_
+Key items for Phase 10 brief:
+- Reframe must_include as "profiler nominates 3x candidates, Anthony picks from those" (not compare against GT directly)
+- Add "SOS " prefix instruction to prompt (FM-2 fix)
+- Add 3+ archetype justification requirement (FM-4 fix)
+- Validate on Grok output to confirm Opus results generalize across model families
+- Plan for testing on a brand-new (post-cutoff) set to measure true generalization vs. training recall
 
 ### If Iterate (Phase 9.x):
-Specific prompt improvements to try:
-- _(list concrete prompt changes based on failure mode analysis)_
+Prompt improvements to test:
+1. Simplify prompt to enable Sonnet 4.6 usage (targeted 59-card subset or stripped few-shot)
+2. Add "nominate 3x expected count" instruction for must_include
+3. Add explicit win-condition reasoning step before structural priors
+4. Test whether training-bias removal (asking model to reason only from card text) changes must_include accuracy
 
 ### If Pivot (Approach E):
 - Update PROJECT_STATE.md and oracle-project SKILL.md
@@ -145,25 +176,24 @@ Specific prompt improvements to try:
 _(Per brief §4: best-effort, non-blocking. If feedback arrives before merge, fold in here.)_
 
 **Ask sent:** _(date, or "not yet sent")_
-**Feedback received:** _(yes/no — if yes, summarize)_
+**Feedback received:** _(yes/no -- if yes, summarize)_
 
 ---
 
 ## §8 Validator Gate Status
 
-**Validator run date:** _(fill in)_
-**Claims 1-6 result:** _(PASS / FAIL + details)_
+**Validator run date:** _(fill in after validator runs)_
 
 Claims:
-1. phase_9_investigation.md contains all required sections: _(PASS/FAIL)_
-2. phase_9_comparison_report.md is quantified: _(PASS/FAIL)_
-3. Edit-pass times recorded per model: _(PASS/FAIL — Anthony must fill in §3 above)_
-4. Report ends with explicit recommendation: _(PASS/FAIL)_
-5. No production code modified: _(PASS/FAIL)_
-6. No anchor data modified: _(PASS/FAIL)_
+1. phase_9_investigation.md contains all required sections (§3a-§3f): _(PASS/FAIL)_
+2. phase_9_comparison_report.md is quantified with per-metric numbers: _(PASS/FAIL)_
+3. Edit-pass times recorded per model: _(PENDING -- Anthony must fill in §3 above)_
+4. Report ends with explicit recommendation in §6: _(PENDING -- Anthony fills in)_
+5. No production code modified (Stage 1/2/3 source files unchanged): _(PASS/FAIL)_
+6. No anchor data modified (stage2_anchor_pools.json, stage3_anchor_pools.json, must_include_confirmations unchanged): _(PASS/FAIL)_
 
-**Overall:** _(PASS / FAIL)_
+**Overall:** _(PASS / FAIL -- run oracle-validator after Anthony fills in §3 and §6)_
 
 ---
 
-_This report is the final Phase 9 deliverable. Merge to master after validator PASS and Anthony's recommendation is recorded._
+_This report is the final Phase 9 deliverable. Merge to master after validator PASS and Anthony's recommendation is recorded in §6._
