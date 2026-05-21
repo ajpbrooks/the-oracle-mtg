@@ -1,0 +1,3676 @@
+{
+  "_phase": "Phase 9 — LLM Profiler Viability Test",
+  "_model": "claude-opus-4-6",
+  "_runner": "phase_9_runner_cli.py (claude CLI, OAuth auth)",
+  "_generated_at": "20260521T163320Z",
+  "_elapsed_seconds": 1653.5,
+  "_cli_exit_code": 0,
+  "_json_valid": true,
+  "_json_error": null,
+  "_raw_text": "I'll continue from where I was cut off, picking up mid-card-assignment and completing the remaining cards, then closing the JSON.\n\nLet me output the complete JSON from scratch but more efficiently, with shorter notes to avoid hitting the limit.\n\n{\"archetypes\":[{\"name\":\"Silverquill Repartee\",\"colors\":\"WB\",\"mechanic_summary\":\"Repartee triggers on casting instants/sorceries that target creatures, creating Inklings, growing creatures, draining opponents, granting evasion, and drawing cards. Creature-targeting removal doubles as archetype fuel. Prepared creatures with creature-targeting spells provide repeatable triggers.\",\"anchor_cards\":[\"Stirring Hopesinger\",\"Informed Inkwright\",\"Snooping Page\",\"Scolding Administrator\",\"Abigale, Poet Laureate // Heroic Stanza\",\"Silverquill Charm\"],\"expected_structural\":{\"min_archetype_density\":0.45,\"min_removal_count\":3,\"curve_target\":{\"1\":2,\"2\":6,\"3\":6,\"4\":4,\"5+\":4}},\"confidence\":\"high\"},{\"name\":\"Prismari Opus\",\"colors\":\"UR\",\"mechanic_summary\":\"Opus triggers on instants/sorceries with a 5+ mana bonus for big spells. Mana acceleration (Seething Song, Abstract Paintmage, Tablet of Discovery) enables the 5+ threshold for double strike, permanent counters, impulse draw, and mana generation. High spell density is key.\",\"anchor_cards\":[\"Spectacular Skywhale\",\"Sanar, Unfinished Genius // Wild Idea\",\"Blazing Firesinger // Seething Song\",\"Splatter Technique\",\"Zaffai and the Tempests\",\"Emeritus of Ideation // Ancestral Recall\"],\"expected_structural\":{\"min_archetype_density\":0.50,\"min_removal_count\":3,\"curve_target\":{\"1\":2,\"2\":4,\"3\":5,\"4\":4,\"5+\":7}},\"confidence\":\"high\"},{\"name\":\"Witherbloom Infusion\",\"colors\":\"BG\",\"mechanic_summary\":\"Infusion bonuses activate if you gained life this turn. Pest tokens (1/1, gain 1 on attack) and cards like Bogwater Lumaret and Shopkeeper's Bane provide reliable lifegain. Payoffs include team trample, removal bonuses, card advantage, reanimation, and Pest Mascot snowballing with counters.\",\"anchor_cards\":[\"Witherbloom, the Balancer\",\"Professor Dellian Fel\",\"Pest Mascot\",\"Essenceknit Scholar\",\"Moseo, Vein's New Dean\",\"Foolish Fate\"],\"expected_structural\":{\"min_archetype_density\":0.40,\"min_removal_count\":2,\"curve_target\":{\"1\":1,\"2\":4,\"3\":6,\"4\":5,\"5+\":5}},\"confidence\":\"high\"},{\"name\":\"Lorehold Flashback\",\"colors\":\"RW\",\"mechanic_summary\":\"Flashback spells cast from graveyard then exile, triggering 'whenever cards leave your graveyard' payoffs that create Spirit tokens and grow creatures. Exiling cards from graveyards (Ascendant Dustspeaker, Soaring Stoneglider) also triggers payoffs. Aziza copies flashback spells. Spirit tokens fuel Group Project's tap-three flashback cost.\",\"anchor_cards\":[\"Lorehold, the Historian\",\"Spirit Mascot\",\"Garrison Excavator\",\"Aziza, Mage Tower Captain\",\"Molten Note\",\"Antiquities on the Loose\"],\"expected_structural\":{\"min_archetype_density\":0.50,\"min_removal_count\":3,\"curve_target\":{\"1\":2,\"2\":5,\"3\":6,\"4\":4,\"5+\":5}},\"confidence\":\"high\"},{\"name\":\"Quandrix Increment\",\"colors\":\"GU\",\"mechanic_summary\":\"Increment puts +1/+1 counters when mana spent exceeds creature's power or toughness. Since Increment creatures start small (0/2, 1/1, 0/3), most spells trigger them. Pensive Professor draws on each counter. Topiary Lecturer ramps as it grows. X-spells (Pterafractyl, Wild Hypothesis, Procrastinate) scale with mana and synergize with Paradox Surveyor and Matterbending Mage.\",\"anchor_cards\":[\"Pensive Professor\",\"Applied Geometry\",\"Tam, Observant Sequencer // Deep Sight\",\"Fractal Mascot\",\"Pterafractyl\"],\"expected_structural\":{\"min_archetype_density\":0.40,\"min_removal_count\":2,\"curve_target\":{\"1\":1,\"2\":3,\"3\":5,\"4\":5,\"5+\":7}},\"confidence\":\"high\"}],\"card_assignments\":[{\"name\":\"Aberrant Manawurm\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 2/5 trample pumped by spells. Works in spell-heavy Quandrix. Generic in Witherbloom.\"},{\"name\":\"Abigale, Poet Laureate // Heroic Stanza\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"WB gold. Prepared on creature cast; Heroic Stanza targets creature = repeatable Repartee trigger. Flying 2/3.\"},{\"name\":\"Abrade\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\",\"Lorehold Flashback\"],\"notes\":\"2-mana 3 damage or destroy artifact. Premium red removal.\"},{\"name\":\"Abstract Paintmage\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"UR gold. Adds UR each turn for spells. Core mana enabler for Opus 5+.\"},{\"name\":\"Additive Evolution\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Creates 3/3 Fractal + ongoing +1/+1 counters. Strong Quandrix value engine.\"},{\"name\":\"Ajani's Response\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5 mana or 2 vs tapped creature. Targets creature = Repartee trigger.\"},{\"name\":\"Ancestral Anger\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana cantrip pump sorcery. Cheap Opus trigger; fills GY for Lorehold.\"},{\"name\":\"Antiquities on the Loose\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"Flashback sorcery making 2 Spirits. Two GY-leaves triggers, 4 tokens total. Core Lorehold. In BW just a token maker.\"},{\"name\":\"Applied Geometry\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Quandrix Increment\"],\"notes\":\"4-mana GU clone as 6-counter Fractal. Copies your best permanent. Bomb.\"},{\"name\":\"Arcane Omens\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Converge discard. Only 2 in 2-color. Expensive filler.\"},{\"name\":\"Archaic's Agony\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Converge damage. Only 2 damage in 2-color. Weak.\"},{\"name\":\"Artistic Process\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana modal: 6 damage, 2 sweep, or 3/3 flyer. Hits Opus 5+. Versatile.\"},{\"name\":\"Ascendant Dustspeaker\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 3/4 flyer. ETB +1/+1 counter. Exiles from GY each combat = repeatable GY-leaves.\"},{\"name\":\"Aziza, Mage Tower Captain\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"RW gold 2/2. Tap 3 creatures to copy any instant/sorcery. Spirit tokens fuel the tap cost. Copies flashback spells for huge value.\"},{\"name\":\"Banishing Betrayal\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana bounce + surveil. Tempo + Opus trigger.\"},{\"name\":\"Biblioplex Tomekeeper\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless 3/4 for 4. Prepares/unprepares creatures. Marginal utility.\"},{\"name\":\"Bitter Triumph\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\",\"Witherbloom Infusion\"],\"notes\":\"2-mana destroy creature/PW. Targets creature = Repartee. Premium removal.\"},{\"name\":\"Blazing Firesinger // Seething Song\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"S\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"Enters prepared with Seething Song (RRRRR). Free 5-mana burst enables Opus 5+ across multiple creatures.\"},{\"name\":\"Bogwater Lumaret\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"BG gold 2/2. Creatures ETB = gain 1 life. Consistent Infusion enabler.\"},{\"name\":\"Brush Off\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4 or 2-mana counterspell. Instant triggers Opus.\"},{\"name\":\"Bulk Up\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana double power, flashback 4RR. Cheap from hand; flashback triggers GY-leaves and Opus 5+.\"},{\"name\":\"Burrog Banemaker\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana deathtouch with pump. Generic good black 1-drop.\"},{\"name\":\"Burrog Barrage\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana green pseudo-fight instant. Removal option for green decks.\"},{\"name\":\"Burst Lightning\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"1-mana 2 damage, kicked 5 mana for 4. Kicked hits Opus 5+.\"},{\"name\":\"Campus Composer // Aqueous Aria\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 3/4 ward 2 prepared with 3/3 flyer token. Solid blue body.\"},{\"name\":\"Charging Strifeknight\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/3 haste with loot. Looting feeds GY for flashback.\"},{\"name\":\"Chase Inspiration\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana protection. Cheap Opus trigger but minimal impact.\"},{\"name\":\"Cheerful Osteomancer // Raise Dead\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 4/2 prepared Raise Dead. Recursion value. Prepared spell targets creature card, not creature — no Repartee trigger.\"},{\"name\":\"Chelonian Tackle\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana +0/+10 then fight. Sorcery pseudo-removal for green.\"},{\"name\":\"Choreographed Sparks\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana copy a spell or creature. Doubling Opus triggers is huge.\"},{\"name\":\"Colossus of the Blood Age\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"6-mana 6/6 RW bomb. ETB 3 damage + 3 life, death draws cards. Raw power.\"},{\"name\":\"Cost of Brilliance\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana draw 2 lose 2 + counter. Black card advantage.\"},{\"name\":\"Culling Ritual\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana BG destroy all MV 2-. Can kill your own Pests. Situational board wipe.\"},{\"name\":\"Culling the Weak\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Sac creature for BBBB. Niche ritual, rarely worth a card.\"},{\"name\":\"Daydream\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"1-mana blink + counter, flashback 2W. Targets creature = Repartee. Flashback = GY-leaves. Blinks ETB creatures. Key bridge card between BW and RW.\"},{\"name\":\"Decorum Dissertation\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana Paradigm draw 2 lose 2. Free copies each turn after first resolve.\"},{\"name\":\"Deduce\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana draw + Clue. Opus trigger + card advantage.\"},{\"name\":\"Deluge Virtuoso\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 2/2 ETB tap+stun. Opus pump. Tempo + payoff.\"},{\"name\":\"Diary of Dreams\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless artifact that draws cheaper with page counters from spells. Slow value in spell-heavy decks.\"},{\"name\":\"Dig Site Inventory\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"1-mana +1/+1 counter, flashback W. Targets creature = Repartee. Two GY-leaves triggers. Key bridge card between RW and BW.\"},{\"name\":\"Disdainful Stroke\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Situational counter. Sideboard-quality.\"},{\"name\":\"Dissection Practice\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana drain 1 + target creature +1/+1 + target creature -1/-1. Targets creatures = Repartee. Gains life = Infusion. Incredible cheap enabler for BW.\"},{\"name\":\"Divergent Equation\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"XXU return X instants/sorceries from GY. Recovers spells for Prismari. Has X in cost but weak Quandrix synergy.\"},{\"name\":\"Duel Tactics\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"1-mana 1 damage + can't block, flashback 1R. Two GY-leaves triggers. Cheap flashback fuel.\"},{\"name\":\"Duty Beyond Death\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Sac creature for team indestructible + counters. Niche combat trick.\"},{\"name\":\"Eager Glyphmage\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 3/3 ETB creates Inkling. Value creature. Good blink target.\"},{\"name\":\"Efflorescence\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana +2 counters, Infusion trample + indestructible. Devastating combat trick with Infusion active.\"},{\"name\":\"Elemental Mascot\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"UR gold 1/4 flying vigilance. Opus +1/+0 or impulse draw at 5+. Evasive card advantage engine.\"},{\"name\":\"Elite Interceptor // Rejoinder\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana 1/2 prepared. Rejoinder targets creature = Repartee trigger + draws card. Cheap repeatable enabler.\"},{\"name\":\"Embrace the Paradox\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana GU draw 3 + land drop. Big card advantage. Triggers Increment at 5 mana.\"},{\"name\":\"Emeritus of Ideation // Ancestral Recall\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"S\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\",\"Quandrix Increment\"],\"notes\":\"5-mana 5/5 flying ward 2 prepared Ancestral Recall. Draw 3 refuels and triggers Opus. Re-prepares on attack by exiling 8 from GY. Bomb in any U deck.\"},{\"name\":\"Emeritus of Truce // Swords to Plowshares\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\",\"Lorehold Flashback\"],\"notes\":\"3-mana 3/3 ETB Inkling, conditional prepared Swords. Swords targets creature = Repartee. Premium removal + body + token.\"},{\"name\":\"Encouraging Aviator // Jump\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 2/3 flyer, re-prepares on attack. Jump targets creature. Solid evasive body.\"},{\"name\":\"End of the Hunt\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana opponent exiles highest MV creature. Targets opponent not creature — no Repartee trigger. Still solid removal.\"},{\"name\":\"Ennis, Debate Moderator\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 1/1 blinks creature + grows when cards exiled. Flashback exiles trigger Ennis.\"},{\"name\":\"Erode\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\",\"Lorehold Flashback\"],\"notes\":\"1-mana destroy any creature/PW. Targets creature = Repartee. Best removal in set. Must-include for any W deck.\"},{\"name\":\"Essence Scatter\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana counter creature. Triggers Opus. Standard blue interaction.\"},{\"name\":\"Essenceknit Scholar\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"BG gold 3/1. ETB Pest token + draw card if creature died. Provides Infusion enabler and card advantage engine.\"},{\"name\":\"Eternal Student\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 4/2, exile from GY for 2 Inklings. Good graveyard value in BW.\"},{\"name\":\"Exhibition Tidecaller\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana 0/2 Opus mill. Mill strategy is niche. Low impact.\"},{\"name\":\"Expressive Firedancer\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 Opus +1/+1, double strike at 5+. Lethal threat at 5+. Aggressive Opus payoff.\"},{\"name\":\"Fields of Strife\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"RW dual land with surveil. Fixing + surveil feeds GY.\"},{\"name\":\"Fix What's Broken\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana WB reanimation paying X life. High variance. Good ceiling.\"},{\"name\":\"Flashback\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"1-mana instant giving any GY spell flashback. Huge Lorehold enabler — reuse removal + trigger GY-leaves.\"},{\"name\":\"Flow State\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana conditional draw 2. Good in spell-heavy blue decks.\"},{\"name\":\"Follow the Lumarets\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana Infusion card advantage. Look at 4, take 1 or 2 with Infusion. Strong selection.\"},{\"name\":\"Foolish Fate\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"S\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"3-mana destroy creature + Infusion drain 3. Removal that rewards Infusion loop. Core BG removal.\"},{\"name\":\"Forum of Amity\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"WB dual land with surveil.\"},{\"name\":\"Fractal Anomaly\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana instant Fractal with counters = cards drawn this turn. After Ancestral Recall or Embrace the Paradox, creates huge threat for U.\"},{\"name\":\"Fractal Mascot\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[\"Quandrix Increment\"],\"notes\":\"6-mana GU 6/6 trample + ETB tap/stun. Premium finisher. 6 mana triggers all Increment creatures.\"},{\"name\":\"Garrison Excavator\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"4-mana 3/4 menace. GY-leaves creates Spirit tokens. Core payoff. Archetype-defining.\"},{\"name\":\"Germination Practicum\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana Paradigm +2/+2 all creatures. Paradigm gives free copies each turn. Game-ending if unanswered.\"},{\"name\":\"Giant Growth\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana +3/+3. Generic trick. Filler.\"},{\"name\":\"Glorious Decay\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana modal: destroy artifact, 4 to flyer, or exile from GY + draw. Versatile green utility.\"},{\"name\":\"Goblin Glasswright // Craft with Pride\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 prepared Treasure. Helps cast expensive spells.\"},{\"name\":\"Grapple with Death\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"3-mana BG destroy artifact/creature + gain 1 life. Removal + Infusion enabler in one card.\"},{\"name\":\"Grave Researcher // Reanimate\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/3 surveil each upkeep, conditional prepared Reanimate. Fills GY and reanimates.\"},{\"name\":\"Group Project\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana Spirit token, flashback tap 3 creatures. Spirit tokens recursively fuel flashback cost. GY-leaves trigger.\"},{\"name\":\"Harmonized Trio // Brainstorm\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana 1/1 prepared Brainstorm via tapping 3. Brainstorm is great but activation cost is steep.\"},{\"name\":\"Harsh Annotation\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana destroy creature (opponent gets Inkling). Targets creature = Repartee. Efficient removal despite downside.\"},{\"name\":\"Heated Argument\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 6 damage + optional GY exile for 2 to player. Opus 5+. GY exile = GY-leaves.\"},{\"name\":\"Helping Hand\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana return MV 3- from GY. Triggers GY-leaves in Lorehold.\"},{\"name\":\"Homesickness\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"6-mana draw 2 + tap/stun 2. Expensive but hits Opus 5+ and provides tempo + cards.\"},{\"name\":\"Honorbound Page // Forum's Favor\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 3/3 first strike prepared. Forum's Favor targets creature = Repartee trigger.\"},{\"name\":\"Hop to It\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana three 1/1 tokens. Bodies for Aziza/Group Project tapping.\"},{\"name\":\"Hungry Graffalon\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 3/4 reach Increment. Grows reliably with 4+ mana spells.\"},{\"name\":\"Hydro-Channeler\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 1/3 mana dork for spells. Enables Opus 5+ or big Increment spells.\"},{\"name\":\"Imperious Inkmage\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"WB gold 3/3 vigilance ETB surveil 2. Strong body with card selection for BW.\"},{\"name\":\"Improvisation Capstone\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"7-mana Paradigm: exile until MV 4+, cast free. Paradigm gives free copies each turn. Incredible ceiling if you can cast it.\"},{\"name\":\"Infirmary Healer // Stream of Life\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/3 prepared Stream of Life. On-demand lifegain enables Infusion. Core enabler.\"},{\"name\":\"Informed Inkwright\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"2-mana 2/2 vigilance. Repartee creates Inkling token. Core payoff — evasive token generation with every creature-targeting spell.\"},{\"name\":\"Inkling Mascot\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"WB gold 2/2. Repartee grants flying + surveil. Evasion and card selection per trigger.\"},{\"name\":\"Inkshape Demonstrator\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 3/4 ward 2. Repartee grants +1/+0 lifelink. Hard-to-remove threat that gains life.\"},{\"name\":\"Interjection\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana +2/+2 first strike. Targets creature = Repartee. Cheap trick.\"},{\"name\":\"Knockout Maneuver\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana +1/+1 counter then bite. Green pseudo-removal.\"},{\"name\":\"Landscape Painter // Vibrant Idea\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/1 prepared draw 2. Card advantage in any U deck.\"},{\"name\":\"Last Gasp\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana -3/-3. Targets creature = Repartee. Premium black removal.\"},{\"name\":\"Lecturing Scornmage\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana 1/1 Repartee +1/+1 counter. Cheap snowball payoff.\"},{\"name\":\"Leech Collector // Bloodletting\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2. Lifegain prepares, Bloodletting drains 2. Direct Infusion synergy.\"},{\"name\":\"Living History\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana enchantment: Spirit token + attack pump if GY-leaves this turn. Ongoing Lorehold payoff.\"},{\"name\":\"Locust Spray\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana -1/-1 with cycling. Targets creature but effect is minimal. Cycling saves it from being noise.\"},{\"name\":\"Lorehold Charm\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"RW gold modal: opponent sacs artifact, return MV 2- from GY (GY-leaves!), or team +1/+1 trample.\"},{\"name\":\"Lorehold, the Historian\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"5-mana 5/5 flying haste. All spells get miracle {2}. Opponent upkeep loot. Game-warping dragon bomb.\"},{\"name\":\"Lumaret's Favor\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana +2/+4. Infusion copies it. Two pumps for one card with lifegain active.\"},{\"name\":\"Maelstrom Artisan // Rocket Volley\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/2 haste prepared destroy nonbasic. Red curve filler.\"},{\"name\":\"Mage Tower Referee\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless 2/1 grows on multicolor spells. Filler in any guild deck.\"},{\"name\":\"Magmablood Archaic\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Hybrid converge creature. 4/4 for 6 in 2-color with minor team pump. Below rate.\"},{\"name\":\"Masterful Flourish\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana +1/+0 indestructible. Targets creature = Repartee for 1 mana. Cheap enabler.\"},{\"name\":\"Matterbending Mage\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 2/2 ETB bounce. Unblockable on X-spell cast. Great tempo + X-spell synergy for Quandrix.\"},{\"name\":\"Melancholic Poet\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 Repartee drain 1. Consistent reach with each trigger.\"},{\"name\":\"Mica, Reader of Ruins\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 4/4 ward. Sac artifact to copy spell on cast. Strong with Treasure/Clue.\"},{\"name\":\"Mindful Biomancer\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 ETB gain 1 life. Simple Infusion enabler.\"},{\"name\":\"Molten Note\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"XRW flashback 6RW. Scales damage + untaps all. Flashback = GY-leaves. Premium RW removal.\"},{\"name\":\"Molten-Core Maestro\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 menace. Opus permanent +1/+1 + mana at 5+. Snowball Opus payoff.\"},{\"name\":\"Moment of Reckoning\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"7-mana WB 4-modal destroy/return. Massive bomb. No direct Repartee synergy but overwhelming power.\"},{\"name\":\"Moseo, Vein's New Dean\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"3-mana 2/1 flying. ETB Pest. Infusion reanimates creature ≤ life gained. Creates own enabler then rewards lifegain. Engine card.\"},{\"name\":\"Muse Seeker\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 1/2 Opus draw/discard or free draw at 5+. Core Prismari card flow.\"},{\"name\":\"Muse's Encouragement\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 3/3 flyer + surveil 2. Hits Opus 5+. Solid value.\"},{\"name\":\"Nita, Forum Conciliator\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"WB gold 2/3. Steals opponent's GY spells. Niche but unique value engine.\"},{\"name\":\"Noxious Newt\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 1/2 deathtouch mana dork. Blocks well + ramps.\"},{\"name\":\"Old-Growth Educator\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana BG 4/4 vigilance reach. Infusion ETB +2 counters = 6/6. A because conditional.\"},{\"name\":\"Oracle's Restoration\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana +1/+1, draw, gain 1 life. Cheap cantrip Infusion enabler. Replaces itself.\"},{\"name\":\"Owlin Historian\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"3-mana 2/3 flying, surveil ETB, +1/+1 on GY-leaves. Core Lorehold payoff with evasion.\"},{\"name\":\"Page, Loose Leaf\",\"archetype_affinities\":[],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Grandeur requires duplicate legendary. Noise in sealed.\"},{\"name\":\"Paradox Gardens\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"GU dual land with surveil.\"},{\"name\":\"Paradox Surveyor\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"GU gold 3/3 reach. ETB finds X-spells or lands. Core Quandrix setup card.\"},{\"name\":\"Pensive Professor\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Quandrix Increment\"],\"notes\":\"3-mana 0/2 Increment + draw on counters. Any 1+ mana spell triggers (power 0). Draw engine. Archetype-defining.\"},{\"name\":\"Pest Mascot\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"BG gold 2/3 trample. +1/+1 on every lifegain. Snowballs. Win condition.\"},{\"name\":\"Pestbrood Sloth\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 4/4 reach. Death creates 2 Pests = future Infusion enablers.\"},{\"name\":\"Petrified Hamlet\",\"archetype_affinities\":[],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Niche land hosing card. Near-noise in sealed.\"},{\"name\":\"Pick Your Poison\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana BG modal: counters, deathtouch snakes, or -2/-2 board. Flexible board control.\"},{\"name\":\"Pigment Wrangler // Striking Palette\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 4/4 flying prepared copy-next-spell. Flying + spell doubling is strong for Prismari.\"},{\"name\":\"Pongify\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana destroy creature (opponent gets 3/3). Efficient instant removal. Triggers Opus.\"},{\"name\":\"Postmortem Professor\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 can't block. Attack drain 1 = Infusion enable. Recurs from GY.\"},{\"name\":\"Potioner's Trove\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana artifact: any mana + conditional 2 life gain. Infusion enabler + fixing.\"},{\"name\":\"Pox Plague\",\"archetype_affinities\":[],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"BBBBB. Uncastable in 2-color sealed. Noise.\"},{\"name\":\"Primary Research\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana enchantment returning MV 3- from GY (GY-leaves) + draw on GY-leaves. Double Lorehold synergy.\"},{\"name\":\"Prismari Charm\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"UR gold modal: surveil+draw, ping, or bounce. Versatile instant.\"},{\"name\":\"Procrastinate\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"XU tap + 2X stun counters. Scaling X-spell pseudo-removal. Premium Quandrix card.\"},{\"name\":\"Proctor's Gaze\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana GU bounce + search basic. Tempo + ramp.\"},{\"name\":\"Professor Dellian Fel\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"S\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"4-mana BG planeswalker. +2 gain 3 = Infusion. 0 draw. -3 removal. -6 emblem converts lifegain to damage. Bomb.\"},{\"name\":\"Pterafractyl\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Quandrix Increment\"],\"notes\":\"XGU flying Fractal with X counters + 2 life ETB. Scales with mana. Evasive finisher.\"},{\"name\":\"Pull from the Grave\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana return 2 creatures + gain 2 life. Card advantage + Infusion enabler.\"},{\"name\":\"Pursue the Past\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"RW gold flashback. Gain 2 life, loot into draw 2. Card advantage with GY-leaves.\"},{\"name\":\"Quandrix Charm\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"GU gold modal: soft counter, destroy enchantment, or base 5/5 pump. Versatile.\"},{\"name\":\"Quick Study\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana draw 2 instant. Standard blue card advantage.\"},{\"name\":\"Rancorous Archaic\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless converge 5-drop. 4/4 trample reach in 2-color. Filler.\"},{\"name\":\"Rapier Wit\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana tap+stun creature + draw. Targets creature = Repartee. Cantrip makes it excellent.\"},{\"name\":\"Rapturous Moment\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"6-mana UR draw 3 discard 2 + UURRR. Hits Opus 5+. Refuels hand AND generates mana for chaining.\"},{\"name\":\"Rearing Embermare\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 4/5 reach haste. Generic beater. Filler.\"},{\"name\":\"Rehearsed Debater\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/3 vigilance Repartee +1/+1. Solid but less impactful than other Repartee cards.\"},{\"name\":\"Render Speechless\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana WB targeted discard + 2 counters on creature. Disruption + value.\"},{\"name\":\"Repel Calamity\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana destroy power/toughness 4+. Targets creature = Repartee. Conditional but often hits bombs.\"},{\"name\":\"Requisition Raid\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana spree: destroy artifact/enchantment or team +1/+1 counters. Versatile utility.\"},{\"name\":\"Restoration Seminar\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"7-mana Paradigm return nonland from GY. GY-leaves trigger. Expensive but Paradigm is powerful.\"},{\"name\":\"Return the Favor\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana spree: copy spell or redirect target. Versatile red instant.\"},{\"name\":\"Root Manipulation\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana BG team +2/+2, menace, lifegain. Finisher that enables Infusion and pushes damage.\"},{\"name\":\"Royal Treatment\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana hexproof + Role token. Minor protection. Filler.\"},{\"name\":\"Run Behind\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":true,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana tuck (3 vs attacker). Instant pseudo-removal for blue.\"},{\"name\":\"Sanar, Unfinished Genius // Wild Idea\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"UR gold 0/4 prepared. Wild Idea tutors any instant/sorcery. Treasure generation if you cast spells. Finds your best spell + generates mana.\"},{\"name\":\"Scathing Shadelock // Venomous Words\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 4/6 auto-prepared each turn. Venomous Words targets creature = free Repartee trigger every turn. Strong engine for BW.\"},{\"name\":\"Scolding Administrator\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"WB gold 2/2 menace. Repartee +1/+1 counter. Death transfers counters. Snowball threat that's hard to block and keeps value on death.\"},{\"name\":\"Seize the Spoils\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana discard then draw 2 + Treasure. Feeds GY + draws + Treasure for mana.\"},{\"name\":\"Send in the Pest\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana discard + Pest. Disruption with Infusion enabler.\"},{\"name\":\"Shared Roots\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana Lesson ramp. Basic fixing/ramp.\"},{\"name\":\"Shattered Acolyte\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2/2 lifelink. Sac to destroy artifact/enchantment. Utility creature.\"},{\"name\":\"Shopkeeper's Bane\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 4/2 trample, attack gain 2 life. Reliable repeatable Infusion enabler.\"},{\"name\":\"Silverquill Charm\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"WB gold modal: 2 counters on creature (Repartee!), exile power 2- (Repartee!), or drain 3. Two modes target creatures. Versatile and powerful.\"},{\"name\":\"Skycoach Waypoint\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless land that prepares creatures for 3+T. Marginal in decks with prepared creatures.\"},{\"name\":\"Snarl Song\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"6-mana converge Fractals + lifegain. In 2-color: two 2/2 Fractals + 2 life. Acceptable.\"},{\"name\":\"Sneering Shadewriter\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 3/3 flying ETB drain 2. Evasive body + lifegain for Infusion.\"},{\"name\":\"Snooping Page\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"WB gold 2/3. Repartee grants unblockable. Combat damage draws card. Engine piece: each Repartee trigger = guaranteed draw.\"},{\"name\":\"Soaring Stoneglider\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4/3 flying vigilance for 3 (exile 2 from GY). GY-exile = GY-leaves trigger + undercosted flyer.\"},{\"name\":\"Social Snub\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana WB: each player sacs creature, copies itself if you control creature. Effectively opponent sacs 2 + drain 2.\"},{\"name\":\"Spectacle Summit\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"UR dual land with surveil.\"},{\"name\":\"Spectacular Skywhale\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"4-mana UR 1/4 flying. Opus +3/+0 or 3 permanent counters at 5+. Evasive threat that snowballs. Archetype finisher.\"},{\"name\":\"Spellbook Seeker // Careful Study\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 3/3 flying prepared Careful Study. Filters hand/fills GY.\"},{\"name\":\"Spirit Mascot\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Lorehold Flashback\"],\"notes\":\"RW gold 2/2. +1/+1 counter on every GY-leaves event. Core payoff that snowballs with flashback.\"},{\"name\":\"Spiritcall Enthusiast // Scrollboost\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/3. Tokens entering = prepared. Scrollboost targets creatures = Repartee trigger. In BW with Informed Inkwright: Inkling creation re-prepares for potential combo loop. In RW: Spirit tokens re-prepare.\"},{\"name\":\"Splatter Technique\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"S\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"5-mana UR: draw 4 or 4 damage to all creatures/PWs. Hits Opus 5+. Both modes are incredible.\"},{\"name\":\"Stadium Tidalmage\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana UR 4/4 ETB/attack loot. Strong body with card filtering.\"},{\"name\":\"Stand Up for Yourself\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana destroy power 3+. Targets creature = Repartee. Strong conditional removal.\"},{\"name\":\"Startled Relic Sloth\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana RW 4/4 trample lifelink. Exiles from GY each combat = repeatable GY-leaves.\"},{\"name\":\"Stirring Honormancer\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana WB 4/5. ETB digs through library based on creature count. Big body + card selection.\"},{\"name\":\"Stirring Hopesinger\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Silverquill Repartee\"],\"notes\":\"3-mana 1/3 flying lifelink. Repartee puts +1/+1 on ALL creatures. Team-wide pump with every trigger. Best Repartee payoff.\"},{\"name\":\"Stock Up\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana look 5 take 2. Good card selection for blue decks.\"},{\"name\":\"Stone Docent\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 3/1. Exile from GY for 2 life + surveil. GY-leaves + lifegain in one package.\"},{\"name\":\"Stormcarved Coast\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"UR dual land. Conditional untapped entry.\"},{\"name\":\"Stress Dream\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana UR 5 damage + card selection. Hits Opus 5+. Premium UR removal.\"},{\"name\":\"Strife Scholar // Awaken the Ages\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/2 ward prepared. Creates 2 Spirit tokens. Spirit production for Lorehold.\"},{\"name\":\"Studious First-Year // Rampant Growth\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"1-mana 1/1 prepared Rampant Growth. Ramp enables bigger spells for Increment. Decent in any G deck.\"},{\"name\":\"Summoned Dromedary\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 4/3 vigilance. Returns from GY = GY-leaves. Recursive value for Lorehold.\"},{\"name\":\"Sundering Archaic\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless 6-mana converge ETB exile. In 2-color: exile MV 2-. GY tuck ability. Marginal.\"},{\"name\":\"Tablet of Discovery\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana artifact: mill + play, R mana or RR for spells. Enables big spells.\"},{\"name\":\"Tackle Artist\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana 4/3 trample. Opus permanent +1/+1 or +2/+2 at 5+. Grows into a serious ground threat.\"},{\"name\":\"Tam, Observant Sequencer // Deep Sight\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Quandrix Increment\"],\"notes\":\"4-mana GU 4/3 landfall prepared. Deep Sight draws + gains life. Landfall in ramp deck = frequent triggers. Value engine.\"},{\"name\":\"Tenured Concocter\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"5-mana 4/5 vigilance Infusion +2/+0. Draws when targeted by opponents. Solid but expensive.\"},{\"name\":\"Terramorphic Expanse\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"C\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"C\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Fetch basic. Color fixing for any deck.\"},{\"name\":\"Tester of the Tangential\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 1/1 Increment. Moves counters to another creature. Flexible counter redistribution.\"},{\"name\":\"Textbook Tabulator\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 0/3 Increment + ETB surveil 2. Triggers on 1+ mana spells (power 0). Surveil sets up future draws.\"},{\"name\":\"Thornfist Striker\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 3/3 ward 1. Infusion grants team +1/+0 and trample. Strong team buff when Infusion active.\"},{\"name\":\"Thunderdrum Soloist\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 1/3 reach. Opus pings opponents 1 or 3 at 5+. Direct damage with every spell cast.\"},{\"name\":\"Titan's Grave\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"BG dual land with surveil.\"},{\"name\":\"Together as One\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless 6-mana converge draw/damage/life. In 2-color: 2 cards, 2 damage, 2 life. Below rate.\"},{\"name\":\"Tome Blast\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana 2 damage, flashback 4R. Two GY-leaves triggers. Flashback at 5 hits Opus 5+.\"},{\"name\":\"Topiary Lecturer\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 1/2 Increment + tap for G equal to power. Grows into significant mana producer. Enables big X-spells.\"},{\"name\":\"Transcendent Archaic\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"C\"},{\"archetype\":\"Prismari Opus\",\"tier\":\"C\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"Colorless 7-mana 6/6 vigilance converge draw. In 2-color: draw 2 discard 2. Big body but expensive.\"},{\"name\":\"Ulna Alley Shopkeep\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 2/3 menace. Infusion +2/+0. Menace + pump makes it hard to block when Infusion active.\"},{\"name\":\"Unsubtle Mockery\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 4 damage + surveil. Efficient red removal. Surveil feeds GY.\"},{\"name\":\"Vastlands Scavenger // Bind to Life\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"},{\"archetype\":\"Quandrix Increment\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"3-mana 4/4 deathtouch prepared mill 7 + reanimate. Powerful body + graveyard filling + free reanimation.\"},{\"name\":\"Vibrant Outburst\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"2-mana UR 3 damage + tap creature. Efficient instant removal + tempo. Triggers Opus.\"},{\"name\":\"Visionary's Dance\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"7-mana UR two 3/3 flyers. Discard for card selection. Hits Opus 5+. Finisher.\"},{\"name\":\"Wander Off\",\"archetype_affinities\":[{\"archetype\":\"Silverquill Repartee\",\"tier\":\"A\"},{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana exile creature. Targets creature = Repartee. Clean black removal.\"},{\"name\":\"Wild Hypothesis\",\"archetype_affinities\":[{\"archetype\":\"Quandrix Increment\",\"tier\":\"A\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"XG Fractal with X counters + surveil 2. Scaling X-spell threat with graveyard setup.\"},{\"name\":\"Wilt in the Heat\",\"archetype_affinities\":[{\"archetype\":\"Lorehold Flashback\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4 or 2-mana RW 5 damage + exile. Cheaper if GY-leaves this turn. Premium Lorehold removal.\"},{\"name\":\"Witherbloom Charm\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"A\"}],\"is_removal\":true,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"BG gold modal: sac+draw 2, gain 5 life (instant Infusion!), or destroy MV 2-. Incredibly versatile. Gain-5 mode is the best Infusion enabler in the set.\"},{\"name\":\"Witherbloom, the Balancer\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Witherbloom Infusion\"],\"notes\":\"8-mana BG dragon. Affinity for creatures reduces cost. 5/5 flying deathtouch. Spells get affinity for creatures. Bomb that makes all spells cheap.\"},{\"name\":\"Zaffai and the Tempests\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"S\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[\"Prismari Opus\"],\"notes\":\"7-mana UR 5/7. Free spell from hand each turn. Casts expensive spells for free = automatic Opus 5+ triggers every turn.\"},{\"name\":\"Zealous Lorecaster\",\"archetype_affinities\":[{\"archetype\":\"Prismari Opus\",\"tier\":\"B\"},{\"archetype\":\"Lorehold Flashback\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"6-mana 4/4 ETB returns spell from GY. Recovers key spells. Decent body.\"},{\"name\":\"Zombify\",\"archetype_affinities\":[{\"archetype\":\"Witherbloom Infusion\",\"tier\":\"B\"},{\"archetype\":\"Silverquill Repartee\",\"tier\":\"B\"}],\"is_removal\":false,\"is_pseudo_removal\":false,\"is_must_include_candidate_for\":[],\"notes\":\"4-mana return creature from GY. Solid reanimation for any B deck.\"}],\"low_confidence_flags\":[{\"item\":\"Prepared mechanic mana cost\",\"type\":\"mechanic\",\"reason\":\"Uncertain whether casting prepared copies requires paying the spell's mana cost or is free. Analysis assumes free based on card design (Seething Song providing RRRRR only makes sense if free). This significantly affects power levels of all prepared creatures.\"},{\"item\":\"Spiritcall Enthusiast + Informed Inkwright combo\",\"type\":\"card_interaction\",\"reason\":\"If prepared copies are free, these two cards create an infinite loop: Scrollboost targets creature → Repartee creates Inkling → token entering re-prepares Enthusiast → cast Scrollboost again → repeat. Creates infinite tokens and infinite +2/+2. Flagged for rules verification.\"},{\"item\":\"Paradigm cards (Decorum Dissertation, Germination Practicum, Improvisation Capstone, Restoration Seminar)\",\"type\":\"mechanic\",\"reason\":\"Paradigm power depends heavily on game length. First cast is expensive; free copies each subsequent turn are game-winning. Uncertain how often sealed games go long enough. Tier assignments assume moderate game length.\"},{\"item\":\"Converge cards in 2-color\",\"type\":\"mechanic\",\"reason\":\"Converge cards are rated assuming max 2 colors of mana. Treasure tokens from Goblin Glasswright, Seize the Spoils, Sanar could add a third color, improving converge. Current tiers may underrate converge in builds with Treasure access.\"},{\"item\":\"Culling Ritual\",\"type\":\"card\",\"reason\":\"Destroys all MV 2 or less, including your own Pest tokens and small creatures. High variance — devastating vs wide opponent boards but potentially self-destructive. Tier may be too high or too low depending on typical board states.\"},{\"item\":\"Scathing Shadelock // Venomous Words in BW\",\"type\":\"card\",\"reason\":\"Auto-prepared every turn with a creature-targeting spell is extremely strong for Repartee, but 5 mana for a 4/6 without evasion is a real cost. Rated A but could be S if Repartee density is high.\"},{\"item\":\"Exhibition Tidecaller\",\"type\":\"card\",\"reason\":\"Opus mill is a unique axis. Mill 10 at Opus 5+ could be a viable alternate win condition in very long games, but 0/2 body and mill-only output makes it very risky. Rated C but could be higher in specific builds.\"}]}\n",
+  "profiler_output": {
+    "archetypes": [
+      {
+        "name": "Silverquill Repartee",
+        "colors": "WB",
+        "mechanic_summary": "Repartee triggers on casting instants/sorceries that target creatures, creating Inklings, growing creatures, draining opponents, granting evasion, and drawing cards. Creature-targeting removal doubles as archetype fuel. Prepared creatures with creature-targeting spells provide repeatable triggers.",
+        "anchor_cards": [
+          "Stirring Hopesinger",
+          "Informed Inkwright",
+          "Snooping Page",
+          "Scolding Administrator",
+          "Abigale, Poet Laureate // Heroic Stanza",
+          "Silverquill Charm"
+        ],
+        "expected_structural": {
+          "min_archetype_density": 0.45,
+          "min_removal_count": 3,
+          "curve_target": {
+            "1": 2,
+            "2": 6,
+            "3": 6,
+            "4": 4,
+            "5+": 4
+          }
+        },
+        "confidence": "high"
+      },
+      {
+        "name": "Prismari Opus",
+        "colors": "UR",
+        "mechanic_summary": "Opus triggers on instants/sorceries with a 5+ mana bonus for big spells. Mana acceleration (Seething Song, Abstract Paintmage, Tablet of Discovery) enables the 5+ threshold for double strike, permanent counters, impulse draw, and mana generation. High spell density is key.",
+        "anchor_cards": [
+          "Spectacular Skywhale",
+          "Sanar, Unfinished Genius // Wild Idea",
+          "Blazing Firesinger // Seething Song",
+          "Splatter Technique",
+          "Zaffai and the Tempests",
+          "Emeritus of Ideation // Ancestral Recall"
+        ],
+        "expected_structural": {
+          "min_archetype_density": 0.5,
+          "min_removal_count": 3,
+          "curve_target": {
+            "1": 2,
+            "2": 4,
+            "3": 5,
+            "4": 4,
+            "5+": 7
+          }
+        },
+        "confidence": "high"
+      },
+      {
+        "name": "Witherbloom Infusion",
+        "colors": "BG",
+        "mechanic_summary": "Infusion bonuses activate if you gained life this turn. Pest tokens (1/1, gain 1 on attack) and cards like Bogwater Lumaret and Shopkeeper's Bane provide reliable lifegain. Payoffs include team trample, removal bonuses, card advantage, reanimation, and Pest Mascot snowballing with counters.",
+        "anchor_cards": [
+          "Witherbloom, the Balancer",
+          "Professor Dellian Fel",
+          "Pest Mascot",
+          "Essenceknit Scholar",
+          "Moseo, Vein's New Dean",
+          "Foolish Fate"
+        ],
+        "expected_structural": {
+          "min_archetype_density": 0.4,
+          "min_removal_count": 2,
+          "curve_target": {
+            "1": 1,
+            "2": 4,
+            "3": 6,
+            "4": 5,
+            "5+": 5
+          }
+        },
+        "confidence": "high"
+      },
+      {
+        "name": "Lorehold Flashback",
+        "colors": "RW",
+        "mechanic_summary": "Flashback spells cast from graveyard then exile, triggering 'whenever cards leave your graveyard' payoffs that create Spirit tokens and grow creatures. Exiling cards from graveyards (Ascendant Dustspeaker, Soaring Stoneglider) also triggers payoffs. Aziza copies flashback spells. Spirit tokens fuel Group Project's tap-three flashback cost.",
+        "anchor_cards": [
+          "Lorehold, the Historian",
+          "Spirit Mascot",
+          "Garrison Excavator",
+          "Aziza, Mage Tower Captain",
+          "Molten Note",
+          "Antiquities on the Loose"
+        ],
+        "expected_structural": {
+          "min_archetype_density": 0.5,
+          "min_removal_count": 3,
+          "curve_target": {
+            "1": 2,
+            "2": 5,
+            "3": 6,
+            "4": 4,
+            "5+": 5
+          }
+        },
+        "confidence": "high"
+      },
+      {
+        "name": "Quandrix Increment",
+        "colors": "GU",
+        "mechanic_summary": "Increment puts +1/+1 counters when mana spent exceeds creature's power or toughness. Since Increment creatures start small (0/2, 1/1, 0/3), most spells trigger them. Pensive Professor draws on each counter. Topiary Lecturer ramps as it grows. X-spells (Pterafractyl, Wild Hypothesis, Procrastinate) scale with mana and synergize with Paradox Surveyor and Matterbending Mage.",
+        "anchor_cards": [
+          "Pensive Professor",
+          "Applied Geometry",
+          "Tam, Observant Sequencer // Deep Sight",
+          "Fractal Mascot",
+          "Pterafractyl"
+        ],
+        "expected_structural": {
+          "min_archetype_density": 0.4,
+          "min_removal_count": 2,
+          "curve_target": {
+            "1": 1,
+            "2": 3,
+            "3": 5,
+            "4": 5,
+            "5+": 7
+          }
+        },
+        "confidence": "high"
+      }
+    ],
+    "card_assignments": [
+      {
+        "name": "Aberrant Manawurm",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 2/5 trample pumped by spells. Works in spell-heavy Quandrix. Generic in Witherbloom."
+      },
+      {
+        "name": "Abigale, Poet Laureate // Heroic Stanza",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "WB gold. Prepared on creature cast; Heroic Stanza targets creature = repeatable Repartee trigger. Flying 2/3."
+      },
+      {
+        "name": "Abrade",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus",
+          "Lorehold Flashback"
+        ],
+        "notes": "2-mana 3 damage or destroy artifact. Premium red removal."
+      },
+      {
+        "name": "Abstract Paintmage",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "UR gold. Adds UR each turn for spells. Core mana enabler for Opus 5+."
+      },
+      {
+        "name": "Additive Evolution",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Creates 3/3 Fractal + ongoing +1/+1 counters. Strong Quandrix value engine."
+      },
+      {
+        "name": "Ajani's Response",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5 mana or 2 vs tapped creature. Targets creature = Repartee trigger."
+      },
+      {
+        "name": "Ancestral Anger",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana cantrip pump sorcery. Cheap Opus trigger; fills GY for Lorehold."
+      },
+      {
+        "name": "Antiquities on the Loose",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "Flashback sorcery making 2 Spirits. Two GY-leaves triggers, 4 tokens total. Core Lorehold. In BW just a token maker."
+      },
+      {
+        "name": "Applied Geometry",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Quandrix Increment"
+        ],
+        "notes": "4-mana GU clone as 6-counter Fractal. Copies your best permanent. Bomb."
+      },
+      {
+        "name": "Arcane Omens",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Converge discard. Only 2 in 2-color. Expensive filler."
+      },
+      {
+        "name": "Archaic's Agony",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Converge damage. Only 2 damage in 2-color. Weak."
+      },
+      {
+        "name": "Artistic Process",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana modal: 6 damage, 2 sweep, or 3/3 flyer. Hits Opus 5+. Versatile."
+      },
+      {
+        "name": "Ascendant Dustspeaker",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 3/4 flyer. ETB +1/+1 counter. Exiles from GY each combat = repeatable GY-leaves."
+      },
+      {
+        "name": "Aziza, Mage Tower Captain",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "RW gold 2/2. Tap 3 creatures to copy any instant/sorcery. Spirit tokens fuel the tap cost. Copies flashback spells for huge value."
+      },
+      {
+        "name": "Banishing Betrayal",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana bounce + surveil. Tempo + Opus trigger."
+      },
+      {
+        "name": "Biblioplex Tomekeeper",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless 3/4 for 4. Prepares/unprepares creatures. Marginal utility."
+      },
+      {
+        "name": "Bitter Triumph",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee",
+          "Witherbloom Infusion"
+        ],
+        "notes": "2-mana destroy creature/PW. Targets creature = Repartee. Premium removal."
+      },
+      {
+        "name": "Blazing Firesinger // Seething Song",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "S"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "Enters prepared with Seething Song (RRRRR). Free 5-mana burst enables Opus 5+ across multiple creatures."
+      },
+      {
+        "name": "Bogwater Lumaret",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "BG gold 2/2. Creatures ETB = gain 1 life. Consistent Infusion enabler."
+      },
+      {
+        "name": "Brush Off",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4 or 2-mana counterspell. Instant triggers Opus."
+      },
+      {
+        "name": "Bulk Up",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana double power, flashback 4RR. Cheap from hand; flashback triggers GY-leaves and Opus 5+."
+      },
+      {
+        "name": "Burrog Banemaker",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana deathtouch with pump. Generic good black 1-drop."
+      },
+      {
+        "name": "Burrog Barrage",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana green pseudo-fight instant. Removal option for green decks."
+      },
+      {
+        "name": "Burst Lightning",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "1-mana 2 damage, kicked 5 mana for 4. Kicked hits Opus 5+."
+      },
+      {
+        "name": "Campus Composer // Aqueous Aria",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 3/4 ward 2 prepared with 3/3 flyer token. Solid blue body."
+      },
+      {
+        "name": "Charging Strifeknight",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/3 haste with loot. Looting feeds GY for flashback."
+      },
+      {
+        "name": "Chase Inspiration",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana protection. Cheap Opus trigger but minimal impact."
+      },
+      {
+        "name": "Cheerful Osteomancer // Raise Dead",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 4/2 prepared Raise Dead. Recursion value. Prepared spell targets creature card, not creature — no Repartee trigger."
+      },
+      {
+        "name": "Chelonian Tackle",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana +0/+10 then fight. Sorcery pseudo-removal for green."
+      },
+      {
+        "name": "Choreographed Sparks",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana copy a spell or creature. Doubling Opus triggers is huge."
+      },
+      {
+        "name": "Colossus of the Blood Age",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "6-mana 6/6 RW bomb. ETB 3 damage + 3 life, death draws cards. Raw power."
+      },
+      {
+        "name": "Cost of Brilliance",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana draw 2 lose 2 + counter. Black card advantage."
+      },
+      {
+        "name": "Culling Ritual",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana BG destroy all MV 2-. Can kill your own Pests. Situational board wipe."
+      },
+      {
+        "name": "Culling the Weak",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Sac creature for BBBB. Niche ritual, rarely worth a card."
+      },
+      {
+        "name": "Daydream",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "1-mana blink + counter, flashback 2W. Targets creature = Repartee. Flashback = GY-leaves. Blinks ETB creatures. Key bridge card between BW and RW."
+      },
+      {
+        "name": "Decorum Dissertation",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana Paradigm draw 2 lose 2. Free copies each turn after first resolve."
+      },
+      {
+        "name": "Deduce",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana draw + Clue. Opus trigger + card advantage."
+      },
+      {
+        "name": "Deluge Virtuoso",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 2/2 ETB tap+stun. Opus pump. Tempo + payoff."
+      },
+      {
+        "name": "Diary of Dreams",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless artifact that draws cheaper with page counters from spells. Slow value in spell-heavy decks."
+      },
+      {
+        "name": "Dig Site Inventory",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "1-mana +1/+1 counter, flashback W. Targets creature = Repartee. Two GY-leaves triggers. Key bridge card between RW and BW."
+      },
+      {
+        "name": "Disdainful Stroke",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Situational counter. Sideboard-quality."
+      },
+      {
+        "name": "Dissection Practice",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana drain 1 + target creature +1/+1 + target creature -1/-1. Targets creatures = Repartee. Gains life = Infusion. Incredible cheap enabler for BW."
+      },
+      {
+        "name": "Divergent Equation",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "XXU return X instants/sorceries from GY. Recovers spells for Prismari. Has X in cost but weak Quandrix synergy."
+      },
+      {
+        "name": "Duel Tactics",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "1-mana 1 damage + can't block, flashback 1R. Two GY-leaves triggers. Cheap flashback fuel."
+      },
+      {
+        "name": "Duty Beyond Death",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Sac creature for team indestructible + counters. Niche combat trick."
+      },
+      {
+        "name": "Eager Glyphmage",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 3/3 ETB creates Inkling. Value creature. Good blink target."
+      },
+      {
+        "name": "Efflorescence",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana +2 counters, Infusion trample + indestructible. Devastating combat trick with Infusion active."
+      },
+      {
+        "name": "Elemental Mascot",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "UR gold 1/4 flying vigilance. Opus +1/+0 or impulse draw at 5+. Evasive card advantage engine."
+      },
+      {
+        "name": "Elite Interceptor // Rejoinder",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana 1/2 prepared. Rejoinder targets creature = Repartee trigger + draws card. Cheap repeatable enabler."
+      },
+      {
+        "name": "Embrace the Paradox",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana GU draw 3 + land drop. Big card advantage. Triggers Increment at 5 mana."
+      },
+      {
+        "name": "Emeritus of Ideation // Ancestral Recall",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "S"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus",
+          "Quandrix Increment"
+        ],
+        "notes": "5-mana 5/5 flying ward 2 prepared Ancestral Recall. Draw 3 refuels and triggers Opus. Re-prepares on attack by exiling 8 from GY. Bomb in any U deck."
+      },
+      {
+        "name": "Emeritus of Truce // Swords to Plowshares",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee",
+          "Lorehold Flashback"
+        ],
+        "notes": "3-mana 3/3 ETB Inkling, conditional prepared Swords. Swords targets creature = Repartee. Premium removal + body + token."
+      },
+      {
+        "name": "Encouraging Aviator // Jump",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 2/3 flyer, re-prepares on attack. Jump targets creature. Solid evasive body."
+      },
+      {
+        "name": "End of the Hunt",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana opponent exiles highest MV creature. Targets opponent not creature — no Repartee trigger. Still solid removal."
+      },
+      {
+        "name": "Ennis, Debate Moderator",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 1/1 blinks creature + grows when cards exiled. Flashback exiles trigger Ennis."
+      },
+      {
+        "name": "Erode",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee",
+          "Lorehold Flashback"
+        ],
+        "notes": "1-mana destroy any creature/PW. Targets creature = Repartee. Best removal in set. Must-include for any W deck."
+      },
+      {
+        "name": "Essence Scatter",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana counter creature. Triggers Opus. Standard blue interaction."
+      },
+      {
+        "name": "Essenceknit Scholar",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "BG gold 3/1. ETB Pest token + draw card if creature died. Provides Infusion enabler and card advantage engine."
+      },
+      {
+        "name": "Eternal Student",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 4/2, exile from GY for 2 Inklings. Good graveyard value in BW."
+      },
+      {
+        "name": "Exhibition Tidecaller",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana 0/2 Opus mill. Mill strategy is niche. Low impact."
+      },
+      {
+        "name": "Expressive Firedancer",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 Opus +1/+1, double strike at 5+. Lethal threat at 5+. Aggressive Opus payoff."
+      },
+      {
+        "name": "Fields of Strife",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "RW dual land with surveil. Fixing + surveil feeds GY."
+      },
+      {
+        "name": "Fix What's Broken",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana WB reanimation paying X life. High variance. Good ceiling."
+      },
+      {
+        "name": "Flashback",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "1-mana instant giving any GY spell flashback. Huge Lorehold enabler — reuse removal + trigger GY-leaves."
+      },
+      {
+        "name": "Flow State",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana conditional draw 2. Good in spell-heavy blue decks."
+      },
+      {
+        "name": "Follow the Lumarets",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana Infusion card advantage. Look at 4, take 1 or 2 with Infusion. Strong selection."
+      },
+      {
+        "name": "Foolish Fate",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "S"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "3-mana destroy creature + Infusion drain 3. Removal that rewards Infusion loop. Core BG removal."
+      },
+      {
+        "name": "Forum of Amity",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "WB dual land with surveil."
+      },
+      {
+        "name": "Fractal Anomaly",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana instant Fractal with counters = cards drawn this turn. After Ancestral Recall or Embrace the Paradox, creates huge threat for U."
+      },
+      {
+        "name": "Fractal Mascot",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [
+          "Quandrix Increment"
+        ],
+        "notes": "6-mana GU 6/6 trample + ETB tap/stun. Premium finisher. 6 mana triggers all Increment creatures."
+      },
+      {
+        "name": "Garrison Excavator",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "4-mana 3/4 menace. GY-leaves creates Spirit tokens. Core payoff. Archetype-defining."
+      },
+      {
+        "name": "Germination Practicum",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana Paradigm +2/+2 all creatures. Paradigm gives free copies each turn. Game-ending if unanswered."
+      },
+      {
+        "name": "Giant Growth",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana +3/+3. Generic trick. Filler."
+      },
+      {
+        "name": "Glorious Decay",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana modal: destroy artifact, 4 to flyer, or exile from GY + draw. Versatile green utility."
+      },
+      {
+        "name": "Goblin Glasswright // Craft with Pride",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 prepared Treasure. Helps cast expensive spells."
+      },
+      {
+        "name": "Grapple with Death",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "3-mana BG destroy artifact/creature + gain 1 life. Removal + Infusion enabler in one card."
+      },
+      {
+        "name": "Grave Researcher // Reanimate",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/3 surveil each upkeep, conditional prepared Reanimate. Fills GY and reanimates."
+      },
+      {
+        "name": "Group Project",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana Spirit token, flashback tap 3 creatures. Spirit tokens recursively fuel flashback cost. GY-leaves trigger."
+      },
+      {
+        "name": "Harmonized Trio // Brainstorm",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana 1/1 prepared Brainstorm via tapping 3. Brainstorm is great but activation cost is steep."
+      },
+      {
+        "name": "Harsh Annotation",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana destroy creature (opponent gets Inkling). Targets creature = Repartee. Efficient removal despite downside."
+      },
+      {
+        "name": "Heated Argument",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 6 damage + optional GY exile for 2 to player. Opus 5+. GY exile = GY-leaves."
+      },
+      {
+        "name": "Helping Hand",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana return MV 3- from GY. Triggers GY-leaves in Lorehold."
+      },
+      {
+        "name": "Homesickness",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "6-mana draw 2 + tap/stun 2. Expensive but hits Opus 5+ and provides tempo + cards."
+      },
+      {
+        "name": "Honorbound Page // Forum's Favor",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 3/3 first strike prepared. Forum's Favor targets creature = Repartee trigger."
+      },
+      {
+        "name": "Hop to It",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana three 1/1 tokens. Bodies for Aziza/Group Project tapping."
+      },
+      {
+        "name": "Hungry Graffalon",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 3/4 reach Increment. Grows reliably with 4+ mana spells."
+      },
+      {
+        "name": "Hydro-Channeler",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 1/3 mana dork for spells. Enables Opus 5+ or big Increment spells."
+      },
+      {
+        "name": "Imperious Inkmage",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "WB gold 3/3 vigilance ETB surveil 2. Strong body with card selection for BW."
+      },
+      {
+        "name": "Improvisation Capstone",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "7-mana Paradigm: exile until MV 4+, cast free. Paradigm gives free copies each turn. Incredible ceiling if you can cast it."
+      },
+      {
+        "name": "Infirmary Healer // Stream of Life",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/3 prepared Stream of Life. On-demand lifegain enables Infusion. Core enabler."
+      },
+      {
+        "name": "Informed Inkwright",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "2-mana 2/2 vigilance. Repartee creates Inkling token. Core payoff — evasive token generation with every creature-targeting spell."
+      },
+      {
+        "name": "Inkling Mascot",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "WB gold 2/2. Repartee grants flying + surveil. Evasion and card selection per trigger."
+      },
+      {
+        "name": "Inkshape Demonstrator",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 3/4 ward 2. Repartee grants +1/+0 lifelink. Hard-to-remove threat that gains life."
+      },
+      {
+        "name": "Interjection",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana +2/+2 first strike. Targets creature = Repartee. Cheap trick."
+      },
+      {
+        "name": "Knockout Maneuver",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana +1/+1 counter then bite. Green pseudo-removal."
+      },
+      {
+        "name": "Landscape Painter // Vibrant Idea",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/1 prepared draw 2. Card advantage in any U deck."
+      },
+      {
+        "name": "Last Gasp",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana -3/-3. Targets creature = Repartee. Premium black removal."
+      },
+      {
+        "name": "Lecturing Scornmage",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana 1/1 Repartee +1/+1 counter. Cheap snowball payoff."
+      },
+      {
+        "name": "Leech Collector // Bloodletting",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2. Lifegain prepares, Bloodletting drains 2. Direct Infusion synergy."
+      },
+      {
+        "name": "Living History",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana enchantment: Spirit token + attack pump if GY-leaves this turn. Ongoing Lorehold payoff."
+      },
+      {
+        "name": "Locust Spray",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana -1/-1 with cycling. Targets creature but effect is minimal. Cycling saves it from being noise."
+      },
+      {
+        "name": "Lorehold Charm",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "RW gold modal: opponent sacs artifact, return MV 2- from GY (GY-leaves!), or team +1/+1 trample."
+      },
+      {
+        "name": "Lorehold, the Historian",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "5-mana 5/5 flying haste. All spells get miracle {2}. Opponent upkeep loot. Game-warping dragon bomb."
+      },
+      {
+        "name": "Lumaret's Favor",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana +2/+4. Infusion copies it. Two pumps for one card with lifegain active."
+      },
+      {
+        "name": "Maelstrom Artisan // Rocket Volley",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/2 haste prepared destroy nonbasic. Red curve filler."
+      },
+      {
+        "name": "Mage Tower Referee",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless 2/1 grows on multicolor spells. Filler in any guild deck."
+      },
+      {
+        "name": "Magmablood Archaic",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Hybrid converge creature. 4/4 for 6 in 2-color with minor team pump. Below rate."
+      },
+      {
+        "name": "Masterful Flourish",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana +1/+0 indestructible. Targets creature = Repartee for 1 mana. Cheap enabler."
+      },
+      {
+        "name": "Matterbending Mage",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 2/2 ETB bounce. Unblockable on X-spell cast. Great tempo + X-spell synergy for Quandrix."
+      },
+      {
+        "name": "Melancholic Poet",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 Repartee drain 1. Consistent reach with each trigger."
+      },
+      {
+        "name": "Mica, Reader of Ruins",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 4/4 ward. Sac artifact to copy spell on cast. Strong with Treasure/Clue."
+      },
+      {
+        "name": "Mindful Biomancer",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 ETB gain 1 life. Simple Infusion enabler."
+      },
+      {
+        "name": "Molten Note",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "XRW flashback 6RW. Scales damage + untaps all. Flashback = GY-leaves. Premium RW removal."
+      },
+      {
+        "name": "Molten-Core Maestro",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 menace. Opus permanent +1/+1 + mana at 5+. Snowball Opus payoff."
+      },
+      {
+        "name": "Moment of Reckoning",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "7-mana WB 4-modal destroy/return. Massive bomb. No direct Repartee synergy but overwhelming power."
+      },
+      {
+        "name": "Moseo, Vein's New Dean",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "3-mana 2/1 flying. ETB Pest. Infusion reanimates creature ≤ life gained. Creates own enabler then rewards lifegain. Engine card."
+      },
+      {
+        "name": "Muse Seeker",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 1/2 Opus draw/discard or free draw at 5+. Core Prismari card flow."
+      },
+      {
+        "name": "Muse's Encouragement",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 3/3 flyer + surveil 2. Hits Opus 5+. Solid value."
+      },
+      {
+        "name": "Nita, Forum Conciliator",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "WB gold 2/3. Steals opponent's GY spells. Niche but unique value engine."
+      },
+      {
+        "name": "Noxious Newt",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 1/2 deathtouch mana dork. Blocks well + ramps."
+      },
+      {
+        "name": "Old-Growth Educator",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana BG 4/4 vigilance reach. Infusion ETB +2 counters = 6/6. A because conditional."
+      },
+      {
+        "name": "Oracle's Restoration",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana +1/+1, draw, gain 1 life. Cheap cantrip Infusion enabler. Replaces itself."
+      },
+      {
+        "name": "Owlin Historian",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "3-mana 2/3 flying, surveil ETB, +1/+1 on GY-leaves. Core Lorehold payoff with evasion."
+      },
+      {
+        "name": "Page, Loose Leaf",
+        "archetype_affinities": [],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Grandeur requires duplicate legendary. Noise in sealed."
+      },
+      {
+        "name": "Paradox Gardens",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "GU dual land with surveil."
+      },
+      {
+        "name": "Paradox Surveyor",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "GU gold 3/3 reach. ETB finds X-spells or lands. Core Quandrix setup card."
+      },
+      {
+        "name": "Pensive Professor",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Quandrix Increment"
+        ],
+        "notes": "3-mana 0/2 Increment + draw on counters. Any 1+ mana spell triggers (power 0). Draw engine. Archetype-defining."
+      },
+      {
+        "name": "Pest Mascot",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "BG gold 2/3 trample. +1/+1 on every lifegain. Snowballs. Win condition."
+      },
+      {
+        "name": "Pestbrood Sloth",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 4/4 reach. Death creates 2 Pests = future Infusion enablers."
+      },
+      {
+        "name": "Petrified Hamlet",
+        "archetype_affinities": [],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Niche land hosing card. Near-noise in sealed."
+      },
+      {
+        "name": "Pick Your Poison",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana BG modal: counters, deathtouch snakes, or -2/-2 board. Flexible board control."
+      },
+      {
+        "name": "Pigment Wrangler // Striking Palette",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 4/4 flying prepared copy-next-spell. Flying + spell doubling is strong for Prismari."
+      },
+      {
+        "name": "Pongify",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana destroy creature (opponent gets 3/3). Efficient instant removal. Triggers Opus."
+      },
+      {
+        "name": "Postmortem Professor",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 can't block. Attack drain 1 = Infusion enable. Recurs from GY."
+      },
+      {
+        "name": "Potioner's Trove",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana artifact: any mana + conditional 2 life gain. Infusion enabler + fixing."
+      },
+      {
+        "name": "Pox Plague",
+        "archetype_affinities": [],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "BBBBB. Uncastable in 2-color sealed. Noise."
+      },
+      {
+        "name": "Primary Research",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana enchantment returning MV 3- from GY (GY-leaves) + draw on GY-leaves. Double Lorehold synergy."
+      },
+      {
+        "name": "Prismari Charm",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "UR gold modal: surveil+draw, ping, or bounce. Versatile instant."
+      },
+      {
+        "name": "Procrastinate",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "XU tap + 2X stun counters. Scaling X-spell pseudo-removal. Premium Quandrix card."
+      },
+      {
+        "name": "Proctor's Gaze",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana GU bounce + search basic. Tempo + ramp."
+      },
+      {
+        "name": "Professor Dellian Fel",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "S"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "4-mana BG planeswalker. +2 gain 3 = Infusion. 0 draw. -3 removal. -6 emblem converts lifegain to damage. Bomb."
+      },
+      {
+        "name": "Pterafractyl",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Quandrix Increment"
+        ],
+        "notes": "XGU flying Fractal with X counters + 2 life ETB. Scales with mana. Evasive finisher."
+      },
+      {
+        "name": "Pull from the Grave",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana return 2 creatures + gain 2 life. Card advantage + Infusion enabler."
+      },
+      {
+        "name": "Pursue the Past",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "RW gold flashback. Gain 2 life, loot into draw 2. Card advantage with GY-leaves."
+      },
+      {
+        "name": "Quandrix Charm",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "GU gold modal: soft counter, destroy enchantment, or base 5/5 pump. Versatile."
+      },
+      {
+        "name": "Quick Study",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana draw 2 instant. Standard blue card advantage."
+      },
+      {
+        "name": "Rancorous Archaic",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless converge 5-drop. 4/4 trample reach in 2-color. Filler."
+      },
+      {
+        "name": "Rapier Wit",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana tap+stun creature + draw. Targets creature = Repartee. Cantrip makes it excellent."
+      },
+      {
+        "name": "Rapturous Moment",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "6-mana UR draw 3 discard 2 + UURRR. Hits Opus 5+. Refuels hand AND generates mana for chaining."
+      },
+      {
+        "name": "Rearing Embermare",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 4/5 reach haste. Generic beater. Filler."
+      },
+      {
+        "name": "Rehearsed Debater",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/3 vigilance Repartee +1/+1. Solid but less impactful than other Repartee cards."
+      },
+      {
+        "name": "Render Speechless",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana WB targeted discard + 2 counters on creature. Disruption + value."
+      },
+      {
+        "name": "Repel Calamity",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana destroy power/toughness 4+. Targets creature = Repartee. Conditional but often hits bombs."
+      },
+      {
+        "name": "Requisition Raid",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana spree: destroy artifact/enchantment or team +1/+1 counters. Versatile utility."
+      },
+      {
+        "name": "Restoration Seminar",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "7-mana Paradigm return nonland from GY. GY-leaves trigger. Expensive but Paradigm is powerful."
+      },
+      {
+        "name": "Return the Favor",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana spree: copy spell or redirect target. Versatile red instant."
+      },
+      {
+        "name": "Root Manipulation",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana BG team +2/+2, menace, lifegain. Finisher that enables Infusion and pushes damage."
+      },
+      {
+        "name": "Royal Treatment",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana hexproof + Role token. Minor protection. Filler."
+      },
+      {
+        "name": "Run Behind",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": true,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana tuck (3 vs attacker). Instant pseudo-removal for blue."
+      },
+      {
+        "name": "Sanar, Unfinished Genius // Wild Idea",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "UR gold 0/4 prepared. Wild Idea tutors any instant/sorcery. Treasure generation if you cast spells. Finds your best spell + generates mana."
+      },
+      {
+        "name": "Scathing Shadelock // Venomous Words",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 4/6 auto-prepared each turn. Venomous Words targets creature = free Repartee trigger every turn. Strong engine for BW."
+      },
+      {
+        "name": "Scolding Administrator",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "WB gold 2/2 menace. Repartee +1/+1 counter. Death transfers counters. Snowball threat that's hard to block and keeps value on death."
+      },
+      {
+        "name": "Seize the Spoils",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana discard then draw 2 + Treasure. Feeds GY + draws + Treasure for mana."
+      },
+      {
+        "name": "Send in the Pest",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana discard + Pest. Disruption with Infusion enabler."
+      },
+      {
+        "name": "Shared Roots",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana Lesson ramp. Basic fixing/ramp."
+      },
+      {
+        "name": "Shattered Acolyte",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2/2 lifelink. Sac to destroy artifact/enchantment. Utility creature."
+      },
+      {
+        "name": "Shopkeeper's Bane",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 4/2 trample, attack gain 2 life. Reliable repeatable Infusion enabler."
+      },
+      {
+        "name": "Silverquill Charm",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "WB gold modal: 2 counters on creature (Repartee!), exile power 2- (Repartee!), or drain 3. Two modes target creatures. Versatile and powerful."
+      },
+      {
+        "name": "Skycoach Waypoint",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless land that prepares creatures for 3+T. Marginal in decks with prepared creatures."
+      },
+      {
+        "name": "Snarl Song",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "6-mana converge Fractals + lifegain. In 2-color: two 2/2 Fractals + 2 life. Acceptable."
+      },
+      {
+        "name": "Sneering Shadewriter",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 3/3 flying ETB drain 2. Evasive body + lifegain for Infusion."
+      },
+      {
+        "name": "Snooping Page",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "WB gold 2/3. Repartee grants unblockable. Combat damage draws card. Engine piece: each Repartee trigger = guaranteed draw."
+      },
+      {
+        "name": "Soaring Stoneglider",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4/3 flying vigilance for 3 (exile 2 from GY). GY-exile = GY-leaves trigger + undercosted flyer."
+      },
+      {
+        "name": "Social Snub",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana WB: each player sacs creature, copies itself if you control creature. Effectively opponent sacs 2 + drain 2."
+      },
+      {
+        "name": "Spectacle Summit",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "UR dual land with surveil."
+      },
+      {
+        "name": "Spectacular Skywhale",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "4-mana UR 1/4 flying. Opus +3/+0 or 3 permanent counters at 5+. Evasive threat that snowballs. Archetype finisher."
+      },
+      {
+        "name": "Spellbook Seeker // Careful Study",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 3/3 flying prepared Careful Study. Filters hand/fills GY."
+      },
+      {
+        "name": "Spirit Mascot",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Lorehold Flashback"
+        ],
+        "notes": "RW gold 2/2. +1/+1 counter on every GY-leaves event. Core payoff that snowballs with flashback."
+      },
+      {
+        "name": "Spiritcall Enthusiast // Scrollboost",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/3. Tokens entering = prepared. Scrollboost targets creatures = Repartee trigger. In BW with Informed Inkwright: Inkling creation re-prepares for potential combo loop. In RW: Spirit tokens re-prepare."
+      },
+      {
+        "name": "Splatter Technique",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "S"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "5-mana UR: draw 4 or 4 damage to all creatures/PWs. Hits Opus 5+. Both modes are incredible."
+      },
+      {
+        "name": "Stadium Tidalmage",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana UR 4/4 ETB/attack loot. Strong body with card filtering."
+      },
+      {
+        "name": "Stand Up for Yourself",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana destroy power 3+. Targets creature = Repartee. Strong conditional removal."
+      },
+      {
+        "name": "Startled Relic Sloth",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana RW 4/4 trample lifelink. Exiles from GY each combat = repeatable GY-leaves."
+      },
+      {
+        "name": "Stirring Honormancer",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana WB 4/5. ETB digs through library based on creature count. Big body + card selection."
+      },
+      {
+        "name": "Stirring Hopesinger",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Silverquill Repartee"
+        ],
+        "notes": "3-mana 1/3 flying lifelink. Repartee puts +1/+1 on ALL creatures. Team-wide pump with every trigger. Best Repartee payoff."
+      },
+      {
+        "name": "Stock Up",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana look 5 take 2. Good card selection for blue decks."
+      },
+      {
+        "name": "Stone Docent",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 3/1. Exile from GY for 2 life + surveil. GY-leaves + lifegain in one package."
+      },
+      {
+        "name": "Stormcarved Coast",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "UR dual land. Conditional untapped entry."
+      },
+      {
+        "name": "Stress Dream",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana UR 5 damage + card selection. Hits Opus 5+. Premium UR removal."
+      },
+      {
+        "name": "Strife Scholar // Awaken the Ages",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/2 ward prepared. Creates 2 Spirit tokens. Spirit production for Lorehold."
+      },
+      {
+        "name": "Studious First-Year // Rampant Growth",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "1-mana 1/1 prepared Rampant Growth. Ramp enables bigger spells for Increment. Decent in any G deck."
+      },
+      {
+        "name": "Summoned Dromedary",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 4/3 vigilance. Returns from GY = GY-leaves. Recursive value for Lorehold."
+      },
+      {
+        "name": "Sundering Archaic",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless 6-mana converge ETB exile. In 2-color: exile MV 2-. GY tuck ability. Marginal."
+      },
+      {
+        "name": "Tablet of Discovery",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana artifact: mill + play, R mana or RR for spells. Enables big spells."
+      },
+      {
+        "name": "Tackle Artist",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana 4/3 trample. Opus permanent +1/+1 or +2/+2 at 5+. Grows into a serious ground threat."
+      },
+      {
+        "name": "Tam, Observant Sequencer // Deep Sight",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Quandrix Increment"
+        ],
+        "notes": "4-mana GU 4/3 landfall prepared. Deep Sight draws + gains life. Landfall in ramp deck = frequent triggers. Value engine."
+      },
+      {
+        "name": "Tenured Concocter",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "5-mana 4/5 vigilance Infusion +2/+0. Draws when targeted by opponents. Solid but expensive."
+      },
+      {
+        "name": "Terramorphic Expanse",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "C"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "C"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Fetch basic. Color fixing for any deck."
+      },
+      {
+        "name": "Tester of the Tangential",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 1/1 Increment. Moves counters to another creature. Flexible counter redistribution."
+      },
+      {
+        "name": "Textbook Tabulator",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 0/3 Increment + ETB surveil 2. Triggers on 1+ mana spells (power 0). Surveil sets up future draws."
+      },
+      {
+        "name": "Thornfist Striker",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 3/3 ward 1. Infusion grants team +1/+0 and trample. Strong team buff when Infusion active."
+      },
+      {
+        "name": "Thunderdrum Soloist",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 1/3 reach. Opus pings opponents 1 or 3 at 5+. Direct damage with every spell cast."
+      },
+      {
+        "name": "Titan's Grave",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "BG dual land with surveil."
+      },
+      {
+        "name": "Together as One",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless 6-mana converge draw/damage/life. In 2-color: 2 cards, 2 damage, 2 life. Below rate."
+      },
+      {
+        "name": "Tome Blast",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana 2 damage, flashback 4R. Two GY-leaves triggers. Flashback at 5 hits Opus 5+."
+      },
+      {
+        "name": "Topiary Lecturer",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 1/2 Increment + tap for G equal to power. Grows into significant mana producer. Enables big X-spells."
+      },
+      {
+        "name": "Transcendent Archaic",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "C"
+          },
+          {
+            "archetype": "Prismari Opus",
+            "tier": "C"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "Colorless 7-mana 6/6 vigilance converge draw. In 2-color: draw 2 discard 2. Big body but expensive."
+      },
+      {
+        "name": "Ulna Alley Shopkeep",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 2/3 menace. Infusion +2/+0. Menace + pump makes it hard to block when Infusion active."
+      },
+      {
+        "name": "Unsubtle Mockery",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 4 damage + surveil. Efficient red removal. Surveil feeds GY."
+      },
+      {
+        "name": "Vastlands Scavenger // Bind to Life",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          },
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "3-mana 4/4 deathtouch prepared mill 7 + reanimate. Powerful body + graveyard filling + free reanimation."
+      },
+      {
+        "name": "Vibrant Outburst",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "2-mana UR 3 damage + tap creature. Efficient instant removal + tempo. Triggers Opus."
+      },
+      {
+        "name": "Visionary's Dance",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "7-mana UR two 3/3 flyers. Discard for card selection. Hits Opus 5+. Finisher."
+      },
+      {
+        "name": "Wander Off",
+        "archetype_affinities": [
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "A"
+          },
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana exile creature. Targets creature = Repartee. Clean black removal."
+      },
+      {
+        "name": "Wild Hypothesis",
+        "archetype_affinities": [
+          {
+            "archetype": "Quandrix Increment",
+            "tier": "A"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "XG Fractal with X counters + surveil 2. Scaling X-spell threat with graveyard setup."
+      },
+      {
+        "name": "Wilt in the Heat",
+        "archetype_affinities": [
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4 or 2-mana RW 5 damage + exile. Cheaper if GY-leaves this turn. Premium Lorehold removal."
+      },
+      {
+        "name": "Witherbloom Charm",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "A"
+          }
+        ],
+        "is_removal": true,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "BG gold modal: sac+draw 2, gain 5 life (instant Infusion!), or destroy MV 2-. Incredibly versatile. Gain-5 mode is the best Infusion enabler in the set."
+      },
+      {
+        "name": "Witherbloom, the Balancer",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Witherbloom Infusion"
+        ],
+        "notes": "8-mana BG dragon. Affinity for creatures reduces cost. 5/5 flying deathtouch. Spells get affinity for creatures. Bomb that makes all spells cheap."
+      },
+      {
+        "name": "Zaffai and the Tempests",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "S"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [
+          "Prismari Opus"
+        ],
+        "notes": "7-mana UR 5/7. Free spell from hand each turn. Casts expensive spells for free = automatic Opus 5+ triggers every turn."
+      },
+      {
+        "name": "Zealous Lorecaster",
+        "archetype_affinities": [
+          {
+            "archetype": "Prismari Opus",
+            "tier": "B"
+          },
+          {
+            "archetype": "Lorehold Flashback",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "6-mana 4/4 ETB returns spell from GY. Recovers key spells. Decent body."
+      },
+      {
+        "name": "Zombify",
+        "archetype_affinities": [
+          {
+            "archetype": "Witherbloom Infusion",
+            "tier": "B"
+          },
+          {
+            "archetype": "Silverquill Repartee",
+            "tier": "B"
+          }
+        ],
+        "is_removal": false,
+        "is_pseudo_removal": false,
+        "is_must_include_candidate_for": [],
+        "notes": "4-mana return creature from GY. Solid reanimation for any B deck."
+      }
+    ],
+    "low_confidence_flags": [
+      {
+        "item": "Prepared mechanic mana cost",
+        "type": "mechanic",
+        "reason": "Uncertain whether casting prepared copies requires paying the spell's mana cost or is free. Analysis assumes free based on card design (Seething Song providing RRRRR only makes sense if free). This significantly affects power levels of all prepared creatures."
+      },
+      {
+        "item": "Spiritcall Enthusiast + Informed Inkwright combo",
+        "type": "card_interaction",
+        "reason": "If prepared copies are free, these two cards create an infinite loop: Scrollboost targets creature → Repartee creates Inkling → token entering re-prepares Enthusiast → cast Scrollboost again → repeat. Creates infinite tokens and infinite +2/+2. Flagged for rules verification."
+      },
+      {
+        "item": "Paradigm cards (Decorum Dissertation, Germination Practicum, Improvisation Capstone, Restoration Seminar)",
+        "type": "mechanic",
+        "reason": "Paradigm power depends heavily on game length. First cast is expensive; free copies each subsequent turn are game-winning. Uncertain how often sealed games go long enough. Tier assignments assume moderate game length."
+      },
+      {
+        "item": "Converge cards in 2-color",
+        "type": "mechanic",
+        "reason": "Converge cards are rated assuming max 2 colors of mana. Treasure tokens from Goblin Glasswright, Seize the Spoils, Sanar could add a third color, improving converge. Current tiers may underrate converge in builds with Treasure access."
+      },
+      {
+        "item": "Culling Ritual",
+        "type": "card",
+        "reason": "Destroys all MV 2 or less, including your own Pest tokens and small creatures. High variance — devastating vs wide opponent boards but potentially self-destructive. Tier may be too high or too low depending on typical board states."
+      },
+      {
+        "item": "Scathing Shadelock // Venomous Words in BW",
+        "type": "card",
+        "reason": "Auto-prepared every turn with a creature-targeting spell is extremely strong for Repartee, but 5 mana for a 4/6 without evasion is a real cost. Rated A but could be S if Repartee density is high."
+      },
+      {
+        "item": "Exhibition Tidecaller",
+        "type": "card",
+        "reason": "Opus mill is a unique axis. Mill 10 at Opus 5+ could be a viable alternate win condition in very long games, but 0/2 body and mill-only output makes it very risky. Rated C but could be higher in specific builds."
+      }
+    ]
+  }
+}

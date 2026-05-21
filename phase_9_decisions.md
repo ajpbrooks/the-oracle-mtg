@@ -70,6 +70,18 @@
 
 ---
 
+## D9 — Full 220-card profiler call exceeds practical time limits (§3c key finding)
+
+**Date:** 2026-05-21
+**Context:** Two attempts at running the full 220-card SOS profiler in a single CLI call both timed out:
+- Attempt 1 (--effort max, 10 min timeout): 0 bytes output — thinking budget consumed all time before any tokens generated
+- Attempt 2 (no --effort, 30 min timeout): 0 bytes output — 220-card tiering exceeds 30 min for Sonnet 4.6 via claude CLI
+**Decision:** Switch to targeted 59-card test subset for §3c profiler runs. Full-set run impracticality is itself a finding documented in §3f failure modes. In production (Phase 10), would use streaming API or batched calls.
+**Why documented:** This directly bears on the viability question — if a 220-card single call is impractical, the production profiler must use a different approach (streaming, batching, or Haiku-speed model). Brief §9 Risk 7 anticipated this pattern.
+**Targeted subset:** 59 cards — all Phase 8 must_include cards + archetype anchor cards + B/C sample. Input: 29K chars (~7.3K tokens). Expected output: ~9K tokens. Expected runtime: 3-5 minutes.
+
+---
+
 ## D8 — Edit-pass timing: Anthony times his own pass (§3e)
 
 **Date:** 2026-05-21

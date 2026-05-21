@@ -1,0 +1,14 @@
+{
+  "_phase": "Phase 9 — LLM Profiler Viability Test",
+  "_model": "claude-sonnet-4-6",
+  "_runner": "phase_9_targeted_runner.py (targeted 60-card subset)",
+  "_test_type": "targeted",
+  "_card_count": 59,
+  "_generated_at": "20260521T162003Z",
+  "_elapsed_seconds": 600.0,
+  "_cli_exit_code": -1,
+  "_json_valid": false,
+  "_json_error": "Expecting value: line 1 column 1 (char 0)",
+  "_raw_text": "",
+  "profiler_output": null
+}
