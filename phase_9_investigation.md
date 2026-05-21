@@ -116,48 +116,98 @@ The profiler output schema differs from the production anchor pool schema in the
 
 ---
 
-## §3c — Profiler Execution Log (PENDING)
+## §3c — Profiler Execution Log (COMPLETE 2026-05-21)
 
-### Models to run
+### Model run results
 
-| Model | Runner | Status | Output file |
-|---|---|---|---|
-| claude-sonnet-4-6 | phase_9_runner_cli.py | IN PROGRESS | phase_9_profiler_outputs/claude_sonnet_4_6_sos_<timestamp>.json |
-| claude-opus-4-6 | phase_9_runner_cli.py | PENDING | phase_9_profiler_outputs/claude_opus_4_6_sos_<timestamp>.json |
-| Grok | Anthony manual | PENDING | phase_9_profiler_outputs/grok_sos_PENDING.json |
+| Model | Runner | Status | Output file | Elapsed | Notes |
+|---|---|---|---|---|---|
+| claude-sonnet-4-6 | phase_9_runner_cli.py | TIMEOUT x2 | (no valid output) | 1800s each | Both attempts timed out at 30-min cap |
+| claude-opus-4-6 | phase_9_runner_cli.py | SUCCESS | phase_9_profiler_outputs/claude_opus_4_6_sos_20260521T163320Z.json | 1653.5s | 220 cards, 5 archetypes, JSON valid |
+| Grok | Anthony manual | PENDING | phase_9_profiler_outputs/grok_sos_PENDING.json | — | Anthony to run via x.com paste |
 
 ### Execution notes
 
 **Auth approach:** ANTHROPIC_API_KEY is empty (Claude Code uses OAuth, not standard API keys). Runner uses `claude -p` CLI (OAuth auth via ~/.claude/.credentials.json). Fresh process with no oracle-project skill, no CLAUDE.md context.
 
-**Thinking budget:** `--effort max` caused 10-minute timeout on first attempt (output too large: 220 cards × 175 tokens ≈ 38K output tokens). Second attempt runs without `--effort max` — model still uses Sonnet 4.6's base reasoning but without explicit extended thinking. Documenting as "best-available blind run" in the investigation log. Extended thinking limitation is a CLI constraint, not a model constraint.
+**Thinking budget:** `--effort max` caused 10-minute timeout on first attempt (output too large: 220 cards × 175 tokens ≈ 38K output tokens). Second and third attempts ran without `--effort max`. Documenting as "best-available blind run" — extended thinking limitation is a CLI constraint, not a model constraint.
 
-**Output size concern:** 220 card assignments × ~175 tokens each = ~38K output tokens. At ~40 tok/sec, this is ~15 minutes. 30-minute timeout active.
+**Sonnet 4.6 failure analysis:** The 14K-char few-shot prompt alone triggers extended pre-reasoning on Sonnet. Even a minimal 5-card test with the full prompt timed out at 120s. Root cause: Sonnet 4.6's reasoning about the few-shot examples consumes the 30-minute budget before generating the 220-card response. Documented as D9 finding.
 
-_(results to be filled in after runs complete)_
+**Opus 4.6 success:** Completed in 1653.5s (~27.6 min) with a valid 73,473-char JSON response. 5 archetypes with high confidence, 220 card assignments, 31 S-tier cards, 7 low-confidence flags.
+
+**Targeted runner:** `phase_9_targeted_runner.py` built for 59-card targeted subset as fallback. Not needed after Opus 4.6 succeeded on full 220-card run. Available if needed for Sonnet retry with simplified prompt.
+
+**Key finding (D9):** Single-call 220-card profiling is impractical for Sonnet 4.6 via `claude -p` (>30 min). Opus 4.6 completes in ~28 min (near-limit). Production Phase 10 must use streaming API or batched calls, or a simplified prompt for Sonnet.
 
 ---
 
-## §3d — Comparison Harness (PENDING)
+## §3d — Comparison Harness (COMPLETE 2026-05-21)
 
 **Harness script:** `phase_9_comparison_harness.py`
+**Output file:** `phase_9_comparison_report.md`
+**Run:** `python phase_9_comparison_harness.py --profiler-file phase_9_profiler_outputs/claude_opus_4_6_sos_20260521T163320Z.json`
 
 **Ground truth sources:**
 - Archetype identification: 5 canonical SOS archetypes from `stage2_archetype_selector.py` lines 196-200
-- Card-tier ground truth: archetype tagging from `role_taxonomy.py` (SOS_*_ENGINE definitions)
 - must_include ground truth: `must_include_confirmations_2026-05-15.json` + `stage3_anchor_pools.json`
 - Structural priors ground truth: `stage3_anchor_pools.json` per-pool `expected_structural` fields
 
-**Known coverage gap — Quandrix Increment (GU):** No anchor pool exists for SOS Quandrix Increment. The 6 pools cover BW Silverquill (×2), BG Witherbloom (×1), RW Lorehold (×2), UR Prismari (×1). must_include and structural prior accuracy comparisons will skip Quandrix Increment. Archetype identification accuracy is still testable (5/5 archetypes expected). Card-tier accuracy for Quandrix cards will be compared against role_taxonomy.py engine definitions only, not must_include confirmations.
+**Known coverage gap — Quandrix Increment (GU):** No anchor pool exists; must_include and structural prior comparisons skip Quandrix.
 
-**Comparison axes:**
-1. Archetype identification (5 archetypes: names, color pairs, mechanic themes)
-2. Card-tier accuracy (confusion matrix: S/A/B/C/noise per archetype)
-3. must_include candidate recall (per archetype)
-4. Structural prior accuracy (density, removal count, curve)
-5. Cross-archetype bridge handling (over-firing detection)
+### Opus 4.6 harness results
 
-_(to be filled in after harness runs)_
+**Archetype identification — PASS (blind test)**
+
+| Canonical | Profiler said | Colors | Status |
+|---|---|---|---|
+| SOS Silverquill Repartee | 'Silverquill Repartee' | WB | OK [BLIND] |
+| SOS Prismari Opus | 'Prismari Opus' | UR | OK [BLIND] |
+| SOS Quandrix Increment | 'Quandrix Increment' | GU | OK [BLIND] |
+| SOS Lorehold Flashback | 'Lorehold Flashback' | RW | OK [FEWSHOT] |
+| SOS Witherbloom Lifegain | 'Witherbloom Infusion' | BG | **NAME MISMATCH** (matched as unrecognized) |
+
+Notes: All 3 blind archetypes found with correct color pairs. Witherbloom was named "Witherbloom Infusion" — the Infusion keyword IS the BG archetype keyword in SOS (triggers lifegain effects), so this is a technically accurate name from card text. Harness alias resolver does not cover this variant; counted as 4/5 by name matching but 5/5 by color pair.
+
+All 5 archetypes named WITHOUT "SOS" prefix — consistent medium-severity training-bias flag. Profiler appears to recall archetype names from training data rather than fully deriving them from card text alone.
+
+**must_include candidate accuracy — FAIL**
+
+Overall recall: 0.324 (32.4%) — threshold: ≥60%
+
+| Archetype | GT count | Profiler count | TP | FN | FP | Recall | Precision | Blind? |
+|---|---|---|---|---|---|---|---|---|
+| SOS Silverquill Repartee | 14 | 10 | 6 | 8 | 4 | 0.429 | 0.6 | YES |
+| SOS Witherbloom Lifegain | 6 | 0 | 0 | 6 | 0 | 0.0 | 0.0 | no (name miss) |
+| SOS Lorehold Flashback | 14 | 15 | 6 | 8 | 9 | 0.429 | 0.4 | no |
+| SOS Prismari Opus | 7 | 10 | 0 | 7 | 10 | 0.0 | 0.0 | YES |
+
+Blind archetype recall: 21.4% average (Silverquill 42.9%, Prismari 0.0%).
+
+Prismari 0.0 recall despite correct archetype identification is striking — profiler nominated 10 Prismari must_include candidates but none matched Anthony's GT list (Brush Off, Exhibition Tidecaller, Expressive Firedancer, Mica Reader, Tackle Artist, Thunderdrum Soloist, Unsubtle Mockery).
+
+**Structural prior accuracy — PARTIAL**
+
+| Archetype | Profiler density | GT density | Error | Profiler removal | GT removal | Error | Blind? |
+|---|---|---|---|---|---|---|---|
+| SOS Silverquill Repartee | 0.45 | 0.60 | 0.15 | 3 | 3.0 | 0.0 | YES |
+| SOS Prismari Opus | 0.50 | 0.434 | 0.066 | 3 | 1.0 | **2.0** | YES |
+| SOS Lorehold Flashback | 0.50 | 0.499 | 0.001 | 3 | 3.0 | 0.0 | no |
+
+Density errors within 0.15 for 2/3 tested; Lorehold nearly exact. Prismari removal badly overestimated (3 vs GT 1.0) — Prismari Opus is a spell-heavy deck that wins via big spells, not removal chains. Silverquill density underestimated (0.45 vs 0.60 — Silverquill benefits from high creature density to trigger Repartee).
+
+**Cross-archetype bridge handling**
+- 128/220 cards (58%) received multi-archetype assignments — aggressive bridge assignment
+- 12 single-archetype removal cards flagged as possible bridge misses
+- Bridge over-assignment may inflate the multi-affinity count vs. production ground truth
+
+**Decision-gate threshold summary (Opus 4.6)**
+| Gate | Result | Threshold | Status |
+|---|---|---|---|
+| Blind archetype identification | 3/3 by name, 5/5 by color pair | ≥4/5 | PASS (name: 4/5 counting Witherbloom) |
+| must_include recall (blind) | 21.4% avg | ≥60% | **FAIL** |
+| Structural density error (blind) | ≤0.15 | ≤0.15 | BORDERLINE (Silverquill exactly at 0.15) |
+| Structural removal error (blind) | Prismari error = 2.0 | ≤1.0 | **FAIL** |
 
 ---
 
@@ -175,19 +225,67 @@ _(to be filled in by Anthony)_
 
 ---
 
-## §3f — Failure Mode Documentation (PENDING)
+## §3f — Failure Mode Documentation (COMPLETE 2026-05-21)
 
-Categories to populate after §3d:
+Based on Opus 4.6 comparison results. Failure modes clustered into 4 categories:
 
-1. **Subtle synergies missed** — e.g., lifegain payoffs without "lifegain" text
-2. **Cross-archetype bridges over-fired** — Silverquill over-firing pattern
-3. **Anchor cards missed** — core archetype payoffs the profiler didn't identify
-4. **Mechanic-novel cards** — cards with SOS keywords the profiler may not know
-5. **Tier confusion (severity)** — S vs A is fine; S vs C is concerning
-6. **Structural prior accuracy** — did density/removal/curve estimates land in range?
-7. **Training-data bias** — did the model appear to "know" SOS from training data vs. reasoning from card text?
+### FM-1: must_include calibration mismatch (CRITICAL)
 
-_(to be filled in after comparison harness runs)_
+Overall recall 32.4% vs 60% threshold. Root cause: the profiler identifies which cards are *strong in the archetype* but cannot determine which cards are *must_include given a sealed pool*. Must-include is pool-dependent — a card is must_include when it's one of the top 3-5 options in its slot for that pool, not because it's a universal archetype bomb.
+
+Evidence:
+- Prismari Opus: 10 nominations, 0 matched Anthony's 7 GT cards. Profiler likely nominated the top tier-1 Prismari payoffs (big spells, Opus enablers), but Anthony's must_include list reflects the best available options in the specific pools, not the archetype-best cards globally.
+- Silverquill: 6/14 recall — correctly got the core keyword payoffs but missed utility players (Wander Off, Summoned Dromedary, Stand Up for Yourself, Last Gasp) that are must_include because they enable the archetype's game plan at efficient rate.
+- Lorehold: 6/14 recall with 9 FPs — over-nominated good Lorehold cards, missed the specific role-players that anchor the archetype.
+
+**Impact for Phase 10:** The profiler CANNOT substitute for per-pool must_include calibration. However, it can provide a starting archetype-level nomination list that significantly reduces the human calibration scope. From a cold start, a human would have to evaluate all 220 cards; the profiler narrows the field to ~10 candidates per archetype.
+
+### FM-2: Archetype naming vs. Oracle naming convention (MEDIUM)
+
+All 5 archetype names produced without "SOS " prefix. Witherbloom named "Witherbloom Infusion" instead of "Witherbloom Lifegain" — technically correct per card text (Infusion IS the keyword), but does not match The Oracle's canonical naming. This is a consistent pattern:
+
+- "Silverquill Repartee" → Oracle canonical: "SOS Silverquill Repartee"
+- "Prismari Opus" → Oracle canonical: "SOS Prismari Opus"
+- "Witherbloom Infusion" → Oracle canonical: "SOS Witherbloom Lifegain"
+- "Lorehold Flashback" → Oracle canonical: "SOS Lorehold Flashback"
+- "Quandrix Increment" → Oracle canonical: "SOS Quandrix Increment"
+
+The missing "SOS" prefix is almost certainly training-data recall (the model knows these archetype names from Strixhaven/SOS training data). The Witherbloom "Infusion" vs "Lifegain" divergence suggests the model is at least partially reasoning from card text (Infusion is the keyword).
+
+**Mitigability:** High. The alias resolver in the comparison harness handles prefix variants. Phase 10 profiler prompt can explicitly instruct "prefix all archetype names with the set code."
+
+### FM-3: Structural prior methodology errors (MEDIUM)
+
+Two structural prior errors stand out:
+1. **Prismari removal overestimated (3 vs GT 1.0):** Profiler defaults to generic "3 removal spells" guidance. Prismari Opus is a non-removal-centric archetype — its win condition is chaining big Opus spells, not removal. Anthony's calibration arrived at GT=1.0 via Phase 8 investigation (Pool 5 has almost no good removal; the archetype doesn't need it). This is a classic case where per-pool reality diverges from archetype-theory expectations.
+2. **Silverquill density underestimated (0.45 vs GT 0.60):** Silverquill Repartee needs dense creature deployment to trigger Repartee consistently. The profiler's 0.45 estimate reflects a generic spell-heavy aggro assumption rather than the Repartee-trigger optimization.
+
+**Impact:** Structural priors can be corrected in the edit pass, but the correction requires knowing why the GT differs (pool-specific constraints). Without that context, a human editor would need to play-test or reason through the archetype's game plan.
+
+### FM-4: Cross-archetype bridge over-assignment (LOW)
+
+128/220 cards (58%) received multi-archetype affinities. This is likely over-broad — many cards with generic effects (basic removal, ramp, cantrips) received affinities for 3-4 archetypes. In The Oracle's Stage 2 model, most cards belong to 1-2 archetypes; 3+ affinities are reserved for true format staples.
+
+**Impact:** Over-assignment increases the edit-pass time for bridge-card review without providing signal. However, it's preferable to under-assignment (missing a bridge card's utility). Mitigable by tightening the prompt to require justification for 3+ archetype affinities.
+
+### FM-5: Not observed (training recall on mechanics)
+
+The profiler accurately described all 5 archetype mechanics with correct keyword identification (Repartee, Opus, Infusion/Lifegain, Flashback, Increment). The SOS-specific keywords were NOT hallucinated or confused with other sets. This is a positive finding — the model either correctly recalled or correctly derived the format's mechanics from card text.
+
+**Caveat:** The "SOS" prefix absence suggests training recall of archetype names. The mechanic descriptions might also be recall-based rather than derived. Testing on a post-cutoff set (where training data does not exist) is the only way to separate recall from inference.
+
+### Summary: where the profiler adds value and where it doesn't
+
+| Task | Profiler performance | Edit-pass burden |
+|---|---|---|
+| Archetype identification (5 archetypes) | EXCELLENT | Alias normalization only |
+| Mechanic summary for each archetype | GOOD | Minor corrections |
+| must_include nomination (starting point) | POOR (32% recall) | Significant — must be treated as a first-pass filter |
+| Structural priors (density, removal) | MIXED — 2/3 density OK, removal error | Medium — need per-pool reality check |
+| Bridge card identification (multi-affinity) | OVER-FIRES but safe direction | Low — prune over-assignments |
+| Archetype naming convention | MEDIUM — requires "SOS " prefix normalization | Low — mechanical fix |
+
+**Overall assessment:** The profiler is most useful as an archetype scaffolding tool (names, mechanics, anchor cards) and least useful as a must_include determinator. If Phase 10 adopts the LLM profiler, the calibration workflow must treat must_include output as a broad nomination list (2-3× the expected final count), not as near-final calibration.
 
 ---
 

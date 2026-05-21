@@ -114,7 +114,7 @@ def load_ground_truth() -> dict:
                     must_include_by_archetype[archetype].add(card)
         gt["must_include_by_archetype"] = dict(must_include_by_archetype)
     else:
-        print(f"WARNING: {mi_file} not found — must_include accuracy check skipped")
+        print(f"WARNING: {mi_file} not found - must_include accuracy check skipped")
         gt["must_include_by_archetype"] = {}
 
     # Structural priors from stage3_anchor_pools.json
@@ -140,7 +140,7 @@ def load_ground_truth() -> dict:
                     "_pool_count": len(structs),
                 }
     else:
-        print(f"WARNING: {pools_file} not found — structural prior check skipped")
+        print(f"WARNING: {pools_file} not found - structural prior check skipped")
         gt["structural_by_archetype"] = {}
 
     return gt
@@ -359,7 +359,7 @@ def check_training_bias(profiler_output: dict) -> dict:
             if college in lower and "sos" not in lower:
                 flags.append({
                     "type": "college_name_without_sos",
-                    "detail": f"Profiler used '{arch_name}' without SOS prefix — may indicate training recall",
+                    "detail": f"Profiler used '{arch_name}' without SOS prefix - may indicate training recall",
                     "severity": "medium",
                 })
                 break
@@ -427,7 +427,7 @@ def generate_report(model_id: str, profiler_output: dict, gt: dict) -> str:
 
     arch_result = check_archetype_identification(profiler_output.get("archetypes", []))
     lines.append(f"- Identified {arch_result['found']}/{arch_result['total_canonical']} canonical archetypes")
-    lines.append(f"- Blind archetypes found: {len(arch_result['blind_found'])}/{len(BLIND_ARCHETYPES)} — {arch_result['blind_found']}")
+    lines.append(f"- Blind archetypes found: {len(arch_result['blind_found'])}/{len(BLIND_ARCHETYPES)} - {arch_result['blind_found']}")
     lines.append(f"- Few-shot archetypes found: {len(arch_result['fewshot_found'])}/{len(FEW_SHOT_ARCHETYPES)}")
     if arch_result["missing"]:
         lines.append(f"- **MISSING**: {arch_result['missing']}")
@@ -436,7 +436,7 @@ def generate_report(model_id: str, profiler_output: dict, gt: dict) -> str:
 
     lines.append(f"\n**Archetype detail:**")
     for canonical, detail in arch_result["found_detail"].items():
-        color_ok = "✓" if detail["color_match"] else "✗"
+        color_ok = "[OK]" if detail["color_match"] else "[FAIL]"
         blind_flag = " [BLIND]" if canonical in BLIND_ARCHETYPES else " [FEWSHOT]"
         lines.append(f"- `{canonical}`{blind_flag}: profiler said '{detail['profiler_name']}' ({detail['profiler_colors']}) {color_ok} colors | conf={detail['confidence']}")
         if detail["mechanic_summary"]:
@@ -511,8 +511,8 @@ def generate_report(model_id: str, profiler_output: dict, gt: dict) -> str:
             if data["is_blind"]
         ]
         avg_blind_recall = sum(blind_recalls) / len(blind_recalls) if blind_recalls else 0
-        lines.append(f"- must_include recall (blind archetypes): {avg_blind_recall:.1%} (threshold: ≥60%)")
-        lines.append(f"- must_include overall recall: {mi_result_for_gate['overall_recall']} (threshold: ≥60%)")
+        lines.append(f"- must_include recall (blind archetypes): {avg_blind_recall:.1%} (threshold: >=60%)")
+        lines.append(f"- must_include overall recall: {mi_result_for_gate['overall_recall']} (threshold: >=60%)")
 
     lines.append(f"\n---")
     return "\n".join(lines)
@@ -551,7 +551,7 @@ def main():
         print("No profiler output files found.")
         sys.exit(0)
 
-    report_lines = ["# Phase 9 — Comparison Report", "", f"Ground truth source: The Oracle SOS calibration (Phase 8, 2026-05-14)"]
+    report_lines = ["# Phase 9 - Comparison Report", "", f"Ground truth source: The Oracle SOS calibration (Phase 8, 2026-05-14)"]
     report_lines.append(f"Few-shot archetypes (shown in prompt): {sorted(FEW_SHOT_ARCHETYPES)}")
     report_lines.append(f"Blind test archetypes: {sorted(BLIND_ARCHETYPES)}")
     report_lines.append("")
@@ -567,7 +567,7 @@ def main():
         if not profiler_output:
             print(f"  SKIP: No valid profiler output in {output_file.name}")
             report_lines.append(f"\n## Model: {model_id}")
-            report_lines.append("**No valid profiler output — JSON invalid or missing.**")
+            report_lines.append("**No valid profiler output - JSON invalid or missing.**")
             continue
 
         print(f"  Archetypes: {len(profiler_output.get('archetypes', []))}")
