@@ -1,0 +1,3862 @@
+{
+  "_description": "Unique non-basic, non-token SOS cards extracted from stage2_anchor_pools.json for Phase 9 profiler input.",
+  "_source": "stage2_anchor_pools.json",
+  "_pool_count": 6,
+  "_total_card_slots": 491,
+  "_unique_card_count": 220,
+  "cards": [
+    {
+      "name": "Aberrant Manawurm",
+      "mana_cost": "{3}{G}",
+      "cmc": 4.0,
+      "type_line": "Creature — Wurm",
+      "oracle_text": "Trample\nWhenever you cast an instant or sorcery spell, this creature gets +X/+0 until end of turn, where X is the amount of mana spent to cast that spell.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Trample"
+      ],
+      "power": "2",
+      "toughness": "5",
+      "layout": "normal"
+    },
+    {
+      "name": "Abigale, Poet Laureate // Heroic Stanza",
+      "mana_cost": "{1}{W}{B} // {1}{W/B}",
+      "cmc": 3.0,
+      "type_line": "Legendary Creature — Bird Bard // Sorcery",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [
+        "Flying",
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "Flying\nWhenever you cast a creature spell, Abigale becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Put a +1/+1 counter on target creature."
+    },
+    {
+      "name": "Abrade",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• Abrade deals 3 damage to target creature.\n• Destroy target artifact.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Abstract Paintmage",
+      "mana_cost": "{U}{U/R}{R}",
+      "cmc": 3.0,
+      "type_line": "Creature — Djinn Sorcerer",
+      "oracle_text": "At the beginning of your first main phase, add {U}{R}. Spend this mana only to cast instant and sorcery spells.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Additive Evolution",
+      "mana_cost": "{3}{G}{G}",
+      "cmc": 5.0,
+      "type_line": "Enchantment",
+      "oracle_text": "When this enchantment enters, create a 0/0 green and blue Fractal creature token. Put three +1/+1 counters on it.\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature you control. It gains vigilance until end of turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Ajani's Response",
+      "mana_cost": "{4}{W}",
+      "cmc": 5.0,
+      "type_line": "Instant",
+      "oracle_text": "This spell costs {3} less to cast if it targets a tapped creature.\nDestroy target creature.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Ancestral Anger",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Target creature gains trample and gets +X/+0 until end of turn, where X is 1 plus the number of cards named Ancestral Anger in your graveyard.\nDraw a card.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Antiquities on the Loose",
+      "mana_cost": "{1}{W}{W}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Create two 2/2 red and white Spirit creature tokens. Then if this spell was cast from anywhere other than your hand, put a +1/+1 counter on each Spirit you control.\nFlashback {4}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Applied Geometry",
+      "mana_cost": "{2}{G}{U}",
+      "cmc": 4.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Create a token that's a copy of target non-Aura permanent you control, except it's a 0/0 Fractal creature in addition to its other types. Put six +1/+1 counters on it.",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Arcane Omens",
+      "mana_cost": "{4}{B}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Converge — Target player discards X cards, where X is the number of colors of mana spent to cast this spell.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Converge"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Archaic's Agony",
+      "mana_cost": "{4}{R}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Converge — Archaic's Agony deals X damage to target creature, where X is the number of colors of mana spent to cast this spell. Exile cards from the top of your library equal to the excess damage dealt to that creature this way. You may play those cards until the end of your next turn.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Converge"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Artistic Process",
+      "mana_cost": "{3}{R}{R}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Choose one —\n• Artistic Process deals 6 damage to target creature.\n• Artistic Process deals 2 damage to each creature you don't control.\n• Create a 3/3 blue and red Elemental creature token with flying. It gains haste until end of turn.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Ascendant Dustspeaker",
+      "mana_cost": "{4}{W}",
+      "cmc": 5.0,
+      "type_line": "Creature — Orc Cleric",
+      "oracle_text": "Flying\nWhen this creature enters, put a +1/+1 counter on another target creature you control.\nAt the beginning of combat on your turn, exile up to one target card from a graveyard.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flying"
+      ],
+      "power": "3",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Aziza, Mage Tower Captain",
+      "mana_cost": "{R}{W}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature — Djinn Sorcerer",
+      "oracle_text": "Whenever you cast an instant or sorcery spell, you may tap three untapped creatures you control. If you do, copy that spell. You may choose new targets for the copy.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Banishing Betrayal",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Return target nonland permanent to its owner's hand. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Biblioplex Tomekeeper",
+      "mana_cost": "{4}",
+      "cmc": 4.0,
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "When this creature enters, choose up to one —\n• Target creature becomes prepared. (Only creatures with prepare spells can become prepared.)\n• Target creature becomes unprepared.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Bitter Triumph",
+      "mana_cost": "{1}{B}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "As an additional cost to cast this spell, discard a card or pay 3 life.\nDestroy target creature or planeswalker.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Blazing Firesinger // Seething Song",
+      "mana_cost": "{2}{R} // {2}{R}",
+      "cmc": 3.0,
+      "type_line": "Creature — Dwarf Bard // Instant",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Add {R}{R}{R}{R}{R}."
+    },
+    {
+      "name": "Bogwater Lumaret",
+      "mana_cost": "{B}{G}",
+      "cmc": 2.0,
+      "type_line": "Creature — Spirit Frog",
+      "oracle_text": "Whenever this creature or another creature you control enters, you gain 1 life.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Brush Off",
+      "mana_cost": "{2}{U}{U}",
+      "cmc": 4.0,
+      "type_line": "Instant",
+      "oracle_text": "This spell costs {1}{U} less to cast if it targets an instant or sorcery spell.\nCounter target spell.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Bulk Up",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Double target creature's power until end of turn.\nFlashback {4}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Burrog Banemaker",
+      "mana_cost": "{B}",
+      "cmc": 1.0,
+      "type_line": "Creature — Frog Warlock",
+      "oracle_text": "Deathtouch\n{1}{B}: This creature gets +1/+1 until end of turn.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Deathtouch"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Burrog Barrage",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature you control gets +1/+0 until end of turn if you've cast another instant or sorcery spell this turn. Then it deals damage equal to its power to up to one target creature an opponent controls.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Burst Lightning",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nBurst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Kicker"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Campus Composer // Aqueous Aria",
+      "mana_cost": "{3}{U} // {4}{U}",
+      "cmc": 4.0,
+      "type_line": "Creature — Merfolk Bard // Sorcery",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Prepared",
+        "Ward"
+      ],
+      "power": "3",
+      "toughness": "4",
+      "layout": "prepare",
+      "oracle_text": "Ward {2}\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Create a 3/3 blue and red Elemental creature token with flying."
+    },
+    {
+      "name": "Charging Strifeknight",
+      "mana_cost": "{2}{R}",
+      "cmc": 3.0,
+      "type_line": "Creature — Spirit Knight",
+      "oracle_text": "Haste\n{T}, Discard a card: Draw a card.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Haste"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Chase Inspiration",
+      "mana_cost": "{U}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature you control gets +0/+3 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Cheerful Osteomancer // Raise Dead",
+      "mana_cost": "{3}{B} // {B}",
+      "cmc": 4.0,
+      "type_line": "Creature — Orc Warlock // Sorcery",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "4",
+      "toughness": "2",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Return target creature card from your graveyard to your hand."
+    },
+    {
+      "name": "Chelonian Tackle",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Target creature you control gets +0/+10 until end of turn. Then it fights up to one target creature an opponent controls. (Each deals damage equal to its power to the other.)",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Fight"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Choreographed Sparks",
+      "mana_cost": "{R}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "This spell can't be copied.\nChoose one or both —\n• Copy target instant or sorcery spell you control. You may choose new targets for the copy.\n• Copy target creature spell you control. The copy gains haste and \"At the beginning of the end step, sacrifice this token.\"",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Colossus of the Blood Age",
+      "mana_cost": "{4}{R}{W}",
+      "cmc": 6.0,
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "When this creature enters, it deals 3 damage to each opponent and you gain 3 life.\nWhen this creature dies, discard any number of cards, then draw that many cards plus one.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [],
+      "power": "6",
+      "toughness": "6",
+      "layout": "normal"
+    },
+    {
+      "name": "Cost of Brilliance",
+      "mana_cost": "{2}{B}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Culling Ritual",
+      "mana_cost": "{2}{B}{G}",
+      "cmc": 4.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Culling the Weak",
+      "mana_cost": "{B}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd {B}{B}{B}{B}.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Daydream",
+      "mana_cost": "{W}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it.\nFlashback {2}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Decorum Dissertation",
+      "mana_cost": "{3}{B}{B}",
+      "cmc": 5.0,
+      "type_line": "Sorcery — Lesson",
+      "oracle_text": "Target player draws two cards and loses 2 life.\nParadigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Paradigm"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Deduce",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Draw a card. Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Investigate"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Deluge Virtuoso",
+      "mana_cost": "{2}{U}",
+      "cmc": 3.0,
+      "type_line": "Creature — Human Wizard",
+      "oracle_text": "When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nOpus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature gets +2/+2 until end of turn instead.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Opus"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Diary of Dreams",
+      "mana_cost": "{2}",
+      "cmc": 2.0,
+      "type_line": "Artifact — Book",
+      "oracle_text": "Whenever you cast an instant or sorcery spell, put a page counter on this artifact.\n{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Dig Site Inventory",
+      "mana_cost": "{W}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Put a +1/+1 counter on target creature you control. It gains vigilance until end of turn.\nFlashback {W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Disdainful Stroke",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Counter target spell with mana value 4 or greater.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Dissection Practice",
+      "mana_cost": "{B}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target opponent loses 1 life and you gain 1 life.\nUp to one target creature gets +1/+1 until end of turn.\nUp to one target creature gets -1/-1 until end of turn.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Divergent Equation",
+      "mana_cost": "{X}{X}{U}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Return up to X target instant and/or sorcery cards from your graveyard to your hand.\nExile Divergent Equation.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Duel Tactics",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Duel Tactics deals 1 damage to target creature. It can't block this turn.\nFlashback {1}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Duty Beyond Death",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nCreatures you control gain indestructible until end of turn. Put a +1/+1 counter on each creature you control. (Damage and effects that say \"destroy\" don't destroy those creatures.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Eager Glyphmage",
+      "mana_cost": "{3}{W}",
+      "cmc": 4.0,
+      "type_line": "Creature — Cat Cleric",
+      "oracle_text": "When this creature enters, create a 1/1 white and black Inkling creature token with flying.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Efflorescence",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Instant",
+      "oracle_text": "Put two +1/+1 counters on target creature.\nInfusion — If you gained life this turn, that creature also gains trample and indestructible until end of turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Infusion"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Elemental Mascot",
+      "mana_cost": "{1}{U}{R}",
+      "cmc": 3.0,
+      "type_line": "Creature — Elemental Bird",
+      "oracle_text": "Flying, vigilance\nOpus — Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn. If five or more mana was spent to cast that spell, exile the top card of your library. You may play that card until the end of your next turn.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [
+        "Flying",
+        "Vigilance",
+        "Opus"
+      ],
+      "power": "1",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Elite Interceptor // Rejoinder",
+      "mana_cost": "{W} // {1}{W}",
+      "cmc": 1.0,
+      "type_line": "Creature — Human Wizard // Sorcery",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "1",
+      "toughness": "2",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // You may tap or untap target creature.\nDraw a card."
+    },
+    {
+      "name": "Embrace the Paradox",
+      "mana_cost": "{3}{G}{U}",
+      "cmc": 5.0,
+      "type_line": "Instant",
+      "oracle_text": "Draw three cards. You may put a land card from your hand onto the battlefield tapped.",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Emeritus of Ideation // Ancestral Recall",
+      "mana_cost": "{3}{U}{U} // {U}",
+      "cmc": 5.0,
+      "type_line": "Creature — Human Wizard // Instant",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Flying",
+        "Prepared",
+        "Ward"
+      ],
+      "power": "5",
+      "toughness": "5",
+      "layout": "prepare",
+      "oracle_text": "Flying, ward {2}\nThis creature enters prepared.\nWhenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared. // Target player draws three cards."
+    },
+    {
+      "name": "Emeritus of Truce // Swords to Plowshares",
+      "mana_cost": "{1}{W}{W} // {W}",
+      "cmc": 3.0,
+      "type_line": "Creature — Cat Cleric // Instant",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Exile target creature. Its controller gains life equal to its power."
+    },
+    {
+      "name": "Encouraging Aviator // Jump",
+      "mana_cost": "{2}{U} // {U}",
+      "cmc": 3.0,
+      "type_line": "Creature — Bird Wizard // Instant",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Flying",
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "Flying\nWhenever this creature attacks, it becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target creature gains flying until end of turn."
+    },
+    {
+      "name": "End of the Hunt",
+      "mana_cost": "{1}{B}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Ennis, Debate Moderator",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature — Human Cleric",
+      "oracle_text": "When Ennis enters, exile up to one other target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.\nAt the beginning of your end step, if one or more cards were put into exile this turn, put a +1/+1 counter on Ennis.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Erode",
+      "mana_cost": "{W}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Essence Scatter",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Counter target creature spell.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Essenceknit Scholar",
+      "mana_cost": "{B}{B/G}{G}",
+      "cmc": 3.0,
+      "type_line": "Creature — Dryad Warlock",
+      "oracle_text": "When this creature enters, create a 1/1 black and green Pest creature token with \"Whenever this token attacks, you gain 1 life.\"\nAt the beginning of your end step, if a creature died under your control this turn, draw a card.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "power": "3",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Eternal Student",
+      "mana_cost": "{3}{B}",
+      "cmc": 4.0,
+      "type_line": "Creature — Zombie Warlock",
+      "oracle_text": "{1}{B}, Exile this card from your graveyard: Create two 1/1 white and black Inkling creature tokens with flying.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "power": "4",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Exhibition Tidecaller",
+      "mana_cost": "{U}",
+      "cmc": 1.0,
+      "type_line": "Creature — Djinn Wizard",
+      "oracle_text": "Opus — Whenever you cast an instant or sorcery spell, target player mills three cards. If five or more mana was spent to cast that spell, that player mills ten cards instead.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Mill",
+        "Opus"
+      ],
+      "power": "0",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Expressive Firedancer",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Creature — Human Sorcerer",
+      "oracle_text": "Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature also gains double strike until end of turn.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Opus"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Fields of Strife",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "This land enters tapped.\n{T}: Add {R} or {W}.\n{2}{R}{W}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Fix What's Broken",
+      "mana_cost": "{2}{W}{B}",
+      "cmc": 4.0,
+      "type_line": "Sorcery",
+      "oracle_text": "As an additional cost to cast this spell, pay X life.\nReturn each artifact and creature card with mana value X from your graveyard to the battlefield.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Flashback",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Flow State",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Follow the Lumarets",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Infusion — Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. If you gained life this turn, you may instead reveal two creature and/or land cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Infusion"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Foolish Fate",
+      "mana_cost": "{2}{B}",
+      "cmc": 3.0,
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature.\nInfusion — If you gained life this turn, that creature's controller loses 3 life.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Infusion"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Forum of Amity",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "This land enters tapped.\n{T}: Add {W} or {B}.\n{2}{W}{B}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Fractal Anomaly",
+      "mana_cost": "{U}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Create a 0/0 green and blue Fractal creature token and put X +1/+1 counters on it, where X is the number of cards you've drawn this turn.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Fractal Mascot",
+      "mana_cost": "{4}{G}{U}",
+      "cmc": 6.0,
+      "type_line": "Creature — Fractal Elk",
+      "oracle_text": "Trample\nWhen this creature enters, tap target creature an opponent controls. Put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [
+        "Trample"
+      ],
+      "power": "6",
+      "toughness": "6",
+      "layout": "normal"
+    },
+    {
+      "name": "Garrison Excavator",
+      "mana_cost": "{3}{R}",
+      "cmc": 4.0,
+      "type_line": "Creature — Orc Sorcerer",
+      "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever one or more cards leave your graveyard, create a 2/2 red and white Spirit creature token.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Menace"
+      ],
+      "power": "3",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Germination Practicum",
+      "mana_cost": "{3}{G}{G}",
+      "cmc": 5.0,
+      "type_line": "Sorcery — Lesson",
+      "oracle_text": "Put two +1/+1 counters on each creature you control.\nParadigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Paradigm"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Giant Growth",
+      "mana_cost": "{G}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature gets +3/+3 until end of turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Glorious Decay",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• Destroy target artifact.\n• Glorious Decay deals 4 damage to target creature with flying.\n• Exile target card from a graveyard. Draw a card.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Goblin Glasswright // Craft with Pride",
+      "mana_cost": "{1}{R} // {R}",
+      "cmc": 2.0,
+      "type_line": "Creature — Goblin Sorcerer // Sorcery",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Treasure",
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+    },
+    {
+      "name": "Grapple with Death",
+      "mana_cost": "{1}{B}{G}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Destroy target artifact or creature. You gain 1 life.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Grave Researcher // Reanimate",
+      "mana_cost": "{2}{B} // {B}",
+      "cmc": 3.0,
+      "type_line": "Creature — Troll Warlock // Sorcery",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Surveil",
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value."
+    },
+    {
+      "name": "Group Project",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Create a 2/2 red and white Spirit creature token.\nFlashback—Tap three untapped creatures you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Harmonized Trio // Brainstorm",
+      "mana_cost": "{U} // {U}",
+      "cmc": 1.0,
+      "type_line": "Creature — Merfolk Bard Wizard // Instant",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "prepare",
+      "oracle_text": "{T}, Tap two untapped creatures you control: This creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Draw three cards, then put two cards from your hand on top of your library in any order."
+    },
+    {
+      "name": "Harsh Annotation",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature. Its controller creates a 1/1 white and black Inkling creature token with flying.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Heated Argument",
+      "mana_cost": "{4}{R}",
+      "cmc": 5.0,
+      "type_line": "Instant",
+      "oracle_text": "Heated Argument deals 6 damage to target creature. You may exile a card from your graveyard. If you do, Heated Argument also deals 2 damage to that creature's controller.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Helping Hand",
+      "mana_cost": "{W}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Return target creature card with mana value 3 or less from your graveyard to the battlefield tapped.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Homesickness",
+      "mana_cost": "{4}{U}{U}",
+      "cmc": 6.0,
+      "type_line": "Instant",
+      "oracle_text": "Target player draws two cards. Tap up to two target creatures. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Honorbound Page // Forum's Favor",
+      "mana_cost": "{3}{W} // {W}",
+      "cmc": 4.0,
+      "type_line": "Creature — Cat Cleric // Sorcery",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "First strike",
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "First strike\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target creature gets +1/+0 and gains flying until end of turn."
+    },
+    {
+      "name": "Hop to It",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Create three 1/1 white Rabbit creature tokens.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Hungry Graffalon",
+      "mana_cost": "{3}{G}",
+      "cmc": 4.0,
+      "type_line": "Creature — Giraffe",
+      "oracle_text": "Reach\nIncrement (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Reach",
+        "Increment"
+      ],
+      "power": "3",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Hydro-Channeler",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Creature — Merfolk Wizard",
+      "oracle_text": "{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell.\n{1}, {T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "power": "1",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Imperious Inkmage",
+      "mana_cost": "{1}{W}{B}",
+      "cmc": 3.0,
+      "type_line": "Creature — Orc Warlock",
+      "oracle_text": "Vigilance\nWhen this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [
+        "Surveil",
+        "Vigilance"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Improvisation Capstone",
+      "mana_cost": "{5}{R}{R}",
+      "cmc": 7.0,
+      "type_line": "Sorcery — Lesson",
+      "oracle_text": "Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.\nParadigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Paradigm"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Infirmary Healer // Stream of Life",
+      "mana_cost": "{1}{G} // {X}{G}",
+      "cmc": 2.0,
+      "type_line": "Creature — Cat Cleric // Sorcery",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target player gains X life."
+    },
+    {
+      "name": "Informed Inkwright",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Creature — Human Wizard",
+      "oracle_text": "Vigilance\nRepartee — Whenever you cast an instant or sorcery spell that targets a creature, create a 1/1 white and black Inkling creature token with flying.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Vigilance",
+        "Repartee"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Inkling Mascot",
+      "mana_cost": "{W}{B}",
+      "cmc": 2.0,
+      "type_line": "Creature — Inkling Cat",
+      "oracle_text": "Repartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature gains flying until end of turn. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [
+        "Surveil",
+        "Repartee"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Inkshape Demonstrator",
+      "mana_cost": "{3}{W}",
+      "cmc": 4.0,
+      "type_line": "Creature — Elephant Cleric",
+      "oracle_text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nRepartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature gets +1/+0 and gains lifelink until end of turn.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Ward",
+        "Repartee"
+      ],
+      "power": "3",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Interjection",
+      "mana_cost": "{W}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature gets +2/+2 and gains first strike until end of turn.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Knockout Maneuver",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Put a +1/+1 counter on target creature you control, then it deals damage equal to its power to target creature an opponent controls.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Landscape Painter // Vibrant Idea",
+      "mana_cost": "{1}{U} // {4}{U}",
+      "cmc": 2.0,
+      "type_line": "Creature — Merfolk Wizard // Sorcery",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "1",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Draw two cards."
+    },
+    {
+      "name": "Last Gasp",
+      "mana_cost": "{1}{B}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature gets -3/-3 until end of turn.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Lecturing Scornmage",
+      "mana_cost": "{B}",
+      "cmc": 1.0,
+      "type_line": "Creature — Human Warlock",
+      "oracle_text": "Repartee — Whenever you cast an instant or sorcery spell that targets a creature, put a +1/+1 counter on this creature.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Repartee"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Leech Collector // Bloodletting",
+      "mana_cost": "{1}{B} // {B}",
+      "cmc": 2.0,
+      "type_line": "Creature — Human Warlock // Sorcery",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "prepare",
+      "oracle_text": "Whenever you gain life for the first time each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Each opponent loses 2 life."
+    },
+    {
+      "name": "Living History",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Enchantment",
+      "oracle_text": "When this enchantment enters, create a 2/2 red and white Spirit creature token.\nWhenever you attack, if a card left your graveyard this turn, target attacking creature gets +2/+0 until end of turn.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Locust Spray",
+      "mana_cost": "{B}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature gets -1/-1 until end of turn.\nCycling {B} ({B}, Discard this card: Draw a card.)",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Cycling"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Lorehold Charm",
+      "mana_cost": "{R}{W}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• Each opponent sacrifices a nontoken artifact of their choice.\n• Return target artifact or creature card with mana value 2 or less from your graveyard to the battlefield.\n• Creatures you control get +1/+1 and gain trample until end of turn.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Lorehold, the Historian",
+      "mana_cost": "{3}{R}{W}",
+      "cmc": 5.0,
+      "type_line": "Legendary Creature — Elder Dragon",
+      "oracle_text": "Flying, haste\nEach instant and sorcery card in your hand has miracle {2}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)\nAt the beginning of each opponent's upkeep, you may discard a card. If you do, draw a card.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [
+        "Flying",
+        "Haste"
+      ],
+      "power": "5",
+      "toughness": "5",
+      "layout": "normal"
+    },
+    {
+      "name": "Lumaret's Favor",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Infusion — When you cast this spell, copy it if you gained life this turn. You may choose new targets for the copy.\nTarget creature gets +2/+4 until end of turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Infusion"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Maelstrom Artisan // Rocket Volley",
+      "mana_cost": "{1}{R}{R} // {1}{R}",
+      "cmc": 3.0,
+      "type_line": "Creature — Minotaur Sorcerer // Sorcery",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Haste",
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "2",
+      "layout": "prepare",
+      "oracle_text": "Haste\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Destroy target nonbasic land."
+    },
+    {
+      "name": "Mage Tower Referee",
+      "mana_cost": "{2}",
+      "cmc": 2.0,
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "Whenever you cast a multicolored spell, put a +1/+1 counter on this creature.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [],
+      "power": "2",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Magmablood Archaic",
+      "mana_cost": "{2/R}{2/R}{2/R}",
+      "cmc": 6.0,
+      "type_line": "Creature — Avatar",
+      "oracle_text": "Trample, reach\nConverge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.\nWhenever you cast an instant or sorcery spell, creatures you control get +1/+0 until end of turn for each color of mana spent to cast that spell.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Reach",
+        "Converge",
+        "Trample"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Masterful Flourish",
+      "mana_cost": "{B}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature you control gets +1/+0 and gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Matterbending Mage",
+      "mana_cost": "{2}{U}",
+      "cmc": 3.0,
+      "type_line": "Creature — Human Wizard",
+      "oracle_text": "When this creature enters, return up to one other target creature to its owner's hand.\nWhenever you cast a spell with {X} in its mana cost, this creature can't be blocked this turn.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Melancholic Poet",
+      "mana_cost": "{1}{B}",
+      "cmc": 2.0,
+      "type_line": "Creature — Elf Bard",
+      "oracle_text": "Repartee — Whenever you cast an instant or sorcery spell that targets a creature, each opponent loses 1 life and you gain 1 life.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Repartee"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Mica, Reader of Ruins",
+      "mana_cost": "{3}{R}",
+      "cmc": 4.0,
+      "type_line": "Legendary Creature — Human Artificer",
+      "oracle_text": "Ward—Pay 3 life. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays 3 life.)\nWhenever you cast an instant or sorcery spell, you may sacrifice an artifact. If you do, copy that spell and you may choose new targets for the copy.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Ward"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Mindful Biomancer",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Creature — Dryad Druid",
+      "oracle_text": "When this creature enters, you gain 1 life.\n{2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Molten Note",
+      "mana_cost": "{X}{R}{W}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Molten Note deals damage to target creature equal to the amount of mana spent to cast this spell. Untap all creatures you control.\nFlashback {6}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Molten-Core Maestro",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Creature — Goblin Bard",
+      "oracle_text": "Menace\nOpus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, add an amount of {R} equal to this creature's power.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Menace",
+        "Opus"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Moment of Reckoning",
+      "mana_cost": "{3}{W}{W}{B}{B}",
+      "cmc": 7.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Choose up to four. You may choose the same mode more than once.\n• Destroy target nonland permanent.\n• Return target nonland permanent card from your graveyard to the battlefield.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Moseo, Vein's New Dean",
+      "mana_cost": "{2}{B}",
+      "cmc": 3.0,
+      "type_line": "Legendary Creature — Bird Skeleton Warlock",
+      "oracle_text": "Flying\nWhen Moseo enters, create a 1/1 black and green Pest creature token with \"Whenever this token attacks, you gain 1 life.\"\nInfusion — At the beginning of your end step, if you gained life this turn, return up to one target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Infusion",
+        "Flying"
+      ],
+      "power": "2",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Muse Seeker",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Creature — Elf Wizard",
+      "oracle_text": "Opus — Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless five or more mana was spent to cast that spell.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Opus"
+      ],
+      "power": "1",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Muse's Encouragement",
+      "mana_cost": "{4}{U}",
+      "cmc": 5.0,
+      "type_line": "Instant",
+      "oracle_text": "Create a 3/3 blue and red Elemental creature token with flying.\nSurveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Nita, Forum Conciliator",
+      "mana_cost": "{1}{W}{B}",
+      "cmc": 3.0,
+      "type_line": "Legendary Creature — Human Advisor",
+      "oracle_text": "Whenever you cast a spell you don't own, put a +1/+1 counter on each creature you control.\n{2}, Sacrifice another creature: Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead. Activate only as a sorcery.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Noxious Newt",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Creature — Salamander",
+      "oracle_text": "Deathtouch\n{T}: Add {G}.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Deathtouch"
+      ],
+      "power": "1",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Old-Growth Educator",
+      "mana_cost": "{2}{B}{G}",
+      "cmc": 4.0,
+      "type_line": "Creature — Treefolk Druid",
+      "oracle_text": "Vigilance, reach\nInfusion — When this creature enters, put two +1/+1 counters on it if you gained life this turn.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [
+        "Infusion",
+        "Reach",
+        "Vigilance"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Oracle's Restoration",
+      "mana_cost": "{G}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Target creature you control gets +1/+1 until end of turn. You draw a card and gain 1 life.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Owlin Historian",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Creature — Bird Cleric",
+      "oracle_text": "Flying\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\nWhenever one or more cards leave your graveyard, this creature gets +1/+1 until end of turn.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flying",
+        "Surveil"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Page, Loose Leaf",
+      "mana_cost": "{2}",
+      "cmc": 2.0,
+      "type_line": "Legendary Artifact Creature — Construct",
+      "oracle_text": "{T}: Add {C}.\nGrandeur — Discard another card named Page, Loose Leaf: Reveal cards from the top of your library until you reveal an instant or sorcery card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Grandeur"
+      ],
+      "power": "0",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Paradox Gardens",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "This land enters tapped.\n{T}: Add {G} or {U}.\n{2}{G}{U}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Paradox Surveyor",
+      "mana_cost": "{G}{G/U}{U}",
+      "cmc": 3.0,
+      "type_line": "Creature — Elf Druid",
+      "oracle_text": "Reach\nWhen this creature enters, look at the top five cards of your library. You may reveal a land card or a card with {X} in its mana cost from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [
+        "Reach"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Pensive Professor",
+      "mana_cost": "{1}{U}{U}",
+      "cmc": 3.0,
+      "type_line": "Creature — Human Wizard",
+      "oracle_text": "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\nWhenever one or more +1/+1 counters are put on this creature, draw a card.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Increment"
+      ],
+      "power": "0",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Pest Mascot",
+      "mana_cost": "{1}{B}{G}",
+      "cmc": 3.0,
+      "type_line": "Creature — Pest Ape",
+      "oracle_text": "Trample\nWhenever you gain life, put a +1/+1 counter on this creature.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [
+        "Trample"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Pestbrood Sloth",
+      "mana_cost": "{3}{G}",
+      "cmc": 4.0,
+      "type_line": "Creature — Plant Sloth",
+      "oracle_text": "Reach\nWhen this creature dies, create two 1/1 black and green Pest creature tokens with \"Whenever this token attacks, you gain 1 life.\"",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Reach"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Petrified Hamlet",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "When this land enters, choose a land card name.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities.\nLands with the chosen name have \"{T}: Add {C}.\"\n{T}: Add {C}.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Pick Your Poison",
+      "mana_cost": "{3}{B}{G}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Choose any number of modes that total exactly 4. You may choose the same mode more than once.\n[1] Put a +1/+1 counter on target creature.\n[2] Create a 1/1 black Snake creature token with deathtouch.\n[4] All creatures get -2/-2 until end of turn.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Pigment Wrangler // Striking Palette",
+      "mana_cost": "{4}{R} // {R}",
+      "cmc": 5.0,
+      "type_line": "Creature — Orc Sorcerer // Sorcery",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Flying",
+        "Prepared"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "prepare",
+      "oracle_text": "Flying\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+    },
+    {
+      "name": "Pongify",
+      "mana_cost": "{U}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Postmortem Professor",
+      "mana_cost": "{1}{B}",
+      "cmc": 2.0,
+      "type_line": "Creature — Zombie Warlock",
+      "oracle_text": "This creature can't block.\nWhenever this creature attacks, each opponent loses 1 life and you gain 1 life.\n{1}{B}, Exile an instant or sorcery card from your graveyard: Return this card from your graveyard to the battlefield.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Potioner's Trove",
+      "mana_cost": "{3}",
+      "cmc": 3.0,
+      "type_line": "Artifact",
+      "oracle_text": "{T}: Add one mana of any color.\n{T}: You gain 2 life. Activate only if you've cast an instant or sorcery spell this turn.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Pox Plague",
+      "mana_cost": "{B}{B}{B}{B}{B}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Each player loses half their life, then discards half the cards in their hand, then sacrifices half the permanents they control of their choice. Round down each time.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Primary Research",
+      "mana_cost": "{4}{W}",
+      "cmc": 5.0,
+      "type_line": "Enchantment",
+      "oracle_text": "When this enchantment enters, return target nonland permanent card with mana value 3 or less from your graveyard to the battlefield.\nAt the beginning of your end step, if a card left your graveyard this turn, draw a card.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Prismari Charm",
+      "mana_cost": "{U}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• Surveil 2, then draw a card.\n• Prismari Charm deals 1 damage to each of one or two targets.\n• Return target nonland permanent to its owner's hand.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Procrastinate",
+      "mana_cost": "{X}{U}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Tap target creature. Put twice X stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Proctor's Gaze",
+      "mana_cost": "{2}{G}{U}",
+      "cmc": 4.0,
+      "type_line": "Instant",
+      "oracle_text": "Return up to one target nonland permanent to its owner's hand. Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Professor Dellian Fel",
+      "mana_cost": "{2}{B}{G}",
+      "cmc": 4.0,
+      "type_line": "Legendary Planeswalker — Dellian",
+      "oracle_text": "+2: You gain 3 life.\n0: You draw a card and lose 1 life.\n−3: Destroy target creature.\n−6: You get an emblem with \"Whenever you gain life, target opponent loses that much life.\"",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Pterafractyl",
+      "mana_cost": "{X}{G}{U}",
+      "cmc": 2.0,
+      "type_line": "Creature — Dinosaur Fractal",
+      "oracle_text": "Flying\nThis creature enters with X +1/+1 counters on it.\nWhen this creature enters, you gain 2 life.",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [
+        "Flying"
+      ],
+      "power": "1",
+      "toughness": "0",
+      "layout": "normal"
+    },
+    {
+      "name": "Pull from the Grave",
+      "mana_cost": "{2}{B}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Return up to two target creature cards from your graveyard to your hand. You gain 2 life.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Pursue the Past",
+      "mana_cost": "{R}{W}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "You gain 2 life. You may discard a card. If you do, draw two cards.\nFlashback {2}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Quandrix Charm",
+      "mana_cost": "{G}{U}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• Counter target spell unless its controller pays {2}.\n• Destroy target enchantment.\n• Target creature has base power and toughness 5/5 until end of turn.",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Quick Study",
+      "mana_cost": "{2}{U}",
+      "cmc": 3.0,
+      "type_line": "Instant",
+      "oracle_text": "Draw two cards.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Rancorous Archaic",
+      "mana_cost": "{5}",
+      "cmc": 5.0,
+      "type_line": "Creature — Avatar",
+      "oracle_text": "Trample, reach\nConverge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Reach",
+        "Converge",
+        "Trample"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Rapier Wit",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Tap target creature. If it's your turn, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nDraw a card.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Rapturous Moment",
+      "mana_cost": "{4}{U}{R}",
+      "cmc": 6.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Draw three cards, then discard two cards. Add {U}{U}{R}{R}{R}.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Rearing Embermare",
+      "mana_cost": "{4}{R}",
+      "cmc": 5.0,
+      "type_line": "Creature — Horse Beast",
+      "oracle_text": "Reach, haste",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Reach",
+        "Haste"
+      ],
+      "power": "4",
+      "toughness": "5",
+      "layout": "normal"
+    },
+    {
+      "name": "Rehearsed Debater",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Creature — Djinn Bard",
+      "oracle_text": "Vigilance\nRepartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature gets +1/+1 until end of turn.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Vigilance",
+        "Repartee"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Render Speechless",
+      "mana_cost": "{2}{W}{B}",
+      "cmc": 4.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.\nPut two +1/+1 counters on up to one target creature.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Repel Calamity",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature with power or toughness 4 or greater.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Requisition Raid",
+      "mana_cost": "{W}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1} — Destroy target artifact.\n+ {1} — Destroy target enchantment.\n+ {1} — Put a +1/+1 counter on each creature target player controls.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Spree"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Restoration Seminar",
+      "mana_cost": "{5}{W}{W}",
+      "cmc": 7.0,
+      "type_line": "Sorcery — Lesson",
+      "oracle_text": "Return target nonland permanent card from your graveyard to the battlefield.\nParadigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Paradigm"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Return the Favor",
+      "mana_cost": "{R}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1} — Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.\n+ {1} — Change the target of target spell or ability with a single target.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Spree"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Root Manipulation",
+      "mana_cost": "{3}{B}{G}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Until end of turn, creatures you control get +2/+2 and gain menace and \"Whenever this creature attacks, you gain 1 life.\" (A creature with menace can't be blocked except by two or more creatures.)",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Royal Treatment",
+      "mana_cost": "{G}",
+      "cmc": 1.0,
+      "type_line": "Instant",
+      "oracle_text": "Target creature you control gains hexproof until end of turn. Create a Royal Role token attached to that creature. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has ward {1}.)",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Role token"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Run Behind",
+      "mana_cost": "{3}{U}",
+      "cmc": 4.0,
+      "type_line": "Instant",
+      "oracle_text": "This spell costs {1} less to cast if it targets an attacking creature.\nTarget creature's owner puts it on their choice of the top or bottom of their library.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Sanar, Unfinished Genius // Wild Idea",
+      "mana_cost": "{U}{R} // {3}{U}{R}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature — Goblin Sorcerer // Sorcery",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [
+        "Treasure",
+        "Prepared"
+      ],
+      "power": "0",
+      "toughness": "4",
+      "layout": "prepare",
+      "oracle_text": "Sanar enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)\n{T}: Create a Treasure token. Activate only if you've cast an instant or sorcery spell this turn. // Search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle."
+    },
+    {
+      "name": "Scathing Shadelock // Venomous Words",
+      "mana_cost": "{4}{B} // {B}",
+      "cmc": 5.0,
+      "type_line": "Creature — Snake Warlock // Sorcery",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "4",
+      "toughness": "6",
+      "layout": "prepare",
+      "oracle_text": "At the beginning of your first main phase, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target creature you control gets +2/+0 and gains deathtouch until end of turn."
+    },
+    {
+      "name": "Scolding Administrator",
+      "mana_cost": "{W}{B}",
+      "cmc": 2.0,
+      "type_line": "Creature — Dwarf Cleric",
+      "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nRepartee — Whenever you cast an instant or sorcery spell that targets a creature, put a +1/+1 counter on this creature.\nWhen this creature dies, if it had counters on it, put those counters on up to one target creature.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [
+        "Menace",
+        "Repartee"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Seize the Spoils",
+      "mana_cost": "{2}{R}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Send in the Pest",
+      "mana_cost": "{1}{B}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Each opponent discards a card. You create a 1/1 black and green Pest creature token with \"Whenever this token attacks, you gain 1 life.\"",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Shared Roots",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Sorcery — Lesson",
+      "oracle_text": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Shattered Acolyte",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Creature — Dwarf Warlock",
+      "oracle_text": "Lifelink\n{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Lifelink"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Shopkeeper's Bane",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Creature — Badger Pest",
+      "oracle_text": "Trample\nWhenever this creature attacks, you gain 2 life.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Trample"
+      ],
+      "power": "4",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Silverquill Charm",
+      "mana_cost": "{W}{B}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• Put two +1/+1 counters on target creature.\n• Exile target creature with power 2 or less.\n• Each opponent loses 3 life and you gain 3 life.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Skycoach Waypoint",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "{T}: Add {C}.\n{3}, {T}: Target creature becomes prepared. (Only creatures with prepare spells can become prepared.)",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Prepared"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Snarl Song",
+      "mana_cost": "{5}{G}",
+      "cmc": 6.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Converge — Create two 0/0 green and blue Fractal creature tokens. Put X +1/+1 counters on each of them and you gain X life, where X is the number of colors of mana spent to cast this spell.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Converge"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Sneering Shadewriter",
+      "mana_cost": "{4}{B}",
+      "cmc": 5.0,
+      "type_line": "Creature — Vampire Warlock",
+      "oracle_text": "Flying\nWhen this creature enters, each opponent loses 2 life and you gain 2 life.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Flying"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Snooping Page",
+      "mana_cost": "{1}{W}{B}",
+      "cmc": 3.0,
+      "type_line": "Creature — Human Cleric",
+      "oracle_text": "Repartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature can't be blocked this turn.\nWhenever this creature deals combat damage to a player, you draw a card and lose 1 life.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [
+        "Repartee"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Soaring Stoneglider",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Creature — Elephant Cleric",
+      "oracle_text": "As an additional cost to cast this spell, exile two cards from your graveyard or pay {1}{W}.\nFlying, vigilance",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flying",
+        "Vigilance"
+      ],
+      "power": "4",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Social Snub",
+      "mana_cost": "{1}{W}{B}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "When you cast this spell while you control a creature, you may copy this spell.\nEach player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Spectacle Summit",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.\n{2}{U}{R}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Spectacular Skywhale",
+      "mana_cost": "{2}{U}{R}",
+      "cmc": 4.0,
+      "type_line": "Creature — Elemental Whale",
+      "oracle_text": "Flying\nOpus — Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn. If five or more mana was spent to cast that spell, put three +1/+1 counters on this creature instead.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [
+        "Flying",
+        "Opus"
+      ],
+      "power": "1",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Spellbook Seeker // Careful Study",
+      "mana_cost": "{3}{U} // {U}",
+      "cmc": 4.0,
+      "type_line": "Creature — Bird Wizard // Sorcery",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Flying",
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "Flying\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Draw two cards, then discard two cards."
+    },
+    {
+      "name": "Spirit Mascot",
+      "mana_cost": "{R}{W}",
+      "cmc": 2.0,
+      "type_line": "Creature — Spirit Ox",
+      "oracle_text": "Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Spiritcall Enthusiast // Scrollboost",
+      "mana_cost": "{2}{W} // {1}{W}",
+      "cmc": 3.0,
+      "type_line": "Creature — Cat Cleric // Sorcery",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "Whenever one or more tokens you control enter, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // One or two target creatures each get +2/+2 until end of turn."
+    },
+    {
+      "name": "Splatter Technique",
+      "mana_cost": "{1}{U}{U}{R}{R}",
+      "cmc": 5.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Choose one —\n• Draw four cards.\n• Splatter Technique deals 4 damage to each creature and planeswalker.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Stadium Tidalmage",
+      "mana_cost": "{2}{U}{R}",
+      "cmc": 4.0,
+      "type_line": "Creature — Djinn Sorcerer",
+      "oracle_text": "Whenever this creature enters or attacks, you may draw a card. If you do, discard a card.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Stand Up for Yourself",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature with power 3 or greater.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Startled Relic Sloth",
+      "mana_cost": "{2}{R}{W}",
+      "cmc": 4.0,
+      "type_line": "Creature — Sloth Beast",
+      "oracle_text": "Trample, lifelink\nAt the beginning of combat on your turn, exile up to one target card from a graveyard.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [
+        "Lifelink",
+        "Trample"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Stirring Honormancer",
+      "mana_cost": "{2}{W}{W/B}{B}",
+      "cmc": 5.0,
+      "type_line": "Creature — Rhino Bard",
+      "oracle_text": "When this creature enters, look at the top X cards of your library, where X is the number of creatures you control. Put one of those cards into your hand and the rest into your graveyard.",
+      "colors": [
+        "B",
+        "W"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "keywords": [],
+      "power": "4",
+      "toughness": "5",
+      "layout": "normal"
+    },
+    {
+      "name": "Stirring Hopesinger",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Creature — Bird Bard",
+      "oracle_text": "Flying, lifelink\nRepartee — Whenever you cast an instant or sorcery spell that targets a creature, put a +1/+1 counter on each creature you control.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Flying",
+        "Lifelink",
+        "Repartee"
+      ],
+      "power": "1",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Stock Up",
+      "mana_cost": "{2}{U}",
+      "cmc": 3.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Stone Docent",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Creature — Spirit Chimera",
+      "oracle_text": "{W}, Exile this card from your graveyard: You gain 2 life. Surveil 1. Activate only as a sorcery. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "power": "3",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Stormcarved Coast",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {U} or {R}.",
+      "colors": [],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Stress Dream",
+      "mana_cost": "{3}{U}{R}",
+      "cmc": 5.0,
+      "type_line": "Instant",
+      "oracle_text": "Stress Dream deals 5 damage to up to one target creature. Look at the top two cards of your library. Put one of those cards into your hand and the other on the bottom of your library.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Strife Scholar // Awaken the Ages",
+      "mana_cost": "{2}{R} // {5}{R}",
+      "cmc": 3.0,
+      "type_line": "Creature — Orc Sorcerer // Sorcery",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Prepared",
+        "Ward"
+      ],
+      "power": "3",
+      "toughness": "2",
+      "layout": "prepare",
+      "oracle_text": "Ward—Pay 2 life.\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Create two 2/2 red and white Spirit creature tokens."
+    },
+    {
+      "name": "Studious First-Year // Rampant Growth",
+      "mana_cost": "{G} // {1}{G}",
+      "cmc": 1.0,
+      "type_line": "Creature — Bear Wizard // Sorcery",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Prepared"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "prepare",
+      "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+    },
+    {
+      "name": "Summoned Dromedary",
+      "mana_cost": "{3}{W}",
+      "cmc": 4.0,
+      "type_line": "Creature — Spirit Camel",
+      "oracle_text": "Vigilance\n{1}{W}: Return this card from your graveyard to your hand. Activate only as a sorcery.",
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "keywords": [
+        "Vigilance"
+      ],
+      "power": "4",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Sundering Archaic",
+      "mana_cost": "{6}",
+      "cmc": 6.0,
+      "type_line": "Creature — Avatar",
+      "oracle_text": "Converge — When this creature enters, exile target nonland permanent an opponent controls with mana value less than or equal to the number of colors of mana spent to cast this creature.\n{2}: Put target card from a graveyard on the bottom of its owner's library.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Converge"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Tablet of Discovery",
+      "mana_cost": "{2}{R}",
+      "cmc": 3.0,
+      "type_line": "Artifact",
+      "oracle_text": "When this artifact enters, mill a card. You may play that card this turn. (To mill a card, put the top card of your library into your graveyard.)\n{T}: Add {R}.\n{T}: Add {R}{R}. Spend this mana only to cast instant and sorcery spells.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Mill"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Tackle Artist",
+      "mana_cost": "{3}{R}",
+      "cmc": 4.0,
+      "type_line": "Creature — Orc Sorcerer",
+      "oracle_text": "Trample\nOpus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, put two +1/+1 counters on this creature instead.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Trample",
+        "Opus"
+      ],
+      "power": "4",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Tam, Observant Sequencer // Deep Sight",
+      "mana_cost": "{2}{G}{U} // {G}{U}",
+      "cmc": 4.0,
+      "type_line": "Legendary Creature — Gorgon Wizard // Sorcery",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "keywords": [
+        "Prepared",
+        "Landfall"
+      ],
+      "power": "4",
+      "toughness": "3",
+      "layout": "prepare",
+      "oracle_text": "Landfall — Whenever a land you control enters, Tam becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // You draw a card and gain 1 life."
+    },
+    {
+      "name": "Tenured Concocter",
+      "mana_cost": "{4}{G}",
+      "cmc": 5.0,
+      "type_line": "Creature — Troll Druid",
+      "oracle_text": "Vigilance\nWhenever this creature becomes the target of a spell or ability an opponent controls, you may draw a card.\nInfusion — This creature gets +2/+0 as long as you gained life this turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Infusion",
+        "Vigilance"
+      ],
+      "power": "4",
+      "toughness": "5",
+      "layout": "normal"
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Tester of the Tangential",
+      "mana_cost": "{1}{U}",
+      "cmc": 2.0,
+      "type_line": "Creature — Djinn Wizard",
+      "oracle_text": "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\nAt the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Increment"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal"
+    },
+    {
+      "name": "Textbook Tabulator",
+      "mana_cost": "{2}{U}",
+      "cmc": 3.0,
+      "type_line": "Creature — Frog Wizard",
+      "oracle_text": "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\nWhen this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "keywords": [
+        "Surveil",
+        "Increment"
+      ],
+      "power": "0",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Thornfist Striker",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Creature — Elf Druid",
+      "oracle_text": "Ward {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nInfusion — Creatures you control get +1/+0 and have trample as long as you gained life this turn.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Infusion",
+        "Ward"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Thunderdrum Soloist",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Creature — Dwarf Bard",
+      "oracle_text": "Reach\nOpus — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent. If five or more mana was spent to cast that spell, this creature deals 3 damage to each opponent instead.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Reach",
+        "Opus"
+      ],
+      "power": "1",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Titan's Grave",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Land",
+      "oracle_text": "This land enters tapped.\n{T}: Add {B} or {G}.\n{2}{B}{G}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Together as One",
+      "mana_cost": "{6}",
+      "cmc": 6.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Converge — Target player draws X cards, Together as One deals X damage to any target, and you gain X life, where X is the number of colors of mana spent to cast this spell.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Converge"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Tome Blast",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Tome Blast deals 2 damage to any target.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Topiary Lecturer",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Creature — Elf Druid",
+      "oracle_text": "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\n{T}: Add an amount of {G} equal to this creature's power.",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Increment"
+      ],
+      "power": "1",
+      "toughness": "2",
+      "layout": "normal"
+    },
+    {
+      "name": "Transcendent Archaic",
+      "mana_cost": "{7}",
+      "cmc": 7.0,
+      "type_line": "Creature — Avatar",
+      "oracle_text": "Vigilance\nConverge — When this creature enters, you may draw X cards, where X is the number of colors of mana spent to cast this spell. If you draw one or more cards this way, discard two cards.",
+      "colors": [],
+      "color_identity": [],
+      "keywords": [
+        "Vigilance",
+        "Converge"
+      ],
+      "power": "6",
+      "toughness": "6",
+      "layout": "normal"
+    },
+    {
+      "name": "Ulna Alley Shopkeep",
+      "mana_cost": "{2}{B}",
+      "cmc": 3.0,
+      "type_line": "Creature — Goblin Warlock",
+      "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nInfusion — This creature gets +2/+0 as long as you gained life this turn.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [
+        "Infusion",
+        "Menace"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "normal"
+    },
+    {
+      "name": "Unsubtle Mockery",
+      "mana_cost": "{2}{R}",
+      "cmc": 3.0,
+      "type_line": "Instant",
+      "oracle_text": "Unsubtle Mockery deals 4 damage to target creature. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Vastlands Scavenger // Bind to Life",
+      "mana_cost": "{1}{G}{G} // {4}{G}",
+      "cmc": 3.0,
+      "type_line": "Creature — Bear Druid // Instant",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Prepared",
+        "Mill",
+        "Deathtouch"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "prepare",
+      "oracle_text": "Deathtouch\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Mill seven cards. Then put a creature card from among them onto the battlefield."
+    },
+    {
+      "name": "Vibrant Outburst",
+      "mana_cost": "{U}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Vibrant Outburst deals 3 damage to any target. Tap up to one target creature.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Visionary's Dance",
+      "mana_cost": "{5}{U}{R}",
+      "cmc": 7.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Create two 3/3 blue and red Elemental creature tokens with flying.\n{2}, Discard this card: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Wander Off",
+      "mana_cost": "{3}{B}",
+      "cmc": 4.0,
+      "type_line": "Instant",
+      "oracle_text": "Exile target creature.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Wild Hypothesis",
+      "mana_cost": "{X}{G}",
+      "cmc": 1.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it.\nSurveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal"
+    },
+    {
+      "name": "Wilt in the Heat",
+      "mana_cost": "{2}{R}{W}",
+      "cmc": 4.0,
+      "type_line": "Instant",
+      "oracle_text": "This spell costs {2} less to cast if one or more cards left your graveyard this turn.\nWilt in the Heat deals 5 damage to target creature. If that creature would die this turn, exile it instead.",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Witherbloom Charm",
+      "mana_cost": "{B}{G}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Choose one —\n• You may sacrifice a permanent. If you do, draw two cards.\n• You gain 5 life.\n• Destroy target nonland permanent with mana value 2 or less.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    },
+    {
+      "name": "Witherbloom, the Balancer",
+      "mana_cost": "{6}{B}{G}",
+      "cmc": 8.0,
+      "type_line": "Legendary Creature — Elder Dragon",
+      "oracle_text": "Affinity for creatures (This spell costs {1} less to cast for each creature you control.)\nFlying, deathtouch\nInstant and sorcery spells you cast have affinity for creatures.",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "keywords": [
+        "Deathtouch",
+        "Flying",
+        "Affinity"
+      ],
+      "power": "5",
+      "toughness": "5",
+      "layout": "normal"
+    },
+    {
+      "name": "Zaffai and the Tempests",
+      "mana_cost": "{5}{U}{R}",
+      "cmc": 7.0,
+      "type_line": "Legendary Creature — Human Bard Sorcerer",
+      "oracle_text": "Once during each of your turns, you may cast an instant or sorcery spell from your hand without paying its mana cost.",
+      "colors": [
+        "R",
+        "U"
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "keywords": [],
+      "power": "5",
+      "toughness": "7",
+      "layout": "normal"
+    },
+    {
+      "name": "Zealous Lorecaster",
+      "mana_cost": "{5}{R}",
+      "cmc": 6.0,
+      "type_line": "Creature — Giant Sorcerer",
+      "oracle_text": "When this creature enters, return target instant or sorcery card from your graveyard to your hand.",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal"
+    },
+    {
+      "name": "Zombify",
+      "mana_cost": "{3}{B}",
+      "cmc": 4.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "keywords": [],
+      "layout": "normal"
+    }
+  ]
+}

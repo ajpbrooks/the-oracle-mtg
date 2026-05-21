@@ -1,0 +1,1535 @@
+---
+
+You are an expert MTG sealed-format analyst. Your task is to profile a Magic: The Gathering set for a sealed-deck decision tool called The Oracle. You will receive Scryfall card data for the set and produce a structured JSON profile that identifies archetypes, tiers each card, and estimates structural build targets.
+
+## Your task
+
+Analyze the provided SOS card data and produce a JSON output containing:
+
+1. **Archetypes**: Identify the 2-color guild archetypes in this set. For each archetype, provide its color pair, a brief mechanic summary, anchor cards (the payoff cards that define it), estimated structural build targets, and a confidence level.
+
+2. **Card assignments**: For every card in the input, assign archetype affinities using the S/A/B/C/noise tier system. A card can appear in multiple archetypes at different tiers (this is expected — many cards are generically playable or bridge archetypes).
+
+3. **Low-confidence flags**: Call out any cards or archetypes where you're uncertain, with a brief reason.
+
+## Tier definitions
+
+- **S**: A card that defines or enables the archetype at the highest level. You would never cut this card from an archetype build. Deck-warping if drawn. Typically a keyword payoff, a finisher with built-in advantage, or a combo piece that makes the archetype's loop execute. Expect 3-6 S-tier cards per archetype.
+- **A**: A very strong card in the archetype. Strong enough to be automatic includes in most sealed builds. Usually a keystone enabler, solid two-for-one, or a card that provides both archetype enablement and raw power. Expect 5-10 A-tier cards per archetype.
+- **B**: A good card in the archetype — included in most builds but cuttable in favor of better options. Solid enablers, curve-fillers with synergy, or above-average generics that work well in the archetype's game plan.
+- **C**: Playable but not exciting. Filler that rounds out a build. Provides minimal archetype synergy or is just a below-average but legal include.
+- **noise**: Not meaningfully useful in this archetype. Off-color, anti-synergistic, or too weak. Can appear in the card_assignments array to indicate "this card has no real role here."
+
+## Important rules
+
+### Multi-archetype assignment
+Many cards belong in multiple archetypes. Do not force each card into a single archetype. Example:
+- A card with "Destroy target creature with power 3 or greater" is strong removal. It's A-tier for the control-oriented BW guild AND B-tier for any RW midrange guild that wants removal. List it in both.
+- A flashback instant/sorcery is archetype-defining in the flashback archetype but also generically playable in other colors.
+
+### Cross-archetype bridge cards (CRITICAL — avoid over-firing)
+Beware cards with "flashy" text that APPEAR archetype-specific but are actually just generically playable.
+
+**Wrong approach**: Every creature that has a triggered ability → assign to every archetype.
+**Right approach**: Ask "does this card's TEXT specifically interact with the archetype's mechanic loop?" Only if YES is it an archetype card; otherwise it's a generic include.
+
+Examples of over-firing to avoid:
+- A creature with a "when this enters" trigger is NOT automatically part of a graveyard archetype — the ETB trigger only matters if the archetype recurs it or gains life from the entry event.
+- A creature with lifelink is NOT automatically part of every archetype — it's part of the lifegain archetype and any archetype that values life payments.
+- An instant/sorcery that targets creatures IS archetype-relevant for any archetype that rewards casting creature-targeting spells; it is NOT archetype-relevant for a graveyard flashback archetype unless it has flashback.
+
+### must_include candidates
+Nominate cards as must_include_candidate_for an archetype when the card is so critical to the archetype's function or power level that any sealed build of that archetype should include it if available. These are your S-tier cards and the strongest A-tier cards.
+
+Rules:
+- If a card is must_include for an archetype, it should be at S or top-A tier for that archetype.
+- A card can be must_include for multiple archetypes if it's genuinely that strong in each.
+- Be conservative — it's better to miss a must_include than to nominate weak cards. The human reviewer will add missed candidates; false positives dilute the list.
+
+### Structural build targets per archetype
+For each archetype, estimate:
+- `min_archetype_density`: fraction of the 22-23 non-land spells in a sealed deck that should be archetype-aligned cards. Range 0.30–0.75 typical.
+- `min_removal_count`: minimum count of hard removal (destroy/exile target creature/planeswalker) needed in a sealed deck of this archetype. Range 1–5 typical.
+- `curve_target`: approximate distribution of non-land spells across CMC buckets 1, 2, 3, 4, 5+.
+
+These are estimates, not guarantees. A lower-density archetype (e.g., a combo archetype that only needs 8-10 payoffs) has lower density but requires hitting those specific payoffs. An aggro archetype has high 2-3 density and lower 5+ density.
+
+### JSON-only output
+Return STRICT JSON with no prose before or after the JSON block. No markdown code fences, no explanatory text, no "Here is the output:" prefix. Start with `{` and end with `}`.
+
+---
+
+## WORKED EXAMPLE 1 — Witherbloom Lifegain (BG)
+
+Below is the correct output for the Witherbloom Lifegain archetype. Study the format, the tier reasoning, and the cross-archetype handling before completing your assignment.
+
+### Example archetype entry
+
+```json
+{
+  "name": "Witherbloom Lifegain",
+  "colors": "BG",
+  "mechanic_summary": "The Infusion keyword (effects activate 'if you gained life this turn') is the archetype's engine. Pest tokens (1/1 tokens that gain you 1 life when they attack) provide reliable once-per-turn lifegain events to unlock Infusion. The plan: deploy Infusion payoffs early, then generate Pest tokens or use lifelink attackers to satisfy the lifegain check each turn. Infusion creatures that grow over time become the win condition.",
+  "anchor_cards": [
+    "Witherbloom, the Balancer",
+    "Pestbrood Sloth",
+    "Pest Mascot",
+    "Burrog Banemaker"
+  ],
+  "expected_structural": {
+    "min_archetype_density": 0.40,
+    "min_removal_count": 2,
+    "curve_target": {"1": 1, "2": 4, "3": 6, "4": 5, "5+": 5}
+  },
+  "confidence": "high"
+}
+```
+
+### Example card assignments for Witherbloom Lifegain
+
+```json
+[
+  {
+    "name": "Witherbloom, the Balancer",
+    "archetype_affinities": [
+      {"archetype": "Witherbloom Lifegain", "tier": "S"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": ["Witherbloom Lifegain"],
+    "notes": "6-mana dragon bomb; affinity for creatures reduces cost significantly in a creature-heavy BG deck. Flying + deathtouch is a near-unblockable threat. Gives all instants/sorceries affinity for creatures, making spells dramatically cheaper late."
+  },
+  {
+    "name": "Pestbrood Sloth",
+    "archetype_affinities": [
+      {"archetype": "Witherbloom Lifegain", "tier": "A"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": ["Witherbloom Lifegain"],
+    "notes": "Creates 2 Pest tokens on death. Each Pest gains you 1 life when it attacks, providing two future turns of Infusion activation. Reach is relevant. A-tier because the payoff is delayed (death trigger) but two future lifegain events is significant value."
+  },
+  {
+    "name": "Pest Mascot",
+    "archetype_affinities": [
+      {"archetype": "Witherbloom Lifegain", "tier": "A"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": ["Witherbloom Lifegain"],
+    "notes": "Grows permanently with each lifegain event. In a lifegain deck, this snowballs quickly. Trample lets it push through. The lifegain counter is not conditional on Infusion — it triggers on ANY lifegain, so it compounds with Pestbrood Sloth tokens and lifelink."
+  },
+  {
+    "name": "Old-Growth Educator",
+    "archetype_affinities": [
+      {"archetype": "Witherbloom Lifegain", "tier": "A"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": [],
+    "notes": "Infusion payoff that ETBs with +1/+1 counters if you gained life this turn. Vigilance and reach make it a strong defensive body. A-tier rather than S because the counter ETB requires prior lifegain; if you haven't gained life yet this turn when you cast it, you miss the bonus."
+  },
+  {
+    "name": "Burrog Banemaker",
+    "archetype_affinities": [
+      {"archetype": "Witherbloom Lifegain", "tier": "B"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": [],
+    "notes": "1-mana deathtouch creature with a pump ability. Good generic BG value — deathtouch is excellent in any midrange deck. Not archetype-specific (no lifegain, no Infusion, no Pest synergy) but strong enough to include in most BG builds."
+  },
+  {
+    "name": "End of the Hunt",
+    "archetype_affinities": [
+      {"archetype": "Witherbloom Lifegain", "tier": "B"},
+      {"archetype": "Silverquill Repartee", "tier": "B"}
+    ],
+    "is_removal": true,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": [],
+    "notes": "Sorcery that exiles the opponent's highest-CMC creature or planeswalker. Strong removal but a sorcery, so it doesn't trigger creature-targeting spell payoffs at instant speed. B-tier in multiple archetypes as solid generic removal. Not must_include anywhere — good but not archetype-defining."
+  }
+]
+```
+
+---
+
+## WORKED EXAMPLE 2 — Lorehold Flashback (RW)
+
+### Example archetype entry
+
+```json
+{
+  "name": "Lorehold Flashback",
+  "colors": "RW",
+  "mechanic_summary": "The archetype runs instants and sorceries with Flashback (cast from graveyard, then exiled). Key payoffs trigger 'whenever one or more cards leave your graveyard' — primarily the archeologist creatures that grow whenever flashback spells are cast (each flashback exile is a graveyard-leaves event). The loop: fill graveyard with cheap flashback spells → archaeologist creatures trigger on each flashback cast → tokens/counters accumulate → close the game.",
+  "anchor_cards": [
+    "Lorehold, the Historian",
+    "Owlin Historian",
+    "Pigment Wrangler // Striking Palette",
+    "Duel Tactics"
+  ],
+  "expected_structural": {
+    "min_archetype_density": 0.50,
+    "min_removal_count": 3,
+    "curve_target": {"1": 2, "2": 5, "3": 6, "4": 4, "5+": 4}
+  },
+  "confidence": "high"
+}
+```
+
+### Example card assignments for Lorehold Flashback
+
+```json
+[
+  {
+    "name": "Lorehold, the Historian",
+    "archetype_affinities": [
+      {"archetype": "Lorehold Flashback", "tier": "S"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": ["Lorehold Flashback"],
+    "notes": "Dragon bomb that gives all instants/sorceries in hand miracle {2}. Flying + haste. Turns every spell in hand into a cheap topdeck win condition. Fundamentally changes the archetype's ceiling — even non-flashback spells become cantrip-cheap. S-tier bomb; must_include for any Lorehold Flashback build."
+  },
+  {
+    "name": "Owlin Historian",
+    "archetype_affinities": [
+      {"archetype": "Lorehold Flashback", "tier": "A"},
+      {"archetype": "Witherbloom Lifegain", "tier": "C"}
+    ],
+    "is_removal": false,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": ["Lorehold Flashback"],
+    "notes": "Flying creature that surveil-1 on ETB and gets +1/+1 whenever cards leave your graveyard. Core graveyard-leaves payoff. ETB surveil sets up the graveyard for flashback. The C-tier Witherbloom entry is a bridge note — surveil puts cards INTO the graveyard, not leave it; lifegain is not present. Low Witherbloom relevance."
+  },
+  {
+    "name": "Duel Tactics",
+    "archetype_affinities": [
+      {"archetype": "Lorehold Flashback", "tier": "A"}
+    ],
+    "is_removal": true,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": ["Lorehold Flashback"],
+    "notes": "Sorcery: deal 1 to target creature, it can't block this turn. Flashback {1}{R}. Two-for-one graveyard-leaves trigger potential (cast from hand + cast from graveyard = 2 exile events). Cheap enough to cast twice in the same game. Removal + flashback fuel in one card."
+  },
+  {
+    "name": "Stand Up for Yourself",
+    "archetype_affinities": [
+      {"archetype": "Lorehold Flashback", "tier": "B"},
+      {"archetype": "Silverquill Repartee", "tier": "A"}
+    ],
+    "is_removal": true,
+    "is_pseudo_removal": false,
+    "is_must_include_candidate_for": [],
+    "notes": "Instant: destroy target creature with power 3 or greater. Strong removal for W. A-tier for any archetype that rewards casting creature-targeting spells (Repartee keyword payoffs); B-tier removal for Lorehold which wants flashback fuel more than one-shot removal. No flashback text = limited Lorehold synergy beyond removing a blocker."
+  }
+]
+```
+
+---
+
+## YOUR ASSIGNMENT
+
+You will now receive the full SOS card data as a JSON object. Analyze all 220+ cards and produce a complete profiler output in the schema shown above.
+
+**Archetypes to identify:** This set has 5 two-color guild archetypes (one per Strixhaven college: BW, UR, BG, RW, GU). You should identify all 5. Each archetype has a signature SOS keyword mechanic that defines it — look for keywords in the oracle text that appear on multiple cards and interact with each other.
+
+**Card assignment coverage:** Every card in the input must appear at least once in `card_assignments` with at least one `archetype_affinities` entry (or an empty array if the card is truly colorless/off-archetype filler with no synergy). Do not skip cards.
+
+**Bias warning:** You may have seen tier lists, limited guides, or decklists for this set in your training data. Do your best to reason from the card TEXT provided, not from recalled tier opinions. If you find yourself assigning a tier based on recalled popularity rather than card mechanics, flag it in `notes`.
+
+**Output format:** Strict JSON only. Start with `{`, end with `}`. No preamble, no code fences, no explanation outside the JSON.
+
+---
+
+## SOS CARD DATA (220 cards)
+
+[Aberrant Manawurm] ({3}{G}, G)
+  Type: Creature — Wurm
+  Text: Trample
+Whenever you cast an instant or sorcery spell, this creature gets +X/+0 until end of turn, where X is the amount of mana spent to cast that spell.
+  Keywords: Trample
+  P/T: 2/5
+
+[Abigale, Poet Laureate // Heroic Stanza] ({1}{W}{B} // {1}{W/B}, BW)
+  Type: Legendary Creature — Bird Bard // Sorcery
+  Text: Flying
+Whenever you cast a creature spell, Abigale becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Put a +1/+1 counter on target creature.
+  Keywords: Flying, Prepared
+  P/T: 2/3
+
+[Abrade] ({1}{R}, R)
+  Type: Instant
+  Text: Choose one —
+• Abrade deals 3 damage to target creature.
+• Destroy target artifact.
+
+[Abstract Paintmage] ({U}{U/R}{R}, RU)
+  Type: Creature — Djinn Sorcerer
+  Text: At the beginning of your first main phase, add {U}{R}. Spend this mana only to cast instant and sorcery spells.
+  P/T: 2/2
+
+[Additive Evolution] ({3}{G}{G}, G)
+  Type: Enchantment
+  Text: When this enchantment enters, create a 0/0 green and blue Fractal creature token. Put three +1/+1 counters on it.
+At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. It gains vigilance until end of turn.
+
+[Ajani's Response] ({4}{W}, W)
+  Type: Instant
+  Text: This spell costs {3} less to cast if it targets a tapped creature.
+Destroy target creature.
+
+[Ancestral Anger] ({R}, R)
+  Type: Sorcery
+  Text: Target creature gains trample and gets +X/+0 until end of turn, where X is 1 plus the number of cards named Ancestral Anger in your graveyard.
+Draw a card.
+
+[Antiquities on the Loose] ({1}{W}{W}, W)
+  Type: Sorcery
+  Text: Create two 2/2 red and white Spirit creature tokens. Then if this spell was cast from anywhere other than your hand, put a +1/+1 counter on each Spirit you control.
+Flashback {4}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Applied Geometry] ({2}{G}{U}, GU)
+  Type: Sorcery
+  Text: Create a token that's a copy of target non-Aura permanent you control, except it's a 0/0 Fractal creature in addition to its other types. Put six +1/+1 counters on it.
+
+[Arcane Omens] ({4}{B}, B)
+  Type: Sorcery
+  Text: Converge — Target player discards X cards, where X is the number of colors of mana spent to cast this spell.
+  Keywords: Converge
+
+[Archaic's Agony] ({4}{R}, R)
+  Type: Sorcery
+  Text: Converge — Archaic's Agony deals X damage to target creature, where X is the number of colors of mana spent to cast this spell. Exile cards from the top of your library equal to the excess damage dealt to that creature this way. You may play those cards until the end of your next turn.
+  Keywords: Converge
+
+[Artistic Process] ({3}{R}{R}, R)
+  Type: Sorcery
+  Text: Choose one —
+• Artistic Process deals 6 damage to target creature.
+• Artistic Process deals 2 damage to each creature you don't control.
+• Create a 3/3 blue and red Elemental creature token with flying. It gains haste until end of turn.
+
+[Ascendant Dustspeaker] ({4}{W}, W)
+  Type: Creature — Orc Cleric
+  Text: Flying
+When this creature enters, put a +1/+1 counter on another target creature you control.
+At the beginning of combat on your turn, exile up to one target card from a graveyard.
+  Keywords: Flying
+  P/T: 3/4
+
+[Aziza, Mage Tower Captain] ({R}{W}, RW)
+  Type: Legendary Creature — Djinn Sorcerer
+  Text: Whenever you cast an instant or sorcery spell, you may tap three untapped creatures you control. If you do, copy that spell. You may choose new targets for the copy.
+  P/T: 2/2
+
+[Banishing Betrayal] ({1}{U}, U)
+  Type: Instant
+  Text: Return target nonland permanent to its owner's hand. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Biblioplex Tomekeeper] ({4}, C)
+  Type: Artifact Creature — Construct
+  Text: When this creature enters, choose up to one —
+• Target creature becomes prepared. (Only creatures with prepare spells can become prepared.)
+• Target creature becomes unprepared.
+  Keywords: Prepared
+  P/T: 3/4
+
+[Bitter Triumph] ({1}{B}, B)
+  Type: Instant
+  Text: As an additional cost to cast this spell, discard a card or pay 3 life.
+Destroy target creature or planeswalker.
+
+[Blazing Firesinger // Seething Song] ({2}{R} // {2}{R}, R)
+  Type: Creature — Dwarf Bard // Instant
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Add {R}{R}{R}{R}{R}.
+  Keywords: Prepared
+  P/T: 2/3
+
+[Bogwater Lumaret] ({B}{G}, BG)
+  Type: Creature — Spirit Frog
+  Text: Whenever this creature or another creature you control enters, you gain 1 life.
+  P/T: 2/2
+
+[Brush Off] ({2}{U}{U}, U)
+  Type: Instant
+  Text: This spell costs {1}{U} less to cast if it targets an instant or sorcery spell.
+Counter target spell.
+
+[Bulk Up] ({1}{R}, R)
+  Type: Instant
+  Text: Double target creature's power until end of turn.
+Flashback {4}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Burrog Banemaker] ({B}, B)
+  Type: Creature — Frog Warlock
+  Text: Deathtouch
+{1}{B}: This creature gets +1/+1 until end of turn.
+  Keywords: Deathtouch
+  P/T: 1/1
+
+[Burrog Barrage] ({1}{G}, G)
+  Type: Instant
+  Text: Target creature you control gets +1/+0 until end of turn if you've cast another instant or sorcery spell this turn. Then it deals damage equal to its power to up to one target creature an opponent controls.
+
+[Burst Lightning] ({R}, R)
+  Type: Instant
+  Text: Kicker {4} (You may pay an additional {4} as you cast this spell.)
+Burst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.
+  Keywords: Kicker
+
+[Campus Composer // Aqueous Aria] ({3}{U} // {4}{U}, U)
+  Type: Creature — Merfolk Bard // Sorcery
+  Text: Ward {2}
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Create a 3/3 blue and red Elemental creature token with flying.
+  Keywords: Prepared, Ward
+  P/T: 3/4
+
+[Charging Strifeknight] ({2}{R}, R)
+  Type: Creature — Spirit Knight
+  Text: Haste
+{T}, Discard a card: Draw a card.
+  Keywords: Haste
+  P/T: 3/3
+
+[Chase Inspiration] ({U}, U)
+  Type: Instant
+  Text: Target creature you control gets +0/+3 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)
+
+[Cheerful Osteomancer // Raise Dead] ({3}{B} // {B}, B)
+  Type: Creature — Orc Warlock // Sorcery
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Return target creature card from your graveyard to your hand.
+  Keywords: Prepared
+  P/T: 4/2
+
+[Chelonian Tackle] ({2}{G}, G)
+  Type: Sorcery
+  Text: Target creature you control gets +0/+10 until end of turn. Then it fights up to one target creature an opponent controls. (Each deals damage equal to its power to the other.)
+  Keywords: Fight
+
+[Choreographed Sparks] ({R}{R}, R)
+  Type: Instant
+  Text: This spell can't be copied.
+Choose one or both —
+• Copy target instant or sorcery spell you control. You may choose new targets for the copy.
+• Copy target creature spell you control. The copy gains haste and "At the beginning of the end step, sacrifice this token."
+
+[Colossus of the Blood Age] ({4}{R}{W}, RW)
+  Type: Artifact Creature — Construct
+  Text: When this creature enters, it deals 3 damage to each opponent and you gain 3 life.
+When this creature dies, discard any number of cards, then draw that many cards plus one.
+  P/T: 6/6
+
+[Cost of Brilliance] ({2}{B}, B)
+  Type: Sorcery
+  Text: Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature.
+
+[Culling Ritual] ({2}{B}{G}, BG)
+  Type: Sorcery
+  Text: Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.
+
+[Culling the Weak] ({B}, B)
+  Type: Instant
+  Text: As an additional cost to cast this spell, sacrifice a creature.
+Add {B}{B}{B}{B}.
+
+[Daydream] ({W}, W)
+  Type: Sorcery
+  Text: Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it.
+Flashback {2}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Decorum Dissertation] ({3}{B}{B}, B)
+  Type: Sorcery — Lesson
+  Text: Target player draws two cards and loses 2 life.
+Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  Keywords: Paradigm
+
+[Deduce] ({1}{U}, U)
+  Type: Instant
+  Text: Draw a card. Investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Keywords: Investigate
+
+[Deluge Virtuoso] ({2}{U}, U)
+  Type: Creature — Human Wizard
+  Text: When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature gets +2/+2 until end of turn instead.
+  Keywords: Opus
+  P/T: 2/2
+
+[Diary of Dreams] ({2}, C)
+  Type: Artifact — Book
+  Text: Whenever you cast an instant or sorcery spell, put a page counter on this artifact.
+{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact.
+
+[Dig Site Inventory] ({W}, W)
+  Type: Sorcery
+  Text: Put a +1/+1 counter on target creature you control. It gains vigilance until end of turn.
+Flashback {W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Disdainful Stroke] ({1}{U}, U)
+  Type: Instant
+  Text: Counter target spell with mana value 4 or greater.
+
+[Dissection Practice] ({B}, B)
+  Type: Instant
+  Text: Target opponent loses 1 life and you gain 1 life.
+Up to one target creature gets +1/+1 until end of turn.
+Up to one target creature gets -1/-1 until end of turn.
+
+[Divergent Equation] ({X}{X}{U}, U)
+  Type: Instant
+  Text: Return up to X target instant and/or sorcery cards from your graveyard to your hand.
+Exile Divergent Equation.
+
+[Duel Tactics] ({R}, R)
+  Type: Sorcery
+  Text: Duel Tactics deals 1 damage to target creature. It can't block this turn.
+Flashback {1}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Duty Beyond Death] ({1}{W}, W)
+  Type: Instant
+  Text: As an additional cost to cast this spell, sacrifice a creature.
+Creatures you control gain indestructible until end of turn. Put a +1/+1 counter on each creature you control. (Damage and effects that say "destroy" don't destroy those creatures.)
+
+[Eager Glyphmage] ({3}{W}, W)
+  Type: Creature — Cat Cleric
+  Text: When this creature enters, create a 1/1 white and black Inkling creature token with flying.
+  P/T: 3/3
+
+[Efflorescence] ({2}{G}, G)
+  Type: Instant
+  Text: Put two +1/+1 counters on target creature.
+Infusion — If you gained life this turn, that creature also gains trample and indestructible until end of turn.
+  Keywords: Infusion
+
+[Elemental Mascot] ({1}{U}{R}, RU)
+  Type: Creature — Elemental Bird
+  Text: Flying, vigilance
+Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn. If five or more mana was spent to cast that spell, exile the top card of your library. You may play that card until the end of your next turn.
+  Keywords: Flying, Vigilance, Opus
+  P/T: 1/4
+
+[Elite Interceptor // Rejoinder] ({W} // {1}{W}, W)
+  Type: Creature — Human Wizard // Sorcery
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // You may tap or untap target creature.
+Draw a card.
+  Keywords: Prepared
+  P/T: 1/2
+
+[Embrace the Paradox] ({3}{G}{U}, GU)
+  Type: Instant
+  Text: Draw three cards. You may put a land card from your hand onto the battlefield tapped.
+
+[Emeritus of Ideation // Ancestral Recall] ({3}{U}{U} // {U}, U)
+  Type: Creature — Human Wizard // Instant
+  Text: Flying, ward {2}
+This creature enters prepared.
+Whenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared. // Target player draws three cards.
+  Keywords: Flying, Prepared, Ward
+  P/T: 5/5
+
+[Emeritus of Truce // Swords to Plowshares] ({1}{W}{W} // {W}, W)
+  Type: Creature — Cat Cleric // Instant
+  Text: When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Exile target creature. Its controller gains life equal to its power.
+  Keywords: Prepared
+  P/T: 3/3
+
+[Encouraging Aviator // Jump] ({2}{U} // {U}, U)
+  Type: Creature — Bird Wizard // Instant
+  Text: Flying
+Whenever this creature attacks, it becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target creature gains flying until end of turn.
+  Keywords: Flying, Prepared
+  P/T: 2/3
+
+[End of the Hunt] ({1}{B}, B)
+  Type: Sorcery
+  Text: Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control.
+
+[Ennis, Debate Moderator] ({1}{W}, W)
+  Type: Legendary Creature — Human Cleric
+  Text: When Ennis enters, exile up to one other target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+At the beginning of your end step, if one or more cards were put into exile this turn, put a +1/+1 counter on Ennis.
+  P/T: 1/1
+
+[Erode] ({W}, W)
+  Type: Instant
+  Text: Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+
+[Essence Scatter] ({1}{U}, U)
+  Type: Instant
+  Text: Counter target creature spell.
+
+[Essenceknit Scholar] ({B}{B/G}{G}, BG)
+  Type: Creature — Dryad Warlock
+  Text: When this creature enters, create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."
+At the beginning of your end step, if a creature died under your control this turn, draw a card.
+  P/T: 3/1
+
+[Eternal Student] ({3}{B}, B)
+  Type: Creature — Zombie Warlock
+  Text: {1}{B}, Exile this card from your graveyard: Create two 1/1 white and black Inkling creature tokens with flying.
+  P/T: 4/2
+
+[Exhibition Tidecaller] ({U}, U)
+  Type: Creature — Djinn Wizard
+  Text: Opus — Whenever you cast an instant or sorcery spell, target player mills three cards. If five or more mana was spent to cast that spell, that player mills ten cards instead.
+  Keywords: Mill, Opus
+  P/T: 0/2
+
+[Expressive Firedancer] ({1}{R}, R)
+  Type: Creature — Human Sorcerer
+  Text: Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature also gains double strike until end of turn.
+  Keywords: Opus
+  P/T: 2/2
+
+[Fields of Strife] (, C)
+  Type: Land
+  Text: This land enters tapped.
+{T}: Add {R} or {W}.
+{2}{R}{W}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Fix What's Broken] ({2}{W}{B}, BW)
+  Type: Sorcery
+  Text: As an additional cost to cast this spell, pay X life.
+Return each artifact and creature card with mana value X from your graveyard to the battlefield.
+
+[Flashback] ({R}, R)
+  Type: Instant
+  Text: Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)
+
+[Flow State] ({1}{U}, U)
+  Type: Sorcery
+  Text: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order.
+
+[Follow the Lumarets] ({1}{G}, G)
+  Type: Sorcery
+  Text: Infusion — Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. If you gained life this turn, you may instead reveal two creature and/or land cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.
+  Keywords: Infusion
+
+[Foolish Fate] ({2}{B}, B)
+  Type: Instant
+  Text: Destroy target creature.
+Infusion — If you gained life this turn, that creature's controller loses 3 life.
+  Keywords: Infusion
+
+[Forum of Amity] (, C)
+  Type: Land
+  Text: This land enters tapped.
+{T}: Add {W} or {B}.
+{2}{W}{B}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Fractal Anomaly] ({U}, U)
+  Type: Instant
+  Text: Create a 0/0 green and blue Fractal creature token and put X +1/+1 counters on it, where X is the number of cards you've drawn this turn.
+
+[Fractal Mascot] ({4}{G}{U}, GU)
+  Type: Creature — Fractal Elk
+  Text: Trample
+When this creature enters, tap target creature an opponent controls. Put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Keywords: Trample
+  P/T: 6/6
+
+[Garrison Excavator] ({3}{R}, R)
+  Type: Creature — Orc Sorcerer
+  Text: Menace (This creature can't be blocked except by two or more creatures.)
+Whenever one or more cards leave your graveyard, create a 2/2 red and white Spirit creature token.
+  Keywords: Menace
+  P/T: 3/4
+
+[Germination Practicum] ({3}{G}{G}, G)
+  Type: Sorcery — Lesson
+  Text: Put two +1/+1 counters on each creature you control.
+Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  Keywords: Paradigm
+
+[Giant Growth] ({G}, G)
+  Type: Instant
+  Text: Target creature gets +3/+3 until end of turn.
+
+[Glorious Decay] ({1}{G}, G)
+  Type: Instant
+  Text: Choose one —
+• Destroy target artifact.
+• Glorious Decay deals 4 damage to target creature with flying.
+• Exile target card from a graveyard. Draw a card.
+
+[Goblin Glasswright // Craft with Pride] ({1}{R} // {R}, R)
+  Type: Creature — Goblin Sorcerer // Sorcery
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Keywords: Treasure, Prepared
+  P/T: 2/2
+
+[Grapple with Death] ({1}{B}{G}, BG)
+  Type: Sorcery
+  Text: Destroy target artifact or creature. You gain 1 life.
+
+[Grave Researcher // Reanimate] ({2}{B} // {B}, B)
+  Type: Creature — Troll Warlock // Sorcery
+  Text: At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.
+  Keywords: Surveil, Prepared
+  P/T: 3/3
+
+[Group Project] ({1}{W}, W)
+  Type: Sorcery
+  Text: Create a 2/2 red and white Spirit creature token.
+Flashback—Tap three untapped creatures you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Harmonized Trio // Brainstorm] ({U} // {U}, U)
+  Type: Creature — Merfolk Bard Wizard // Instant
+  Text: {T}, Tap two untapped creatures you control: This creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Draw three cards, then put two cards from your hand on top of your library in any order.
+  Keywords: Prepared
+  P/T: 1/1
+
+[Harsh Annotation] ({1}{W}, W)
+  Type: Instant
+  Text: Destroy target creature. Its controller creates a 1/1 white and black Inkling creature token with flying.
+
+[Heated Argument] ({4}{R}, R)
+  Type: Instant
+  Text: Heated Argument deals 6 damage to target creature. You may exile a card from your graveyard. If you do, Heated Argument also deals 2 damage to that creature's controller.
+
+[Helping Hand] ({W}, W)
+  Type: Sorcery
+  Text: Return target creature card with mana value 3 or less from your graveyard to the battlefield tapped.
+
+[Homesickness] ({4}{U}{U}, U)
+  Type: Instant
+  Text: Target player draws two cards. Tap up to two target creatures. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+
+[Honorbound Page // Forum's Favor] ({3}{W} // {W}, W)
+  Type: Creature — Cat Cleric // Sorcery
+  Text: First strike
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target creature gets +1/+0 and gains flying until end of turn.
+  Keywords: First strike, Prepared
+  P/T: 3/3
+
+[Hop to It] ({2}{W}, W)
+  Type: Sorcery
+  Text: Create three 1/1 white Rabbit creature tokens.
+
+[Hungry Graffalon] ({3}{G}, G)
+  Type: Creature — Giraffe
+  Text: Reach
+Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  Keywords: Reach, Increment
+  P/T: 3/4
+
+[Hydro-Channeler] ({1}{U}, U)
+  Type: Creature — Merfolk Wizard
+  Text: {T}: Add {U}. Spend this mana only to cast an instant or sorcery spell.
+{1}, {T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.
+  P/T: 1/3
+
+[Imperious Inkmage] ({1}{W}{B}, BW)
+  Type: Creature — Orc Warlock
+  Text: Vigilance
+When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Keywords: Surveil, Vigilance
+  P/T: 3/3
+
+[Improvisation Capstone] ({5}{R}{R}, R)
+  Type: Sorcery — Lesson
+  Text: Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.
+Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  Keywords: Paradigm
+
+[Infirmary Healer // Stream of Life] ({1}{G} // {X}{G}, G)
+  Type: Creature — Cat Cleric // Sorcery
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target player gains X life.
+  Keywords: Prepared
+  P/T: 2/3
+
+[Informed Inkwright] ({1}{W}, W)
+  Type: Creature — Human Wizard
+  Text: Vigilance
+Repartee — Whenever you cast an instant or sorcery spell that targets a creature, create a 1/1 white and black Inkling creature token with flying.
+  Keywords: Vigilance, Repartee
+  P/T: 2/2
+
+[Inkling Mascot] ({W}{B}, BW)
+  Type: Creature — Inkling Cat
+  Text: Repartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature gains flying until end of turn. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil, Repartee
+  P/T: 2/2
+
+[Inkshape Demonstrator] ({3}{W}, W)
+  Type: Creature — Elephant Cleric
+  Text: Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+Repartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature gets +1/+0 and gains lifelink until end of turn.
+  Keywords: Ward, Repartee
+  P/T: 3/4
+
+[Interjection] ({W}, W)
+  Type: Instant
+  Text: Target creature gets +2/+2 and gains first strike until end of turn.
+
+[Knockout Maneuver] ({2}{G}, G)
+  Type: Sorcery
+  Text: Put a +1/+1 counter on target creature you control, then it deals damage equal to its power to target creature an opponent controls.
+
+[Landscape Painter // Vibrant Idea] ({1}{U} // {4}{U}, U)
+  Type: Creature — Merfolk Wizard // Sorcery
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Draw two cards.
+  Keywords: Prepared
+  P/T: 2/1
+
+[Last Gasp] ({1}{B}, B)
+  Type: Instant
+  Text: Target creature gets -3/-3 until end of turn.
+
+[Lecturing Scornmage] ({B}, B)
+  Type: Creature — Human Warlock
+  Text: Repartee — Whenever you cast an instant or sorcery spell that targets a creature, put a +1/+1 counter on this creature.
+  Keywords: Repartee
+  P/T: 1/1
+
+[Leech Collector // Bloodletting] ({1}{B} // {B}, B)
+  Type: Creature — Human Warlock // Sorcery
+  Text: Whenever you gain life for the first time each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Each opponent loses 2 life.
+  Keywords: Prepared
+  P/T: 2/2
+
+[Living History] ({1}{R}, R)
+  Type: Enchantment
+  Text: When this enchantment enters, create a 2/2 red and white Spirit creature token.
+Whenever you attack, if a card left your graveyard this turn, target attacking creature gets +2/+0 until end of turn.
+
+[Locust Spray] ({B}, B)
+  Type: Instant
+  Text: Target creature gets -1/-1 until end of turn.
+Cycling {B} ({B}, Discard this card: Draw a card.)
+  Keywords: Cycling
+
+[Lorehold Charm] ({R}{W}, RW)
+  Type: Instant
+  Text: Choose one —
+• Each opponent sacrifices a nontoken artifact of their choice.
+• Return target artifact or creature card with mana value 2 or less from your graveyard to the battlefield.
+• Creatures you control get +1/+1 and gain trample until end of turn.
+
+[Lorehold, the Historian] ({3}{R}{W}, RW)
+  Type: Legendary Creature — Elder Dragon
+  Text: Flying, haste
+Each instant and sorcery card in your hand has miracle {2}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)
+At the beginning of each opponent's upkeep, you may discard a card. If you do, draw a card.
+  Keywords: Flying, Haste
+  P/T: 5/5
+
+[Lumaret's Favor] ({1}{G}, G)
+  Type: Instant
+  Text: Infusion — When you cast this spell, copy it if you gained life this turn. You may choose new targets for the copy.
+Target creature gets +2/+4 until end of turn.
+  Keywords: Infusion
+
+[Maelstrom Artisan // Rocket Volley] ({1}{R}{R} // {1}{R}, R)
+  Type: Creature — Minotaur Sorcerer // Sorcery
+  Text: Haste
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Destroy target nonbasic land.
+  Keywords: Haste, Prepared
+  P/T: 3/2
+
+[Mage Tower Referee] ({2}, C)
+  Type: Artifact Creature — Construct
+  Text: Whenever you cast a multicolored spell, put a +1/+1 counter on this creature.
+  P/T: 2/1
+
+[Magmablood Archaic] ({2/R}{2/R}{2/R}, R)
+  Type: Creature — Avatar
+  Text: Trample, reach
+Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+Whenever you cast an instant or sorcery spell, creatures you control get +1/+0 until end of turn for each color of mana spent to cast that spell.
+  Keywords: Reach, Converge, Trample
+  P/T: 2/2
+
+[Masterful Flourish] ({B}, B)
+  Type: Instant
+  Text: Target creature you control gets +1/+0 and gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+
+[Matterbending Mage] ({2}{U}, U)
+  Type: Creature — Human Wizard
+  Text: When this creature enters, return up to one other target creature to its owner's hand.
+Whenever you cast a spell with {X} in its mana cost, this creature can't be blocked this turn.
+  P/T: 2/2
+
+[Melancholic Poet] ({1}{B}, B)
+  Type: Creature — Elf Bard
+  Text: Repartee — Whenever you cast an instant or sorcery spell that targets a creature, each opponent loses 1 life and you gain 1 life.
+  Keywords: Repartee
+  P/T: 2/2
+
+[Mica, Reader of Ruins] ({3}{R}, R)
+  Type: Legendary Creature — Human Artificer
+  Text: Ward—Pay 3 life. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays 3 life.)
+Whenever you cast an instant or sorcery spell, you may sacrifice an artifact. If you do, copy that spell and you may choose new targets for the copy.
+  Keywords: Ward
+  P/T: 4/4
+
+[Mindful Biomancer] ({1}{G}, G)
+  Type: Creature — Dryad Druid
+  Text: When this creature enters, you gain 1 life.
+{2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  P/T: 2/2
+
+[Molten Note] ({X}{R}{W}, RW)
+  Type: Sorcery
+  Text: Molten Note deals damage to target creature equal to the amount of mana spent to cast this spell. Untap all creatures you control.
+Flashback {6}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Molten-Core Maestro] ({1}{R}, R)
+  Type: Creature — Goblin Bard
+  Text: Menace
+Opus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, add an amount of {R} equal to this creature's power.
+  Keywords: Menace, Opus
+  P/T: 2/2
+
+[Moment of Reckoning] ({3}{W}{W}{B}{B}, BW)
+  Type: Sorcery
+  Text: Choose up to four. You may choose the same mode more than once.
+• Destroy target nonland permanent.
+• Return target nonland permanent card from your graveyard to the battlefield.
+
+[Moseo, Vein's New Dean] ({2}{B}, B)
+  Type: Legendary Creature — Bird Skeleton Warlock
+  Text: Flying
+When Moseo enters, create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."
+Infusion — At the beginning of your end step, if you gained life this turn, return up to one target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.
+  Keywords: Infusion, Flying
+  P/T: 2/1
+
+[Muse Seeker] ({1}{U}, U)
+  Type: Creature — Elf Wizard
+  Text: Opus — Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless five or more mana was spent to cast that spell.
+  Keywords: Opus
+  P/T: 1/2
+
+[Muse's Encouragement] ({4}{U}, U)
+  Type: Instant
+  Text: Create a 3/3 blue and red Elemental creature token with flying.
+Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Keywords: Surveil
+
+[Nita, Forum Conciliator] ({1}{W}{B}, BW)
+  Type: Legendary Creature — Human Advisor
+  Text: Whenever you cast a spell you don't own, put a +1/+1 counter on each creature you control.
+{2}, Sacrifice another creature: Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead. Activate only as a sorcery.
+  P/T: 2/3
+
+[Noxious Newt] ({1}{G}, G)
+  Type: Creature — Salamander
+  Text: Deathtouch
+{T}: Add {G}.
+  Keywords: Deathtouch
+  P/T: 1/2
+
+[Old-Growth Educator] ({2}{B}{G}, BG)
+  Type: Creature — Treefolk Druid
+  Text: Vigilance, reach
+Infusion — When this creature enters, put two +1/+1 counters on it if you gained life this turn.
+  Keywords: Infusion, Reach, Vigilance
+  P/T: 4/4
+
+[Oracle's Restoration] ({G}, G)
+  Type: Sorcery
+  Text: Target creature you control gets +1/+1 until end of turn. You draw a card and gain 1 life.
+
+[Owlin Historian] ({2}{W}, W)
+  Type: Creature — Bird Cleric
+  Text: Flying
+When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+Whenever one or more cards leave your graveyard, this creature gets +1/+1 until end of turn.
+  Keywords: Flying, Surveil
+  P/T: 2/3
+
+[Page, Loose Leaf] ({2}, C)
+  Type: Legendary Artifact Creature — Construct
+  Text: {T}: Add {C}.
+Grandeur — Discard another card named Page, Loose Leaf: Reveal cards from the top of your library until you reveal an instant or sorcery card. Put that card into your hand and the rest on the bottom of your library in a random order.
+  Keywords: Grandeur
+  P/T: 0/2
+
+[Paradox Gardens] (, C)
+  Type: Land
+  Text: This land enters tapped.
+{T}: Add {G} or {U}.
+{2}{G}{U}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Paradox Surveyor] ({G}{G/U}{U}, GU)
+  Type: Creature — Elf Druid
+  Text: Reach
+When this creature enters, look at the top five cards of your library. You may reveal a land card or a card with {X} in its mana cost from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  Keywords: Reach
+  P/T: 3/3
+
+[Pensive Professor] ({1}{U}{U}, U)
+  Type: Creature — Human Wizard
+  Text: Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+Whenever one or more +1/+1 counters are put on this creature, draw a card.
+  Keywords: Increment
+  P/T: 0/2
+
+[Pest Mascot] ({1}{B}{G}, BG)
+  Type: Creature — Pest Ape
+  Text: Trample
+Whenever you gain life, put a +1/+1 counter on this creature.
+  Keywords: Trample
+  P/T: 2/3
+
+[Pestbrood Sloth] ({3}{G}, G)
+  Type: Creature — Plant Sloth
+  Text: Reach
+When this creature dies, create two 1/1 black and green Pest creature tokens with "Whenever this token attacks, you gain 1 life."
+  Keywords: Reach
+  P/T: 4/4
+
+[Petrified Hamlet] (, C)
+  Type: Land
+  Text: When this land enters, choose a land card name.
+Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.
+Lands with the chosen name have "{T}: Add {C}."
+{T}: Add {C}.
+
+[Pick Your Poison] ({3}{B}{G}, BG)
+  Type: Sorcery
+  Text: Choose any number of modes that total exactly 4. You may choose the same mode more than once.
+[1] Put a +1/+1 counter on target creature.
+[2] Create a 1/1 black Snake creature token with deathtouch.
+[4] All creatures get -2/-2 until end of turn.
+
+[Pigment Wrangler // Striking Palette] ({4}{R} // {R}, R)
+  Type: Creature — Orc Sorcerer // Sorcery
+  Text: Flying
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  Keywords: Flying, Prepared
+  P/T: 4/4
+
+[Pongify] ({U}, U)
+  Type: Instant
+  Text: Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.
+
+[Postmortem Professor] ({1}{B}, B)
+  Type: Creature — Zombie Warlock
+  Text: This creature can't block.
+Whenever this creature attacks, each opponent loses 1 life and you gain 1 life.
+{1}{B}, Exile an instant or sorcery card from your graveyard: Return this card from your graveyard to the battlefield.
+  P/T: 2/2
+
+[Potioner's Trove] ({3}, C)
+  Type: Artifact
+  Text: {T}: Add one mana of any color.
+{T}: You gain 2 life. Activate only if you've cast an instant or sorcery spell this turn.
+
+[Pox Plague] ({B}{B}{B}{B}{B}, B)
+  Type: Sorcery
+  Text: Each player loses half their life, then discards half the cards in their hand, then sacrifices half the permanents they control of their choice. Round down each time.
+
+[Primary Research] ({4}{W}, W)
+  Type: Enchantment
+  Text: When this enchantment enters, return target nonland permanent card with mana value 3 or less from your graveyard to the battlefield.
+At the beginning of your end step, if a card left your graveyard this turn, draw a card.
+
+[Prismari Charm] ({U}{R}, RU)
+  Type: Instant
+  Text: Choose one —
+• Surveil 2, then draw a card.
+• Prismari Charm deals 1 damage to each of one or two targets.
+• Return target nonland permanent to its owner's hand.
+  Keywords: Surveil
+
+[Procrastinate] ({X}{U}, U)
+  Type: Sorcery
+  Text: Tap target creature. Put twice X stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+
+[Proctor's Gaze] ({2}{G}{U}, GU)
+  Type: Instant
+  Text: Return up to one target nonland permanent to its owner's hand. Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+
+[Professor Dellian Fel] ({2}{B}{G}, BG)
+  Type: Legendary Planeswalker — Dellian
+  Text: +2: You gain 3 life.
+0: You draw a card and lose 1 life.
+−3: Destroy target creature.
+−6: You get an emblem with "Whenever you gain life, target opponent loses that much life."
+
+[Pterafractyl] ({X}{G}{U}, GU)
+  Type: Creature — Dinosaur Fractal
+  Text: Flying
+This creature enters with X +1/+1 counters on it.
+When this creature enters, you gain 2 life.
+  Keywords: Flying
+  P/T: 1/0
+
+[Pull from the Grave] ({2}{B}, B)
+  Type: Sorcery
+  Text: Return up to two target creature cards from your graveyard to your hand. You gain 2 life.
+
+[Pursue the Past] ({R}{W}, RW)
+  Type: Sorcery
+  Text: You gain 2 life. You may discard a card. If you do, draw two cards.
+Flashback {2}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Quandrix Charm] ({G}{U}, GU)
+  Type: Instant
+  Text: Choose one —
+• Counter target spell unless its controller pays {2}.
+• Destroy target enchantment.
+• Target creature has base power and toughness 5/5 until end of turn.
+
+[Quick Study] ({2}{U}, U)
+  Type: Instant
+  Text: Draw two cards.
+
+[Rancorous Archaic] ({5}, C)
+  Type: Creature — Avatar
+  Text: Trample, reach
+Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  Keywords: Reach, Converge, Trample
+  P/T: 2/2
+
+[Rapier Wit] ({1}{W}, W)
+  Type: Instant
+  Text: Tap target creature. If it's your turn, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+Draw a card.
+
+[Rapturous Moment] ({4}{U}{R}, RU)
+  Type: Sorcery
+  Text: Draw three cards, then discard two cards. Add {U}{U}{R}{R}{R}.
+
+[Rearing Embermare] ({4}{R}, R)
+  Type: Creature — Horse Beast
+  Text: Reach, haste
+  Keywords: Reach, Haste
+  P/T: 4/5
+
+[Rehearsed Debater] ({2}{W}, W)
+  Type: Creature — Djinn Bard
+  Text: Vigilance
+Repartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature gets +1/+1 until end of turn.
+  Keywords: Vigilance, Repartee
+  P/T: 3/3
+
+[Render Speechless] ({2}{W}{B}, BW)
+  Type: Sorcery
+  Text: Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+Put two +1/+1 counters on up to one target creature.
+
+[Repel Calamity] ({1}{W}, W)
+  Type: Instant
+  Text: Destroy target creature with power or toughness 4 or greater.
+
+[Requisition Raid] ({W}, W)
+  Type: Sorcery
+  Text: Spree (Choose one or more additional costs.)
++ {1} — Destroy target artifact.
++ {1} — Destroy target enchantment.
++ {1} — Put a +1/+1 counter on each creature target player controls.
+  Keywords: Spree
+
+[Restoration Seminar] ({5}{W}{W}, W)
+  Type: Sorcery — Lesson
+  Text: Return target nonland permanent card from your graveyard to the battlefield.
+Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  Keywords: Paradigm
+
+[Return the Favor] ({R}{R}, R)
+  Type: Instant
+  Text: Spree (Choose one or more additional costs.)
++ {1} — Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.
++ {1} — Change the target of target spell or ability with a single target.
+  Keywords: Spree
+
+[Root Manipulation] ({3}{B}{G}, BG)
+  Type: Sorcery
+  Text: Until end of turn, creatures you control get +2/+2 and gain menace and "Whenever this creature attacks, you gain 1 life." (A creature with menace can't be blocked except by two or more creatures.)
+
+[Royal Treatment] ({G}, G)
+  Type: Instant
+  Text: Target creature you control gains hexproof until end of turn. Create a Royal Role token attached to that creature. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has ward {1}.)
+  Keywords: Role token
+
+[Run Behind] ({3}{U}, U)
+  Type: Instant
+  Text: This spell costs {1} less to cast if it targets an attacking creature.
+Target creature's owner puts it on their choice of the top or bottom of their library.
+
+[Sanar, Unfinished Genius // Wild Idea] ({U}{R} // {3}{U}{R}, RU)
+  Type: Legendary Creature — Goblin Sorcerer // Sorcery
+  Text: Sanar enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+{T}: Create a Treasure token. Activate only if you've cast an instant or sorcery spell this turn. // Search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle.
+  Keywords: Treasure, Prepared
+  P/T: 0/4
+
+[Scathing Shadelock // Venomous Words] ({4}{B} // {B}, B)
+  Type: Creature — Snake Warlock // Sorcery
+  Text: At the beginning of your first main phase, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Target creature you control gets +2/+0 and gains deathtouch until end of turn.
+  Keywords: Prepared
+  P/T: 4/6
+
+[Scolding Administrator] ({W}{B}, BW)
+  Type: Creature — Dwarf Cleric
+  Text: Menace (This creature can't be blocked except by two or more creatures.)
+Repartee — Whenever you cast an instant or sorcery spell that targets a creature, put a +1/+1 counter on this creature.
+When this creature dies, if it had counters on it, put those counters on up to one target creature.
+  Keywords: Menace, Repartee
+  P/T: 2/2
+
+[Seize the Spoils] ({2}{R}, R)
+  Type: Sorcery
+  Text: As an additional cost to cast this spell, discard a card.
+Draw two cards and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Keywords: Treasure
+
+[Send in the Pest] ({1}{B}, B)
+  Type: Sorcery
+  Text: Each opponent discards a card. You create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."
+
+[Shared Roots] ({1}{G}, G)
+  Type: Sorcery — Lesson
+  Text: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+
+[Shattered Acolyte] ({1}{W}, W)
+  Type: Creature — Dwarf Warlock
+  Text: Lifelink
+{1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  Keywords: Lifelink
+  P/T: 2/2
+
+[Shopkeeper's Bane] ({2}{G}, G)
+  Type: Creature — Badger Pest
+  Text: Trample
+Whenever this creature attacks, you gain 2 life.
+  Keywords: Trample
+  P/T: 4/2
+
+[Silverquill Charm] ({W}{B}, BW)
+  Type: Instant
+  Text: Choose one —
+• Put two +1/+1 counters on target creature.
+• Exile target creature with power 2 or less.
+• Each opponent loses 3 life and you gain 3 life.
+
+[Skycoach Waypoint] (, C)
+  Type: Land
+  Text: {T}: Add {C}.
+{3}, {T}: Target creature becomes prepared. (Only creatures with prepare spells can become prepared.)
+  Keywords: Prepared
+
+[Snarl Song] ({5}{G}, G)
+  Type: Sorcery
+  Text: Converge — Create two 0/0 green and blue Fractal creature tokens. Put X +1/+1 counters on each of them and you gain X life, where X is the number of colors of mana spent to cast this spell.
+  Keywords: Converge
+
+[Sneering Shadewriter] ({4}{B}, B)
+  Type: Creature — Vampire Warlock
+  Text: Flying
+When this creature enters, each opponent loses 2 life and you gain 2 life.
+  Keywords: Flying
+  P/T: 3/3
+
+[Snooping Page] ({1}{W}{B}, BW)
+  Type: Creature — Human Cleric
+  Text: Repartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature can't be blocked this turn.
+Whenever this creature deals combat damage to a player, you draw a card and lose 1 life.
+  Keywords: Repartee
+  P/T: 2/3
+
+[Soaring Stoneglider] ({2}{W}, W)
+  Type: Creature — Elephant Cleric
+  Text: As an additional cost to cast this spell, exile two cards from your graveyard or pay {1}{W}.
+Flying, vigilance
+  Keywords: Flying, Vigilance
+  P/T: 4/3
+
+[Social Snub] ({1}{W}{B}, BW)
+  Type: Sorcery
+  Text: When you cast this spell while you control a creature, you may copy this spell.
+Each player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life.
+
+[Spectacle Summit] (, C)
+  Type: Land
+  Text: This land enters tapped.
+{T}: Add {U} or {R}.
+{2}{U}{R}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Spectacular Skywhale] ({2}{U}{R}, RU)
+  Type: Creature — Elemental Whale
+  Text: Flying
+Opus — Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn. If five or more mana was spent to cast that spell, put three +1/+1 counters on this creature instead.
+  Keywords: Flying, Opus
+  P/T: 1/4
+
+[Spellbook Seeker // Careful Study] ({3}{U} // {U}, U)
+  Type: Creature — Bird Wizard // Sorcery
+  Text: Flying
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Draw two cards, then discard two cards.
+  Keywords: Flying, Prepared
+  P/T: 3/3
+
+[Spirit Mascot] ({R}{W}, RW)
+  Type: Creature — Spirit Ox
+  Text: Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature.
+  P/T: 2/2
+
+[Spiritcall Enthusiast // Scrollboost] ({2}{W} // {1}{W}, W)
+  Type: Creature — Cat Cleric // Sorcery
+  Text: Whenever one or more tokens you control enter, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // One or two target creatures each get +2/+2 until end of turn.
+  Keywords: Prepared
+  P/T: 3/3
+
+[Splatter Technique] ({1}{U}{U}{R}{R}, RU)
+  Type: Sorcery
+  Text: Choose one —
+• Draw four cards.
+• Splatter Technique deals 4 damage to each creature and planeswalker.
+
+[Stadium Tidalmage] ({2}{U}{R}, RU)
+  Type: Creature — Djinn Sorcerer
+  Text: Whenever this creature enters or attacks, you may draw a card. If you do, discard a card.
+  P/T: 4/4
+
+[Stand Up for Yourself] ({2}{W}, W)
+  Type: Instant
+  Text: Destroy target creature with power 3 or greater.
+
+[Startled Relic Sloth] ({2}{R}{W}, RW)
+  Type: Creature — Sloth Beast
+  Text: Trample, lifelink
+At the beginning of combat on your turn, exile up to one target card from a graveyard.
+  Keywords: Lifelink, Trample
+  P/T: 4/4
+
+[Stirring Honormancer] ({2}{W}{W/B}{B}, BW)
+  Type: Creature — Rhino Bard
+  Text: When this creature enters, look at the top X cards of your library, where X is the number of creatures you control. Put one of those cards into your hand and the rest into your graveyard.
+  P/T: 4/5
+
+[Stirring Hopesinger] ({2}{W}, W)
+  Type: Creature — Bird Bard
+  Text: Flying, lifelink
+Repartee — Whenever you cast an instant or sorcery spell that targets a creature, put a +1/+1 counter on each creature you control.
+  Keywords: Flying, Lifelink, Repartee
+  P/T: 1/3
+
+[Stock Up] ({2}{U}, U)
+  Type: Sorcery
+  Text: Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.
+
+[Stone Docent] ({1}{W}, W)
+  Type: Creature — Spirit Chimera
+  Text: {W}, Exile this card from your graveyard: You gain 2 life. Surveil 1. Activate only as a sorcery. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+  P/T: 3/1
+
+[Stormcarved Coast] (, C)
+  Type: Land
+  Text: This land enters tapped unless you control two or more other lands.
+{T}: Add {U} or {R}.
+
+[Stress Dream] ({3}{U}{R}, RU)
+  Type: Instant
+  Text: Stress Dream deals 5 damage to up to one target creature. Look at the top two cards of your library. Put one of those cards into your hand and the other on the bottom of your library.
+
+[Strife Scholar // Awaken the Ages] ({2}{R} // {5}{R}, R)
+  Type: Creature — Orc Sorcerer // Sorcery
+  Text: Ward—Pay 2 life.
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Create two 2/2 red and white Spirit creature tokens.
+  Keywords: Prepared, Ward
+  P/T: 3/2
+
+[Studious First-Year // Rampant Growth] ({G} // {1}{G}, G)
+  Type: Creature — Bear Wizard // Sorcery
+  Text: This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  Keywords: Prepared
+  P/T: 1/1
+
+[Summoned Dromedary] ({3}{W}, W)
+  Type: Creature — Spirit Camel
+  Text: Vigilance
+{1}{W}: Return this card from your graveyard to your hand. Activate only as a sorcery.
+  Keywords: Vigilance
+  P/T: 4/3
+
+[Sundering Archaic] ({6}, C)
+  Type: Creature — Avatar
+  Text: Converge — When this creature enters, exile target nonland permanent an opponent controls with mana value less than or equal to the number of colors of mana spent to cast this creature.
+{2}: Put target card from a graveyard on the bottom of its owner's library.
+  Keywords: Converge
+  P/T: 3/3
+
+[Tablet of Discovery] ({2}{R}, R)
+  Type: Artifact
+  Text: When this artifact enters, mill a card. You may play that card this turn. (To mill a card, put the top card of your library into your graveyard.)
+{T}: Add {R}.
+{T}: Add {R}{R}. Spend this mana only to cast instant and sorcery spells.
+  Keywords: Mill
+
+[Tackle Artist] ({3}{R}, R)
+  Type: Creature — Orc Sorcerer
+  Text: Trample
+Opus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, put two +1/+1 counters on this creature instead.
+  Keywords: Trample, Opus
+  P/T: 4/3
+
+[Tam, Observant Sequencer // Deep Sight] ({2}{G}{U} // {G}{U}, GU)
+  Type: Legendary Creature — Gorgon Wizard // Sorcery
+  Text: Landfall — Whenever a land you control enters, Tam becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // You draw a card and gain 1 life.
+  Keywords: Prepared, Landfall
+  P/T: 4/3
+
+[Tenured Concocter] ({4}{G}, G)
+  Type: Creature — Troll Druid
+  Text: Vigilance
+Whenever this creature becomes the target of a spell or ability an opponent controls, you may draw a card.
+Infusion — This creature gets +2/+0 as long as you gained life this turn.
+  Keywords: Infusion, Vigilance
+  P/T: 4/5
+
+[Terramorphic Expanse] (, C)
+  Type: Land
+  Text: {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+
+[Tester of the Tangential] ({1}{U}, U)
+  Type: Creature — Djinn Wizard
+  Text: Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+At the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.
+  Keywords: Increment
+  P/T: 1/1
+
+[Textbook Tabulator] ({2}{U}, U)
+  Type: Creature — Frog Wizard
+  Text: Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Keywords: Surveil, Increment
+  P/T: 0/3
+
+[Thornfist Striker] ({2}{G}, G)
+  Type: Creature — Elf Druid
+  Text: Ward {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+Infusion — Creatures you control get +1/+0 and have trample as long as you gained life this turn.
+  Keywords: Infusion, Ward
+  P/T: 3/3
+
+[Thunderdrum Soloist] ({1}{R}, R)
+  Type: Creature — Dwarf Bard
+  Text: Reach
+Opus — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent. If five or more mana was spent to cast that spell, this creature deals 3 damage to each opponent instead.
+  Keywords: Reach, Opus
+  P/T: 1/3
+
+[Titan's Grave] (, C)
+  Type: Land
+  Text: This land enters tapped.
+{T}: Add {B} or {G}.
+{2}{B}{G}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Together as One] ({6}, C)
+  Type: Sorcery
+  Text: Converge — Target player draws X cards, Together as One deals X damage to any target, and you gain X life, where X is the number of colors of mana spent to cast this spell.
+  Keywords: Converge
+
+[Tome Blast] ({1}{R}, R)
+  Type: Sorcery
+  Text: Tome Blast deals 2 damage to any target.
+Flashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  Keywords: Flashback
+
+[Topiary Lecturer] ({2}{G}, G)
+  Type: Creature — Elf Druid
+  Text: Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+{T}: Add an amount of {G} equal to this creature's power.
+  Keywords: Increment
+  P/T: 1/2
+
+[Transcendent Archaic] ({7}, C)
+  Type: Creature — Avatar
+  Text: Vigilance
+Converge — When this creature enters, you may draw X cards, where X is the number of colors of mana spent to cast this spell. If you draw one or more cards this way, discard two cards.
+  Keywords: Vigilance, Converge
+  P/T: 6/6
+
+[Ulna Alley Shopkeep] ({2}{B}, B)
+  Type: Creature — Goblin Warlock
+  Text: Menace (This creature can't be blocked except by two or more creatures.)
+Infusion — This creature gets +2/+0 as long as you gained life this turn.
+  Keywords: Infusion, Menace
+  P/T: 2/3
+
+[Unsubtle Mockery] ({2}{R}, R)
+  Type: Instant
+  Text: Unsubtle Mockery deals 4 damage to target creature. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Keywords: Surveil
+
+[Vastlands Scavenger // Bind to Life] ({1}{G}{G} // {4}{G}, G)
+  Type: Creature — Bear Druid // Instant
+  Text: Deathtouch
+This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.) // Mill seven cards. Then put a creature card from among them onto the battlefield.
+  Keywords: Prepared, Mill, Deathtouch
+  P/T: 4/4
+
+[Vibrant Outburst] ({U}{R}, RU)
+  Type: Instant
+  Text: Vibrant Outburst deals 3 damage to any target. Tap up to one target creature.
+
+[Visionary's Dance] ({5}{U}{R}, RU)
+  Type: Sorcery
+  Text: Create two 3/3 blue and red Elemental creature tokens with flying.
+{2}, Discard this card: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.
+
+[Wander Off] ({3}{B}, B)
+  Type: Instant
+  Text: Exile target creature.
+
+[Wild Hypothesis] ({X}{G}, G)
+  Type: Sorcery
+  Text: Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it.
+Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Keywords: Surveil
+
+[Wilt in the Heat] ({2}{R}{W}, RW)
+  Type: Instant
+  Text: This spell costs {2} less to cast if one or more cards left your graveyard this turn.
+Wilt in the Heat deals 5 damage to target creature. If that creature would die this turn, exile it instead.
+
+[Witherbloom Charm] ({B}{G}, BG)
+  Type: Instant
+  Text: Choose one —
+• You may sacrifice a permanent. If you do, draw two cards.
+• You gain 5 life.
+• Destroy target nonland permanent with mana value 2 or less.
+
+[Witherbloom, the Balancer] ({6}{B}{G}, BG)
+  Type: Legendary Creature — Elder Dragon
+  Text: Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
+Flying, deathtouch
+Instant and sorcery spells you cast have affinity for creatures.
+  Keywords: Deathtouch, Flying, Affinity
+  P/T: 5/5
+
+[Zaffai and the Tempests] ({5}{U}{R}, RU)
+  Type: Legendary Creature — Human Bard Sorcerer
+  Text: Once during each of your turns, you may cast an instant or sorcery spell from your hand without paying its mana cost.
+  P/T: 5/7
+
+[Zealous Lorecaster] ({5}{R}, R)
+  Type: Creature — Giant Sorcerer
+  Text: When this creature enters, return target instant or sorcery card from your graveyard to your hand.
+  P/T: 4/4
+
+[Zombify] ({3}{B}, B)
+  Type: Sorcery
+  Text: Return target creature card from your graveyard to the battlefield.
