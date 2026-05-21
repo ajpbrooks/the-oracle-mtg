@@ -87,3 +87,13 @@
 **Date:** 2026-05-21
 **Context:** §3e requires wall-clock timing of the human edit pass per model. Claude Code cannot time Anthony.
 **Decision:** Claude Code produces a template edit-pass worksheet (phase_9_edit_pass_log.md) with start/end timestamp fields and a per-category checklist. Anthony fills it in for each model's output. If Anthony's pass exceeds 2 hours for any single model, he stops and documents the blocker per brief §9 Risk 4.
+
+---
+
+## D10 — Harness alias table gap: "Witherbloom Infusion" unmapped (§3d.1)
+
+**Date:** 2026-05-21
+**Context:** Cowork QA identified that ARCHETYPE_ALIASES in phase_9_comparison_harness.py did not map `"witherbloom infusion"` to `"SOS Witherbloom Lifegain"`. The Opus 4.6 profiler named the BG archetype "Witherbloom Infusion" throughout its output (in `archetypes[].name`, `is_must_include_candidate_for[]`, and `archetype_affinities[]`). The `canonical_archetype()` function returned `None` for this name, silently dropping Witherbloom must_include candidates from recall computation, Witherbloom cards from tier accuracy, and the Witherbloom archetype from structural prior comparison. This artificially produced 0.0 Witherbloom recall and suppressed overall recall to 32.4%.
+**Decision:** Audit-driven fix: enumerate every profiler-emitted archetype name string from the saved output and add all missing aliases. Fix scope is audit-driven (not just patching the single known case) to prevent similar gaps for future profiler runs or other model outputs that may use other name variants. Confirmed via full audit: only "Witherbloom Infusion" was unmapped; all other 4 archetype names resolved correctly via existing aliases.
+**Aliases added:** `"witherbloom infusion"` → `"SOS Witherbloom Lifegain"` (and symmetrically `"sos witherbloom infusion"` as a forward-compat entry).
+**Why:** The "Infusion" name is technically accurate — Infusion IS the BG keyword that gates lifegain effects. The Oracle's canonical name "Witherbloom Lifegain" was chosen to be player-facing (describing the game plan, not the keyword label). Neither name is wrong; the alias table must cover both.

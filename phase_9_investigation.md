@@ -205,9 +205,88 @@ Density errors within 0.15 for 2/3 tested; Lorehold nearly exact. Prismari remov
 | Gate | Result | Threshold | Status |
 |---|---|---|---|
 | Blind archetype identification | 3/3 by name, 5/5 by color pair | ≥4/5 | PASS (name: 4/5 counting Witherbloom) |
-| must_include recall (blind) | 21.4% avg | ≥60% | **FAIL** |
-| Structural density error (blind) | ≤0.15 | ≤0.15 | BORDERLINE (Silverquill exactly at 0.15) |
-| Structural removal error (blind) | Prismari error = 2.0 | ≤1.0 | **FAIL** |
+| must_include recall (blind) | 21.4% avg | >=60% | **FAIL** |
+| Structural density error (blind) | <=0.15 | <=0.15 | BORDERLINE (Silverquill exactly at 0.15) |
+| Structural removal error (blind) | Prismari error = 2.0 | <=1.0 | **FAIL** |
+
+_Note: the gate table above reflects pre-D10 numbers. See §3d.1 for corrected values after alias fix._
+
+---
+
+## §3d.1 — Alias Table Audit + Harness Re-run (COMPLETE 2026-05-21)
+
+**Trigger:** Cowork QA identified that Witherbloom recall was 0.0 despite the profiler nominating 10 Witherbloom must_include candidates. Root cause confirmed as alias resolution bug (D10).
+
+### Full audit of profiler-emitted archetype name strings
+
+Extracted all unique archetype name strings from `claude_opus_4_6_sos_20260521T163320Z.json` across three locations: `archetypes[].name`, `is_must_include_candidate_for[]`, and `archetype_affinities[]`. The profiler used exactly 5 unique names (consistent across all three locations):
+
+| Profiler-emitted name | Occurrences (MI / affinities) | Pre-fix resolution | Post-fix resolution |
+|---|---|---|---|
+| 'Silverquill Repartee' | 10 / 76 | SOS Silverquill Repartee (alias match) | SOS Silverquill Repartee |
+| 'Prismari Opus' | 10 / 79 | SOS Prismari Opus (alias match) | SOS Prismari Opus |
+| **'Witherbloom Infusion'** | **10 / 65** | **None (BUG)** | SOS Witherbloom Lifegain |
+| 'Lorehold Flashback' | 15 / 72 | SOS Lorehold Flashback (alias match) | SOS Lorehold Flashback |
+| 'Quandrix Increment' | 6 / 64 | SOS Quandrix Increment (alias match) | SOS Quandrix Increment |
+
+**Only one alias was missing:** `"witherbloom infusion"` → `"SOS Witherbloom Lifegain"`.
+
+### Blast radius of the bug (all 4 `canonical_archetype()` call sites affected)
+
+1. **Archetype identification** (line 183): Witherbloom showed as "Unrecognized" → 4/5 found. Fixed to 5/5.
+2. **Card tier accuracy** (line 235): Witherbloom `archetype_affinities` entries (65 cards) silently dropped from any tier accuracy computation.
+3. **must_include recall** (line 260): All 10 Witherbloom `is_must_include_candidate_for` nominations dropped → 0/6 TP. Fixed.
+4. **Structural prior comparison** (line 308): Witherbloom archetype skipped from structural table entirely. Fixed — now shows density error 0.009, removal error 0.5.
+
+### Aliases added to ARCHETYPE_ALIASES
+
+```python
+"witherbloom infusion": "SOS Witherbloom Lifegain",  # D10 primary fix
+"sos witherbloom infusion": "SOS Witherbloom Lifegain",  # forward-compat
+"silverquill tempo": "SOS Silverquill Repartee",     # speculative forward-compat
+"prismari storm": "SOS Prismari Opus",               # speculative forward-compat
+```
+
+### Corrected Opus 4.6 harness results (post-D10)
+
+**Archetype identification:** 5/5 (corrected from 4/5). All 3 blind archetypes still found (unchanged).
+
+**must_include candidate accuracy:**
+
+| Archetype | GT count | Profiler count | TP | FN | FP | Recall | Precision | Blind? | Change |
+|---|---|---|---|---|---|---|---|---|---|
+| SOS Silverquill Repartee | 14 | 10 | 6 | 8 | 4 | 0.429 | 0.60 | YES | unchanged |
+| SOS Witherbloom Lifegain | 6 | 10 | 1 | 5 | 9 | 0.167 | 0.10 | no | was 0.0 (bug) |
+| SOS Lorehold Flashback | 14 | 15 | 6 | 8 | 9 | 0.429 | 0.40 | no | unchanged |
+| SOS Prismari Opus | 7 | 10 | 0 | 7 | 10 | 0.000 | 0.00 | YES | unchanged |
+
+**Overall recall: 0.351** (corrected from 0.324). Still **FAIL** vs 60% threshold (delta = +0.027).
+
+Witherbloom 1 TP: the profiler nominated one of Anthony's 6 Witherbloom must_include cards correctly. The other 9 profiler nominations were not in Anthony's GT list — real FPs, not harness artifacts.
+
+Blind archetype average recall: 21.4% (Silverquill 42.9%, Prismari 0.0%) — **unchanged** because Witherbloom is a few-shot archetype (not in the blind set).
+
+**Structural prior accuracy (corrected — Witherbloom row now present):**
+
+| Archetype | Profiler density | GT density | Error | Profiler removal | GT removal | Error | Blind? |
+|---|---|---|---|---|---|---|---|
+| SOS Silverquill Repartee | 0.45 | 0.60 | 0.15 | 3 | 3.0 | 0.0 | YES |
+| SOS Prismari Opus | 0.50 | 0.434 | 0.066 | 3 | 1.0 | 2.0 | YES |
+| SOS Witherbloom Lifegain | 0.40 | 0.391 | **0.009** | 2 | 1.5 | **0.5** | no |
+| SOS Lorehold Flashback | 0.50 | 0.499 | 0.001 | 3 | 3.0 | 0.0 | no |
+
+Witherbloom structural priors are **excellent** — density error 0.009 and removal error 0.5 (within threshold). The profiler's Witherbloom structural estimate was good all along; the bug only hid it.
+
+### Updated decision-gate threshold summary (post-D10)
+
+| Gate | Pre-fix | Post-fix | Threshold | Status |
+|---|---|---|---|---|
+| Archetype identification (total) | 4/5 | **5/5** | >=4/5 | PASS |
+| Archetype identification (blind) | 3/3 | 3/3 | >=3/3 | PASS (unchanged) |
+| must_include recall (overall) | 0.324 | **0.351** | >=60% | FAIL (delta +2.7pp) |
+| must_include recall (blind) | 21.4% | 21.4% | >=60% | FAIL (unchanged) |
+| Structural density error (blind avg) | 0.108 | 0.108 | <=0.15 | PASS (unchanged) |
+| Structural removal error (blind avg) | 1.0 | 1.0 | <=1.0 | BORDERLINE (unchanged) |
 
 ---
 
@@ -229,16 +308,23 @@ _(to be filled in by Anthony)_
 
 Based on Opus 4.6 comparison results. Failure modes clustered into 4 categories:
 
-### FM-1: must_include calibration mismatch (CRITICAL)
+### FM-1: must_include calibration mismatch (HIGH — revised from CRITICAL after D10 correction)
 
-Overall recall 32.4% vs 60% threshold. Root cause: the profiler identifies which cards are *strong in the archetype* but cannot determine which cards are *must_include given a sealed pool*. Must-include is pool-dependent — a card is must_include when it's one of the top 3-5 options in its slot for that pool, not because it's a universal archetype bomb.
+**Corrected headline:** Overall recall **35.1%** vs 60% threshold (was reported as 32.4% pre-D10; +2.7pp after alias fix). Still a FAIL, but the Witherbloom 0.0 result was a harness artifact — see §3d.1.
 
-Evidence:
-- Prismari Opus: 10 nominations, 0 matched Anthony's 7 GT cards. Profiler likely nominated the top tier-1 Prismari payoffs (big spells, Opus enablers), but Anthony's must_include list reflects the best available options in the specific pools, not the archetype-best cards globally.
-- Silverquill: 6/14 recall — correctly got the core keyword payoffs but missed utility players (Wander Off, Summoned Dromedary, Stand Up for Yourself, Last Gasp) that are must_include because they enable the archetype's game plan at efficient rate.
-- Lorehold: 6/14 recall with 9 FPs — over-nominated good Lorehold cards, missed the specific role-players that anchor the archetype.
+**Severity downgrade rationale:** The original CRITICAL rating was partly anchored on the Witherbloom 0.0 (which appeared to show the profiler producing useless output for a few-shot archetype). The corrected Witherbloom recall of 16.7% (1/6) is poor but not zero — the profiler correctly nominated 1 of 6 must_include cards and generated 9 FPs. Still failing the threshold, but the picture is "poor signal-to-noise" rather than "complete miss."
 
-**Impact for Phase 10:** The profiler CANNOT substitute for per-pool must_include calibration. However, it can provide a starting archetype-level nomination list that significantly reduces the human calibration scope. From a cold start, a human would have to evaluate all 220 cards; the profiler narrows the field to ~10 candidates per archetype.
+Root cause (unchanged): the profiler identifies which cards are *strong in the archetype* globally but cannot determine which cards are *must_include given a sealed pool*. Must-include is pool-dependent — a card qualifies when it's one of the top 3-5 available options in its slot for that specific pool, not because it's a universal archetype bomb.
+
+Evidence (corrected numbers):
+- **Prismari Opus** (BLIND): 10 nominations, **0 TP** from Anthony's 7 GT cards. Confirmed genuine profiler failure — the profiler nominated the top tier-1 Prismari payoffs globally, but Anthony's must_include list reflects the specific cards available in Pool 5 (e.g., Brush Off, Tackle Artist, Unsubtle Mockery — efficient role-players, not marquee payoffs). This is pool-availability vs archetype-quality mismatch, not an alias bug.
+- **Silverquill** (BLIND): 6/14 recall — correctly got core Repartee payoffs but missed utility players (Wander Off, Summoned Dromedary, Stand Up for Yourself, Last Gasp) that are must_include because they efficiently enable the game plan in these pools, not because they're Repartee keyword payoffs.
+- **Lorehold** (FEW-SHOT): 6/14 recall with 9 FPs — over-nominated good Lorehold cards, missed specific role-players.
+- **Witherbloom** (FEW-SHOT): 1/6 recall — the profiler nominated 10 Witherbloom candidates but only matched 1 of Anthony's 6. 9 FPs. Profiler over-weighted the deck-building payoffs (Witherbloom, the Balancer, Pestbrood Sloth — which WERE shown as must_include in the worked example) and under-weighted the pool-specific utility picks.
+
+**The worked-example effect (key insight):** The prompt showed Witherbloom, the Balancer and Pestbrood Sloth as must_include in the few-shot example. The profiler likely over-nominated other high-tier Witherbloom payoffs in that same "bomb + strong-A = must_include" pattern, producing the 9 FPs. The must_include concept in the worked example anchored to S/top-A tier, but Anthony's GT includes mid-A utility picks that are must_include for pool-availability reasons.
+
+**Impact for Phase 10:** The profiler CANNOT substitute for per-pool must_include calibration. However, it can provide a nomination list (~10 candidates per archetype) that meaningfully narrows the calibration scope from 220 cards. Phase 10 should frame must_include output as a "broad filter" (3x expected count), not near-final decisions.
 
 ### FM-2: Archetype naming vs. Oracle naming convention (MEDIUM)
 

@@ -24,26 +24,29 @@ Phase 9 tested whether an LLM set profiler can be used to automate SOS archetype
 
 ## §2 Per-Model Accuracy Summary
 
-_Opus 4.6 data from phase_9_comparison_report.md. Sonnet timed out -- no output. Grok pending._
+_Opus 4.6 data from phase_9_comparison_report.md (corrected post-D10 alias fix). Sonnet timed out -- no output. Grok pending._
 
 | Metric | claude-sonnet-4-6 | claude-opus-4-6 | Grok | Threshold (build) |
 |---|---|---|---|---|
-| Archetypes identified (by name) | TIMEOUT | 4/5 | pending | >=4/5 |
+| Archetypes identified (by name) | TIMEOUT | **5/5** | pending | >=4/5 |
 | Archetypes identified (by color pair) | TIMEOUT | 5/5 | pending | >=4/5 |
 | Blind archetypes found | TIMEOUT | 3/3 | pending | >=3/3 |
 | Color pairs correct | TIMEOUT | 5/5 | pending | >=4/5 |
-| must_include recall (overall) | TIMEOUT | 32.4% | pending | >=60% |
+| must_include recall (overall) | TIMEOUT | **35.1%** | pending | >=60% |
 | must_include recall (blind only) | TIMEOUT | 21.4% | pending | >=60% |
 | Structural density error (blind avg) | TIMEOUT | 0.108 avg | pending | <=0.15 |
 | Structural removal error (blind avg) | TIMEOUT | 1.0 avg | pending | <=1.0 |
 | Training-data bias detected | TIMEOUT | YES (medium) | pending | -- |
 | Runtime | >30 min (unusable) | 27.6 min | pending | -- |
 
-**Notes:**
+**Notes (post-D10 correction):**
+- Archetypes identified corrected from 4/5 to 5/5 (Witherbloom Infusion alias now mapped).
+- Overall must_include recall corrected from 32.4% to 35.1% (+2.7pp). Still FAIL vs 60%.
 - Opus density error (blind): avg of Silverquill (0.15) and Prismari (0.066) = 0.108.
 - Opus removal error (blind): avg of Silverquill (0.0) and Prismari (2.0) = 1.0 (right at threshold).
 - Prismari Opus removal error (2.0) is the single worst structural prior result.
 - Training-data bias = all 5 archetype names produced without "SOS " prefix.
+- See phase_9_investigation.md §3d.1 for full alias audit detail.
 
 ---
 
@@ -113,20 +116,20 @@ All 5 archetype mechanics accurately described with correct SOS keyword identifi
 
 **Completed model:** claude-opus-4-6 (only model with valid output)
 
-**Decision-gate threshold assessment (Opus 4.6):**
+**Decision-gate threshold assessment (Opus 4.6, post-D10 correction):**
 
 | Criterion | Threshold | Opus 4.6 result | Status |
 |---|---|---|---|
-| Archetype identification | >=4/5 | 4/5 by name, 5/5 by color pair | PASS |
+| Archetype identification | >=4/5 | **5/5** (corrected from 4/5) | PASS |
 | Blind archetypes found | >=3/3 | 3/3 | PASS |
-| must_include recall (overall) | >=60% | 32.4% | **FAIL** |
+| must_include recall (overall) | >=60% | **35.1%** (corrected from 32.4%) | **FAIL** |
 | must_include recall (blind) | >=60% | 21.4% | **FAIL** |
 | Structural density error (blind) | <=0.15 | 0.108 avg | PASS |
 | Structural removal error (blind) | <=1.0 | 1.0 avg (Prismari 2.0) | BORDERLINE |
 | Edit-pass time | < 2 hours | Anthony fills in | PENDING |
 | Failure modes addressable | Prompt-engineerable | FM-2, FM-4: yes; FM-1, FM-3: partial | PARTIAL |
 
-**Summary:** Opus 4.6 PASSES on archetype identification and structural density but FAILS on the must_include recall threshold. The must_include failure is the primary blocking gate. The question for §6 is whether the 32.4% recall is a "build with adjusted expectations" result (treat nominations as a broad filter) or a "iterate before building" result.
+**Summary:** Opus 4.6 PASSES on archetype identification (5/5, all blind archetypes found) and structural density but FAILS on must_include recall (35.1% vs 60%). The must_include failure is the primary blocking gate. The Witherbloom 0.0 result was a harness artifact (D10); corrected to 16.7%. The Prismari 0.0 result is genuine — pool-availability mismatch. The question for §6 is whether 35.1% recall is a "build with adjusted expectations" result (treat nominations as a broad filter, ~3x count) or a "iterate before building" result.
 
 ---
 

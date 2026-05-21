@@ -51,19 +51,28 @@ BLIND_ARCHETYPES = {k for k in CANONICAL_ARCHETYPES if k not in FEW_SHOT_ARCHETY
 
 # Alias mapping: profiler may use shortened names — map back to canonical
 ARCHETYPE_ALIASES = {
-    # Common shortenings
-    "witherbloom lifegain": "SOS Witherbloom Lifegain",
+    # Common shortenings (college name only)
     "witherbloom": "SOS Witherbloom Lifegain",
-    "silverquill repartee": "SOS Silverquill Repartee",
     "silverquill": "SOS Silverquill Repartee",
-    "prismari opus": "SOS Prismari Opus",
     "prismari": "SOS Prismari Opus",
-    "lorehold flashback": "SOS Lorehold Flashback",
     "lorehold": "SOS Lorehold Flashback",
-    "quandrix increment": "SOS Quandrix Increment",
     "quandrix": "SOS Quandrix Increment",
-    # Full names (without SOS prefix)
+    # "College + mechanic" variants — canonical Oracle names
+    "witherbloom lifegain": "SOS Witherbloom Lifegain",
+    "silverquill repartee": "SOS Silverquill Repartee",
+    "prismari opus": "SOS Prismari Opus",
+    "lorehold flashback": "SOS Lorehold Flashback",
+    "quandrix increment": "SOS Quandrix Increment",
+    # "College + mechanic" variants — keyword-label names (D10: Witherbloom Infusion fix)
+    # Profiler named BG archetype "Witherbloom Infusion" — Infusion IS the BG keyword;
+    # Oracle's canonical name is "Witherbloom Lifegain" (player-facing game-plan name).
+    "witherbloom infusion": "SOS Witherbloom Lifegain",
+    # Forward-compat entries for other potential keyword-label variants
+    "silverquill tempo": "SOS Silverquill Repartee",    # Repartee is tempo-style
+    "prismari storm": "SOS Prismari Opus",              # Opus is storm-adjacent
+    # Full names with "SOS" prefix (profiler instructed to use prefix in future)
     "sos witherbloom lifegain": "SOS Witherbloom Lifegain",
+    "sos witherbloom infusion": "SOS Witherbloom Lifegain",
     "sos silverquill repartee": "SOS Silverquill Repartee",
     "sos prismari opus": "SOS Prismari Opus",
     "sos lorehold flashback": "SOS Lorehold Flashback",
