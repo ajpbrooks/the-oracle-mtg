@@ -122,13 +122,19 @@ The profiler output schema differs from the production anchor pool schema in the
 
 | Model | Runner | Status | Output file |
 |---|---|---|---|
-| claude-sonnet-4-6 (extended thinking) | phase_9_runner.py | PENDING | phase_9_profiler_outputs/sonnet-4-6_sos_<timestamp>.json |
-| claude-opus-4-6 (extended thinking) | phase_9_runner.py | PENDING | phase_9_profiler_outputs/opus-4-6_sos_<timestamp>.json |
+| claude-sonnet-4-6 | phase_9_runner_cli.py | IN PROGRESS | phase_9_profiler_outputs/claude_sonnet_4_6_sos_<timestamp>.json |
+| claude-opus-4-6 | phase_9_runner_cli.py | PENDING | phase_9_profiler_outputs/claude_opus_4_6_sos_<timestamp>.json |
 | Grok | Anthony manual | PENDING | phase_9_profiler_outputs/grok_sos_PENDING.json |
 
 ### Execution notes
 
-_(to be filled in after runs complete)_
+**Auth approach:** ANTHROPIC_API_KEY is empty (Claude Code uses OAuth, not standard API keys). Runner uses `claude -p` CLI (OAuth auth via ~/.claude/.credentials.json). Fresh process with no oracle-project skill, no CLAUDE.md context.
+
+**Thinking budget:** `--effort max` caused 10-minute timeout on first attempt (output too large: 220 cards × 175 tokens ≈ 38K output tokens). Second attempt runs without `--effort max` — model still uses Sonnet 4.6's base reasoning but without explicit extended thinking. Documenting as "best-available blind run" in the investigation log. Extended thinking limitation is a CLI constraint, not a model constraint.
+
+**Output size concern:** 220 card assignments × ~175 tokens each = ~38K output tokens. At ~40 tok/sec, this is ~15 minutes. 30-minute timeout active.
+
+_(results to be filled in after runs complete)_
 
 ---
 
@@ -141,6 +147,8 @@ _(to be filled in after runs complete)_
 - Card-tier ground truth: archetype tagging from `role_taxonomy.py` (SOS_*_ENGINE definitions)
 - must_include ground truth: `must_include_confirmations_2026-05-15.json` + `stage3_anchor_pools.json`
 - Structural priors ground truth: `stage3_anchor_pools.json` per-pool `expected_structural` fields
+
+**Known coverage gap — Quandrix Increment (GU):** No anchor pool exists for SOS Quandrix Increment. The 6 pools cover BW Silverquill (×2), BG Witherbloom (×1), RW Lorehold (×2), UR Prismari (×1). must_include and structural prior accuracy comparisons will skip Quandrix Increment. Archetype identification accuracy is still testable (5/5 archetypes expected). Card-tier accuracy for Quandrix cards will be compared against role_taxonomy.py engine definitions only, not must_include confirmations.
 
 **Comparison axes:**
 1. Archetype identification (5 archetypes: names, color pairs, mechanic themes)
