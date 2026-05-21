@@ -1,0 +1,252 @@
+# The Oracle — AI Tool Roles & Governance
+
+**Created:** 2026-05-16 (Anthony first draft) → finalized 2026-05-21
+**Status:** Governance artifact; lives alongside Vision v3 and is incorporated as a section in `SKILL.md` for in-flight enforcement.
+**Purpose:** Define which AI tool handles what, what information each needs, and the discipline rules that prevent drift across tools.
+
+---
+
+## Why this document exists
+
+The Oracle is built using four AI tools, each with different strengths. Without explicit role definitions, each tool sees a different snapshot of the project state, gives advice optimized for what it sees, and produces conflicting recommendations that look reasonable in isolation but don't fit together. This artifact draws the lines sharply so each tool stays in its lane and the project doesn't accumulate the kind of compounding tech debt Vision v3 explicitly deprecates.
+
+---
+
+## Tool Identity
+
+The four roles defined below are **functions**, not specific Claude instances. In practice, one Claude instance may wear multiple role-hats — particularly Cowork, which frequently handles Chat-role architecture and brief-drafting work in the same session. **The discipline does not relax when one instance wears multiple hats.** The workflow artifacts (briefs, decision-log entries, scope-expansion acknowledgments, state-doc updates) still must be produced.
+
+Surfaces this project uses:
+
+- **Cowork** — Claude desktop app with file access to `C:\dev\the-oracle-mtg`. Primary day-to-day surface. Default role: Cowork (project management, state tracking). Frequently also wears Chat-role hat for brief drafting and architecture work in the same session.
+- **Claude Chat** — Claude.ai web chat. Separate context window from Cowork. Used when independent review is needed (e.g., independent reading of a Cowork-authored brief) or when a fresh perspective on a contested decision is wanted.
+- **Claude Code** — CLI on Windows with repo + git access. Implementation surface only.
+- **Grok** — x.com chat with Grok. External AI. Narrow consultation only.
+
+**Multi-hat discipline.** When Cowork drafts a brief (Chat-role work), the brief must still be produced as a formal artifact — committed to the repo as `phase_N_*.md` — not buried in chat-thread reasoning. When Cowork tracks state (Cowork-role work), updates still get committed to `PROJECT_STATE.md` and/or `SKILL.md`. The discipline is enforced by ARTIFACTS, not by separate instances. If you can't point to the artifact, the discipline slipped.
+
+---
+
+## The Four Roles
+
+### Cowork — Project Manager / System of Record
+
+**Role:** The single source of truth for project state. Owns the canonical view of where the project is, what's in flight, what's parked, what's been decided.
+
+**Does:**
+- Holds active briefs
+- Tracks phase status (complete, in-flight, designed, parked) via `PROJECT_STATE.md`
+- Maintains the decision log (which ideas were vetted, accepted, rejected, with reasoning)
+- Hands work to Claude Code via briefs
+- Receives status updates back from Code
+
+**Does NOT:**
+- Implement production code
+- Skip the brief-artifact step for architecture work it's doing (Chat-role work must still produce briefs)
+- Accept external ideas (Grok output, articles, creator content) directly into the plan without Chat-role vetting
+
+### Claude Code — Implementation
+
+**Role:** Writes code, runs validators, executes briefs inside the repo.
+
+**Does:**
+- Implements the active brief
+- Runs and maintains validators
+- Edits files in the repo with file access
+- Reports back on completion, blockers, regressions
+- **Stops and flags** when it identifies a scope-expansion candidate (defect, mis-spec, adjacent issue) — does NOT improvise
+
+**Does NOT:**
+- Design new architecture
+- Improvise on brief content
+- Patch around problems the brief didn't anticipate (must stop and flag)
+- Decide what to build next
+
+### Claude Chat — Idea Development & Architecture
+
+**Role:** The pre-brief filter. Vets ideas, stress-tests reasoning, drafts briefs that Cowork then owns.
+
+**Does:**
+- Stress-tests external ideas (Grok output, creator content, articles) before they reach the plan
+- Drafts architecture proposals and briefs
+- Surfaces logical holes, weak assumptions, structural flaws
+- Provides direct critical feedback on design decisions
+- Helps synthesize what to hand to Cowork
+
+**Does NOT:**
+- Write production code (that's Code's job)
+- Hold canonical project state (that's Cowork's job)
+- Be consulted for narrow MTG domain validation when Grok is the better fit
+
+### Grok — Outside Perspective & Domain Spot-Check
+
+**Role:** Narrow, bounded consultation. Two specific uses only.
+
+**Does:**
+- MTG domain validation (is this synergy reasoning correct? does this card actually interact this way? is this archetype real?)
+- Architecture sanity check on isolated, well-framed questions
+- Community-data domain knowledge (17lands, MTGGoldfish, Arena tools, player behavior norms)
+
+**Does NOT:**
+- Generate project planning content
+- Produce "what should I build next" recommendations
+- Write summaries intended to land in the project plan
+- Get fed full project context (this invites scope drift)
+
+---
+
+## Information Access by Tool
+
+The principle: each tool sees what it needs and nothing that lets it drift into another tool's role.
+
+### Cowork
+- Vision v3 (strategic anchor)
+- `PROJECT_STATE.md` (current canonical state)
+- `SKILL.md` (loaded context including this governance)
+- Stage 1 final status doc
+- All active briefs in repo
+- Decision log entries
+
+### Claude Code
+- The active brief being implemented
+- Current state of code files being touched
+- Validators that must keep passing
+- Calibration constants and "do not change without approval" notes
+- Vision v3 as background context only (NOT as a planning input)
+
+### Claude Chat
+- Vision v3
+- Stage 1 final status
+- `PROJECT_STATE.md`
+- Current design surface (e.g., Stage 2 brief during Stage 2 design)
+- Recent decision-log entries (so settled questions aren't re-litigated)
+- The specific idea or problem being vetted
+
+Claude Chat does NOT need full code files except when an idea specifically requires understanding existing implementation. Loading code into chat invites scope creep into Code's territory.
+
+### Grok
+- The specific narrow question being asked
+- The minimum context to answer it
+- Vision v3 only if the question genuinely needs strategic framing
+
+Grok is deliberately starved of planning context. This is a feature, not a limitation. The current Grok session does not need to know what's in the project plan; if it did, it would start producing planning recommendations, which is not its role.
+
+---
+
+## The Four Discipline Rules
+
+### Rule 1: Single direction of flow for plan changes
+
+Ideas flow **Chat → Cowork → Code**.
+
+- **Code → Cowork is allowed for flag-and-stop only.** When Code identifies a scope-expansion candidate (defect, mis-spec, adjacent issue), Code stops and reports it. Cowork (or Chat-role work) then vets whether it becomes a brief. Code does not patch around the issue or improvise on scope.
+- **Grok → Cowork directly is prohibited.** Grok output gets vetted in Chat first, like any external idea. The vetting can happen in Cowork wearing Chat-role hat — but the vetting artifact (a brief, a decision-log entry, or an explicit "rejected after review" note) must exist.
+- **Chat → Code via briefs is the normal handoff.** What's prohibited is Chat writing production code directly. Chat produces briefs and pseudocode; Code writes the actual implementation.
+
+This is the rule that prevents external ideas (Grok summaries, articles, creator content) from landing in the plan without the Chat vetting filter.
+
+### Rule 2: Cowork is canonical
+
+If Chat and Cowork disagree about project state, Cowork wins. If Code thinks the brief should be different, Code stops and flags it rather than improvising. This is what gives the project a single source of truth instead of four parallel and drifting views.
+
+### Rule 3: Briefs are the handoff artifact
+
+Chat produces briefs (or notes that become briefs). Cowork owns and tracks them. Code implements them. The brief is the contract between roles. Anything that bypasses the brief (Code patching directly, Cowork picking up a Grok summary, Chat writing code) is a signal that the role discipline has slipped.
+
+### Rule 4: Anthony is the final tiebreaker
+
+When roles disagree about state, scope, direction, or interpretation, Anthony's call is canonical. The AI tools surface analysis, recommendations, and disagreements; Anthony decides. This applies to:
+- Chat and Cowork disagreeing on whether a brief is correct
+- Grok recommending something Chat disagrees with
+- Code reporting a finding that conflicts with the brief
+- Validator returning INCONCLUSIVE (Phase 8 D7 example)
+- Any scope expansion or framework redesign question
+
+The AI tools never tie-break each other. They surface; Anthony decides.
+
+---
+
+## The State Doc Pattern
+
+`PROJECT_STATE.md` (repo-tracked, at `C:\dev\the-oracle-mtg\PROJECT_STATE.md`) is the thin living document that captures current project state. Not Vision v3 (strategic, stable), but a thinner artifact that says:
+
+- Which phase is in flight
+- Which brief is active
+- Recent decisions made (last ~30 days)
+- What's parked
+
+When starting a Chat session for idea vetting or a Grok session for domain validation, paste this state doc as the first context. Both tools then immediately know what's settled and what's open, and can give advice calibrated to the actual current state rather than their last cached view.
+
+**Update cadence:** at the end of each phase merge, AND when active briefs change. Cowork owns the file; Code does not edit it.
+
+This is the single highest-leverage fix for the disconnect problem.
+
+---
+
+## Anti-Patterns to Watch For
+
+These are the specific failure modes this governance is meant to prevent. If any of these is happening, the discipline has slipped.
+
+1. **Grok producing planning documents.** Grok was asked a narrow question; it returned a summary that reads like it's meant to land in the project plan. Solution: vet in Chat (or Cowork wearing Chat-hat) before any plan change.
+
+2. **Code improvising on a brief.** Code decides the brief should include adjacent fixes; commits them; surfaces them as "while I was in here." Solution: Code stops at brief scope, flags the adjacent issue for Chat-role vetting.
+
+3. **Chat writing production code.** A design discussion produces a complete script that bypasses Code's validator discipline. Solution: Chat produces briefs and pseudocode; Code writes the actual implementation.
+
+4. **Cowork drifting from canonical.** Multiple versions of "the plan" exist across tools. Solution: `PROJECT_STATE.md` is the only source of truth; all other tools consume from it.
+
+5. **External ideas landing directly in the plan.** A YouTube video, creator post, or Grok output gets added to "things to build" without Chat-role vetting. Solution: external ideas always go through Chat-role vetting first; vetting produces an artifact (brief, decision-log entry, or rejection note).
+
+6. **Multi-hat discipline slipping.** Cowork drifts into Chat-mode architecture work without producing the brief artifact, or makes a scope decision without writing the decision-log entry. Solution: the artifact requirement is what enforces discipline, not the instance identity. If you can't point to the artifact, the discipline slipped — produce it before moving on.
+
+---
+
+## Quick Reference Card
+
+| Question | Tool |
+|---|---|
+| "Should we build X?" | Chat (idea vetting) |
+| "What's the current state of the project?" | Cowork → `PROJECT_STATE.md` |
+| "Implement this brief" | Code |
+| "Is this MTG interaction correct?" | Grok |
+| "What's the architecture for Stage 3?" | Chat (then Cowork owns the resulting brief) |
+| "Did Stage 2 validation pass?" | Cowork (status) → Code (run details) |
+| "Is this card actually in the SOS pool?" | Grok |
+| "Does this design have logical holes?" | Chat |
+| "What should I build next?" | Chat → Cowork (never Grok, never Code) |
+| "How does sealed-format usage curve look?" | Grok (community/player behavior) |
+| "Roles disagree — what do we do?" | Anthony tiebreaks (Rule 4) |
+
+---
+
+## Worked Example: Phase 8 (LP Coefficient Calibration)
+
+Phase 8 ran from 2026-05-08 brief authoring through 2026-05-14 merge. It exercised every role in the governance and surfaced one productive scope expansion that the discipline handled correctly.
+
+**1. Brief authoring (Chat-role).** Cowork drafted `phase_8_lp_coefficient_calibration_brief.md` based on Phase 7's known gaps. Brief committed to repo as artifact. Five locked decisions documented in §7 of the brief (gate shape, quality_sum band, scan methodology, instrumentation scope, prerequisite state).
+
+**2. Brief handoff to Code (Cowork-role).** Anthony reviewed brief, committed to master, then handed to Claude Code via the `phase-8-lp-coefficient-calibration` worktree.
+
+**3. Investigation phase (Code, mandatory pre-prescription).** §3a coefficient inventory + §3b baseline measurement committed to `phase_8_investigation.md`. No coefficient changes proposed at this stage. Discipline: investigation-first prevented the "prescribe-without-reading-code" failure that produced 4 preflight defects in earlier sessions.
+
+**4. Code surfaces defect (legitimate flag-and-stop, Rule 1 in action).** D4 — Code identified that Phase 7's `is_pseudo_removal` classification was not plumbed through ScoredCard to the LP. The LP was blind to pseudo-removal despite Stage 1 producing the classification. **Code stopped and flagged; did NOT improvise.** Cowork (Chat-role) evaluated, presented Anthony with paths (a) plumb the fix or (b) defer. Anthony chose (a). Scope expansion logged in `phase_8_decisions.md` as D4.
+
+**5. Structural target rescopes (escalations).** D2 (Pool_3/Pool_5 removal targets), D5 (curve metric ≤1.5 → ≤2.0 fix), D3.1 (per-pool density ceilings). Each surfaced by Code during scans, escalated explicitly via labeled "ESCALATION — Anthony decides" sections in `phase_8_decisions.md`, with Anthony's choice recorded as a separate timestamped line.
+
+**6. External consultation (Chat-role + Grok).** Cowork drafted `phase_8_grok_review_request_2026-05-14.md`; Anthony carried across to Grok; Grok response came back; Cowork triangulated with Anthony's own MTG insight (axis-interaction observation) as the heaviest vote. Triangulation produced Path A as the locked choice.
+
+**7. Combined re-check (Code).** §5 application + verification against all eight validator claims. Floor target met (4/18 fails). Phase 8 passed its primary criteria.
+
+**8. Validator gate (Code with oracle-validator subagent).** All claims verified. Claim 6 returned INCONCLUSIVE on metric definition — Anthony ruled via D7 (`hamming_distance() //2` interpretation). Rule 4 in action: validator did not autonomously interpret; Anthony tiebroke.
+
+**9. Merge (Code via PowerShell, NOT Cowork).** Git rule held. Cowork did not run git. Merge sequence executed from Windows side. Final master HEAD: `57b011f`.
+
+Anti-pattern violations: zero. The discipline held throughout.
+
+Items the discipline made easy: surfacing D4 plumbing defect, escalating D5/D3.1/D2 as explicit decisions rather than silent code changes, triangulating Grok input through Cowork (not direct-to-plan), tiebreaking Claim 6 via Anthony rather than autonomous validator ruling.
+
+Items the discipline made harder (worth flagging for future): Cowork wore Chat-role frequently in the same session without explicit acknowledgment of the switch. This didn't cause real harm because the artifacts (briefs, decision-log entries) were all produced — but is a soft anti-pattern (#6) worth being more explicit about going forward.
+
+---
+
+**End of governance doc.**
