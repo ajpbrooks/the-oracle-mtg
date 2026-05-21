@@ -1,14 +1,16 @@
 # The Oracle — AI Tool Roles & Governance
 
 **Created:** 2026-05-16 (Anthony first draft) → finalized 2026-05-21
-**Status:** Governance artifact; lives alongside Vision v3 and is incorporated as a section in `SKILL.md` for in-flight enforcement.
+**Status:** Governance artifact; lives alongside Vision and is incorporated as a section in `SKILL.md` for in-flight enforcement.
 **Purpose:** Define which AI tool handles what, what information each needs, and the discipline rules that prevent drift across tools.
+
+**Note on "Vision" references in this doc:** "Vision" refers to the project's current strategic-anchor artifact (the "why are we building this / what's the long-term direction" doc). At time of finalization, no standalone Vision artifact exists as a separate file; the SKILL.md "What The Oracle Is" section serves this role. A dedicated Vision doc may be authored later (see `PROJECT_STATE.md` outstanding artifacts); when it lands, this governance treats it as the Vision and updates the SKILL section accordingly.
 
 ---
 
 ## Why this document exists
 
-The Oracle is built using four AI tools, each with different strengths. Without explicit role definitions, each tool sees a different snapshot of the project state, gives advice optimized for what it sees, and produces conflicting recommendations that look reasonable in isolation but don't fit together. This artifact draws the lines sharply so each tool stays in its lane and the project doesn't accumulate the kind of compounding tech debt Vision v3 explicitly deprecates.
+The Oracle is built using four AI tools, each with different strengths. Without explicit role definitions, each tool sees a different snapshot of the project state, gives advice optimized for what it sees, and produces conflicting recommendations that look reasonable in isolation but don't fit together. This artifact draws the lines sharply so each tool stays in its lane and the project doesn't accumulate the kind of compounding tech debt Vision explicitly deprecates.
 
 ---
 
@@ -100,7 +102,7 @@ Surfaces this project uses:
 The principle: each tool sees what it needs and nothing that lets it drift into another tool's role.
 
 ### Cowork
-- Vision v3 (strategic anchor)
+- Vision (strategic anchor)
 - `PROJECT_STATE.md` (current canonical state)
 - `SKILL.md` (loaded context including this governance)
 - Stage 1 final status doc
@@ -112,10 +114,10 @@ The principle: each tool sees what it needs and nothing that lets it drift into 
 - Current state of code files being touched
 - Validators that must keep passing
 - Calibration constants and "do not change without approval" notes
-- Vision v3 as background context only (NOT as a planning input)
+- Vision as background context only (NOT as a planning input)
 
 ### Claude Chat
-- Vision v3
+- Vision
 - Stage 1 final status
 - `PROJECT_STATE.md`
 - Current design surface (e.g., Stage 2 brief during Stage 2 design)
@@ -127,7 +129,7 @@ Claude Chat does NOT need full code files except when an idea specifically requi
 ### Grok
 - The specific narrow question being asked
 - The minimum context to answer it
-- Vision v3 only if the question genuinely needs strategic framing
+- Vision only if the question genuinely needs strategic framing
 
 Grok is deliberately starved of planning context. This is a feature, not a limitation. The current Grok session does not need to know what's in the project plan; if it did, it would start producing planning recommendations, which is not its role.
 
@@ -168,7 +170,7 @@ The AI tools never tie-break each other. They surface; Anthony decides.
 
 ## The State Doc Pattern
 
-`PROJECT_STATE.md` (repo-tracked, at `C:\dev\the-oracle-mtg\PROJECT_STATE.md`) is the thin living document that captures current project state. Not Vision v3 (strategic, stable), but a thinner artifact that says:
+`PROJECT_STATE.md` (repo-tracked, at `C:\dev\the-oracle-mtg\PROJECT_STATE.md`) is the thin living document that captures current project state. Not Vision (strategic, stable), but a thinner artifact that says:
 
 - Which phase is in flight
 - Which brief is active

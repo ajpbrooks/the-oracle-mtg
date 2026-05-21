@@ -59,6 +59,10 @@ These are surfaced by the scalability triangulation but not yet answered:
 8. **Structural ceiling tolerance** (auto-rescope-with-flag vs force manual review).
 9. **Confidence-band granularity** (coarse low/med/high vs granular percentages).
 
+## Outstanding artifacts
+
+- **Vision doc (formalization).** Governance references "the Vision" as the strategic-anchor artifact. No standalone Vision file currently exists; SKILL.md "What The Oracle Is" section serves the role. Decision needed: keep the SKILL section as the Vision (compact, lives where it's loaded) OR author a standalone `vision.md` (separable, allows deeper strategic content without bloating SKILL). Not blocking; defer until scalability brief decisions land — the scalability outcome likely shapes what the Vision should commit to.
+
 ## Pointers
 
 - `SKILL.md` (in Claude UI) — full project context. Loaded for Cowork. Contains AI tool governance section.
