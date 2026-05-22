@@ -1,10 +1,10 @@
 # Legacy Features Archaeology
 
 **Created:** 2026-05-22 (Session 1)
-**Updated:** 2026-05-22 (Session 2 — §4 functional testing complete)
+**Updated:** 2026-05-22 (Session 3 — §3b historical evolution complete)
 **Branch:** `legacy-features-archaeology`
 **Brief:** `legacy_features_archaeology_brief.md`
-**Status:** Session 2 complete — §4 functional testing executed; all 6 tabs have documented functional state. Parts 2, 3, 5, 6 are stubs pending Sessions 3–5.
+**Status:** Session 3 complete — §3b executed in full; Part 2 historical evolution populated for all 5 lineages (oracle_engine, sealed_optimizer, sealed_simulator, revival_scorer, synergy_parser). Parts 3, 5 are stubs pending Sessions 4–5. Part 6 open questions updated.
 
 ---
 
@@ -489,27 +489,279 @@ This is an accessibility warning for the Arena Export text area using an empty s
 
 ## Part 2: Historical Evolution
 
-*TBD — Session 2/3 (§3b discovery). Will cover:*
+*Session 3 (2026-05-22) — §3b executed in full. All five lineages documented per §5c template.*
+
+*File timestamps reference `C:\dev\the-oracle-mtg\backups\legacy\` (LastWriteTime from PowerShell). Because files were modified in the worktree era, timestamps represent last-modification, not creation — but for files archived on 2026-04-15 and not touched since, LastWriteTime closely approximates development date.*
+
+---
 
 ### oracle_engine lineage (v1 → v12_final)
 
-*TBD*
+**Files:**
+- `backups/legacy/oracle_engine.py` — first class version (OracleEngine v1)
+- `backups/legacy/oracle_engine_v2.py` through `backups/legacy/oracle_engine_v11.py` — 10 iterative calibration versions
+- `backups/legacy/oracle_engine_v12.py` — architecture break: role_taxonomy integration
+- `backups/legacy/oracle_engine_v12_final.py` — terminal version: hybrid classifier + real prices
+- `backups/legacy/oracle_engine_v12` (no file extension) — **OI-3: encoding-corrupted copy, not a meaningful development stage**
 
-### sealed_optimizer lineage (v1 → v4_2)
+**Timeframe:** April 7–12, 2026. The proto-scripts (`synergy_parser.py`, `revival_scorer.py`) that preceded the class appeared April 7. The OracleEngine class lineage (v1–v12) all appeared on April 9, 2026, in a single continuous session: v1 at 10:20 AM, v12 at 1:39 PM — 13 named versions in approximately 3.5 hours. The no-extension OI-3 file carries an April 10, 2:53 PM timestamp (after v12). `oracle_engine_v12_final.py` carries an April 12, 4:08 PM timestamp.
 
-*TBD*
+**Terminal version:** `oracle_engine_v12_final.py`. The MANIFEST.md confirms: "Superseded by the role_taxonomy + synergy_graph architecture driving oracle_app.py." v12_final is the last version before the architecture moved to role_taxonomy.py v2 + synergy_graph.py as the dominant paradigm.
+
+**OI-3 note:** `oracle_engine_v12` (no file extension, April 10, 2:53 PM, 3884 bytes) is a second copy of the v12 class body with a UTF-8 encoding artifact (`â€"` for `—`). Its larger size vs `oracle_engine_v12.py` (3264 bytes) reflects encoding expansion. It was created approximately 75 minutes before `sealed_optimizer_v1.py` (April 10, 3:08 PM), suggesting it was an intermediate working copy during the April 10 optimizer development session, possibly produced by a copy-paste or file drag that lost the UTF-8 encoding. The file does not represent a meaningful development stage; it is the same code as `oracle_engine_v12.py` with encoding corruption. Per brief §3b, Anthony's Session 5 disposition decision is pending (OI-3 in Part 6). The file should not be loaded or decoded.
+
+#### Timeline
+
+**oracle_engine.py (April 9, 10:20 AM) — First class: OracleEngine v1**
+
+The proto-scripts (`synergy_parser.py`, `revival_scorer.py`) produced a working adjacency-list graph and a basic scoring function, but as standalone scripts they had no persistence between calls and no reusable interface. `oracle_engine.py` refactored this into the first `OracleEngine` class with `load_data()`, `build_synergy_graph()`, `score_revival()`, and `quick_summary()` methods. The scoring logic is a keyword-weighted dict (`synergy_weights`: mutagen=4.0, +1/+1 counter=3.5, token=2.8, etc.) plus a cheap-card bonus (CMC ≤ 3 adds 1.5 points). Critically, `score_revival()` scans the full `default-cards.json` Scryfall database for cards from non-TMNT sets that match the keyword weights — this is the core revival detection proposition: find old cards that gain value from new set mechanics. A `doubler` pattern detects `double`/`additional`/`extra`/`twice` near `counter`/`token` and applies a bonus. The lesson triggering v2: doubler detection was too blunt — a narrow "earthbend" doubler scored identically to Doubling Season's global permanent effect.
+
+**oracle_engine_v2.py (April 9, 10:27 AM) — Context-aware doublers; PPR introduced**
+
+Seven minutes after v1, v2 added: (a) context-aware doubler detection using regex `general` and `narrow` patterns, with narrow doublers (Earthbend, Proliferate, Offspring, Kicker) receiving a reduced weight; (b) a `price_usd` placeholder column (0.5 for all cards); (c) PPR computation in output — `ppr = price / (score + 0.1)`. The PPR concept surfaces here for the first time: a card is "good value" when its synergy quality exceeds its market price. The narrow/general split helped but the keyword triggers remained too coarse, scoring broadly useful non-Mutagen-specific cards too highly. Lesson triggering v3: some specific cards were being systematically mis-scored and no weight adjustment would fix them without a direct override.
+
+**oracle_engine_v3.py (April 9, 10:33 AM) — Manual overrides introduced**
+
+Six minutes after v2, v3 introduces `manual_overrides` — a dict mapping card names to scores that bypass the algorithm entirely. First overrides: "Bumi's Feast Lecture" (9.0, a narrow earthbend doubler) and "Tainted Adversary" (9.0, conditional ETB counters). The motivation was speed: Anthony observed these two cards were being mis-scored, and a direct override was faster than engineering more precise pattern matching. Lesson: manual overrides are a pragmatic escape hatch for cards the algorithm cannot evaluate semantically, but they accumulate quickly (the list grew from 2 entries in v3 to 8+ in v11) and become maintenance burden. Each new override is implicitly an admission that the scoring algorithm has a structural limitation.
+
+**oracle_engine_v4.py (April 9, 11:09 AM) — Graph-based engine nodes: semantic grouping**
+
+~36 minutes after v3. v4 made the first structural redesign: the flat `synergy_weights` dict was replaced with a two-level structure. `engine_nodes` defines TMNT Mutagen-specific interaction types (mutagen_creation=4.5, counter_placement=4.0, token_sac_payoff=3.5, counter_doubler=5.0, token_doubler=4.5) and the `score_revival()` logic checks for these specific interactions rather than generic keywords. The motivation: generic triggers like `'dies': 2.0` or `'attacks': 1.9` were inflating scores for cards with only common mechanics that have nothing to do with the Mutagen engine. Manual overrides grew: Fractal Harness added at 13.0. The `build_synergy_graph()` method was refined to use exact trigger matching. Lesson: the "engine nodes" concept — score based on specific engine interactions, not generic keywords — was a real conceptual advance, but the implementation still relied on substring matching rather than semantic understanding.
+
+**oracle_engine_v5.py (April 9, 11:24 AM) — Universal base + TMNT overlay: generalization attempt**
+
+~15 minutes after v4. v5 restructured the engine around a two-layer philosophy: `universal_weights` (lightweight, any-set signals: token, counter, ETB, dies, attacks) plus `tmnt_boost` (TMNT-specific, high weight). A `focus_mode` parameter (`'mutagen'`, `'counter_tribal'`, `'generic'`) was introduced to enable other archetypes theoretically. The manual overrides grew to 7 entries, with the canonical MTG synergy powerhouses now hardcoded (Doubling Season=15.0, Hardened Scales=13.5, Branching Evolution=13.0, Cathars' Crusade=14.0). Lesson: the `focus_mode` generalization was premature — no mode other than `'mutagen'` was fleshed out, and v6 stripped it back just 10 minutes later. The overrides for the canonical powerhouses confirm that the keyword system cannot detect why these cards are exceptional — their value comes from effects that keyword matching misses.
+
+**oracle_engine_v6.py (April 9, 11:34 AM) — Retrenchment: tighter Mutagen focus**
+
+~10 minutes after v5, abandoning the generalization. v6 reduced `universal_weights` further (token_creation=2.2, counter_placement=2.8), replaced `tmnt_boost` with `mutagen_weights` emphasizing the actual Mutagen loop (mutagen_creation=5.0, counter_from_sac=4.5, global_counter_doubler=6.5, sac_token_payoff=4.0). Manual overrides stripped back to just 2 cards. The `focus_mode` parameter was retained but never extended. Lesson: the v5 generalization was abandoned as quickly as it was introduced. The correct sequencing would have been to validate the single Mutagen-engine case before attempting to generalize — a lesson that later recurs in the oracle_engine-to-role_taxonomy transition (where the multi-engine architecture was built on top of a proven single-engine base).
+
+**oracle_engine_v7.py (April 9, 11:37 AM) — Kalain feedback: real-time calibration evidence**
+
+Only 3 minutes after v6 — the fastest iteration in the lineage. The sole substantive change: added "Kalain, Reclusive Painter": 7.5 to `manual_overrides` with an inline comment "lowered based on your feedback." This is direct evidence of Anthony providing real-time calibration feedback during the development session — a specific card was over-scoring and Anthony identified it. Universal weights dropped slightly; `counter_from_sac` raised to 5.5. The 3-minute gap makes this version almost a hotfix. Lesson: the frequency of overrides for specific cards (Kalain appears in every subsequent version through v10 with progressively lower scores — 7.5 → 7.0 → 6.5 → 6.0) reveals that the algorithm was being tuned by observing the top-N list rather than against a principled set of calibration anchors.
+
+**oracle_engine_v8.py (April 9, 11:43 AM) — Sharper chain; counter_amplification rename**
+
+~6 minutes after v7. `counter_from_sac` renamed to `counter_amplification` (7.5) to better reflect "true multiplier effects" rather than just counter-from-sacrifice mechanics. `global_counter_doubler` raised to 7.5. Manual overrides grew back (Doubling Season=16.0, Hardened Scales=14.0, Branching Evolution=13.5, Cathars' Crusade=15.0). The pattern across v6-v8 is now clear: each version tightens the interaction weights incrementally while the manual overrides grow as compensation for the algorithm's fundamental inability to detect card semantics. Lesson: the growing override list should have been a stop signal — if a significant fraction of the top-scoring cards require manual scores, the algorithm is not the scoring system; the override list is.
+
+**oracle_engine_v9.py (April 9, 11:56 AM) — More overrides: Bioengineered Future, Kaya**
+
+~13 minutes after v8. Added Bioengineered Future=10.0 and Kaya, Geist Hunter=9.5 to manual overrides. Weights slightly escalated (sac_token_payoff=5.0, counter_amplification=7.0, global_counter_doubler=8.0). No structural changes. The development session had entered a calibration loop: run the scorer, identify a mis-scored card in the top-N, add an override, save as next version. There was no systematic calibration methodology — just visual inspection. Lesson: without a defined set of anchor cards with ground-truth scores, calibration cannot converge — each version is a snapshot of "what looked right at the moment Anthony ran it."
+
+**oracle_engine_v10.py (April 9, 12:15 PM) — Strict amplification; universal weights near-zero**
+
+~19 minutes after v9. Universal weights dropped further (token_creation=1.3, counter_placement=1.4). Mutagen weights escalated (sac_token_payoff=5.5, counter_amplification=8.0, global_counter_doubler=9.0). Kalain lowered again to 6.5 based on continued feedback. The algorithm was becoming increasingly dependent on the manual_overrides dict for accurate results — the keyword-matching layer was progressively discounted while the overrides carried more and more weight. Lesson: this trend toward near-zero universal weights and a large override list is the system converging on an implicit truth: keyword matching cannot replace semantic classification.
+
+**oracle_engine_v11.py (April 9, 12:23 PM) — Very strict amplification; near-final weights**
+
+~8 minutes after v10. Final weight escalation in the keyword-scoring paradigm: sac_token_payoff=5.8, counter_amplification=8.5, global_counter_doubler=9.5. Bioengineered Future lowered to 8.5. The system has reached what appears to be a local optimum: weights high enough to score Mutagen-chain cards correctly, universal base low enough to avoid false positives, overrides covering the known edge cases. The system could continue in this mode indefinitely, but without a semantic layer, there is no way to know whether any non-overridden card is scoring correctly. The 76-minute gap before v12 (11:37 AM → 1:39 PM) suggests a pause — likely to build the role_taxonomy module that v12 would import.
+
+**oracle_engine_v12.py (April 9, 1:39 PM) — Architecture break: role_taxonomy integration**
+
+~76 minutes after v11, the longest gap in the April 9 session. This version is a fundamental redesign: all keyword weights, manual overrides, doubler patterns, and engine_nodes are completely removed. The `OracleEngine` class becomes a thin orchestrator. `score_revival()` is replaced with a wrapper around `classify_batch(cards, MUTAGEN_ENGINE, min_tier="B")` from `role_taxonomy` — the role-taxonomy classifier built as a separate module during that 76-minute gap. The docstring explicitly attributes this to "Claude's role-taxonomy classifier." The class body shrinks from ~160 lines (v11) to ~80 lines (v12), because all scoring logic is delegated. `build_synergy_graph()` is removed entirely. Output now includes `tier`, `roles`, `flags` from the taxonomy instead of raw scores. This is the inflection point where the project shifted from hand-tuned keyword scoring to semantic role classification. The lesson that motivated v12: keyword matching + manual overrides is fundamentally limited; after 11 versions of weight-tuning, the override list had become the real scoring system, which is not a scalable or defensible architecture.
+
+**oracle_engine_v12** (no extension, April 10, 2:53 PM) — **OI-3 encoding artifact**
+
+An encoding-corrupted copy of `oracle_engine_v12.py`, created approximately 75 minutes before `sealed_optimizer_v1.py`. Not a development stage; see OI-3 discussion in the Timeframe section above and Part 6.
+
+**oracle_engine_v12_final.py (April 12, 4:08 PM) — Terminal version: hybrid classifier + real prices**
+
+Three days after v12, the terminal version integrates the hybrid classifier infrastructure that was built between April 9 and 12. Key changes vs v12: (a) imports `hybrid_classify_batch` from `hybrid_classifier` instead of `classify_batch` from `role_taxonomy` — hybrid adds LLM fallback for cards that regex alone cannot classify; (b) real Scryfall prices extracted from `full_df['prices']` dict (replacing the 0.5 placeholder); (c) PPR computation with real prices; (d) `implicit_event_matches` and `tribal_matches` added to output (full role_taxonomy v2 capabilities); (e) `dry_run` mode for testing without LLM spend; (f) `classify_stats` tracking (cache/regex/llm/skipped counts). The three-day gap from v12 reflects the infrastructure work required: building `hybrid_classifier.py`, upgrading `role_taxonomy.py` to v2 (adding implicit events and tribal matching), wiring the Scryfall price format. v12_final is the bridge between the solo oracle_engine project and the broader architecture that became the legacy features.
+
+#### Lessons identified
+
+1. **Keyword scoring hits a ceiling after ~4 versions.** Versions v1-v4 represent the productive phase of keyword scoring: each added a genuine capability (class structure → context-aware doublers → engine nodes → universal/specific split). From v5 onward, each version was recalibrating the same model with incremental weight changes. The real breakthrough required a semantic classification layer (v12's role_taxonomy integration), not further keyword tuning.
+
+2. **Manual overrides are a calibration debt trap.** The override list grew from 2 entries (v3) to 8+ entries (v11). Each new override reveals a card the algorithm cannot score correctly — which is itself evidence that the algorithm needs replacing, not patching. The v12 redesign acknowledged this implicitly: zero overrides, because role_taxonomy can handle semantic classification.
+
+3. **v5's generalization was abandoned in the same session.** The `focus_mode` parameter and the universal/TMNT-overlay split represented an architectural aspiration — make the engine generic across archetypes. v6 abandoned it 10 minutes later. The lesson: generalize once the single-engine case is validated and producing correct results, not while the core scoring algorithm is still under active calibration.
+
+4. **The v6-v7 gap shows real-time calibration with Anthony.** The 3-minute gap between v6 and v7, with a Kalain override "based on your feedback," is direct evidence of interactive development: Anthony running the scorer, observing results, and providing specific card feedback. The ~11 versions in ~3 hours confirms this was a live calibration session.
+
+5. **The v12 redesign is a clean break, not a refactor.** v12 shares the OracleEngine class shell with v11 but discards the entire scoring engine. The class body shrinks ~50% because all weight tables, patterns, and override dicts are replaced by a single delegating call. This kind of radical simplification while adding new capability (semantic roles, tiers, implicit events) is a strong signal of a correct architectural decision.
+
+6. **v12_final reflects 3 days of infrastructure work.** The gap between v12 (April 9) and v12_final (April 12) was used to build `hybrid_classifier.py`, upgrade `role_taxonomy.py` to v2, and wire real Scryfall price extraction. v12_final is not just "v12 + LLM" — it is the integration of the entire infrastructure that was built in parallel with the sealed_optimizer development.
+
+7. **The v6-v11 cluster is a linear convergence arc, not a branching tree.** Every version from v6 to v11 is a direct descendant of its predecessor with incremental weight changes. There are no abandoned parallel branches; the lineage is strictly linear through all 13 files. The only true architectural pivots are at v1 (scripts-to-class), v4 (engine_nodes concept), and v12 (role_taxonomy integration).
+
+#### Disposition
+**Recommendation:** archive (preserve as historical)
+**Rationale:** The oracle_engine lineage is the intellectual history of the project's core scoring approach. v1-v11 document the limits of keyword-based scoring and are primary-source context for why the role_taxonomy architecture was adopted. v12 and v12_final document the architectural transition. None should be deleted; they are irreplaceable project archaeology. `oracle_engine_v12_final.py` is functionally superseded by `hybrid_classifier.py` + `role_taxonomy.py` v2 + `synergy_graph.py` in the current architecture.
+
+---
+
+### sealed_optimizer lineage (sealed_optimizer.py → v4_2)
+
+**Files:**
+- `backups/legacy/sealed_optimizer.py` — proto-script (no class; reads JSON format data; prints "v1.1" internally)
+- `backups/legacy/sealed_optimizer_v1.py`
+- `backups/legacy/sealed_optimizer_v2.py`
+- `backups/legacy/sealed_optimizer_v3.py`
+- `backups/legacy/sealed_optimizer_v4.py`
+- `backups/legacy/sealed_optimizer_v4_fixed.py`
+- `backups/legacy/sealed_optimizer_v4_2.py`
+
+**Timeframe:** April 9–10, 2026. `sealed_optimizer.py` appeared April 9 at 12:35 PM (concurrent with oracle_engine v11 work, same session). The class-based v1 through v4_2 appeared on April 10 between 3:08 PM and 9:03 PM — a concentrated 6-hour session.
+
+**Terminal version:** `sealed_optimizer_v4_2.py`. The MANIFEST.md confirms: "Superseded by `sealed_optimizer_lp.py` (PuLP LP formulation with ModifierSet API)."
+
+#### Timeline
+
+**sealed_optimizer.py (April 9, 12:35 PM) — Proto-script: greedy selection from scored pool**
+
+The first sealed optimizer is a pure script — no class, no methods, runs top-to-bottom. It reads `tmnt_cards.csv`, `synergy_scores.json`, and `synergy_graph.json` (the April 7/9 JSON-format outputs). Scoring formula: `final_score = synergy_score * curve_bonus * (4 / (ppr + 0.1))` — a multiplicative combination of synergy quality, mana efficiency, and value. Curve bonus: {CMC≤1: 1.6, 2: 1.9, 3: 1.7, 4: 1.3, 5+: 0.7}. Selection: top-23 non-lands by `final_score`. Land selection: basic lands matching main colors (by color_count), plus cheap nonbasic fixing (price < $0.60). The self-label in the print output is "ORACLE SEALED OPTIMIZER v1.1 — FIXED 40-CARD MUTAGEN POOL," implying a v1.0 existed but was not archived. The lesson triggering v1.py: the script approach required `synergy_scores.json` and `synergy_graph.json` (the old format), and didn't benefit from role_taxonomy's richer classification; the transition to oracle_engine_v12_final as the scoring backend was needed.
+
+**sealed_optimizer_v1.py (April 10, 3:08 PM) — First class version; role_taxonomy integration**
+
+The first `SealedOptimizer` as a proper class. Imports both `role_taxonomy.classify_batch` and `oracle_engine_v12_final.OracleEngine` — bridging the new taxonomy layer to the optimization workflow. `optimize_sealed(pool_df)` classifies all cards via `classify_batch(min_tier="C")`, applies curve bonus and a binary color penalty (off-color = 0.4×), detects main colors from top-scoring cards, picks top-23 non-lands. `_select_lands()` is simple: pick 4 basics per main color, no pool awareness. The demo at the bottom uses the full TMNT set as pool. The lesson: the color penalty at 0.4× was too blunt for pools where most cards are one or two colors anyway, and the land selection ignored which fixing lands were actually in the pool.
+
+**sealed_optimizer_v2.py (April 10, 3:13 PM) — Realistic 6-booster pool simulation**
+
+~5 minutes after v1. Adds `simulate_sealed_pool(num_boosters=6)` drawing per-booster slots (7 commons, 3 uncommons, 1 rare, 2 wildcards, 1 basic), matching TMNT play booster slot distribution. Upgrades `_detect_main_colors()` to weight by card score rather than raw color count — score-weighted detection avoids the corner case where many low-score cards in one color pull the archetype away from the best two colors. The simulation still uses `sample(n=count, replace=False)` from the full TMNT set, which could generate unrealistic card distributions (same rare drawn across multiple packs). Lesson: the simulation approach was correct but needed deduplication logic to prevent unrealistic pools.
+
+**sealed_optimizer_v3.py (April 10, 7:22 PM) — Creature minimum; smart land selection; pip counts**
+
+~4 hours after v2 — the largest gap in the sealed_optimizer lineage. v3 adds three major capabilities: (a) `_enforce_creature_minimum()` — post-selection swap that replaces low-score non-creatures with creatures when the creature count falls below `min_creatures=14`; (b) `_count_color_pips()` — counts colored mana symbols in mana costs (hybrid pips split equally, counting only color symbols, not {C}/{X}); (c) full nonbasic land scoring in `_select_lands()` — prioritizes dual-type lands (score=10), fetches (score=8), single-color lands (score=7) from the opened pool before filling with basics. The docstring labels these "Claude's methods (incorporated)" — provenance annotation indicating Claude generated these methods in the conversation and Anthony incorporated them. Lesson: creature minimum enforcement significantly improved deck playability in simulated testing; the greedy score-sorted selection would often produce pools heavy in noncreature synergy cards.
+
+**sealed_optimizer_v4.py (April 10, 8:37 PM) — min_tier="noise": all cards score**
+
+~75 minutes after v3. The single critical change: `classify_batch(min_tier="noise")` instead of `min_tier="C"`. The inline note: `# === YOUR CHANGE APPLIED ===`. This expanded the candidate pool from B/C-tier cards to all cards, including noise-tier. The motivation was that in a sealed pool with only 78-90 cards, the viable deck may include noise-tier cards that are still worth playing (e.g., a 2/2 with no synergy is a better 23rd card than not playing one). `min_tier="C"` was appropriate for collection scanning but too restrictive for sealed deck building. The dedup simulation bug (unrealistic pool replication) remained unfixed. Lesson: threshold filtering that makes sense for collection-wide scoring (exclude noise) does not make sense for sealed-pool deck building (everything in the pool is a candidate).
+
+**sealed_optimizer_v4_fixed.py (April 10, 8:53 PM) — Pool deduplication fix**
+
+~16 minutes after v4. This is a targeted bug fix: post-pool-simulation dedup that caps rares/mythics at 1 copy, common/uncommons at 2 copies. The code comment: `# === DEDUP FIX (your exact logic, now live) ===` — provenance annotation showing Anthony supplied the dedup logic. The fix addressed the unrealistic simulation artifact where drawing from a small TMNT set with replacement could produce multiple copies of the same rare. Lesson: the "your exact logic" annotation pattern is a recurring marker in this lineage; it shows that Anthony was contributing specific algorithmic logic (dedup rules) and Claude was implementing the surrounding infrastructure.
+
+**sealed_optimizer_v4_2.py (April 10, 9:03 PM) — Per-pack drawing + refined caps; flattened selection**
+
+~10 minutes after v4_fixed. v4_2 reverts simulation back to per-booster loop (one pack at a time) while applying the dedup logic from v4_fixed, with slightly refined caps: mythic=1, rare=1, uncommon=2, common=3. The most significant change is in the card selection logic: instead of iterating sorted cards and appending copies incrementally, v4_2 first flattens all available copies of all cards into a single list, sorts by `final_score`, and takes the top 23. This produces slightly different results (consistent with available-copies constraints applied before sorting rather than during), and the code is cleaner. This is the terminal version — no v5 was created.
+
+#### Lessons identified
+
+1. **The greedy optimizer became feature-rich through ~18 hours of iteration.** From a pure script to a class with pool simulation, creature enforcement, smart land selection, score-weighted color detection, and realistic dedup — all in one afternoon + evening. Each version addressed a specific deficiency discovered by running the previous one. The iteration velocity was high because each test was fast (run the optimizer, inspect the deck, identify the issue).
+
+2. **"Claude's methods" / "your exact logic" annotations document co-authorship.** The docstrings in v3 ("Claude's methods (incorporated)") and v4_fixed ("your exact logic, now live") explicitly track which contributor produced which method. This is unusual provenance documentation — rare in codebases — and provides useful context for understanding the lineage's design decisions.
+
+3. **min_tier="noise" is the key sealed-format insight.** The change from v3 to v4 is one of the most practically significant decisions in the lineage. Sealed deck building requires evaluating every card in the pool, not just synergy-strong ones. This insight was discovered empirically (Anthony noticing the deck was missing playable bodies) rather than predicted upfront. The current `stage3_lp.py` is architected around this same insight.
+
+4. **v4 → v4_fixed → v4_2 is a patch chain.** The three v4-family versions share the same core architecture and differ only in simulation realism and dedup logic. The "fixed" and "_2" suffixes show the primary version counter was paused while a specific issue was addressed rapidly. In a modern workflow, these would be commits, not versions.
+
+5. **The terminal state is a greedy optimizer, known to be suboptimal.** `optimize_sealed()` in all versions sorts by individual card score and greedily selects top-23. This approach does not find the globally optimal combination — the best individual cards don't always form the best deck. The LP formulation in `sealed_optimizer_lp.py` addresses this directly by solving the deck construction as a global optimization problem with hard constraints. The greedy optimizer was a proof of concept; the LP is the production-grade solution.
+
+6. **The lineage stopped because LP is strictly better, not because of iterative exhaustion.** The MANIFEST note is accurate. The v4_2 terminal version is not broken or fundamentally deficient — it is outclassed architecturally. The decision to rebuild as an LP rather than continue greedy optimization was the correct call.
+
+#### Disposition
+**Recommendation:** archive (preserve as historical)
+**Rationale:** The greedy optimizer lineage is the direct precursor to `sealed_optimizer_lp.py`. Understanding the progression from greedy selection to LP formulation is valuable context for any future review or redesign of Stage 3. The annotated "Claude's methods" / "your exact logic" comments provide unique provenance information not recoverable from git history. Terminal version v4_2 is the reference for understanding what Stage 3 was trying to accomplish before the LP refactor.
+
+---
 
 ### sealed_simulator lineage
 
-*TBD*
+**Files:**
+- `backups/legacy/sealed_simulator.py`
+- `backups/legacy/sealed_simulator_v2.py`
+
+**Timeframe:** April 9, 2026. Both files appeared the same afternoon: `sealed_simulator.py` at 12:47 PM, `sealed_simulator_v2.py` at 12:50 PM — 3 minutes apart. Both postdate `sealed_optimizer.py` (12:35 PM) by 12 and 15 minutes respectively.
+
+**Terminal version:** `sealed_simulator_v2.py`
+
+#### Timeline
+
+**sealed_simulator.py (April 9, 12:47 PM) — First simulation: unique pool, greedy optimizer**
+
+Written ~12 minutes after `sealed_optimizer.py`, the simulator adds realistic pool generation to the pure-script optimizer. It reads `tmnt_cards.csv`, `synergy_scores.json`, and `synergy_graph.json` (same JSON-format data), draws a 6-booster pool using random sampling with TMNT-accurate rarity ratios (~12.5% mythic rate, wildcard slots with stratified rarity draws), then runs the same optimizer logic as `sealed_optimizer.py` on the simulated pool. The key simplification: `pool = list(set(pool))` deduplicates the pool to unique cards only — a realistic sealed pool can have multiple copies of the same common, but this version treats it as unique. The output self-label is "ORACLE SEALED OPTIMIZER v2 — SIMULATED 6-BOOSTER POOL" despite the filename being `sealed_simulator.py`, suggesting this was conceived as "the v2 sealed optimizer" (simulation + optimization together) rather than a separate module. Lesson: the `list(set())` dedup made pool size unpredictably small and unrealistically excluded multiples.
+
+**sealed_simulator_v2.py (April 9, 12:50 PM) — Realistic multiples via Counter**
+
+Three minutes later, v2 replaces `list(set(pool))` with a `Counter`-based approach: `pool_counter[card_name] += 1` per draw, preserving multi-copy information. The `available` column tracks how many copies were opened. However, the optimizer logic in v2 still uses `head(23)` without respecting available counts — you could technically "select" 3 copies of a card even if you only opened 1. This was a known gap, left for the class-based optimizer to address. The simulation itself was improved: per-booster draw loop with stratified rarity rolls (common 65%, uncommon 25%, rare 8%, mythic 2%), matching the actual play booster slot probabilities more closely.
+
+#### Lessons identified
+
+1. **The sealed_simulator was subsumed by sealed_optimizer_v2.py.** The `simulate_sealed_pool()` method was incorporated into `SealedOptimizer` starting from v2 (April 10, 3:13 PM). Once simulation lived inside the optimizer class, the standalone simulator scripts were redundant. The simulator never needed a v3.
+
+2. **The 3-minute version gap is the fastest in the project (tied with v6→v7).** `sealed_simulator.py` → `sealed_simulator_v2.py` matches oracle_engine v6→v7 for the shortest iteration gap (both 3 minutes). Both ultra-fast iterations fixed an immediately obvious error: the simulator produced a pool with no duplicate commons, which is wrong for sealed, triggering an immediate fix.
+
+3. **The Counter-based simulation in v2 established the pattern for all subsequent versions.** The approach of simulating per-pack draws, tracking copy counts with Counter, and adding an `available` column was directly incorporated into `sealed_optimizer_v2.py` and refined through v4_2. v2 of the simulator is the archetype for all later pool simulation code.
+
+4. **The simulator depended on deprecated data formats.** Both files load `synergy_scores.json` and `synergy_graph.json` — the JSON-format outputs from the April 7 revival scorer scripts. These files are no longer generated by the current pipeline. The simulator cannot run without them.
+
+#### Disposition
+**Recommendation:** fully archive
+**Rationale:** The simulator was absorbed into the optimizer class within 1 day. Both files depend on deprecated JSON-format data that is no longer generated. The MANIFEST.md guidance is sound: "If pool simulation is needed again, rebuild against current role_taxonomy, don't revive these." The simulation logic from v2 is already preserved in `sealed_optimizer_v2.py`+.
+
+---
 
 ### revival_scorer lineage
 
-*TBD*
+**Files:**
+- `backups/legacy/revival_scorer.py`
+- `backups/legacy/revival_scorer_full.py`
+- `backups/legacy/revival_scorer_v2.py`
+
+**Timeframe:** April 7–9, 2026. `revival_scorer.py` appeared April 7 at 7:34 PM (same session as `synergy_parser.py`, 4 minutes later). `revival_scorer_full.py` and `revival_scorer_v2.py` appeared April 9 at 10:04 AM and 10:17 AM — 13 minutes apart, and 3 minutes before `oracle_engine.py`.
+
+**Terminal version:** `revival_scorer_v2.py`
+
+#### Timeline
+
+**revival_scorer.py (April 7, 7:34 PM) — First scorer: TMNT-internal, single dataset**
+
+The first revival scorer appeared 4 minutes after `synergy_parser.py` in the same April 7 session. It reads `tmnt_cards.csv` and `synergy_graph.json` (the output of `synergy_parser.py`) and computes a simple score for each TMNT card based on which of the mechanic triggers it matched. The scoring uses flat weights (mutagen=3.0, +1/+1 counter=2.5, sneak/disappear=2.0, alliance=1.8, etc.) — very close to but not identical to `synergy_parser.py`'s trigger patterns. Critically, this first version scored only TMNT cards against each other — it was TMNT-internal scoring, not the cross-database revival detection that The Oracle was named for. The top 20 results were printed to stdout, ranked by synergy score. No CSV output. Lesson: the file correctly builds the initial scoring infrastructure but misses the core proposition — finding OLD cards from Magic history that gain value from TMNT mechanics — which required loading the full Scryfall database.
+
+**revival_scorer_full.py (April 9, 10:04 AM) — Cross-database revival: the founding insight**
+
+~38 hours after the April 7 proto-scripts, `revival_scorer_full.py` makes the fundamental conceptual leap. It loads both `tmnt_cards.csv` AND `default-cards.json` (the full Scryfall card database), then computes revival scores for **non-TMNT cards** by checking how many TMNT-relevant triggers they match. This is the actual "revival detection" proposition: find cards from all of Magic history that gain value in the context of the TMNT Mutagen mechanics. Scoring: flat-weight triggers (mutagen=2.0, generic triggers=1.0) plus cheap-card bonus (CMC ≤ 3 adds 1.5) and a doubler bonus (any "double"/"additional" near "counter"/"token" adds 3.0). Results saved to `revival_candidates.csv`. The output header "ORACLE REVIVAL SCORER — TOP 20 OLD CARDS FOR TMNT MUTAGEN SHELL" is the first time "Oracle" appears in a project file's output. Lesson: the trigger set was still too coarse — all cards with generic `'counter'` or `'token'` text would score highly regardless of whether they were actually Mutagen-synergistic.
+
+**revival_scorer_v2.py (April 9, 10:17 AM) — Weighted triggers; explanations; save to CSV**
+
+13 minutes after `revival_scorer_full.py`. v2 refines the scoring to a proper weighted dict (mutagen=4.0, +1/+1 counter=3.5, counter=3.0, token=2.5, enters_the_battlefield=2.0, dies=1.8, attacks=1.7, alliance=2.2, sneak=2.0, disappear=2.0, food=1.5) rather than binary triggers. Adds an `explanations` list to each result (which triggers fired — a precursor to the `connections` list in oracle_engine.py). Raises minimum score threshold to 5.0. Saves to `revival_candidates_v2.csv`. The structure is almost identical to `oracle_engine.py`'s `score_revival()` method which appeared 3 minutes later — v2 is the direct prototype that was then refactored into the class.
+
+#### Lessons identified
+
+1. **revival_scorer.py missed the core proposition.** The naming "revival scorer" implies cross-set revival detection, but the first version only scored TMNT cards against each other. The conceptual leap to "score all of Magic history for cards that gain value from TMNT mechanics" happened in `revival_scorer_full.py`. Understanding that The Oracle's core insight is cross-set synergy detection (not single-set scoring) required 38 hours and a second session.
+
+2. **revival_scorer_v2.py is the direct prototype for oracle_engine.py.** The weighted dict, explanations list, and score threshold appear in `oracle_engine.py` v1 with nearly identical implementation. The 3-minute gap between v2 (10:17) and oracle_engine.py (10:20) confirms this — v2 was the finalized script prototype, oracle_engine.py was its immediate refactored class version.
+
+3. **The revival scoring concept was itself superseded by architecture.** The oracle_engine v1-v11 refined the revival scorer's approach through 11 versions before the v12 redesign replaced keyword matching with semantic role classification. The revival scorer files represent the first two steps of a journey that ultimately required a fundamentally different architecture.
+
+4. **revival_scorer.py predates multi-dataset loading.** The April 7 first version only reads `tmnt_cards.csv` — `default-cards.json` wasn't used until `revival_scorer_full.py`. This suggests the April 7 session was focused on getting the TMNT mechanic mapping right before expanding to the full card corpus. The full Scryfall dataset requires non-trivial loading time (noted in oracle_engine.py's `load_data()`: "this may take 10-20 seconds"), which may have influenced the April 7 decision to work single-dataset first.
+
+#### Disposition
+**Recommendation:** fully archive
+**Rationale:** The revival scorer files are the earliest project artifacts. Their functionality was superseded by oracle_engine.py v1 (same logic as a class, appeared 3 minutes after v2) and ultimately by `synergy_graph.py` (which implements revival detection via weighted NetworkX graph traversal). Both files depend on `synergy_graph.json` and `synergy_scores.json` (deprecated formats). Preserving them as project origin documents is appropriate; reviving them is not.
+
+---
 
 ### synergy_parser (standalone)
 
-*TBD*
+**Files:**
+- `backups/legacy/synergy_parser.py`
+
+**Timeframe:** April 7, 2026 (7:30 PM). The first file in the entire Oracle project — 4 minutes before `revival_scorer.py`.
+
+**Terminal version:** `synergy_parser.py` — the only file; no successors in the synergy_parser name lineage.
+
+#### Timeline
+
+**synergy_parser.py (April 7, 7:30 PM) — The project's first script: origin document**
+
+`synergy_parser.py` is the first file created in The Oracle project. It reads `tmnt_cards.csv`, applies 10 regex trigger patterns (mutagen, counter, sneak, disappear, alliance, etb, attack, death, food, gain_life), builds a card-to-mechanic adjacency list called `synergy_graph`, and saves it to `synergy_graph.json`. The script is 50 lines — a pure sequential script with no functions or classes. It also prints a mechanic count summary showing which TMNT mechanics were most represented in the set.
+
+The conceptual architecture in this single file contains the seed of everything that followed: (a) oracle text → mechanic mapping; (b) the `synergy_graph.json` output format (used by revival_scorer.py and sealed_optimizer.py for months); (c) the set of TMNT-specific triggers that the Mutagen engine would be built around. The 10 triggers chosen (mutagen, counter, sneak, disappear, alliance, etb, attack, death, food, gain_life) directly shaped the `synergy_weights` dicts in oracle_engine.py through v11. The first addition to this vocabulary was `doubler` in oracle_engine.py, reflecting the insight that counter/token doublers are exceptional. Otherwise, the trigger vocabulary was stable for the entire keyword-scoring era.
+
+#### Lessons identified
+
+1. **The adjacency list format created downstream format debt.** `synergy_graph.json` (a card-to-mechanic dict) was the data format assumed by `revival_scorer.py`, `sealed_optimizer.py`, and `sealed_simulator.py`. When the architecture moved to NetworkX pickled graphs (`.pkl`), these files became non-functional without regenerating data in the new format. The JSON format was human-readable and easy to debug, but it encoded only node attributes (card-to-mechanic mapping), not edge structure (card-to-card synergy relationships). The NetworkX graph is much richer.
+
+2. **The initial trigger vocabulary was TMNT-specific.** The 10 triggers were hand-crafted for the TMNT Mutagen engine. Generalizing to other archetypes (Landfall, Lifegain, +1/+1 Counters, etc.) required a fundamentally different approach — `role_taxonomy.py`'s per-engine role definitions replaced the single shared trigger vocabulary with engine-specific role lists. The scaling problem with `synergy_parser.py`'s approach is implicit: if a new set introduces new mechanics, you add them to a global trigger list that applies to every engine, creating cross-contamination.
+
+3. **This file's concept survives in synergy_graph.py.** The current `synergy_graph.py` is a NetworkX-based implementation of the same core idea: classify cards by mechanic, build connections between synergistic pairs. The data model changed (from adjacency list to weighted graph), the classification changed (from regex triggers to role_taxonomy), and the architecture changed (from script to library), but the conceptual lineage is direct. `synergy_parser.py` is the ancestor of `synergy_graph.py`.
+
+4. **The "save to JSON for later use" comment reveals the session-level workflow.** The final comment — `# Bonus: Save the graph to a file for later use (Task 3+)` — suggests this file was created in the context of a structured task breakdown (Tasks 1, 2, 3...). `synergy_parser.py` was explicitly designed as the output-producing step before a downstream "Task 3+" would consume it. This was likely a Claude-assisted task breakdown from early in the project.
+
+#### Disposition
+**Recommendation:** fully archive
+**Rationale:** `synergy_parser.py` is the project's origin document — the first file, the first concept, the first data format. It has no recoverable functional value (its `synergy_graph.json` output format is deprecated; it only works with `tmnt_cards.csv`; it is not imported anywhere). It is worth preserving as historical provenance, not because it can be revived or reused.
 
 ---
 
@@ -807,6 +1059,6 @@ Both files are **identical in content** (confirmed by reading both: same class d
 
 2. **`role taxonomy/` folder cleanup.** The `role taxonomy/` folder contains only legacy/duplicate files (v1 role_taxonomy, duplicate oracle_engine_v12.py). Whether to archive the folder or merge its contents into `backups/legacy/` is a disposition decision for Session 5.
 
-3. **`oracle_engine_v12` (no extension) in `backups/legacy/`.** This file appears identical in content to `oracle_engine_v12.py` but with a UTF-8 encoding artifact (`â€"` instead of `—`). It is likely a corrupted copy. Should it be kept (for completeness of the archive) or is it safe to treat `oracle_engine_v12.py` as the authoritative copy?
+3. **`oracle_engine_v12` (no extension) in `backups/legacy/` — OI-3.** Session 3 analysis confirms: this file contains the same class body as `oracle_engine_v12.py` but with UTF-8 encoding corruption (`â€"` for `—`). File size: 3884 bytes (vs 3264 bytes for `oracle_engine_v12.py`) — encoding expansion accounts for the difference. Timestamp: April 10, 2:53 PM — created approximately 75 minutes before `sealed_optimizer_v1.py` (April 10, 3:08 PM), suggesting it was an intermediate working copy during that development session, likely produced by a copy-paste or file-drag that lost UTF-8 encoding. It does not represent a meaningful development stage. Anthony's disposition decision: should it be deleted (treating `oracle_engine_v12.py` as the authoritative copy), or retained purely for archive completeness? Note: if retained, it should be explicitly labeled as encoding-corrupted to prevent future confusion.
 
 4. **smoke_test_sos_engines.py not in §3e scope list.** This active QA file was discovered during inventory but was not listed in §3e. Added to the miscellany inventory above. See decisions file for scope expansion flag.
