@@ -1,6 +1,6 @@
 # The Oracle — Project State
 
-**Last updated:** 2026-05-21
+**Last updated:** 2026-05-21 (post-Phase 9 merge at `42fd62d`)
 **Updated by:** Cowork (role: project management)
 **Update cadence:** end of each phase merge + when active briefs change
 
@@ -10,16 +10,21 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 ## In flight
 
-**Per-set scalability strategic brief.** Prep stage. Grok consultation cycle complete (`per_set_scalability_grok_review_request_2026-05-14.md` returned). Anthony's strategic-decision inputs pending. Next step: Anthony weighs in on the 9 open decisions surfaced in the Cowork triangulation, then Phase 9 brief gets drafted with hybrid (A+B+C+D+G) as the proposed structure, centered on the cascading-miscalibration risk Grok flagged.
+**Phase 10 brief drafting.** Phase 9 outcome was Build. Phase 10 is the production-architecture phase that operationalizes the LLM profiler workflow for new sets. Scope items (per Phase 9 §6): LLM profiler infrastructure + Stage 1 base_quality screen + 17lands ingestion (Stage 1 priors) + transfer-prior loader (Stage 3 LP coefficients) + coarse confidence-band system + low-confidence flagging discipline + production model cost analysis (Opus baseline = 28 min/run; Sonnet timed out per D9; Grok skipped per D11). Cowork drafts; Anthony reviews; Grok consult optional on framework-level questions.
 
 ## Active briefs
 
-None executing right now. Phase 8 merged 2026-05-14 at `57b011f`. Phase 9 brief drafting will follow the scalability decisions.
+None executing. Phase 9 merged 2026-05-21 at `42fd62d`. Phase 10 brief is in design, not yet committed.
 
 ## Recent decisions (last ~30 days)
 
 | Date | Decision | Source |
 |---|---|---|
+| 2026-05-21 | Phase 9 merged at `42fd62d`. Outcome: **Build (Phase 10).** Opus 4.6 profiler edit-pass time = 20 min (decisively inside <30 min Build threshold). Archetype ID 5/5; structural priors PASS 3/4. must_include recall 35.1% reframed as measuring wrong question (pool-constrained subjectivity per Anthony). | Phase 9 §6 + validator gate |
+| 2026-05-21 | Philosophy shift on must_include subjectivity: Anthony's pool-specific must_include selections are one defensible opinion among several, not epistemically privileged over LLM archetype-best nominations. Phase 10 architecture: LLM profiler nominates → Stage 1 base_quality screens (objective floor) → light human edit pass refines (subjective marginal calls). | Anthony (chat) |
+| 2026-05-21 | D11 — Grok profiler run skipped per Cowork QA. Cross-validation value didn't justify the manual x.com paste workflow time given Opus's decisive result. Phase 10 may benchmark Grok during production model selection. | Anthony |
+| 2026-05-21 | D10 — ARCHETYPE_ALIASES audit fix. Profiler emitted "Witherbloom Infusion" (old name) which fell through canonical_archetype() to None, silently dropping all Witherbloom must_include candidates from comparison. Bug-corrected overall recall: 32.4% → 35.1%. | Cowork QA + Code |
+| 2026-05-21 | D9 — Sonnet 4.6 timed out on all 4 SOS profiler runs (220 cards). Opus 4.6 succeeded in ~28 min. Cost/latency baseline for Phase 10 = Opus. | Phase 9 §3c |
 | 2026-05-21 | AI tool governance doc finalized; incorporated as SKILL.md section; `PROJECT_STATE.md` established | Anthony + Cowork |
 | 2026-05-14 | Phase 8 merged at `57b011f`. CURVE_PENALTY_WEIGHT 0.10, archetype tier 3.0× deviation scaling, removal first-tier 4.00. Per-pool density + removal targets. Floor target met (4/18 fails). | Phase 8 §5 + validator gate |
 | 2026-05-14 | D7 — Claim 6 metric ruling: `hamming_distance() //2` (PASS on all 6 pools) | Anthony |
@@ -34,30 +39,26 @@ None executing right now. Phase 8 merged 2026-05-14 at `57b011f`. Phase 9 brief 
 
 ## Parked / not blocking
 
-- **Reference-deck structural derivation brief.** Was scheduled as next priority post-Phase 8 but now subsumed by scalability brief — under hybrid+G path, structural targets are derived initially from LLM/community priors and refined by Anthony's plays. The standalone brief may not need to exist.
-- **Stage 2 Silverquill over-firing fix.** Calibration-adjacent. Queued.
-- **`role_coverage_bonus` implementation (Stage 3 v1.1).** Tiered role weights with diminishing returns.
-- **Friend-review document.** For 2-3 experienced players. Phase 8 produces coherent decks; unblocked but timing depends on scalability brief outcome.
-- **Mode A orchestrator design.** Depends on Stage 3 calibrated AND per-set workflow viable.
-- **`hamming_distance() //2` math fix for unequal-length decks.** Low priority under new framework where Hamming is context only.
+- **Reference-deck structural derivation brief.** Subsumed by Phase 10 — under the LLM-profiler-driven architecture, structural targets come from LLM priors + Stage 1 base_quality screen + light human override. The standalone brief no longer needs to exist as planned; its concepts fold into Phase 10.
+- **Stage 2 Silverquill over-firing fix.** Calibration-adjacent. Queued. May be partially addressed if Phase 10 redesigns how archetype tagging consumes profiler output.
+- **`role_coverage_bonus` implementation (Stage 3 v1.1).** Tiered role weights with diminishing returns. Independent of Phase 10.
+- **Friend-review document / friend-group involvement.** Per Anthony, the 3-4 MTG-experienced friends are a project-wide review board, not a per-release validation channel. Loop in on architecture and design milestones; don't depend on them for per-set workflow timing.
+- **Mode A orchestrator design.** Depends on Phase 10 Build outcome producing a working per-set workflow.
+- **`hamming_distance() //2` math fix for unequal-length decks.** Low priority. Hamming is context only.
 - **Splash key/no-key environment divergence.** Phase 4 finding; separate triage.
 - **Streamlit deprecation** (`st.components.v1.html` removal). Only blocks if/when UI re-wires to new pipeline.
 - **Legacy `_diag_pool*.py` and `_build_anchor_pools.py`** — archived to `legacy/diag_2026-05-pre-rebuild/`.
-- **Worktree cleanup**: `C:\dev\the-oracle-mtg-phase-8` (unused). Optional `git worktree remove` whenever convenient.
+- **Worktree cleanup**: `C:\dev\the-oracle-mtg-phase-8` (unused). `C:\dev\the-oracle-mtg-phase-9` (now merged; safe to remove). Optional `git worktree remove` whenever convenient.
 
-## Open strategic questions (Anthony to decide)
+## Open strategic questions
 
-These are surfaced by the scalability triangulation but not yet answered:
+All Phase 9 strategic decisions resolved. Remaining open items live in Phase 10 brief drafting:
 
-1. **Wall-clock target.** Day-1 / day-3 / day-7 for new-set Oracle viability?
-2. **Product positioning.** Personal / friends-and-community / broader release?
-3. **Scope pivot openness.** Approach E (narrower scope) fallback available, or off the table?
-4. **17lands data quality.** Domain-knowledge validation needed.
-5. **MTGGoldfish/MTGO data worth the engineering.**
-6. **LLM profiler output format** (direct schema emission vs intermediate).
-7. **Community data routing priority** (Stage 1 base_quality vs Stage 2 density first).
-8. **Structural ceiling tolerance** (auto-rescope-with-flag vs force manual review).
-9. **Confidence-band granularity** (coarse low/med/high vs granular percentages).
+- **Phase 10 scope finalization.** Which scope items from Phase 9 §6 are in vs. out for Phase 10 v1. Cost analysis (Opus 28-min runtime) may force phasing into Phase 10a / 10b.
+- **Stage 1 base_quality screen integration.** Where in the pipeline does the screen sit, how does it interact with profiler output, what's the override path for low-base_quality cards the human still wants to include.
+- **Confidence-band emission.** Which artifacts carry the band, what tooling consumes it, what UI surfaces it (Mode A future).
+- **17lands ingestion shape.** API vs. exports, schedule, where in the pipeline the prior lands.
+- **Transfer-prior loader semantics.** "Mechanically adjacent" set similarity threshold; what triggers cold-start vs. transfer.
 
 ## Outstanding artifacts
 
@@ -68,6 +69,7 @@ These are surfaced by the scalability triangulation but not yet answered:
 - `SKILL.md` (in Claude UI) — full project context. Loaded for Cowork. Contains AI tool governance section.
 - `ai_tool_governance.md` (this repo) — full governance with worked example. Audit-trail copy of SKILL section.
 - `calibration_framework_2026-05-15.md` — four-axis framework detail.
-- `phase_8_lp_coefficient_calibration_brief.md` — most recent completed phase brief.
-- `phase_8_decisions.md` (in `.claude/worktrees/dreamy-mirzakhani-f0c229/` — will be on master post worktree consolidation) — Phase 8 D1-D7 decision log.
-- `per_set_scalability_grok_review_request_2026-05-14.md` — current active strategic-brief input.
+- `phase_8_lp_coefficient_calibration_brief.md` + `phase_8_decisions.md` (on master post-Phase-8 merge) — coefficient calibration audit trail.
+- `phase_9_llm_profiler_viability_brief.md` + `phase_9_investigation.md` + `phase_9_decisions.md` + `phase_9_comparison_report.md` + `phase_9_report.md` (on master post-Phase-9 merge) — LLM profiler viability test full audit trail.
+- `phase_9_profiler_outputs/` — raw model outputs, comparison harness inputs, edit-pass corrected output.
+- `per_set_scalability_grok_review_request_2026-05-14.md` + Grok response transcripts — strategic-brief input that fed Phase 9.
