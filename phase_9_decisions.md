@@ -97,3 +97,12 @@
 **Decision:** Audit-driven fix: enumerate every profiler-emitted archetype name string from the saved output and add all missing aliases. Fix scope is audit-driven (not just patching the single known case) to prevent similar gaps for future profiler runs or other model outputs that may use other name variants. Confirmed via full audit: only "Witherbloom Infusion" was unmapped; all other 4 archetype names resolved correctly via existing aliases.
 **Aliases added:** `"witherbloom infusion"` → `"SOS Witherbloom Lifegain"` (and symmetrically `"sos witherbloom infusion"` as a forward-compat entry).
 **Why:** The "Infusion" name is technically accurate — Infusion IS the BG keyword that gates lifegain effects. The Oracle's canonical name "Witherbloom Lifegain" was chosen to be player-facing (describing the game plan, not the keyword label). Neither name is wrong; the alias table must cover both.
+
+---
+
+## D11 — Grok profiler run skipped (phase closure)
+
+**Date:** 2026-05-21
+**Context:** Phase 9 Grok run was pending (D7, grok_sos_PENDING.json). Anthony's Opus 4.6 edit pass completed at 20 minutes — decisively inside the <30 min "Build with high confidence" threshold from the investigation brief §3e.
+**Decision:** Grok run skipped. Per Cowork QA guidance, Grok adds marginal value at this decision threshold. Cross-validation value does not justify the manual x.com paste workflow time. Anthony approved skip.
+**Why:** At 20 minutes the decision threshold (Build with high confidence) is clearly passed without Grok cross-validation. Phase 10 may still benchmark Grok against Opus during production profiler model selection.

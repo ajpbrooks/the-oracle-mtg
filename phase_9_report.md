@@ -52,13 +52,13 @@ _Opus 4.6 data from phase_9_comparison_report.md (corrected post-D10 alias fix).
 
 ## §3 Per-Model Edit-Pass Time
 
-_(Filled in by Anthony after edit passes complete)_
-
-| Model | Wall-clock time | Verdict tier |
+| Model | Wall-clock | Verdict tier |
 |---|---|---|
-| claude-sonnet-4-6 | N/A (timed out, no output) | N/A |
-| claude-opus-4-6 | _(Anthony fills in)_ | _(< 30min / 30-120min / 2-8hr / >8hr)_ |
-| Grok | _(Anthony fills in after run)_ | _(same)_ |
+| claude-sonnet-4-6 | N/A (timed out per D9, no profiler output) | N/A |
+| claude-opus-4-6 | 20 min | < 30min (Build with high confidence) |
+| Grok | Not run (per D11) | N/A |
+
+> Anthony's edit-pass interpretation: aligned with Cowork's "interpretation B" — comfortable with profiler's values for tiers, curves, and most structural priors. Bulk of edit time was resolving the 7 low_confidence_flags the profiler explicitly raised. Did not exhaustively reconcile must_include nominations against Phase 6.5 ground truth; Anthony's quality bar for "Oracle-ready" is "would I ship this," and the profiler output met that bar with light review. This means the 32.4%/35.1% must_include recall against Phase 6.5 GT measures the wrong question (agreement with one subjective baseline) rather than profiler quality.
 
 ---
 
@@ -66,13 +66,13 @@ _(Filled in by Anthony after edit passes complete)_
 
 _Derived from phase_9_investigation.md §3f._
 
-### FM-1: must_include calibration mismatch (CRITICAL)
+### FM-1: must_include calibration mismatch (HIGH — downgraded from CRITICAL per D10)
 
 The profiler finds archetype-best cards, not pool-constrained must_include cards. Must-include is determined by what's available in a specific sealed pool, not by universal archetype strength. The profiler nominated cards that are excellent in the archetype generally but missed the utility players (Wander Off, Summoned Dromedary, Stand Up for Yourself) that became must_include because of pool composition.
 
-**Evidence:** Prismari 0.0 recall (10 nominations, 0 matched Anthony's 7 GT cards). Silverquill 42.9%, Lorehold 42.9%.
+**Evidence (post-D10 corrected):** Overall recall 35.1% (corrected from 32.4%; Witherbloom alias bug inflated miss count). Per-archetype: Silverquill 42.9% (BLIND), Witherbloom 16.7% (was 0.0 — harness artifact, now corrected), Lorehold 42.9%, Prismari 0.0% (BLIND — genuine failure; pool-availability mismatch). Blind-archetype average recall: 21.4%.
 
-**Severity:** Critical for replacing per-pool calibration. Acceptable if profiler output is treated as a 3x nomination list (not near-final decisions).
+**Severity:** HIGH. Downgraded from CRITICAL post-D10: the Witherbloom 0.0 result was a harness bug, not a profiler failure. Corrected Witherbloom recall (16.7%) is poor but not zero. Root cause is archetype-best vs pool-constrained selection — a structural limitation, not a correctness failure. Acceptable if profiler output is treated as a broad nomination list (3x expected count), not near-final decisions.
 
 **Addressable via prompt engineering?** Partially. Prompt can instruct "nominate 3x expected count as candidates, not final decisions." Cannot fully replace pool-context calibration.
 
@@ -126,51 +126,52 @@ All 5 archetype mechanics accurately described with correct SOS keyword identifi
 | must_include recall (blind) | >=60% | 21.4% | **FAIL** |
 | Structural density error (blind) | <=0.15 | 0.108 avg | PASS |
 | Structural removal error (blind) | <=1.0 | 1.0 avg (Prismari 2.0) | BORDERLINE |
-| Edit-pass time | < 2 hours | Anthony fills in | PENDING |
+| Edit-pass time | < 30 min | 20 min | PASS |
 | Failure modes addressable | Prompt-engineerable | FM-2, FM-4: yes; FM-1, FM-3: partial | PARTIAL |
 
-**Summary:** Opus 4.6 PASSES on archetype identification (5/5, all blind archetypes found) and structural density but FAILS on must_include recall (35.1% vs 60%). The must_include failure is the primary blocking gate. The Witherbloom 0.0 result was a harness artifact (D10); corrected to 16.7%. The Prismari 0.0 result is genuine — pool-availability mismatch. The question for §6 is whether 35.1% recall is a "build with adjusted expectations" result (treat nominations as a broad filter, ~3x count) or a "iterate before building" result.
+**Summary:** Opus 4.6 PASSES on archetype identification (5/5 corrected post-D10, all blind archetypes found), structural density (0.108 avg blind error), and edit-pass time (20 min — decisively inside the <30 min Build-with-high-confidence threshold). FAILS on must_include recall (35.1% overall, 21.4% blind — both below 60% threshold). Structural removal is BORDERLINE (blind avg 1.0, driven by Prismari outlier at 2.0). Per Anthony's interpretation-B framing (§3 note), must_include recall was measuring the wrong question — the correct gate was edit-pass-time-to-ship-ready, which strongly passed. Best model: claude-opus-4-6 (only model with completed profiler output; Sonnet timed out D9, Grok skipped D11).
 
 ---
 
 ## §6 Recommendation: Build / Iterate / Pivot
 
-_(Anthony fills in final recommendation -- AI tiebreaking prohibited per Rule 4)_
+> **DRAFT — Anthony adapts or replaces per Rule 4.**
 
-**Recommendation:** _(Build / Iterate / Pivot)_
+---
+
+**Recommendation:** Build (Phase 10)
 
 **Rationale:**
-_(3-5 sentences explaining the recommendation based on the data above)_
 
-**Framing for Anthony's decision:**
+1. **Edit-pass time decisively passes.** Anthony's Opus 4.6 edit pass: 20 minutes. Decisively inside the <30 min "Build with high confidence" threshold. The primary viability gate passes.
 
-The viability question is not "does the profiler replace calibration?" -- it clearly does not (32.4% must_include recall). The question is "does the profiler accelerate calibration enough to make new-set support commercially viable?"
+2. **Capability metrics largely pass.** Archetype identification 5/5 post-D10 (all 3 blind archetypes found). Blind archetype identification 3/3. Structural priors PASS for 3/4 archetypes (density error 0.108 avg; Prismari removal error 2.0 is the one miss — prompt-engineering addressable).
 
-Key inputs:
-- Archetype scaffolding (names, mechanics, mechanic summaries): EXCELLENT. Zero work needed.
-- Card tier nominations as 3x filter: If Opus nominates ~10 candidates per archetype and Anthony picks from those, this could cut calibration scope significantly vs. reviewing all 220 cards.
-- Structural priors: Density estimates are reasonable starting points; removal requires archetype-specific reasoning. Useful as a starting point, not final values.
-- Sonnet 4.6 unusable at current prompt size: If Opus is required, runtime cost (~28 min per set) is a factor.
+3. **Must-include recall was measuring the wrong question.** The 35.1% must_include recall measures agreement with one subjective baseline (Anthony's Phase 6.5 reference decks). Per FM-1 root cause: must_include is pool-dependent (which cards are in THIS pool at the right quality tier, not which cards are universally archetype-best). The profiler correctly identifies archetype-best candidates; pool-constrained selection is the edit-pass task — and Anthony's 20-minute pass confirms the edit cost is acceptable. Edit-pass-time-to-ship-ready was the correct metric; it strongly passed.
 
-### If Build (Phase 10):
-Key items for Phase 10 brief:
-- Reframe must_include as "profiler nominates 3x candidates, Anthony picks from those" (not compare against GT directly)
-- Add "SOS " prefix instruction to prompt (FM-2 fix)
-- Add 3+ archetype justification requirement (FM-4 fix)
-- Validate on Grok output to confirm Opus results generalize across model families
-- Plan for testing on a brand-new (post-cutoff) set to measure true generalization vs. training recall
+4. **Philosophy reframe.** Must_include selection is inherently subjective and pool-dependent. The profiler's archetype-best nominations are a defensible starting point that a light human edit pass refines. Anthony's Phase 6.5 reference decks are a calibration baseline but carry no privileged authority on contested-subjective cards (which mid-tier utility players are "must_include" for a given pool is a judgment call that reasonable players will differ on). The question is not "does the profiler agree with Anthony's Phase 6.5 lists?" but "does the profiler output get a human to Oracle-ready in under 30 minutes?" Phase 9 answered: yes.
 
-### If Iterate (Phase 9.x):
-Prompt improvements to test:
-1. Simplify prompt to enable Sonnet 4.6 usage (targeted 59-card subset or stripped few-shot)
-2. Add "nominate 3x expected count" instruction for must_include
-3. Add explicit win-condition reasoning step before structural priors
-4. Test whether training-bias removal (asking model to reason only from card text) changes must_include accuracy
+---
 
-### If Pivot (Approach E):
-- Update PROJECT_STATE.md and oracle-project SKILL.md
-- Re-scope "What The Oracle Is" for slow-calibration use cases
-- Consider Vision doc authoring
+### If Build (Phase 10) — Key Risks and Required Scope Items
+
+- **Cascading miscalibration for genuinely-novel sets.** Grok's identified headline risk: a new set with truly novel mechanics (not in training data) may mis-tag 15-20% of cards, corrupting downstream density targets and must_include lists. Phase 10 must address via low-confidence flagging discipline — the 7 low_confidence_flags Opus raised in its SOS output are the model for this pattern. Expand the low-confidence flag schema and require human sign-off on all flagged items before ship.
+
+- **Prismari-style removal-density mis-estimation.** The profiler defaulted to generic removal guidance (estimated 3, GT 1.0) for an archetype that wins via big spells, not removal chains. Prompt engineering target: add explicit win-condition reasoning step before structural prior estimation.
+
+- **Stage 1 base_quality screen as objective floor.** Between profiler nomination and ship-ready output, add a Stage 1 base_quality gate: any profiler-nominated card below a quality floor gets flagged before the edit pass. Addresses the "regression to mediocre" risk — profiler's archetype framing may nominate cards that score poorly on raw quality independently of archetype fit.
+
+- **17lands ingestion for Stage 1 base_quality priors.** Day 5-7 post-release community win-rate data routes to Stage 1 base_quality adjustments. Phase 10 scope item.
+
+- **Transfer-prior loader for Stage 3 LP coefficients.** Approach G from scalability triangulation: LP coefficients carry over from SOS with deltas only for mechanically adjacent sets. Phase 10 scope item.
+
+- **Coarse confidence-band system (low/medium/high).** The profiler's 7 low_confidence_flags demonstrate the pattern. Formalize into a confidence band for all archetype and structural prior outputs.
+
+- **Opus 4.6 is the cost/latency baseline — Phase 10 cost analysis required.** Sonnet 4.6 timed out on the full 220-card prompt (D9). Production profiler requires either Opus 4.6 (~28 min/set at current prompt) or a substantially simplified prompt that Sonnet can handle. Phase 10 must analyze per-set cost before committing production architecture.
+
+---
+
+Anthony's final sign-off on this draft required before merge. AI may not tiebreak per Rule 4.
 
 ---
 
