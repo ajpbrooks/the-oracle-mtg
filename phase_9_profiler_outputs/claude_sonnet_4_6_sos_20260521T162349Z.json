@@ -1,0 +1,12 @@
+{
+  "_phase": "Phase 9 — LLM Profiler Viability Test",
+  "_model": "claude-sonnet-4-6",
+  "_runner": "phase_9_runner_cli.py (claude CLI, OAuth auth)",
+  "_generated_at": "20260521T162349Z",
+  "_elapsed_seconds": 1800.0,
+  "_cli_exit_code": -1,
+  "_json_valid": false,
+  "_json_error": "Expecting value: line 1 column 1 (char 0)",
+  "_raw_text": "",
+  "profiler_output": null
+}
