@@ -1322,7 +1322,7 @@ These recommendations apply across features, lineages, or the repo as a whole.
 
 #### CC-1: Deploy Gen4 canonical graphs when committing to Synergy Finder / Bridge Cards revival
 
-All 24 Gen4 canonical graphs (`synergy_graph_*_20260423_*.pkl` in `backups/`) load cleanly via `synergy_graph.load_graph`. Deploy by copying to the working directory or running `python synergy_graph.py build` per engine with sweep CSVs in place. This single operation activates two tabs (Synergy Finder + Bridge Cards). If revival is committed in a future brief, this is the first step.
+**EXECUTED 2026-05-23 (merge `efe2723`).** All 24 Gen4 canonical graphs deployed to repo root via `scripts/deploy_synergy_graphs.py`. B1-B5 all PASS; 9/9 UI-accessible engines (5 SOS + 4 TMNT) confirmed non-fallback. `*.pkl` files are gitignored — re-deploy via `scripts/deploy_synergy_graphs.py` on fresh clone. See `synergy_bridge_revival_report.md` for full execution record.
 
 #### CC-2: Archive Gen1/Gen2/Gen3 pickled graphs (29 superseded files)
 

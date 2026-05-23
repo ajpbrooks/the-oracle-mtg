@@ -1,6 +1,6 @@
 # The Oracle — Project State
 
-**Last updated:** 2026-05-23 (post-legacy-cleanup merge at `e20467b`; Phase 10a §3b-i prep drafted)
+**Last updated:** 2026-05-23 (synergy-bridge-revival merged at `efe2723`; post-legacy-cleanup merge at `e20467b`; Phase 10a §3b-i prep drafted)
 **Updated by:** Cowork (role: project management)
 **Update cadence:** end of each phase merge + when active briefs change
 
@@ -12,7 +12,9 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 **Phase 10a engineering work — ready for Claude Code execution.** Phase 10a brief (`phase_10a_profiler_production_brief.md`) is committed. §3 investigation + §4 implementation work is executable now against SOS as smoke-test set. §5 acceptance test is **calendar-blocked** on Anthony's next non-SOS Arena sealed event (no candidate set today). Engineering and acceptance gate are decoupled in scheduling, not in scope.
 
-**Just completed (2026-05-23):** Legacy cleanup merged at `e20467b`. Executed OI-1 (`sweep_mutagen.py` archived), OI-2 (`role taxonomy/` folder archived, v1 `role_taxonomy.py` preserved at `backups/`), OI-3 (corrupted no-extension `oracle_engine_v12` discarded), and Gen1/Gen2/Gen3 pickled graphs archived to `synergy_graphs_superseded/` (29 files; 24 Gen4 canonical retained in root). Validator Claims 1-6 PASS. Cleanup brief: `legacy_cleanup_brief.md`. Smoke test PASS on Python 3.14.4. One documentation discrepancy from archaeology corrected (CRLF/LF line-ending delta, not bitwise-identical).
+**Just completed (2026-05-23):** Synergy Finder + Bridge Cards revival merged at `efe2723`. 24 Gen4 graphs deployed to repo root via `scripts/deploy_synergy_graphs.py`. B1-B5 all PASS: 24 files ≥1KB, all 24 load OK, 9/9 UI-accessible engines (5 SOS + 4 TMNT) non-fallback, Stage 3 gate results Phase-8-identical (no regression), backups untouched. SLUG_OVERRIDES handled Witherbloom rename. `*.pkl` remains gitignored; re-deploy via `scripts/deploy_synergy_graphs.py` on fresh clone. Generic engines (15: Aristocrats, Lifegain, etc.) have deployed graphs but no UI entry point — separate future brief.
+
+**Also completed (2026-05-23):** Legacy cleanup merged at `e20467b`. Executed OI-1 (`sweep_mutagen.py` archived), OI-2 (`role taxonomy/` folder archived, v1 `role_taxonomy.py` preserved at `backups/`), OI-3 (corrupted no-extension `oracle_engine_v12` discarded), and Gen1/Gen2/Gen3 pickled graphs archived to `synergy_graphs_superseded/` (29 files; 24 Gen4 canonical retained in root). Validator Claims 1-6 PASS. Cleanup brief: `legacy_cleanup_brief.md`. Smoke test PASS on Python 3.14.4. One documentation discrepancy from archaeology corrected (CRLF/LF line-ending delta, not bitwise-identical).
 
 **Also drafted (2026-05-23):** Phase 10a §3b-i prep (`phase_10a_section_3b_i_prep.md`) — selection criteria, bias-assessment template, execution checklist for the non-SOS generalization-test set selection. Cowork-side supporting content; Claude Code translates into `phase_10a_investigation.md` §3b-i during the next Phase 10a execution session.
 
@@ -28,6 +30,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 | Date | Decision | Source |
 |---|---|---|
+| 2026-05-23 | **Synergy Finder + Bridge Cards revival merged at `efe2723`.** 24 Gen4 graphs deployed from `backups/` to repo root via `scripts/deploy_synergy_graphs.py`. B1-B5 all PASS. SLUG_OVERRIDES handled Witherbloom rename (`sos_witherbloom_infusion` → `sos_witherbloom_lifegain`). `*.pkl` gitignored; re-deploy via script on fresh clone. 9/9 UI-accessible engines confirmed non-fallback. Stage 3 gate identical to Phase 8 baseline. Generic-engine UI exposure deferred (no set_tag). | synergy-bridge-revival brief + B1-B5 validator gate |
 | 2026-05-23 | **Legacy cleanup merged at `e20467b`.** OI-1 (`sweep_mutagen.py`), OI-2 (`role taxonomy/`), OI-3 (corrupted no-extension `oracle_engine_v12`) executed; 29 Gen1/2/3 pickled graphs archived to `synergy_graphs_superseded/`; 24 Gen4 canonical retained in root. Validator Claims 1-6 PASS. 3 deletions, 0 modifications; smoke test PASS on Python 3.14.4. Cleanup brief: `legacy_cleanup_brief.md`. One archaeology-doc discrepancy corrected: role taxonomy/oracle_engine_v12.py and backups/legacy/oracle_engine_v12.py are semantically identical, not bitwise-identical (77-byte CRLF/LF delta). | Legacy cleanup brief §11 + validator gate |
 | 2026-05-23 | **Phase 10a §3b-i prep drafted** (`phase_10a_section_3b_i_prep.md`). Cowork-side supporting content for §3b-i: four selection criteria (recency informational, sealed event volume ≥3 gating, reference-deck confidence gating, divergence informational), fillable bias-assessment template, 12-step execution checklist with stop-checks, five validator-readable claims, A1-A6 coupling spec. Translates near-verbatim into `phase_10a_investigation.md` §3b-i during the next Phase 10a session. | Cowork |
 | 2026-05-22 | Legacy features archaeology merged at `b61eb2c`. 5-session effort produced `legacy_features_archaeology.md` (1,429 lines). All 6 legacy features recommended **Revive** (Deck Builder NONE / Synergy Finder + Bridge Cards LOW / PPR Scanner + Card Database + Cross-Engine MEDIUM — Phase 10 produces sweeps as byproduct). Streamlit launches cleanly on Python 3.14 / Streamlit 1.56; 24/24 canonical Gen4 pickled graphs load via `load_graph`. Validator Claims 1-9 PASS (8 HIGH, 1 MEDIUM). | Archaeology brief §8 + validator gate |
@@ -55,7 +58,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 ### Legacy feature revival candidates (post-archaeology, 2026-05-22)
 
 - **Deck Builder revival — NONE cost.** Tab is already fully functional. Use as-is. No revival project needed.
-- **Synergy Finder + Bridge Cards revival — LOW cost.** Both require only deploying Gen4 pickled graphs (canonical, 24/24 load PASS) from `backups/` to the runtime paths Streamlit expects. Few hours of work. Genuinely attractive parallel work during Phase 10a's §5 calendar block. **Cleanup-unblocked as of 2026-05-23** — Gen4 vs. Gen1/2/3 separation is now real on disk (24 Gen4 timestamped `.pkl` in `backups/`; 29 Gen1/2/3 in `backups/synergy_graphs_superseded/`). Runtime gap: oracle_app.py expects `synergy_graph_{slug}.pkl` (no timestamp) in repo root; Gen4 names carry `_20260423_{HHMMSS}` suffix. Revival = strip-timestamp copy of 24 files into repo root.
+- **Synergy Finder + Bridge Cards revival — COMPLETE (merge `efe2723`, 2026-05-23).** 24 Gen4 graphs deployed to repo root via `scripts/deploy_synergy_graphs.py`. 9/9 UI-accessible engines (5 SOS + 4 TMNT) non-fallback. `*.pkl` gitignored — re-deploy via `scripts/deploy_synergy_graphs.py` on fresh clone. Generic engines (15: Aristocrats, Lifegain, etc.) have deployed graphs but no UI entry point; activating them requires a separate UI brief.
 - **PPR Scanner + Card Database + Cross-Engine revival — MEDIUM cost.** Require sweep CSV regeneration via `sweep_engine.py`. **Phase 10 produces per-set sweeps as byproduct** at zero marginal cost — natural sequencing is "let Phase 10 activate these three for free."
 
 ### Legacy cleanup recommendations
@@ -90,7 +93,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 - **17lands ingestion cadence and shape** (Phase 10b). API vs. exports; refresh schedule.
 - **Transfer-prior loader semantics** (Phase 10b). "Mechanically adjacent" set similarity threshold; what triggers cold-start vs. transfer. Blocked on N≥2 calibrated sets.
 - **Should the calibration framework v2 reframing** be a standalone post-10a brief, or fold alongside 10a closure?
-- **Should legacy revival candidates be acted on** during Phase 10a calendar block? Low-cost wins (Deck Builder, Synergy Finder, Bridge Cards) are attractive parallel work, but compete with Stage 2 Silverquill fix and `role_coverage_bonus` for engineering attention.
+- **Should remaining legacy revival candidates be acted on** during Phase 10a calendar block? Synergy Finder + Bridge Cards (LOW cost) complete at `efe2723`. Remaining: PPR Scanner + Card Database + Cross-Engine (MEDIUM — require sweep CSV regen, natural byproduct of Phase 10). Compete with Stage 2 Silverquill fix and `role_coverage_bonus` for engineering attention.
 
 ## Outstanding artifacts
 
@@ -105,6 +108,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 - `phase_9_llm_profiler_viability_brief.md` + `phase_9_investigation.md` + `phase_9_decisions.md` + `phase_9_comparison_report.md` + `phase_9_report.md` — LLM profiler viability test full audit trail.
 - `phase_9_profiler_outputs/` — raw model outputs, comparison harness inputs, edit-pass corrected output.
 - `phase_10a_profiler_production_brief.md` + `phase_10b_polish_and_scale_stub.md` — Phase 10 brief + stub (committed 2026-05-22).
+- `synergy_bridge_revival_report.md` + `synergy_bridge_revival_investigation.md` + `synergy_bridge_revival_decisions.md` — Synergy Finder + Bridge Cards revival audit trail (merge `efe2723`, 2026-05-23).
 - `legacy_features_archaeology.md` (1,429 lines) + `legacy_features_archaeology_decisions.md` — legacy prototype features inventory + audit trail.
 - `legacy_features_archaeology_brief.md` + `legacy_archaeology_session_prompts.md` — archaeology brief + 5-session Claude Code prompts.
 - `ideas_backlog.md` (26 entries) — forward-looking ideas capture container. Frictionless append; ChatRole vetting before plan inclusion.
