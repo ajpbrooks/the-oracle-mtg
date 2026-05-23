@@ -1,6 +1,6 @@
 # The Oracle — Project State
 
-**Last updated:** 2026-05-22 (post-legacy archaeology merge at `b61eb2c`; Phase 10a brief committed at `c7171c1`)
+**Last updated:** 2026-05-23 (post-legacy-cleanup merge at `e20467b`; Phase 10a §3b-i prep drafted)
 **Updated by:** Cowork (role: project management)
 **Update cadence:** end of each phase merge + when active briefs change
 
@@ -12,7 +12,11 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 **Phase 10a engineering work — ready for Claude Code execution.** Phase 10a brief (`phase_10a_profiler_production_brief.md`) is committed. §3 investigation + §4 implementation work is executable now against SOS as smoke-test set. §5 acceptance test is **calendar-blocked** on Anthony's next non-SOS Arena sealed event (no candidate set today). Engineering and acceptance gate are decoupled in scheduling, not in scope.
 
-**Just completed (2026-05-22):** Legacy features archaeology merged at `b61eb2c`. 5-session deep-historical reconstruction of pre-sealed-optimizer prototype features (Synergy Finder, Bridge Cards, PPR Scanner, Card Database, Cross-Engine, Deck Builder), 5 historical lineages, 24 archetype engines / 53 pickled graphs. Document: `legacy_features_archaeology.md` (1,429 lines). All 6 features Revive-recommended.
+**Just completed (2026-05-23):** Legacy cleanup merged at `e20467b`. Executed OI-1 (`sweep_mutagen.py` archived), OI-2 (`role taxonomy/` folder archived, v1 `role_taxonomy.py` preserved at `backups/`), OI-3 (corrupted no-extension `oracle_engine_v12` discarded), and Gen1/Gen2/Gen3 pickled graphs archived to `synergy_graphs_superseded/` (29 files; 24 Gen4 canonical retained in root). Validator Claims 1-6 PASS. Cleanup brief: `legacy_cleanup_brief.md`. Smoke test PASS on Python 3.14.4. One documentation discrepancy from archaeology corrected (CRLF/LF line-ending delta, not bitwise-identical).
+
+**Also drafted (2026-05-23):** Phase 10a §3b-i prep (`phase_10a_section_3b_i_prep.md`) — selection criteria, bias-assessment template, execution checklist for the non-SOS generalization-test set selection. Cowork-side supporting content; Claude Code translates into `phase_10a_investigation.md` §3b-i during the next Phase 10a execution session.
+
+**Previously completed (2026-05-22):** Legacy features archaeology merged at `b61eb2c`. 5-session deep-historical reconstruction of pre-sealed-optimizer prototype features (Synergy Finder, Bridge Cards, PPR Scanner, Card Database, Cross-Engine, Deck Builder), 5 historical lineages, 24 archetype engines / 53 pickled graphs. Document: `legacy_features_archaeology.md` (1,429 lines). All 6 features Revive-recommended.
 
 ## Active briefs
 
@@ -24,6 +28,8 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 | Date | Decision | Source |
 |---|---|---|
+| 2026-05-23 | **Legacy cleanup merged at `e20467b`.** OI-1 (`sweep_mutagen.py`), OI-2 (`role taxonomy/`), OI-3 (corrupted no-extension `oracle_engine_v12`) executed; 29 Gen1/2/3 pickled graphs archived to `synergy_graphs_superseded/`; 24 Gen4 canonical retained in root. Validator Claims 1-6 PASS. 3 deletions, 0 modifications; smoke test PASS on Python 3.14.4. Cleanup brief: `legacy_cleanup_brief.md`. One archaeology-doc discrepancy corrected: role taxonomy/oracle_engine_v12.py and backups/legacy/oracle_engine_v12.py are semantically identical, not bitwise-identical (77-byte CRLF/LF delta). | Legacy cleanup brief §11 + validator gate |
+| 2026-05-23 | **Phase 10a §3b-i prep drafted** (`phase_10a_section_3b_i_prep.md`). Cowork-side supporting content for §3b-i: four selection criteria (recency informational, sealed event volume ≥3 gating, reference-deck confidence gating, divergence informational), fillable bias-assessment template, 12-step execution checklist with stop-checks, five validator-readable claims, A1-A6 coupling spec. Translates near-verbatim into `phase_10a_investigation.md` §3b-i during the next Phase 10a session. | Cowork |
 | 2026-05-22 | Legacy features archaeology merged at `b61eb2c`. 5-session effort produced `legacy_features_archaeology.md` (1,429 lines). All 6 legacy features recommended **Revive** (Deck Builder NONE / Synergy Finder + Bridge Cards LOW / PPR Scanner + Card Database + Cross-Engine MEDIUM — Phase 10 produces sweeps as byproduct). Streamlit launches cleanly on Python 3.14 / Streamlit 1.56; 24/24 canonical Gen4 pickled graphs load via `load_graph`. Validator Claims 1-9 PASS (8 HIGH, 1 MEDIUM). | Archaeology brief §8 + validator gate |
 | 2026-05-22 | **Phase 10a brief + Phase 10b stub committed at `c7171c1`.** Phase 10a structural set: profiler infrastructure + base_quality screen + low-confidence flagging + color-pair prompt engineering + generalization validation. Phase 10b parks 17lands, transfer priors, confidence bands, edit-pass tooling. A5 cost ceiling = $500/year; §3d chunked Sonnet evaluation triggers at 40% cost-reduction threshold. Acceptance criteria A1-A6 pre-committed with one corrective-iteration cap. §3b set selection is calendar-blocked. | Anthony + Cowork |
 | 2026-05-22 | **Cowork Sessions 1-5 + Grok summary consolidated to `ideas_backlog.md`** at `878ae03`. 26 entries spanning UI direction (Bloomberg aesthetic, classic MTG naming, motifs), Mode A/B architecture, Stage 1-3 calibration extensions, product positioning (11 sub-principles), scope expansion (Approach E candidates), design principles (human elements, LLM-end-goal data shape, strong-vs-weak claim distinction). Frictionless capture container; ChatRole vetting before plan inclusion per governance. | Cowork |
@@ -49,16 +55,16 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 ### Legacy feature revival candidates (post-archaeology, 2026-05-22)
 
 - **Deck Builder revival — NONE cost.** Tab is already fully functional. Use as-is. No revival project needed.
-- **Synergy Finder + Bridge Cards revival — LOW cost.** Both require only deploying Gen4 pickled graphs (canonical, 24/24 load PASS) from `backups/` to the runtime paths Streamlit expects. Few hours of work. Genuinely attractive parallel work during Phase 10a's §5 calendar block.
+- **Synergy Finder + Bridge Cards revival — LOW cost.** Both require only deploying Gen4 pickled graphs (canonical, 24/24 load PASS) from `backups/` to the runtime paths Streamlit expects. Few hours of work. Genuinely attractive parallel work during Phase 10a's §5 calendar block. **Cleanup-unblocked as of 2026-05-23** — Gen4 vs. Gen1/2/3 separation is now real on disk (Gen4 in root, Gen1/2/3 in `synergy_graphs_superseded/`); revival brief can be drafted against stable post-cleanup paths.
 - **PPR Scanner + Card Database + Cross-Engine revival — MEDIUM cost.** Require sweep CSV regeneration via `sweep_engine.py`. **Phase 10 produces per-set sweeps as byproduct** at zero marginal cost — natural sequencing is "let Phase 10 activate these three for free."
 
-### Legacy cleanup recommendations (pending Anthony go-ahead)
+### Legacy cleanup recommendations
 
-- **OI-1: Archive `sweep_mutagen.py`.** Confirmed no active-pipeline dependency per R7. Safe to move to `backups/legacy/diag_2026-05-pre-rebuild/`.
-- **OI-2: Move `role taxonomy/` folder to `backups/legacy/`.** Folder has no active imports; v1 role_taxonomy (563 lines) superseded by root v2 (7,619 lines); duplicate `oracle_engine_v12.py` matches `backups/legacy/`.
-- **OI-3: Discard corrupted `oracle_engine_v12` (no extension).** Working-copy artifact from April 10 v12 session per Session 3 lineage analysis; encoding-corrupted; no recovery value (the `.py` and `_final.py` extensions cover the lineage).
-- **Archive Gen1/Gen2/Gen3 pickled graphs.** Gen4 is canonical for all 24 engines; Gen1 ≡ Gen2 bitwise-identical for 9 original engines (redundant rebuild).
-- **Archive `sealed_optimizer_v4.py` and `sealed_optimizer_v4_fixed.py`.** Patch chain (dedup fix); retain `v4_2.py` as terminal only.
+**Executed 2026-05-23 (merge `e20467b`):** OI-1 (`sweep_mutagen.py` archive), OI-2 (`role taxonomy/` folder archive, v1 `role_taxonomy.py` preserved), OI-3 (corrupted `oracle_engine_v12` discarded), Gen1/Gen2/Gen3 pickled graphs archived to `synergy_graphs_superseded/`. Validator Claims 1-6 PASS.
+
+**Still pending:**
+
+- **Archive `sealed_optimizer_v4.py` and `sealed_optimizer_v4_fixed.py`.** Patch chain (dedup fix); retain `v4_2.py` as terminal only. Not in scope of the 2026-05-23 cleanup; carry forward as a candidate item for future hygiene work.
 
 ### Calibration / architecture parking
 

@@ -1022,11 +1022,11 @@ The v1 file's `MUTAGEN_ENGINE` definition is the original single-engine template
 
 #### oracle_engine_v12.py in `role taxonomy/` vs. `backups/legacy/`
 
-Both files are **identical in content** (confirmed by reading both: same class definition, same `__main__` block, same comments). The `role taxonomy/oracle_engine_v12.py` file appears to be the working copy that existed when `oracle_engine_v12` was first developed inside the `role taxonomy/` directory, which at that time was the working environment alongside the v1 `role_taxonomy.py`. When the project was reorganized, `oracle_engine_v12.py` was archived to `backups/legacy/`, but the copy in `role taxonomy/` was not cleaned up.
+Both files are **semantically identical in content** (confirmed by reading both: same class definition, same `__main__` block, same comments). They are not byte-for-byte identical — line endings differ (CRLF in one, LF in the other), producing a 77-byte delta across 77 lines. The semantic content is unchanged; cleanup disposition is unaffected (the `role taxonomy/` copy was correctly discarded on archive). [Correction filed 2026-05-23 post-validator-gate; prior phrasing "exact duplicate" / "bitwise-identical" was imprecise.] The `role taxonomy/oracle_engine_v12.py` file appears to be the working copy that existed when `oracle_engine_v12` was first developed inside the `role taxonomy/` directory, which at that time was the working environment alongside the v1 `role_taxonomy.py`. When the project was reorganized, `oracle_engine_v12.py` was archived to `backups/legacy/`, but the copy in `role taxonomy/` was not cleaned up.
 
 **Note:** `backups/legacy/` also contains `oracle_engine_v12` (no file extension). Reading this file reveals identical class content to `oracle_engine_v12.py`, but with a visible encoding artifact: `â€"` instead of `—` (UTF-8 em dash read as Latin-1). This is the same file with a broken encoding — likely a copy operation that lost the UTF-8 encoding.
 
-**Disposition signal:** The `role taxonomy/` folder contains two files that are either superseded (v1 role_taxonomy) or exact duplicates (oracle_engine_v12.py). The folder does not serve any active role in the current architecture. Recommended as candidate for archival (Session 5 will formalize).
+**Disposition signal:** The `role taxonomy/` folder contains two files that are either superseded (v1 role_taxonomy) or semantic-duplicates with line-ending delta (oracle_engine_v12.py — CRLF/LF, 77-byte difference). The folder does not serve any active role in the current architecture. Recommended as candidate for archival (Session 5 will formalize).
 
 ---
 
@@ -1376,7 +1376,7 @@ Three open issues from prior sessions have recommendations in Part 6 but await A
 
 **Status:** Open — pending Anthony ratification.
 
-**Finding (Sessions 1, 3):** The `role taxonomy/` subfolder contains two files only: `role_taxonomy.py` (v1, 563 lines — superseded by root `role_taxonomy.py` v2 at 7,619 lines) and `oracle_engine_v12.py` (exact duplicate of `backups/legacy/oracle_engine_v12.py`). No active code imports from this folder. The v1 `role_taxonomy.py` is the original single-engine (MUTAGEN_ENGINE only) classifier before implicit events, tribal matching, `ALL_ENGINES`, and NaN-safe oracle text handling were added in v2.
+**Finding (Sessions 1, 3; correction filed 2026-05-23):** The `role taxonomy/` subfolder contains two files only: `role_taxonomy.py` (v1, 563 lines — superseded by root `role_taxonomy.py` v2 at 7,619 lines) and `oracle_engine_v12.py` (semantically identical to `backups/legacy/oracle_engine_v12.py`; CRLF/LF line-ending delta of 77 bytes across 77 lines; not bitwise-identical as originally stated). No active code imports from this folder. The v1 `role_taxonomy.py` is the original single-engine (MUTAGEN_ENGINE only) classifier before implicit events, tribal matching, `ALL_ENGINES`, and NaN-safe oracle text handling were added in v2.
 
 **Disposition recommendation:** Move folder contents to `backups/legacy/` (not delete); discard the duplicate `oracle_engine_v12.py` on move.
 - The v1 `role_taxonomy.py` is historically valuable — it shows the original MUTAGEN_ENGINE template and the first `classify_batch` API before multi-engine expansion. Worth preserving in `backups/legacy/`.
