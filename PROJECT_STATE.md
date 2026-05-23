@@ -55,7 +55,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 ### Legacy feature revival candidates (post-archaeology, 2026-05-22)
 
 - **Deck Builder revival — NONE cost.** Tab is already fully functional. Use as-is. No revival project needed.
-- **Synergy Finder + Bridge Cards revival — LOW cost.** Both require only deploying Gen4 pickled graphs (canonical, 24/24 load PASS) from `backups/` to the runtime paths Streamlit expects. Few hours of work. Genuinely attractive parallel work during Phase 10a's §5 calendar block. **Cleanup-unblocked as of 2026-05-23** — Gen4 vs. Gen1/2/3 separation is now real on disk (Gen4 in root, Gen1/2/3 in `synergy_graphs_superseded/`); revival brief can be drafted against stable post-cleanup paths.
+- **Synergy Finder + Bridge Cards revival — LOW cost.** Both require only deploying Gen4 pickled graphs (canonical, 24/24 load PASS) from `backups/` to the runtime paths Streamlit expects. Few hours of work. Genuinely attractive parallel work during Phase 10a's §5 calendar block. **Cleanup-unblocked as of 2026-05-23** — Gen4 vs. Gen1/2/3 separation is now real on disk (24 Gen4 timestamped `.pkl` in `backups/`; 29 Gen1/2/3 in `backups/synergy_graphs_superseded/`). Runtime gap: oracle_app.py expects `synergy_graph_{slug}.pkl` (no timestamp) in repo root; Gen4 names carry `_20260423_{HHMMSS}` suffix. Revival = strip-timestamp copy of 24 files into repo root.
 - **PPR Scanner + Card Database + Cross-Engine revival — MEDIUM cost.** Require sweep CSV regeneration via `sweep_engine.py`. **Phase 10 produces per-set sweeps as byproduct** at zero marginal cost — natural sequencing is "let Phase 10 activate these three for free."
 
 ### Legacy cleanup recommendations
