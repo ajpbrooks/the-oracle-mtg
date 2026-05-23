@@ -34,7 +34,7 @@ All 24 Gen4 files in `backups/` remain present. Deploy used `shutil.copy2` (copy
 
 ## §4.2 — B2 Smoke test (load_graph for all 24)
 
-**Script:** `scripts/_b2_smoke_test.py`
+**Script:** `scripts/b2_smoke_test.py`
 
 All 24 slugs loaded via `synergy_graph.load_graph()` without exception:
 
@@ -135,6 +135,31 @@ This is the highest-value test — confirms the `sos_witherbloom_infusion` backu
 
 **6/6 functional checks PASS.**
 
+### B3 code-level verification
+
+**Script:** `scripts/b3_verification.py`
+
+To provide a machine-verifiable complement to the manual UI observations, `b3_verification.py` checks the code-level condition that controls the fallback in oracle_app.py: `graph_path_for(engine).exists() AND load_graph() non-None`. When both hold, the `if G is None:` branch does NOT fire.
+
+Run output (all 9 UI-accessible engines — 5 SOS + 4 TMNT):
+
+```
+  [PASS] Set=SOS | SOS Silverquill Repartee: EXISTS + LOADED (nodes=2293, edges=69)
+  [PASS] Set=SOS | SOS Prismari Opus: EXISTS + LOADED (nodes=1542, edges=832)
+  [PASS] Set=SOS | SOS Witherbloom Lifegain: EXISTS + LOADED (nodes=1548, edges=2017)
+  [PASS] Set=SOS | SOS Lorehold Flashback: EXISTS + LOADED (nodes=1921, edges=5170)
+  [PASS] Set=SOS | SOS Quandrix Increment: EXISTS + LOADED (nodes=1255, edges=53)
+  [PASS] Set=TMNT | TMNT Mutagen: EXISTS + LOADED (nodes=2918, edges=14702)
+  [PASS] Set=TMNT | TMNT Sneak: EXISTS + LOADED (nodes=8878, edges=16284)
+  [PASS] Set=TMNT | TMNT Disappear: EXISTS + LOADED (nodes=4375, edges=12070)
+  [PASS] Set=TMNT | TMNT Alliance: EXISTS + LOADED (nodes=3400, edges=10311)
+
+UI-accessible engines: 9
+B3 code-level result: PASS (9/9 non-fallback conditions met)
+```
+
+This output is reproducible by the validator via `python scripts/b3_verification.py` from the repo root.
+
 ### B3 result: PASS
 
 ---
@@ -154,7 +179,7 @@ Run `python stage3_validate.py` in repo root.
 | Pool_1 | Optimal | 23 | 7/7 PASS | +4.78 PASS | 3/4 | PASS |
 | Pool_2 | Optimal | 23 | 7/7 PASS | +14.5 PASS | 3/4 | PASS |
 | Pool_3 | Optimal | 23 | 6/6 PASS | +5.99 PASS | 4/4 | PASS |
-| Pool_4 | Optimal | 23 | 7/7 PASS | PASS | 3/4 | PASS |
+| Pool_4 | Optimal | 23 | 9/9 PASS | PASS | 3/4 | PASS |
 | Pool_5 | Optimal | 23 | 7/7 PASS | +9.44 PASS | 4/4 | PASS |
 | Pool_6 | Optimal | 23 | 7/7 PASS | +7.93 PASS | 3/4 | PASS |
 
