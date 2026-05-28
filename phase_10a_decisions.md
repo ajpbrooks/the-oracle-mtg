@@ -167,6 +167,8 @@ Per-pool measurements (profiler removal_density vs Anthony's actual deck removal
 
 **Infrastructure note (non-blocking).** `thinking.type=enabled` deprecated for claude-opus-4-6; should use `thinking.type=adaptive` per Anthropic warning. Flag for Phase 10b cleanup.
 
+**Second v3 run (concurrent, both runs PASS).** A concurrent v3 run produced `sos_claude_opus_4_6_20260528T173239Z.json` (13:32:39). All archetypes agree except Prismari Opus: Run 1 = 1.5, Run 2 = 2.0. Both values give Pool_5 deviation ≤ 1.0 (actual = 1.0: 1.5 → 0.5 deviation, 2.0 → 1.0 deviation). Both runs produce 5/6 PASS. A7 PASS is robust to LLM sampling variance. The Brief target of ≤1.5 for Prismari was met in Run 1 and nearly met in Run 2 (2.0 is at the one-slot threshold). Run 1 (`172748Z`) is the canonical A7 measurement artifact.
+
 **Path forward.** A7 clears. Phase 10a §5 generalization test (non-SOS set) remains calendar-blocked on Anthony's next non-SOS Arena sealed event. When that event fires, run: `python -m profiler.run_profiler --set <SET> --model claude-opus-4-6 --prompt-version v3`.
 
 ---
