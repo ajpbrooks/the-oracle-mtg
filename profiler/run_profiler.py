@@ -42,7 +42,7 @@ DEFAULT_PROMPT_VERSION = "v2"
 DEFAULT_SCHEMA_VERSION = "v1"
 DEFAULT_OUTPUT_DIR = "phase_10a_profiler_outputs"
 DEFAULT_THINKING_BUDGET = 16000   # Opus production default; D6 Phase 9 baseline
-DEFAULT_MAX_TOKENS = 32000        # Thinking budget + output space; Opus ceiling
+DEFAULT_MAX_TOKENS = 64000        # 64K confirmed supported on claude-opus-4-6; 32K truncates 252-card SOS profile
 
 logging.basicConfig(
     level=logging.INFO,

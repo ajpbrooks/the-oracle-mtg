@@ -135,13 +135,14 @@ def retry_api_call(
     last_exc = None
     for attempt in range(max_retries + 1):
         try:
-            response = client.messages.create(
+            with client.messages.stream(
                 model=model,
                 max_tokens=max_tokens,
                 thinking={"type": "enabled", "budget_tokens": thinking_budget},
                 system=_SYSTEM,
                 messages=[{"role": "user", "content": prompt}],
-            )
+            ) as stream:
+                response = stream.get_final_message()
             raw_text = _extract_text(response)
             usage = {
                 "input_tokens": response.usage.input_tokens,

@@ -97,6 +97,39 @@ Any future change to the 0.5 value requires a coordinated update across all thre
 
 ---
 
+## D10a-6 — A7 gate: FAIL (2/6); corrective cycle routed to Cowork
+
+**Date:** 2026-05-28
+**Authority:** Anthony, 2026-05-28.
+**Source:** SOS profiler run `sos_claude_opus_4_6_20260528T162521Z.json`; A7 sanity-check baseline (3/6 prior-vs-actual); per-brief corrective routing.
+
+**A7 result: 2/6 PASS. Gate FAIL.**
+
+Per-pool measurements (profiler removal_density vs Anthony's actual deck removal_eq):
+
+| Pool | Archetype | Profiler RD | Actual RD | Deviation | Result |
+|---|---|---|---|---|---|
+| Pool_1 | BW Silverquill Repartee | 5.5 | 5.5 | 0.0 | PASS |
+| Pool_2 | BW Silverquill Repartee | 5.5 | 3.0 | 2.5 | FAIL |
+| Pool_3 | BG Witherbloom Infusion | 4.5 | 1.5 | 3.0 | FAIL |
+| Pool_4 | RW Lorehold Flashback | 4.5 | 3.0 | 1.5 | FAIL |
+| Pool_5 | UR Prismari Opus | 3.0 | 1.0 | 2.0 | FAIL |
+| Pool_6 | RW Lorehold Flashback | 4.5 | 4.0 | 0.5 | PASS |
+
+**Prismari comparison vs Phase 9:** Phase 9 unprimed = 2.0; this run (v2 prompt + §3e priors) = 3.0. Worse, not better. D10a-2 deviation flag fired correctly (flag [1] in `low_confidence_flags`), but the profiler reasoned past the prior using SOS burn card text (Unsubtle Mockery, Heated Argument).
+
+**BG Witherbloom:** 4.5 output (matched §3e prior exactly, actual 1.5). No D10a-2 flag fired because the profiler did not deviate from the prior. Root cause: §3e BG prior (4–5) is a color-identity heuristic based on Black's removal access; the Witherbloom archetype in SOS builds removal-light because lifegain synergy and Pest-token slots crowd out removal. The profiler correctly described the archetype mechanics but did not connect archetype build priorities to removal density.
+
+**Low_confidence_flags:** 11 total (appropriate for 252-card set). All §4.3 trigger categories covered: structural deviation (1, Prismari), cross-archetype S/A bridge (6), ambiguous DFC prepared-spell text (2), pseudo-removal (2).
+
+**Infrastructure findings from this run:**
+- `validate.py` `client.messages.create()` → streaming required for long runs (ValueError fixed pre-run).
+- `DEFAULT_MAX_TOKENS = 32000` insufficient for 252-card SOS profile (truncated at 32K tokens). 64K confirmed supported and sufficient (36,563 output tokens used). `run_profiler.py` default updated to 64000.
+
+**Corrective cycle routing:** Per D10a-3 failure routing, one §4.4 prompt revision cycle is authorized. Framework gap identified: §3e priors are color-identity heuristics; the prompt lacks archetype-build-priority reasoning to distinguish "Black has removal available" from "this BG archetype builds removal-light." Cowork review of `sos_claude_opus_4_6_20260528T162521Z.json` + `profiler_prompt_v2.md` required before corrective brief is drafted. Anthony to decide between: (a) SOS-specific archetype patches, (b) prompt restructuring to reason from build priorities first, (c) §3e re-derivation with archetype-level rather than color-pair-level priors. Estimated Cowork review: ~30–45 min.
+
+---
+
 ## D10a-5 — §3a Stage 1 audit outcome: proceed as planned (Path A)
 
 **Date:** 2026-05-28
