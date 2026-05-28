@@ -130,6 +130,29 @@ Per-pool measurements (profiler removal_density vs Anthony's actual deck removal
 
 ---
 
+## D10a-7 — §4.4 v3 corrective: archetype-build-priority constraint
+
+**Date:** 2026-05-28
+**Authority:** Anthony, 2026-05-28.
+**Source:** D10a-6 A7 FAIL + framework-gap diagnosis; `phase_10a_v3_corrective_grok_review_request_2026-05-28.md`; Grok response 2026-05-28; Anthony Q1/Q2/Q3 decisions 2026-05-28; `phase_10a_v3_corrective_brief.md`.
+
+**Decision:** Add an "Archetype build-priority constraint" subsection to `profiler_prompt_v3.md` between the six adjustment signals and the D10a-2 deviation instruction. The subsection introduces a 6-category archetype-type taxonomy (Lifegain/synergy-payoff, Spell-velocity, Aggro, Control, Midrange, Combo) with pattern-anchor classification language per type, per-type removal_density ceilings, and a `min(color-prior-with-signals, archetype-type-ceiling)` composition operator. A new build-priority deviation flag (trigger #6 in the §4.3 list) fires when the constraint pulls the estimate down by more than 1.0 slot.
+
+**Known carve-out (documented).** Signal #3 (X-damage burn at R common) is explicitly suppressed for spell-velocity archetypes (UR Prismari being the SOS case). This is a targeted hack rather than a generalized framework rule. Future work may revisit this with a meta-rule subordinating all adjustment signals to the archetype-type constraint; for the one-shot corrective cycle, the explicit carve-out is the right scope.
+
+**Known limitation (documented).** Archetype-type ceilings (1.0–2.5 for Lifegain, 1.5–3.0 for Spell-velocity, etc.) are uncalibrated heuristics anchored in general MTG sealed format intuition. Grok confirmed they are defensible at the mechanic level but not empirically derived. Phase 11 / future-set onboarding can refine these from observed data.
+
+**Known limitation (documented).** Archetype-type classification is itself a load-bearing prompt step. Pattern-anchor language per type (Lifegain, Spell-velocity, Aggro, Control, Midrange, Combo) mitigates mis-classification risk for non-SOS sets but does not eliminate it. The §5 acceptance test on a non-SOS set is the real generalization check.
+
+**Chain captured:**
+
+- 2026-05-28 (Cowork): A7 FAIL diagnosis, framework-gap identified, β corrective routing proposed.
+- 2026-05-28 (Grok): consult confirmed taxonomy + ceilings + composition operator + BG/UR typing + signal-#3 carve-out; added pattern-anchor language.
+- 2026-05-28 (Anthony): Q1/Q2/Q3 banked — guardrails included, A7 re-run = exit gate, Phase 11 curve expansion candidate.
+- 2026-05-28 (Code): v3 commits with full pattern-anchor table, ready for SOS re-run.
+
+---
+
 ## D10a-5 — §3a Stage 1 audit outcome: proceed as planned (Path A)
 
 **Date:** 2026-05-28

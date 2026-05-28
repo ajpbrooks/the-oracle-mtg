@@ -62,6 +62,8 @@ All Phase 9 strategic decisions resolved. Remaining open items live in Phase 10 
 
 ## Outstanding artifacts
 
+- **Phase 11 candidate: archetype-type as multi-output structural signal.** Once archetype-type is a first-class concept in the profiler (via v3), it can usefully influence other structural outputs beyond `removal_density`. Sequencing: (1) v3 scope-limited to `removal_density` (done); (2) next minor iteration adds `curve_target` shape as the second constrained output — different archetype types have consistent curve-pressure profiles (Aggro front-loaded, Spell-velocity slightly front-loaded with cantrip support, Lifegain/synergy-payoff midrange skew at 3–4 mana, Control higher curve, Midrange balanced bell curve, Combo variable with spike timing); (3) later: soften `archetype_density` with archetype-type as a secondary signal rather than a hard ceiling. Risks flagged by Anthony: set-specific curve drift, composition rules across multiple structural outputs, classification error propagation. Source: `phase_10a_v3_corrective_brief.md` §5 + Anthony Q3 decision 2026-05-28.
+
 - **Vision doc (formalization).** Governance references "the Vision" as the strategic-anchor artifact. No standalone Vision file currently exists; SKILL.md "What The Oracle Is" section serves the role. Decision needed: keep the SKILL section as the Vision (compact, lives where it's loaded) OR author a standalone `vision.md` (separable, allows deeper strategic content without bloating SKILL). Not blocking; defer until scalability brief decisions land — the scalability outcome likely shapes what the Vision should commit to.
 
 ## Pointers
