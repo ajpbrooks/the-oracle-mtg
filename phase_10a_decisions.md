@@ -97,4 +97,15 @@ Any future change to the 0.5 value requires a coordinated update across all thre
 
 ---
 
-*D10a-5 (§3a audit outcome): pending Anthony's proceed/remediate/rescope decision after reviewing §3a in `phase_10a_investigation.md`.*
+## D10a-5 — §3a Stage 1 audit outcome: proceed as planned (Path A)
+
+**Date:** 2026-05-28
+**Authority:** Anthony, 2026-05-28.
+**Source:** §3a audit table in `phase_10a_investigation.md`; `phase_10a_section_3a_prep.md` §1 mitigation paths.
+
+Anthony reviewed the §3a audit table (11 features; 1 High, 3 Medium-High, 5 Medium, 1 Medium-Low, 1 Low) and selected **outcome (a): proceed as planned.**
+
+**Outcome details:**
+- Stage 1 `base_quality` screen continues as the objective floor in the three-filter architecture. Documented caveats (format-speed dependence for ALPHA_CA/ALPHA_SINK, Witherbloom-archetype influence on ALPHA_DEF, set-specific `is_pseudo_removal` boundary risks) are monitored at §5, not pre-addressed.
+- **0.5 pseudo-removal weight: Path A adopted.** Value locked at 0.5 for Phase 10a as the cross-stage constant for Stage 1 `removal_eq`, LP structural gate, and §4.4 profiler observed-density calculation. Re-derivation flagged as a Phase 11 / per-set onboarding task. Path B (per-subtype weight emission from Stage 1) explicitly deferred to Phase 10b+.
+- §4.1–§4.4 implementation is unblocked. No §3a remediation step required before §4 proceeds.
