@@ -2,7 +2,7 @@
 
 **Branch:** `phase-10a-profiler-production`
 **Started:** 2026-05-28
-**Status:** §3a, §3b-i, §3c, §3e, §3f complete. §3d not triggered (§3c verdict below). §3b-ii pending Anthony's non-SOS Arena sealed event.
+**Status:** §3a, §3b-i, §3c, §3e, §3f complete. §3d not triggered (§3c verdict below). §3b-ii pending Anthony's non-SOS Arena sealed event. §4.1 complete (commit 13714ca, 2026-05-28; oracle-validator 10/10 PASS HIGH).
 
 ---
 

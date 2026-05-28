@@ -103,14 +103,14 @@ def main(
     cache_key = compute_cache_key(prompt_version, schema_version, model, cards)
     logger.info("Cache key (first 16): %s...", cache_key[:16])
 
-    if not force_refresh and cache_hit(cache_key, output_dir):
-        logger.info("Cache HIT — returning cached output (use --force-refresh to bypass)")
-        return read_cache(cache_key, output_dir)
-
     if dry_run:
         prompt = build_prompt(cards, template, set_code)
         logger.info("[DRY RUN] Would send %d-char prompt to %s. Exiting.", len(prompt), model)
         return {}
+
+    if not force_refresh and cache_hit(cache_key, output_dir):
+        logger.info("Cache HIT — returning cached output (use --force-refresh to bypass)")
+        return read_cache(cache_key, output_dir)
 
     # -- Build prompt --
     prompt = build_prompt(cards, template, set_code)
