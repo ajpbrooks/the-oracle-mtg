@@ -53,10 +53,13 @@ Phase 10a's central question is therefore narrower than the full Phase 9 §6 sco
 | A4 | Structural-prior error magnitude cap | No individual structural-prior error exceeds 3.0 on any single axis | Phase 9 Prismari removal error was 2.0. Catches the failure mode where one prior is wildly off even if the count of misses stays low. |
 | A5 | Production cost ceiling | Annual API spend envelope ≤ **$500/year** at the cadence Anthony selects from the §3c table | Anthony-set at brief commit (2026-05-22). Applied to the cadence Anthony chooses in §3c; if any reasonable cadence breaches $500/year, §3d chunked-Sonnet evaluation triggers. |
 | A6 | Stage 1 `base_quality` screen audit-trail integrity | Screen produces a parallel `*_screened.json` artifact with `passes_base_quality_screen: bool` per card; no profiler output is silently mutated | Audit-trail requirement. Anthony can always see what the profiler nominated independent of what survived the screen. |
+| A7 | §3e color-pair removal-density prior calibration check (SOS regression) | For each of the 6 SOS anchor pools, profiler's removal-density estimate for the called archetype is within 1.0 slot of Anthony's actual deck's `removal_eq` count for ≥ 5/6 pools. Diagnostic (non-gating): deviation vs. Phase 8 LP `removal_eq` recorded for all 6 pools. **Fail:** ≥ 2 pools deviate > 1.0 slot vs. Anthony's deck. | Confirms §3e priors deliver calibrated estimates on the derivation set before §5 tests generalization on a non-SOS set. Anthony's deck is the primary anchor per project-wide calibration-authority principle. Phase 8 LP is secondary diagnostic. Distinct from A3/A4 (non-SOS generalization gates). Authority: D10a-3, 2026-05-28. |
 
-**Pass condition.** All six criteria met → 10a passes → close phase, draft Phase 10b brief.
+**A7 is a pre-§5 gate, evaluated at end of §4.4.** §5 cannot run until A7 passes. A7 failure routes through one §4.4 prompt revision cycle (sharing the corrective-iteration cap); if A7 still fails after one revision, escalate to Anthony for §3e re-derivation.
 
-**Fail condition.** Any one of A1-A4 fails OR A6 fails (audit-trail integrity is non-negotiable). A5 failing routes through §3d/§3c before judging the phase.
+**Pass condition.** All seven criteria met → 10a passes → close phase, draft Phase 10b brief. (A7 evaluated at §4.4 close; A1-A6 evaluated at §5.)
+
+**Fail condition.** Any one of A1-A4 fails OR A6 fails (audit-trail integrity is non-negotiable). A5 failing routes through §3d/§3c before judging the phase. A7 is a pre-§5 gate — §5 acceptance evaluation cannot fire until A7 passes.
 
 **Corrective-iteration cap.** If the §5 acceptance gate fails, route into **one** Phase 10a.1 corrective brief scoped to the specific failure mode (e.g., if the new set's UR archetype recurs the Prismari removal-density issue, the corrective brief adjusts color-pair priors only — not a generic redesign). If 10a.1 also fails, escalate to "is the LLM-profiler-driven workflow viable for this set type?" — that escalation is the Approach E fallback decision point. **The cap is hard.** No 10a.2.
 
@@ -254,6 +257,8 @@ End-to-end test of the workflow on the set selected in §3b.
 | A5 Cost ceiling | Sum API spend for the §5 run + §4 smoke tests; verify ≤ A5 ceiling at expected cadence |
 | A6 Audit-trail integrity | Verify `*_screened.json` exists, contains per-card `passes_base_quality_screen` annotation, and no profiler output was mutated |
 
+**Note on A7.** A7 is evaluated at end of §4.4 (before §5), not here. See §4.4 validator gate. Record A7 result in `phase_10a_decisions.md` and `phase_10a_report.md` §A7 for audit trail.
+
 **Fail-routing.** As described in §2: one corrective iteration max via Phase 10a.1 corrective brief.
 
 **Validator gate at end of §5.** Claim: each of A1-A6 is evaluated with numeric evidence in `phase_10a_report.md`. Overall verdict: PASS / FAIL / FAIL-with-corrective-route.
@@ -323,7 +328,7 @@ Invoke `oracle-validator` subagent (Opus 4.6, read-only) after §3, §4, and §5
 
 **Claim 4 (REQUIRED).** Profiler output for SOS under v2 prompt includes `low_confidence_flags` entries covering at least three of the four trigger categories in §4.3. SOS Prismari removal-density error is ≤ 1.0 (improvement over Phase 9's 2.0).
 
-**Claim 5 (REQUIRED).** `phase_10a_report.md` exists and evaluates each acceptance criterion A1-A6 with numeric evidence. Overall verdict is explicit: PASS / FAIL / FAIL-with-corrective-route. The non-SOS set used for §5 is named.
+**Claim 5 (REQUIRED).** `phase_10a_report.md` exists and evaluates each acceptance criterion A1-A7 with numeric evidence (A7 evaluated at §4.4 close; A1-A6 evaluated at §5). Overall verdict is explicit: PASS / FAIL / FAIL-with-corrective-route. The non-SOS set used for §5 is named.
 
 **Claim 6 (REQUIRED, expected trivial).** No changes to `stage2_archetype_selector.py`, `stage3_lp.py`, `stage3_validate.py`, `stage3_anchor_pools.json`, or `oracle_app.py` (modulo files explicitly named in §6 as possibly modified, which require their own change-justification entries in `phase_10a_decisions.md`).
 

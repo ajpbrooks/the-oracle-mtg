@@ -1,0 +1,100 @@
+# Phase 10a — Decision Log
+
+**Phase:** Phase 10a — Production Profiler Infrastructure + Generalization Validation
+**Branch:** `phase-10a-profiler-production`
+**Format:** one entry per decision. All decisions are final for Phase 10a implementation unless explicitly superseded by a later D10a-<N> entry.
+
+---
+
+## D10a-1 — §3e bucket reassessment chain (four reassessments)
+
+**Date:** 2026-05-28
+**Authority:** Anthony approved 2026-05-28; Grok independently confirmed 2026-05-28.
+**Source:** `phase_10a_section_3e_prep.md` §2.
+
+**Four reassessments applied to the §3e color-pair removal-density prior table:**
+
+1. **WG: medium → low-medium (slot range 2–3).** White's conditional exile is the only true permanent-removal access in WG. Green's fight effects trade G's wincon creatures for opposing threats (net-neutral at best) and add artifact/enchantment destruction (creature-irrelevant). WG's structural removal is lower than the brief's "medium" label implied — "medium" suggested parity with WU (bounce/counters) and RG (burn), both of which have stronger one-sided contributions. Corrected to low-medium.
+
+2. **UG: low-medium → low (slot range 1–2).** UR is bucketed "low" and has R's burn — real damage-based removal that hits players too. UG has G's fight effects (require a comparable creature) and U's bounce (tempo-only). UG has no permanent removal from either color; "low" aligns with the operational mechanics. "Low-medium" was generous vs. UR.
+
+3. **RG: medium → low-medium (slot range 2–3).** Coupled decision with WG reassessment: both pairs have exactly one color contributing real removal (W's conditional exile and R's burn respectively), with G adding none. Internal consistency requires both pairs at low-medium if either is reassessed there. RG's rationale mirrors WG: only R contributes; G adds creature pressure but no answers.
+
+4. **Bucket → slot-count conversion.** The §4.4 prompt uses "differs by more than 1.0 slot" as the deviation rule; bucket labels aren't numeric and can't fire this assertion. Canonical mapping (sealed 23-card maindeck): low = 1–2 slots, low-medium = 2–3 slots, medium = 3–4 slots, medium-high = 4–5 slots, high = 5–6+ slots. This column lands in `phase_10a_investigation.md` §3e.
+
+**Grok additions incorporated (mild-signal consult, 2026-05-28):**
+- Adjustment signal #4: common mass removal (Pyroclasm-equivalent at common shifts prior for all pairs containing that color by ~0.5–1.0 slot).
+- Adjustment signal #5: pseudo-removal at 0.5 fractional credit (matches Stage 1 `removal_eq` convention; see D10a-4).
+- Adjustment signal #6: tribal/keyword-conditional removal (low priority, flag only at density).
+- WU/UB recursion+bounce downgrade flag: when the profiler observes recursion or indestructible density at common, emit a flag that WU/UB tempo-based slot count may be over-credited.
+
+**No changes to any of the ten bucket assignments** (Grok confirmed all 10 independently without modification).
+
+---
+
+## D10a-2 — §4.4 deviation surfacing format: auditable numeric
+
+**Date:** 2026-05-28
+**Authority:** Anthony, 2026-05-28.
+**Source:** `phase_10a_section_3e_prep.md` §6 Decision 1.
+
+The §4.4 prompt template instructs the profiler to emit removal-density deviations in the form:
+
+> `observed X vs prior Y → low_confidence_flag + note`
+
+Where X and Y are numeric slot counts (not bucket labels).
+
+**Rationale:** Matches the Phase 9 error-reporting convention (Prismari error reported as numeric 2.0, not as a bucket-jump). Preserves the §2.4 bucket-to-slot operational unit (D10a-1). Makes the deviation rule independently auditable post-run — a reviewer can verify whether the flag fired correctly without interpreting bucket semantics.
+
+**Implementation note for §4.4:** No softer "materially above/below baseline" prose is acceptable in the schema-validated deviation field. The field requires numeric observed and prior values, not qualitative descriptions.
+
+---
+
+## D10a-3 — A7 acceptance criterion added (SOS regression gate)
+
+**Date:** 2026-05-28
+**Authority:** Anthony, 2026-05-28.
+**Source:** `phase_10a_section_3e_prep.md` §6 Decision 2 + A7 draft text.
+
+Phase 10a brief acceptance criteria expanded from A1-A6 to A1-A7. A7 is a pre-§5 gate — it evaluates at the end of §4.4 and must pass before §5 fires.
+
+**A7 criterion:**
+
+| ID | Criterion | Threshold | Rationale |
+|---|---|---|---|
+| A7 | §3e color-pair removal-density prior calibration check (SOS regression) | For each of the 6 SOS anchor pools, the new profiler's removal-density estimate for the called archetype is compared against (a) Anthony's actual deck's `removal_eq` count (primary anchor) and (b) Phase 8 LP output's `removal_eq` count (diagnostic). **Pass:** ≥ 5/6 pools have profiler estimate within 1.0 slot of Anthony's deck. **Diagnostic recorded for all 6 pools:** deviation vs. Phase 8 LP `removal_eq`. Pools where profiler diverges from Phase 8 LP by > 1.0 slot are flagged in `low_confidence_flags` but do not gate A7. **Fail:** ≥ 2 pools deviate > 1.0 slot vs. Anthony's deck. | Confirms §3e priors deliver calibrated estimates on the set they were derived against before §5 tests generalization on a non-SOS set. Distinct from A3/A4 (non-SOS generalization gates). Anthony's deck is the primary anchor per project-wide calibration-authority principle. Phase 8 LP is secondary diagnostic — LP outputs carry residual error from old priors and are informational, not gating. |
+
+**A7 evaluation point.** End of §4.4, before §5 fires. §5 cannot run until A7 passes.
+
+**A7 failure routing.** A7 failure routes through one §4.4 prompt revision cycle (sharing the corrective-iteration cap with A1-A4). If A7 still fails after one revision, escalate to Anthony — the §3e prior table itself may need re-derivation, re-opening §3e.
+
+**A7 measurement script.** Code adds `profiler/validate_a7.py`: takes (a) new profiler output on each SOS pool, (b) Anthony's deck `removal_eq` per pool from existing anchor data, (c) Phase 8 LP output `removal_eq` per pool from Phase 8 artifacts, and computes the 6-pool comparison.
+
+**Brief amendment.** Brief amended in the same commit as §3 investigation: A7 row added to §2 acceptance criteria table, pre-§5 gating note added after the table, §5 acceptance evaluation table updated, Claim 5 updated from A1-A6 to A1-A7.
+
+---
+
+## D10a-4 — §4.4 pseudo-removal weight: explicit 0.5
+
+**Date:** 2026-05-28
+**Authority:** Anthony, 2026-05-28.
+**Source:** `phase_10a_section_3e_prep.md` §6 Decision 3; `phase_10a_section_3a_prep.md` §0.
+
+The §4.4 prompt template explicitly instructs the profiler to weight pseudo-removal at **0.5** when computing observed removal density:
+
+> "Weight hard removal cards at 1.0 and pseudo-removal cards (-X/-X effects, fight effects, freeze/tap-down, 'can't attack or block') at 0.5 when computing observed removal slot count."
+
+**Rationale:** Matches Stage 1's `removal_eq` convention (`stage3_validate.py:299-300`: `removal_eq += 0.5` for `is_pseudo_removal: True` cards). Keeps the §3e prior baseline (derived against `removal_eq` units) and the profiler's observed-density calculation on the same scale, preventing measurement-error-from-scale-mismatch.
+
+**Cross-stage dependency introduced by this decision.** As of D10a-4, the 0.5 weight is consumed by three systems:
+1. Stage 1's deck-level `removal_eq` rollup (`stage3_validate.py:294–301`)
+2. LP's removal structural gate (which reads `removal_eq` as the deck-level metric)
+3. §4.4 profiler's observed-density-vs-§3e-prior comparison
+
+Any future change to the 0.5 value requires a coordinated update across all three consumers in a single brief amendment. Patching piecemeal is a calibration-drift risk. This dependency is documented in `phase_10a_investigation.md` §3a's cross-stage dependency note.
+
+**§3a audit context.** The 0.5 weight received "low" set-agnostic confidence in the §3a audit — it is a first-cut conventional value with no empirical derivation, and its cross-stage promotion via this decision raises the stakes of miscalibration. Path A (lock at 0.5, flag for re-derivation in Phase 11 / future-set onboarding) is the recommended Phase 10a action; Path B (per-subtype weights emitted directly from Stage 1) is explicitly a Phase 10b+ item.
+
+---
+
+*D10a-5 (§3a audit outcome): pending Anthony's proceed/remediate/rescope decision after reviewing §3a in `phase_10a_investigation.md`.*
