@@ -2,7 +2,7 @@
 
 **Branch:** `phase-10a-profiler-production`
 **Started:** 2026-05-28
-**Status:** §3a, §3b-i, §3c, §3e, §3f complete. §3d not triggered (§3c verdict below). §3b-ii pending Anthony's non-SOS Arena sealed event. §4.1 complete (commit 13714ca, 2026-05-28; oracle-validator 10/10 PASS HIGH). §4.2 complete (commit pending, 2026-05-28; screen verified on SOS fixture — 5/5 real cards scored, nonexistent→None, original unmutated).
+**Status:** §3a, §3b-i, §3c, §3e, §3f complete. §3d not triggered (§3c verdict below). §3b-ii pending Anthony's non-SOS Arena sealed event. §4.1 complete (commit 13714ca, 2026-05-28; oracle-validator 10/10 PASS HIGH). §4.2 complete (commit 6b72864, 2026-05-28; oracle-validator 9/9 PASS HIGH). §4.3+§4.4 prompt engineering complete (commit pending, 2026-05-28; dry-run 22671-char template, 109287-char prompt; empirical §4.3/§4.4 gates pending ANTHROPIC_API_KEY for actual SOS profiler run).
 
 ---
 

@@ -1,8 +1,6 @@
 # Phase 10a Profiler Prompt — v2
 #
-# Status: STUB (§4.1). §4.4 will embed §3e color-pair removal-density priors,
-# add the D10a-2 deviation-surfacing instruction, add a cross-archetype bridge
-# few-shot example, and tighten the JSON-only instruction.
+# Status: FINAL (§4.3 + §4.4 complete, 2026-05-28).
 #
 # Changes from Phase 9 prompt (phase_9_profiler_prompt.md):
 # - Field name "colors" → "color_pair" in archetypes[] schema
@@ -11,6 +9,11 @@
 #   (removal_density is a numeric slot count: hard removal = 1.0, pseudo = 0.5)
 # - "YOUR ASSIGNMENT" section made set-agnostic (no SOS-specific archetype count)
 # - Worked examples updated to use new field names
+# - §4.3: Added "### Low-confidence flags" section with five trigger categories
+# - §4.4: Added "### Removal-density priors per color pair" with §3e prior table,
+#   six adjustment signals, and D10a-2 deviation-surfacing instruction
+# - §4.4: Added WORKED EXAMPLE 3 (Silverquill cross-archetype bridge)
+# - §4.4: Tightened JSON-only instruction (explicit parse-failure warning)
 #
 # The PROMPT TEXT section below is what run_profiler.py sends to the model.
 # The runner appends the card data block after the prompt text.
@@ -29,7 +32,7 @@ Analyze the provided card data and produce a JSON output containing:
 
 2. **Card assignments**: For every card in the input, assign archetype affinities using the S/A/B/C/noise tier system. A card can appear in multiple archetypes at different tiers (this is expected — many cards are generically playable or bridge archetypes).
 
-3. **Low-confidence flags**: Call out any cards or archetypes where you're uncertain, with a brief reason.
+3. **Low-confidence flags**: Populate `low_confidence_flags` per the trigger rules below. This list must be non-empty for any reasonable set profile.
 
 ## Tier definitions
 
@@ -68,13 +71,60 @@ Rules:
 ### Structural build targets per archetype
 For each archetype, estimate:
 - `archetype_density`: fraction of the 22-23 non-land spells in a sealed deck that should be archetype-aligned cards. Range 0.30–0.75 typical.
-- `removal_density`: expected removal slot count in a 22-23-spell sealed deck of this archetype. Hard removal (destroy/exile target creature/permanent) counts as 1.0 per card. Pseudo-removal (-X/-X effects, fight effects, freeze/tap-down, "can't attack or block") counts as 0.5 per card. Range 1–6 typical.
+- `removal_density`: expected removal slot count in a 22-23-spell sealed deck of this archetype. **Counting rules:** Hard removal (destroy/exile target creature/permanent) counts as 1.0 per card. Pseudo-removal (-X/-X effects, fight effects, freeze/tap-down, "can't attack or block") counts as 0.5 per card. Range 1–6 typical.
 - `curve_target`: approximate distribution of non-land spells across CMC buckets 1, 2, 3, 4, 5+.
 
-These are estimates, not guarantees. A lower-density archetype (e.g., a combo archetype that only needs 8-10 payoffs) has lower density but requires hitting those specific payoffs. An aggro archetype has high 2-3 density and lower 5+ density.
+These are estimates, not guarantees. Start from the color-pair removal-density priors below and adjust based on observed card text. A lower-density archetype (e.g., a combo archetype that only needs 8-10 payoffs) has lower density but requires hitting those specific payoffs. An aggro archetype has high 2-3 density and lower 5+ density.
+
+### Removal-density priors per color pair
+
+These are set-agnostic baseline priors for how many removal slots a 22-23-spell sealed deck of each color pair typically runs. Start from these priors and adjust based on what you observe in the Scryfall oracle text for this specific set.
+
+**Baseline prior table:**
+
+| Color pair | Typical slot range | Key rationale |
+|---|---|---|
+| WU | 3–4 | Tempo answers (bounce, counters) count toward the slot; adjust downward if set has recursion or indestructible at common (bounce/counters lose value) |
+| WB | 5–6 | Densest W-paired archetype: B destroy + W exile are complementary; adjust down only if B common removal is heavily conditional |
+| WR | 4–5 | R burn + W exile; adjust up if X-damage burn at R common, down if R caps at 2 damage |
+| WG | 2–3 | Only W contributes true permanent removal; G fight effects count 0.5 each |
+| UB | 5–6 | B destroy + counters + bounce; adjust down if format has recursion/indestructible commons that invalidate bounce |
+| UR | 1–2 | **Lowest-density pair.** R burn is the only true removal; U adds neither permanent removal nor reliable tempo. Phase 9 Prismari error traced to over-estimating this pair — hold the line at 1–2 unless the specific set breaks this pattern. |
+| UG | 1–2 | Both halves contribute only conditional or tempo answers; no permanent removal on either side |
+| BR | 5–6+ | **Highest-density pair.** B destroy + R burn are complementary styles: B kills high-toughness; R kills indestructible-adjacent via lethal damage |
+| BG | 4–5 | Approximately B's solo removal density; G fight effects count 0.5 each, G adds no permanent removal |
+| RG | 2–3 | Approximately R's burn density; G adds no permanent removal beyond fight effects |
+
+**Six adjustment signals (observable from oracle text — no training-data tier lists needed):**
+
+1. **Unusual common removal slot.** A color carries removal outside its color-identity baseline (e.g., U with permanent removal at common, G with unconditional creature removal). Every prior involving that color shifts upward.
+2. **Compressed common removal.** A color's removal is restricted to higher rarities or conditional ("destroy creature with power 2 or less"). Every prior involving that color shifts downward.
+3. **X-damage burn at R common.** Shifts WR, UR, BR, RG upward — X-damage scales with mana and removes the toughness cap on burn.
+4. **Mass removal at common.** A Pyroclasm-equivalent at common shifts every prior involving that color upward by ~0.5–1.0 slot.
+5. **Pseudo-removal density.** -1/-1 counters, freeze/tap-down, "can't attack or block" enchantments, fight effects at common/uncommon density each count 0.5 per card when totaling expected `removal_density`. Do not double-count them as full removal.
+6. **Tribal/conditional removal.** "Destroy target creature with [keyword]" only moves the prior if the format has enough matching creature types at common/uncommon. A single conditional card doesn't move the prior.
+
+**Deviation instruction (D10a-2).** If your observed `removal_density` for a color pair differs from the baseline prior by more than 1.0 slot, emit a `low_confidence_flag` using this format:
+> "Archetype [NAME]: observed removal_density [X] vs prior [Y] → [one-sentence reason for deviation]"
+
+### Low-confidence flags
+
+Populate `low_confidence_flags` with a string entry for each of the following five triggers:
+
+**Trigger 1 — Ambiguous tier assignment.** You assigned a tier but expressed explicit uncertainty in the card's `notes` field. Emit: `"Card [NAME] — [brief reason for uncertainty]"`
+
+**Trigger 2 — Low structural prior confidence.** You self-assessed an archetype's `confidence` as `"low"`. Emit: `"Archetype [NAME] — [brief reason for low confidence]"`
+
+**Trigger 3 — Non-obvious pseudo-removal.** You assigned a card as pseudo-removal (fight effects, -X/-X, tap-down, "can't attack or block") where the rationale is non-obvious for the color pair. Emit: `"Pseudo-removal: [NAME] in [archetype] — [specific effect and why it's pseudo-removal]"`
+
+**Trigger 4 — Structural-prior deviation.** Your observed `removal_density` differs from the color-pair prior by more than 1.0 slot. Use the D10a-2 format above.
+
+**Trigger 5 — High-tier multi-archetype bridge.** You assigned the same card at S-tier in one archetype and A-tier or better in a second archetype. These are the cases most likely to have over-fired. Emit: `"Cross-archetype S/A: [NAME] — [arch1] S, [arch2] A — [one-sentence justification for both]"`
+
+A set profile with zero `low_confidence_flags` is not credible for a 200+ card set. If a trigger category genuinely doesn't apply, include a single entry: `"No [category] flags for this set — [reason]"`.
 
 ### JSON-only output
-Return STRICT JSON with no prose before or after the JSON block. No markdown code fences, no explanatory text, no "Here is the output:" prefix. Start with `{` and end with `}`.
+Your response MUST start with `{` and end with `}`. Any character before `{` or after `}` will cause a parse failure and require a retry. Do not write `Here is the output:`, do not wrap in ```json ... ```, do not add explanatory text. Start immediately with `{`.
 
 ---
 
@@ -229,6 +279,64 @@ Below is the correct output for the Witherbloom Lifegain archetype. Study the fo
 
 ---
 
+## WORKED EXAMPLE 3 — Silverquill Repartee (BW): Cross-Archetype Bridge
+
+This example demonstrates the **over-firing pattern** to avoid when a set has a "cast spells that target creatures" archetype (like Silverquill Repartee).
+
+**Silverquill Repartee's mechanic:** Repartee creatures gain bonuses "whenever you cast a spell that targets one or more creatures you control." The trigger fires on: instants/sorceries you cast that name target creatures you control (buffs, protection, cantrips with targeting). The trigger does NOT fire on: ETB triggered abilities, passive auras, tokens that enter, or opponent-targeting spells.
+
+### Example archetype entry
+
+```json
+{
+  "name": "Silverquill Repartee",
+  "color_pair": "BW",
+  "mechanic_summary": "Repartee creatures trigger 'whenever you cast a spell that targets one or more creatures you control' — growing via +1/+1 counters, gaining life, or generating tokens. The engine: a hand of creature-targeting instants (buffs, protection, combat tricks) deployed onto Repartee creatures to snowball them. Black contributes targeted removal (which also targets creatures — opponents' creatures count for triggering Repartee if your Repartee ability reads 'whenever you cast a spell that targets a creature' rather than 'a creature you control'). The archetype is resilient via counter-accumulation; it wins through combat rather than attrition.",
+  "anchor_cards": [
+    "Silverquill, the Rhetorician",
+    "Debate Coach",
+    "Words as Weapons"
+  ],
+  "expected_structural": {
+    "archetype_density": 0.55,
+    "removal_density": 3.5,
+    "curve_target": {"1": 3, "2": 6, "3": 5, "4": 4, "5+": 3}
+  },
+  "confidence": "high"
+}
+```
+
+### Example card assignments — RIGHT and WRONG
+
+**RIGHT — Censure fuels Repartee (instant that targets a creature):**
+```json
+{
+  "name": "Censure",
+  "archetype_affinities": [
+    {"archetype": "Silverquill Repartee", "tier": "A"},
+    {"archetype": "Lorehold Flashback", "tier": "C"}
+  ],
+  "is_must_include_candidate_for": [],
+  "notes": "Instant: tap target creature; it doesn't untap next turn. This CASTS A SPELL TARGETING A CREATURE — direct Repartee fuel. Also generic tempo. C-tier Lorehold bridge: it targets a creature (not a spell that leaves the graveyard) and has no flashback; low Lorehold relevance beyond generic removal."
+}
+```
+
+**WRONG — do NOT auto-assign Inkform Architect to Silverquill because of its ETB:**
+```json
+{
+  "name": "Inkform Architect",
+  "archetype_affinities": [
+    {"archetype": "Silverquill Repartee", "tier": "B"}
+  ],
+  "is_must_include_candidate_for": [],
+  "notes": "2W 2/3 creature: 'When Inkform Architect enters the battlefield, create a 1/1 white Spirit token.' B-tier in Silverquill as a solid curve filler with an ETB that generates a body. IMPORTANT: the ETB trigger is NOT a spell targeting a creature — it fires automatically on entering and does not trigger Repartee. Do not assign this A-tier or higher claiming the ETB fuels Repartee."
+}
+```
+
+**The distinction:** Casting `Censure` (an instant that names a target creature) fires Repartee because you are CASTING A SPELL that TARGETS A CREATURE. `Inkform Architect`'s ETB trigger fires separately from the casting and does not target a creature — it does not fire Repartee. Always check: does the card's oracle text contain "target creature" as part of the spell's resolution, not just as part of a triggered ability that fires after it enters?
+
+---
+
 ## YOUR ASSIGNMENT
 
 You will now receive the full card data as a JSON object. Analyze every card and produce a complete profiler output in the schema shown above.
@@ -237,9 +345,11 @@ You will now receive the full card data as a JSON object. Analyze every card and
 
 **Card assignment coverage:** Every card in the input must appear at least once in `card_assignments` with at least one `archetype_affinities` entry (or an empty array if the card is truly colorless/off-archetype filler with no synergy). Do not skip cards.
 
+**Removal-density discipline:** Before finalizing each archetype's `removal_density`, compare your estimate to the color-pair prior table above. If your estimate differs by more than 1.0 slot, emit a `low_confidence_flag` (Trigger 4, D10a-2 format) and double-check your card-by-card count.
+
 **Bias warning:** You may have seen tier lists, limited guides, or decklists for this set in your training data. Do your best to reason from the card TEXT provided, not from recalled tier opinions. If you find yourself assigning a tier based on recalled popularity rather than card mechanics, flag it in `notes`. Flag any archetype you feel confident about vs. any where you're working from training data rather than card text.
 
-**Output format:** Strict JSON only. Start with `{`, end with `}`. No preamble, no code fences, no explanation outside the JSON.
+**Output format:** Your response MUST start with `{` and end with `}`. Any character before `{` — including "Here is", triple-backtick fences, or whitespace — will cause a parse failure and require a retry. Start immediately with `{`.
 
 ---
 
