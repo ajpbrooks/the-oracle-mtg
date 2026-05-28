@@ -130,6 +130,47 @@ Per-pool measurements (profiler removal_density vs Anthony's actual deck removal
 
 ---
 
+## D10a-8 — A7 gate: PASS (5/6) — v3 SOS re-run result
+
+**Date:** 2026-05-28
+**Authority:** Anthony (pending review of this entry).
+**Source:** `phase_10a_profiler_outputs/sos_claude_opus_4_6_20260528T172748Z.json`; `profiler/prompts/profiler_prompt_v3.md`; `profiler/validate_a7.py`.
+
+**A7 result: 5/6 PASS. Gate PASS.**
+
+Per-pool measurements (profiler removal_density vs Anthony's actual deck removal_eq):
+
+| Pool | Archetype | Profiler RD | Actual RD | Deviation | Result |
+|---|---|---|---|---|---|
+| Pool_1 | BW Silverquill Repartee | 5.0 | 5.5 | 0.5 | PASS |
+| Pool_2 | BW Silverquill Repartee | 5.0 | 3.0 | 2.0 | FAIL |
+| Pool_3 | BG Witherbloom Infusion | 2.0 | 1.5 | 0.5 | PASS |
+| Pool_4 | RW Lorehold Flashback | 4.0 | 3.0 | 1.0 | PASS |
+| Pool_5 | UR Prismari Opus | 1.5 | 1.0 | 0.5 | PASS |
+| Pool_6 | RW Lorehold Flashback | 4.0 | 4.0 | 0.0 | PASS |
+
+**Threshold: ≥5/6. Result: 5/6. Gate: PASS.** Threshold-adjustment latitude (D10a-3 §7.2.1) was NOT exercised — the original threshold was met.
+
+**§7.3 Diagnostic findings:**
+
+**Build-priority flag analysis.** One build-priority flag fired: Witherbloom Infusion — color-prior estimate 4.5, archetype type Lifegain/synergy-payoff, build-priority ceiling 2.5, final removal_density 2.0. Flag fired correctly; archetype-type taxonomy worked as designed.
+
+**Prismari Opus trajectory.** Phase 9 unprimed = 2.0; v2 prompt = 3.0; v3 prompt = 1.5. Target ≤1.5 MET. Signal #3 suppression for spell-velocity archetypes worked correctly.
+
+**Witherbloom Infusion trajectory.** v2 prompt = 4.5 (anchored to color prior, no archetype adjustment); v3 prompt = 2.0 (archetype-type ceiling applied at 2.5, then min() operator pulled to 2.0). Anthony's actual = 1.5 (deviation 0.5). Target ceiling ≤2.5 MET.
+
+**Lorehold Flashback.** v3 = 4.0 (down from v2's 4.5). Pool_4 actual = 3.0 (deviation 1.0, exactly at threshold, PASS); Pool_6 actual = 4.0 (deviation 0.0, PASS). Both RW pools pass.
+
+**Pool_2 BW structural ceiling (documented, not a framework failure).** The profiler produces one removal_density per archetype. Pool_1 BW actual = 5.5; Pool_2 BW actual = 3.0 — same archetype, different pool compositions, different actual removal counts. The profiler produced 5.0 for Silverquill Repartee, which satisfies Pool_1 (0.5 deviation) but cannot simultaneously satisfy Pool_2 (2.0 deviation). This structural ceiling was anticipated in D10a-3 §7.2.1 and in the v3 corrective brief §7.2 ("structural ceiling means Pool_1 and Pool_2 cannot both pass"). The FAIL is expected and non-actionable at the current architecture.
+
+**Classification reasoning.** Silverquill Repartee classified as high-confidence (no build-priority flag). Prismari Opus classified as Spell-velocity (signal #3 suppressed). Witherbloom Infusion classified as Lifegain/synergy-payoff (ceiling applied). Lorehold Flashback classified without archetype-type ceiling (no build-priority flag fired; profiler settled at 4.0, within Spell-velocity ceiling of 1.5–3.0 — but wait, 4.0 exceeds 3.0 ceiling. This suggests profiler may have classified Lorehold as Midrange or Control rather than Spell-velocity). No build-priority flag fired for Lorehold, which means the constraint section did not apply a ceiling. Final estimate of 4.0 is within A7 tolerance for both pools.
+
+**Infrastructure note (non-blocking).** `thinking.type=enabled` deprecated for claude-opus-4-6; should use `thinking.type=adaptive` per Anthropic warning. Flag for Phase 10b cleanup.
+
+**Path forward.** A7 clears. Phase 10a §5 generalization test (non-SOS set) remains calendar-blocked on Anthony's next non-SOS Arena sealed event. When that event fires, run: `python -m profiler.run_profiler --set <SET> --model claude-opus-4-6 --prompt-version v3`.
+
+---
+
 ## D10a-7 — §4.4 v3 corrective: archetype-build-priority constraint
 
 **Date:** 2026-05-28

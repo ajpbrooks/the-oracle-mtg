@@ -18,9 +18,15 @@ Anchor data (authoritative, from D10a-6 stage1 scoring of Anthony's correct_deck
     Pool_6  RW  Lorehold Flashback     anthony_removal_eq=4.0
 """
 
+import io
 import json
 import sys
 from pathlib import Path
+
+# Force UTF-8 on Windows consoles (cp1252 can't encode arrows/bullets from LLM output)
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 # ---------------------------------------------------------------------------
 # Anchor data (D10a-6, authoritative from Stage 1 scoring of Anthony's decks)
@@ -141,7 +147,7 @@ def measure_a7(profiler_output: dict) -> None:
 
     print("-" * 80)
     gate_result = "PASS" if passes >= _A7_PASS_THRESHOLD else "FAIL"
-    print(f"\nA7 gate: {passes}/{len(_POOLS)} pools PASS  (threshold ≥{_A7_PASS_THRESHOLD}/6)  →  {gate_result}")
+    print(f"\nA7 gate: {passes}/{len(_POOLS)} pools PASS  (threshold >={_A7_PASS_THRESHOLD}/6)  ->  {gate_result}")
 
     # ------------------------------------------------------------------
     # §7.3 diagnostics: build-priority flags and classification reasoning
