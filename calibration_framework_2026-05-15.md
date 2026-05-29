@@ -1,8 +1,37 @@
 # Stage 3 Calibration Framework — Brief
 
 **Date:** 2026-05-15
-**Status:** Framework decision; implementation follows in a separate brief
+**Status:** ⚠️ **PARTIALLY SUPERSEDED — see §0 (v2 Reframe, 2026-05-29).** The original 2026-05-15 framing made `must_include` the primary pass gate. Phase 9 (closed `42fd62d`, 2026-05-21) overturned that: the headline acceptance metric is now **edit-pass-time-to-ship-ready**, and `must_include` recall was reframed as measuring agreement with one subjective baseline, not correctness. §0 states the current operational framing; the 2026-05-15 body below is preserved as historical record with superseded passages marked inline.
 **Scope:** Defines what "calibrated Stage 3" means and how it's measured. Does NOT change LP code, anchor data structure, or Stage 1/2. Those are downstream implementation work.
+
+---
+
+## 0. v2 Reframe (2026-05-29) — Current Operational Framing
+
+**Why this section exists.** The four-axis framework below (2026-05-15) was authored before the Phase 9 LLM-profiler viability test. Phase 9's outcome and the Phase 10a brief changed what "calibrated" is measured against and which metric gates. This section records the current framing; §1–§11 are retained as the historical decision record and are annotated where superseded. Per project audit-trail discipline, the body is preserved rather than rewritten.
+
+**Provenance.** Not a new framework decision — this section propagates decisions already made and logged: Phase 9 report §6 (philosophy reframe), `phase_9_report.md` lines 146/150/152, and `phase_10a_profiler_production_brief.md` lines 23/27 + the A1–A7 acceptance table. No Grok consult required; the decisions exist.
+
+### 0.1 What changed
+
+**Headline metric: edit-pass-time-to-ship-ready (≤ 30 min), not `must_include` recall.** Phase 9's primary viability gate was Anthony's wall-clock edit pass on the profiler output (20 min on SOS — decisively inside the <30 min Build threshold). This — not similarity or recall against a reference build — is now the acceptance signal. (Phase 9 report §line 146; brief line 27.)
+
+**`must_include` demoted from primary pass gate → subjective diagnostic.** The 2026-05-15 doc (§3.1, §5 criterion 1) required the LP to include 100% of each pool's `must_include` list or hard-fail. Phase 9 reframed this: `must_include` recall (35.1% overall, 21.4% blind) "measures the wrong question — agreement with one subjective baseline" rather than profiler quality. Anthony's pool-specific `must_include` selections are "one defensible opinion among several, not epistemically privileged over an LLM profiler's archetype-best nominations" (brief line 27). `must_include` is no longer a gate; it is one input the human edit pass refines.
+
+**The pipeline is now three filters, not one similarity check.** Calibrated Stage 3 output is produced by: (1) **LLM profiler nominates** archetype-best candidates broadly (~3× expected count, treated as a nomination list, not near-final decisions); (2) **Stage 1 `base_quality` screen** applies an objective floor — emits a parallel `*_screened.json` with `passes_base_quality_screen: bool` + `base_quality_score` per card, mutating nothing (= acceptance criterion A6, audit-trail integrity); (3) **light human edit pass** resolves the marginal/flagged calls. The "objective floor" idea from the 2026-05-15 doc (the 7.0 `base_quality` threshold in §3.1) *survived and was promoted* into this screen; what was demoted is the must_include-as-gate role.
+
+**Gating moved to the A1–A7 acceptance criteria** (`phase_10a_profiler_production_brief.md` §2). The operative gates are: A1 edit-pass time ≤ 30 min, A2 archetype-ID recall ≥ 4/5, A3 structural-prior alignment ≥ 3/4, A4 no single structural-prior error > 3.0, A5 cost ≤ $500/yr, A6 base_quality-screen audit-trail integrity, A7 removal-density prior calibration (SOS regression, ≥ 5/6 within 1.0 slot). Hard-fail is on A1–A4 or A6 — **not** on `must_include`.
+
+### 0.2 What survived unchanged
+
+- **Structural metrics (§3.2) and the quality-sum "not-worse-than-Anthony" idea (§3.3)** remain sound. Their descendants are the structural-prior gates A3/A4 and the base_quality objective floor. Curve shape, removal count, archetype density, and role coverage are still the structural axes.
+- **Hamming distance as context-only, never a gate (§3.4)** — still correct; reinforced, not changed.
+- **The §1 diagnosis** — that Anthony's decks are defensible-but-not-optimal and that strong macro choices (colors, archetype, anchors) should be matched while marginal slots are left to discretion — is the root insight the whole v2 architecture is built on. Fully retained.
+- **Per-set calibration overlay (§10 item 5)** — still the long-term direction; the §3e color-pair removal-density priors and Phase 11 archetype-type taxonomy are early instances of it.
+
+### 0.3 Net statement of "calibrated" (v2)
+
+Stage 3 / the per-set profiler workflow is **calibrated** when a light human edit pass (≤ 30 min) on the profiler-nominated, base_quality-screened output produces a ship-ready deck, with archetype identification and structural priors within the A2–A4/A7 tolerances and the audit trail (A6) intact. Similarity to, or recall against, any single reference build is diagnostic only.
 
 ---
 
@@ -25,6 +54,8 @@ The Hamming-≤-3 pass criterion conflates these. It demands the LP match Anthon
 
 ## 2. Reframed Calibration Goal
 
+> **⚠️ Superseded by §0.3.** The four-point goal below remains directionally valid, but point 1 ("includes the cards a reasonable player would always include," operationalized as the `must_include` gate) is demoted in v2: must_include is now a diagnostic, not a pass gate. The headline metric is edit-pass-time-to-ship-ready. See §0.
+
 **"Calibrated Stage 3"** means: given a pool and a (colors, archetype) config, the LP produces a 23-card deck that:
 
 1. **Includes the cards a reasonable player would always include** (Anthony's high-confidence choices — the core).
@@ -38,7 +69,11 @@ The LP being *similar* to Anthony's deck is no longer the pass criterion. The LP
 
 ## 3. Metric Framework — Four Axes
 
-### 3.1 Core Inclusions (must_include — primary pass gate)
+> **⚠️ Partially superseded by §0.** In v2 these are no longer four co-equal axes with must_include as primary. The acceptance gates are the A1–A7 criteria (brief §2); must_include (§3.1) is demoted to a diagnostic input for the human edit pass; the base_quality objective floor (the 7.0 threshold in §3.1) was promoted into the Stage 1 `base_quality` screen (= A6). Structural metrics (§3.2) and quality-sum (§3.3) survive as the structural-prior gates A3/A4; Hamming (§3.4) is unchanged.
+
+### 3.1 Core Inclusions (must_include — ~~primary pass gate~~ → v2: subjective diagnostic, not a gate)
+
+> **⚠️ Superseded by §0.1.** must_include is no longer a pass gate. The 7.0 `base_quality` threshold described here survived as the objective floor in the Stage 1 screen; the must_include-as-100%-required-gate role did not. Retained below as historical record.
 
 For each pool, a `must_include` list captures the cards the LP MUST include. The rule for generating it:
 
@@ -118,6 +153,8 @@ Pool_2 was the case that exposed the 22-card vs. 23-card length asymmetry. Under
 ---
 
 ## 5. Aggregate Pass Criteria — The New Bar
+
+> **⚠️ Superseded by §0.1 (A1–A7 gates).** The criteria below were the 2026-05-15 bar. In v2 the operative pass criteria are the Phase 10a brief's A1–A7. Criterion 1 here ("all 6 pools: must_include 100% satisfied — primary gate") is specifically retired: must_include is no longer a gate. Hard-fail in v2 is on A1–A4 or A6.
 
 Phase 5's "Hamming ≤ 3 on all 6" is retired. New aggregate criteria, in priority order:
 

@@ -35,6 +35,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 | Date | Decision | Source |
 |---|---|---|
+| 2026-05-29 | **Calibration framework v2 reframe applied** to `calibration_framework_2026-05-15.md` (§0 section + inline superseded markers, body preserved). Records current framing: edit-pass-time-to-ship-ready headline; `must_include` demoted to diagnostic; profiler-nominate → base_quality-screen → human-edit-pass pipeline; A1-A7 gating. Propagates already-logged Phase 9 / 10a-brief decisions; no new framework decision. Also: D10a-1–8 artifact audit sweep (`phase_10a_d10a_audit_sweep_2026-05-29.md`) — all specified artifacts present/correct; lone finding (gitignored A7 evidence JSONs) resolved by force-adding the canonical artifact. | Cowork (handoff §4.3, §4.4) |
 | 2026-05-28 | **D10a-8 — A7 gate PASS 5/6 (v3 SOS re-run).** Profiler removal-density within 1.0 slot of Anthony's deck on 5/6 anchor pools; threshold ≥5/6 met without exercising latitude. Sole FAIL (Pool_2 BW) is the documented one-density-per-archetype structural ceiling, not a framework failure. Robust across two concurrent v3 runs; canonical artifact `sos_..._172748Z.json`. §5 (non-SOS) remains calendar-blocked. | `phase_10a_decisions.md` D10a-8 |
 | 2026-05-28 | **D10a-7 — §4.4 v3 corrective: archetype-build-priority constraint.** Added a 6-category archetype-type taxonomy (Lifegain/synergy, Spell-velocity, Aggro, Control, Midrange, Combo) with per-type removal_density ceilings and a `min(color-prior-with-signals, archetype-type-ceiling)` operator; build-priority deviation flag (trigger #6). Signal-#3 burn carve-out for spell-velocity (UR) documented as a targeted hack. Ceilings are uncalibrated heuristics (Grok-confirmed defensible; refine in Phase 11). | D10a-7; v3 corrective brief; Grok consult |
 | 2026-05-28 | **D10a-6 — A7 gate FAIL 2/6 (v2 run); corrective cycle routed.** v2 prompt + §3e priors gave 2/6 PASS. Root cause: §3e priors are color-identity heuristics; prompt lacked archetype-build-priority reasoning (BG Witherbloom anchored to color prior 4.5 vs actual 1.5; Prismari reasoned past prior to 3.0). Infra fixes: streaming required for long runs; max_tokens 32K→64K for 252-card SOS. Routed to the v3 corrective (D10a-7). | D10a-6; run `sos_..._162521Z.json` |
@@ -82,7 +83,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 ### Calibration / architecture parking
 
-- **Calibration framework v2 reframing.** Precision-with-edit-pass-time as headline metric (Phase 9 close implied this). `calibration_framework_2026-05-15.md` doc lags Phase 10a operational reality (A1-A4 already use the v2 framing). Small standalone post-10a brief or fold alongside 10a closure. Captured in `ideas_backlog.md`.
+- **Calibration framework v2 reframing — DONE (2026-05-29).** Applied in-place to `calibration_framework_2026-05-15.md` via a §0 v2-reframe section + inline superseded markers (body preserved per audit-trail discipline). Records the current framing: edit-pass-time-to-ship-ready as headline metric, `must_include` demoted from primary gate to subjective diagnostic, profiler-nominate → base_quality-screen → human-edit-pass pipeline, gating on A1-A7. No new framework decision — propagates Phase 9 / Phase 10a-brief decisions already logged.
 - **Reference-deck structural derivation brief.** Subsumed by Phase 10 — under the LLM-profiler-driven architecture, structural targets come from LLM priors + Stage 1 base_quality screen + light human override.
 - **Stage 2 Silverquill over-firing fix.** Calibration-adjacent. May be partially addressed if Phase 10 redesigns how archetype tagging consumes profiler output.
 - **`role_coverage_bonus` implementation (Stage 3 v1.1).** Tiered role weights with diminishing returns. Independent of Phase 10.
@@ -106,7 +107,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 - **Per-set onboarding cadence target.** Candidate to translate the productionization north star into a measurable (e.g., "next Standard set: profiler ready within N days of release"). Per-set onboarding is now a hard dependency for the sealed optimizer and the make-or-break paid-product gap. Not yet committed.
 - **17lands ingestion cadence and shape** (Phase 10b). API vs. exports; refresh schedule.
 - **Transfer-prior loader semantics** (Phase 10b). "Mechanically adjacent" set similarity threshold; what triggers cold-start vs. transfer. Blocked on N≥2 calibrated sets.
-- **Should the calibration framework v2 reframing** be a standalone post-10a brief, or fold alongside 10a closure? (`calibration_framework_2026-05-15.md` lags operational reality — A1-A7 already use v2 framing.)
+- ~~**Should the calibration framework v2 reframing** be a standalone post-10a brief, or fold alongside 10a closure?~~ **Resolved 2026-05-29:** done in-place on `calibration_framework_2026-05-15.md` (§0 v2 section + inline markers). See Parked / Calibration.
 - **Should remaining legacy revival candidates be acted on** during the §5 calendar block? Synergy Finder + Bridge Cards (LOW cost) complete at `efe2723`. Remaining: PPR Scanner + Card Database + Cross-Engine (MEDIUM). **Correction to prior framing:** Phase 10 produces archetype *profiles*, not engine-keyed sweeps — a small adapter layer is needed (recommend deferring until §5 PASS; interim refresh of the 5-week-stale `backups/` sweep CSVs via `sweep_engine.py` if a PPR Scanner is wanted sooner). Competes with Stage 2 Silverquill fix and `role_coverage_bonus`.
 
 ## Outstanding artifacts
@@ -118,7 +119,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 - `SKILL.md` (in Claude UI) — full project context. Loaded for Cowork. Contains AI tool governance section.
 - `ai_tool_governance.md` (this repo) — full governance with worked example. Audit-trail copy of SKILL section.
-- `calibration_framework_2026-05-15.md` — four-axis framework detail (note: framework v2 reframing pending; Phase 10a uses v2 framing operationally).
+- `calibration_framework_2026-05-15.md` — four-axis framework detail. **§0 (added 2026-05-29) carries the current v2 framing**; the 2026-05-15 body is preserved as historical record with superseded passages marked inline. Read §0 first.
 - `phase_8_lp_coefficient_calibration_brief.md` + `phase_8_decisions.md` — coefficient calibration audit trail.
 - `phase_9_llm_profiler_viability_brief.md` + `phase_9_investigation.md` + `phase_9_decisions.md` + `phase_9_comparison_report.md` + `phase_9_report.md` — LLM profiler viability test full audit trail.
 - `phase_9_profiler_outputs/` — raw model outputs, comparison harness inputs, edit-pass corrected output.
