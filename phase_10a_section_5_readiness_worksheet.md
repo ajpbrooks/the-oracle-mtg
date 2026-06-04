@@ -1,7 +1,7 @@
 # Phase 10a §5 — Readiness Checklist & Candidate-Set Worksheet
 
 **Created:** 2026-05-29 (Cowork)
-**Status:** Living worksheet. Fill in the pre-event sections now; complete the §3b-ii and run sections when a non-SOS Arena sealed event lands.
+**Status:** Living worksheet. **Part 1 filled 2026-06-04 (Cowork)** — provisional pick = TMNT (TMT), post-cutoff anchor in hand; §5 calendar block effectively lifted (see 1b). Next: Part 2 (§3b-ii lock-in) + route the dry-run to Code. Complete the run sections after §3b-ii is committed.
 **Purpose:** Make §5 a fill-in-and-execute step instead of a from-scratch scramble. §5 is the make-or-break generalization gate for Phase 10a; A7 has already passed (D10a-8), so §5 evaluates A1–A6 on a non-SOS set.
 
 > ⚠️ **§5 is a one-shot.** The single corrective-iteration cap was consumed by the v3/A7 cycle (D10a-3 made A7 share the A1–A4 cap). A §5 FAIL on A1–A4 routes straight to the workflow-viability escalation (Approach E pivot / §3e re-derivation) — there is no "tune and re-run" left. Choose the test set so an A3/A4 miss reflects the profiler, not a shaky anchor.
@@ -23,29 +23,33 @@ List Standard sets you could realistically play Arena sealed on, and score each 
 
 | Set (code) | Release date | Post-cutoff? | # sealed events played | Ref-deck confidence (H/M/L) | Divergence from consensus (H/M/L) | Notes |
 |---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
+| **TMNT (TMT)** | Arena 2026-03-03 (tabletop Feb–Mar 2026) | **Yes** — after Opus 4.6 *reliable* cutoff (May 2025) **and** *training-data* cutoff (Aug 2025) | **3** (clears ≥3 floor) | **High** — one pool Anthony stands behind as anchor | Medium — UB crossover, lots of public content by now, but model is post-cutoff so leakage is *structurally zero* regardless | **Full pools + decklists in hand** (Untapped one-set-back). Only retrievable non-SOS set. Limited set ~190 cards (< SOS ~220). |
+| SOS (Secrets of Strixhaven) | (current Standard) | **No** — in training data; already the §4 smoke-test set | 6 | High | — | **Not a generalization test.** Listed for contrast only — cannot separate recall from reasoning. |
+| _(future post-cutoff set)_ | TBD | Yes | 0 now | — | — | Fallback **path**, not an existing set. Only invoked if the TMNT anchor proves insufficient at §3b-ii lock-in. |
 
-**Provisional pick (cold, before any profiler run):** _______________
-**Why:** _______________
-**Fallback pick:** _______________
+**Provisional pick (cold, before any profiler run):** **TMNT (TMT)**
+**Why:** It is the only set that is simultaneously (1) **post-cutoff** — the cleanest possible generalization test, which directly resolves the Phase 9 confound that you can't separate the profiler's *recall* from its *reasoning* until you test a set the model couldn't have memorized, and retires the SOS-as-test-case bias risk; (2) **at/above the sealed-volume floor** (3 events); and (3) **High reference-deck confidence with full pools + decklists in hand**. The brief's central tension — post-cutoff sets being exactly the ones you have the least volume/confidence on — **does not bite here.** That alignment is rare and is what makes TMNT a defensible anchor for a one-shot gate.
+**Fallback pick:** None as an existing set. The fallback is the **proactive-play path**: play ≥3 sealed events on the next post-cutoff Standard set, invoked only if the TMNT anchor turns out shaky at §3b-ii lock-in (Part 2).
 
 > Decide the shortlist cold. Committing a provisional pick now is exactly what the selection-bias constraint wants.
 
+> 🔎 **Watch-item carried into Part 2 (§3b-ii lock-in).** A2 (archetype-ID recall) is scored against "lived-experience archetypes" — define the TMNT archetype reference list and confirm Anthony's confidence in **all** of it, not only the ~3 archetypes he drafted across his 3 pools, *before* the run. This is an evaluation-N question, not a candidacy question; it does not weaken the pick, but it must be locked pre-run.
+
 ### 1b. Strategy decision
 
-- [ ] **Wait vs. proactively play.** The gating event is the only thing blocking everything downstream (10b, Stage 4-5, paid-product). Decide: wait for a fitting Arena sealed event to appear, or proactively play one to trigger §5. → Choice: _______________
-- [ ] Checked what Arena sealed events are currently/soon available and whether any fits the shortlist. → Finding: _______________
+- [x] **Wait vs. proactively play.** → Choice: **Neither — use the TMNT data already in hand.** The framing in the parent brief (§5 "calendar-blocked on Anthony's next non-SOS Arena sealed event") is **superseded**: that event already happened. Anthony has 3 post-cutoff TMNT sealed events with a High-confidence anchor and full pools + decklists. The profiler operates on the **set** (all ~190 TMNT cards from Scryfall), not on a live pool, so no new event is needed. §5 is **runnable now** once Part 2 (§3b-ii lock-in) is committed. This effectively lifts the §5 calendar block — the remaining gates are the lock-in and the run itself (Code + API spend + Anthony's go-ahead).
+- [x] Checked what Arena sealed events are currently/soon available. → Finding (June 2026): offerings are **SOS Sealed** (Limited Championship qualifier Jun 5–7; Bo1/Bo3 qualifiers Jun 7/12; Qualifier Weekend Jun 13–14) and **Foundations Arena Direct Sealed** (Jun 12–14). **Neither helps the §5 test:** SOS is in-cutoff and already the smoke-test; Foundations released Nov 2024 (pre-cutoff). TMNT sealed has rotated off the calendar, but its data is already captured. **No currently-available event would give a better generalization test than the TMNT data in hand** — which is the affirmative case for "neither / use existing."
 
 ### 1c. Dry-run / harness readiness check
 
-- [ ] `python -m profiler.run_profiler --set SOS --model claude-opus-4-6 --prompt-version v3 --dry-run` runs clean (no API spend; confirms wiring).
-- [ ] Anthropic API key present and valid in the run environment.
-- [ ] Model string `claude-opus-4-6` still valid; confirm `--prompt-version v3` is accepted.
-- [ ] Address the D10a-8 infra note: `thinking.type=enabled` is deprecated for claude-opus-4-6 → should be `adaptive`. Confirm whether this needs fixing before the live run (it was non-blocking on SOS but flag it). → Status: _______________
-- [ ] Confirm `DEFAULT_MAX_TOKENS = 64000` (set in D10a-6) — sufficient for a ~250-card set; bump if the non-SOS set is larger.
-- [ ] Confirm where outputs land: `phase_10a_profiler_outputs/` (gitignored; canonical artifacts force-added per the 2026-05-29 audit resolution — plan to `git add -f` the §5 output too).
+> ⚙️ **Routing (decided this session): the `--dry-run` must run in a Code/PowerShell session, not Cowork.** Two compounding reasons found by sandbox inspection: (1) the **profiler package is not on `master`** — `profiler/run_profiler.py`, `screen.py`, and `phase_10a_profiler_outputs/` live on the unmerged branch **`phase-10a-profiler-production`**; the Cowork mount is on `master` (only `phase_9_runner*.py` is here). A Code session must `git checkout phase-10a-profiler-production` first. (2) The Cowork sandbox has **no Anthropic API key and no `anthropic` package**. Items below are marked **[Cowork-resolved]** or **[→ Code]** accordingly.
+
+- [ ] **[→ Code]** `python -m profiler.run_profiler --set SOS --model claude-opus-4-6 --prompt-version v3 --dry-run` runs clean (no API spend; confirms wiring). *Run on the `phase-10a-profiler-production` branch.*
+- [ ] **[→ Code]** Anthropic API key present and valid in the run environment. *(Cannot be confirmed from Cowork — not in sandbox env.)*
+- [x] **[Cowork-resolved, partial]** Model string `claude-opus-4-6` confirmed extant (Anthropic models list, June 2026). **[→ Code]** `--prompt-version v3` acceptance still to be confirmed via the dry-run (v3 is the version A7 passed on).
+- [ ] **[→ Code]** D10a-8 infra note: `thinking.type=enabled` deprecated for claude-opus-4-6 → should be `adaptive`. → **Status: confirm/fix before the live §5 run.** It was non-blocking on SOS, but §5 is a one-shot post-cutoff run — exactly where a silent thinking-config issue is most costly. Recommend Code verify the request uses `adaptive` during the dry-run. (Cowork cannot edit production code per role discipline.)
+- [x] **[Cowork-resolved]** `DEFAULT_MAX_TOKENS = 64000` (D10a-6) — **sufficient, no bump needed.** TMNT limited/draftable set is **~190 cards, smaller than SOS's ~220** which 64k already handled. Caveat: if the harness ingests the full ~300-card printing (variants/alt-arts) rather than the deduped draftable universe, confirm dedup or bump.
+- [x] **[Cowork-resolved]** Outputs land in `phase_10a_profiler_outputs/` — confirmed this dir is on the `phase-10a-profiler-production` branch (gitignored), consistent with the plan. `git add -f` the §5 output per the 2026-05-29 audit resolution.
 
 ---
 
