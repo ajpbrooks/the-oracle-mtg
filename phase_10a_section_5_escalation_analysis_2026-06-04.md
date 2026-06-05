@@ -48,6 +48,20 @@ F1 is the worrying one. **"Ninja Sneak" is a marquee TMNT mechanic, and the taxo
 
 ---
 
+## §3.1 Independent verification (2026-06-05, Cowork — read-only, from raw output)
+
+The A6 finding (reported PASS, screen never ran) prompted a direct read of `tmt_..._181351Z.json` rather than trusting the reported scorecard. Results:
+
+- **A2 is stronger than reported.** The profiler correctly named all 10 archetypes including **"WB Ninja Sneak"** with an accurate mechanic summary (caught sneak→Disappear payoffs). Code's "archetype type not in taxonomy" referred to the *type classification*, not the *name*. The real A2 flag is narrower: Alliance was put in WR, sneak in WB, missing Anthony's sneak+Alliance combination (the mildly-divergent angle; P2).
+- **A3 FAIL verified and correctly diagnosed.** WB Ninja Sneak `removal_density = 4.5` (the raw color prior, **uncapped**), vs Anthony's ~2.0 actual → 2.5 deviation. BG Disappear Food `removal_density = 2.5` (correctly capped from 4.5 by the Synergy-payoff build-priority ceiling). The build-priority mechanism **fired for the archetype type the taxonomy knew (Disappear) and silently did not for the one it didn't (Ninja Sneak tempo).** The two "2.5"s (WB *deviation*, BG *density*) are different quantities — no conflation. *(Exact actual-removal count in the 7-1 deck to be confirmed by validator; direction + magnitude are sound.)*
+- **The viability "catch" signal is answered — and it's the bad answer.** WB's wrong prior was emitted at **`confidence: high` with NO `low_confidence_flag`.** The automated safety net stayed silent on the miss. The only removal/build-priority flags that fired were on BG (the success case). So a fresh editor would **not** be pointed at the WB error by the flag system. This is contamination-proof — it does not depend on Anthony's prior knowledge of the verdict.
+
+**Reframed viability finding (sharper than the original verdict):** the failure is not "a prior was off by 2.5." It is **"on a post-cutoff set the profiler encountered a novel archetype type (Ninja Sneak tempo), had no taxonomy entry to apply the build-priority removal cap, and produced a confident wrong prior with no flag."** The flag/ceiling safety net only protects archetype types already in the taxonomy. A1 (does the *human* catch it in ≤30 min) is now the entire viability question — the automation provably will not.
+
+**Process finding:** the §5 run reported A6 PASS while the screen never ran, and reported the A3 cause in a way that understated A2 and mis-located the taxonomy issue. Two reported-PASS criteria this phase (A6 now; the A7-JSON gitignore trap on 5/29) rested on unverified/absent artifacts. **The validator gate is not catching "reported vs. actually-true." That needs fixing before any future run is trusted.**
+
+---
+
 ## §4 What the positives establish — and what they don't
 
 **Do establish:** P1 absent on a genuinely post-cutoff set is the headline win the whole test existed to get — the profiler reasoned color pairs and tiers from oracle text with zero community-terminology leakage. That's real evidence the approach isn't just recall. BG generalization + all-three-predictions-firing show a well-characterized system that understands its own failure modes.
