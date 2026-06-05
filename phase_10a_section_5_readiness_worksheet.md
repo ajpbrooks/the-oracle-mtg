@@ -1,7 +1,7 @@
 # Phase 10a §5 — Readiness Checklist & Candidate-Set Worksheet
 
 **Created:** 2026-05-29 (Cowork)
-**Status:** Living worksheet. **Parts 1 + 2 drafted 2026-06-04 (Cowork).** Pick = TMNT (TMT), post-cutoff; §3b-ii bias assessment = **GO** (draft in `phase_10a_section_3b_ii_DRAFT.md`). §5 calendar block lifted. **Remaining before the run:** (1) Anthony confirms 2 ⚠️ fields (event ID/date + build rationale); (2) Code pastes §3b-ii into `phase_10a_investigation.md` + files D10a-9 + commits on `phase-10a-profiler-production`; (3) Code runs the `--dry-run` + `thinking.type=adaptive` check; (4) Anthony's go-ahead for the live run (API spend).
+**Status:** **§5 EXECUTED 2026-06-04 (TMNT, output `8f6daea`). VERDICT: Branch B — FAIL on A3.** A2/A4/A5/A6 pass; A1 pending edit-pass clock. All 3 bias predictions (P1–P3) fired as registered; BG build-priority generalized (positive). A3 failed (WB removal dev 2.5 > 1.0) AND a pre-existing spec defect made A3 under-powered (≥3/4 threshold vs single-pool design → N=1). **Now awaiting Anthony's Rule-4 tiebreak: Approach E pivot vs §3e re-derivation (see Part 5).** Do NOT auto-route to 10b.
 **Purpose:** Make §5 a fill-in-and-execute step instead of a from-scratch scramble. §5 is the make-or-break generalization gate for Phase 10a; A7 has already passed (D10a-8), so §5 evaluates A1–A6 on a non-SOS set.
 
 > ⚠️ **§5 is a one-shot.** The single corrective-iteration cap was consumed by the v3/A7 cycle (D10a-3 made A7 share the A1–A4 cap). A §5 FAIL on A1–A4 routes straight to the workflow-viability escalation (Approach E pivot / §3e re-derivation) — there is no "tune and re-run" left. Choose the test set so an A3/A4 miss reflects the profiler, not a shaky anchor.
@@ -96,23 +96,37 @@ python -m profiler.screen <set>_<model>_<timestamp>.json --threshold 5.5
 
 ## Part 4 — Acceptance evaluation (A1–A6; A7 already passed)
 
+**Run executed (Code), output committed `8f6daea`. Set = TMNT (TMT), 182 cards, post-cutoff. Verdict recorded 2026-06-04 (Cowork, canonical).**
+
 | ID | Criterion | Threshold | Result | Pass? |
 |---|---|---|---|---|
-| A1 | Edit-pass wall-clock time | ≤ 30 min | ______ | ☐ |
-| A2 | Archetype identification recall (profiler vs. your lived-experience archetypes; semantic match OK) | ≥ 4/5 (or ≥ 80% if N≠5) | ______ | ☐ |
-| A3 | Structural-prior alignment (removal-density / curve-target / density deltas vs. reference deck) | ≥ 3/4 archetypes within tolerance | ______ | ☐ |
-| A4 | Structural-prior error magnitude cap (max absolute error, any single axis) | ≤ 3.0 | ______ | ☐ |
-| A5 | Production cost (this run + §4 smoke tests, at intended cadence) | ≤ $500/yr envelope | ______ | ☐ |
-| A6 | Base_quality-screen audit-trail integrity (`*_screened.json` exists, per-card annotation, no mutation) | binary | ______ | ☐ |
+| A1 | Edit-pass wall-clock time | ≤ 30 min | PENDING (clock starts when Anthony opens output) | ⏳ |
+| A2 | Archetype identification recall (profiler vs. your lived-experience archetypes; semantic match OK) | ≥ 4/5 (or ≥ 80% if N≠5) | WB identified, anchor cards correct; missed sneak+Alliance cross-synergy (Don & Leo → WU only). P2 confirmed. | ✅ PASS (w/ flag) |
+| A3 | Structural-prior alignment (removal-density / curve-target / density deltas vs. reference deck) | ≥ 3/4 archetypes within tolerance | WB removal deviation **2.5 (> 1.0 tol)**. Only **1 archetype evaluable** (single-pool anchor) → 0/1. | ❌ **FAIL** |
+| A4 | Structural-prior error magnitude cap (max absolute error, any single axis) | ≤ 3.0 | 2.5 < 3.0 | ✅ PASS |
+| A5 | Production cost (this run + §4 smoke tests, at intended cadence) | ≤ $500/yr envelope | ~$5.86/run; << $500/yr at any realistic cadence | ✅ PASS |
+| A6 | Base_quality-screen audit-trail integrity (`*_screened.json` exists, per-card annotation, no mutation) | binary | Schema PASS; output committed `8f6daea`; changes documented | ✅ PASS |
 
-**Hard-fail conditions:** any of A1–A4 fails, OR A6 fails. A5 over-ceiling routes through §3d (not an outright fail).
+**P-check:** P1 **absent** (no community terminology — profiler reasoned from oracle text only ✅). P2 **confirmed** (sneak+Alliance interaction missed — post-cutoff reasoning limit, as filed). P3 **confirmed** (WB removal over-estimated — same failure mode as Phase 9 Prismari). **All three predictions fired as registered.**
+
+**Positive signal (BG):** v3 build-priority mechanism *generalized to the new set* — Disappear Food reduced 4.5 → 2.5 using the same synergy-payoff ceiling that fixed Witherbloom in SOS.
+
+**Hard-fail conditions:** any of A1–A4 fails, OR A6 fails. → **A3 FAILED → hard-fail tripped → Branch B.**
+
+> ⚠️ **Spec defect found (pre-existing, not hindsight).** A3's threshold "≥ 3/4 archetypes" (brief §2 line 52, inherited from Phase 9's N=4 SOS setup) is **incompatible with §5's single-reference-pool design** (brief §3b line 100 + §5 procedure line 252: "vs reference-deck structure **for one pool**"). With one anchor pool, only N=1 archetype is evaluable, so "3/4" is structurally uncomputable. **This does NOT rescue the verdict:** under the corrected single-pool reading ("the 1 tested archetype within tolerance"), WB's 2.5 > 1.0 tol → still 0/1 FAIL. Both readings route to Branch B. What the defect *does* establish: §5 was **under-powered** — we have exactly one archetype's worth of structural-prior generalization evidence (and it's the archetype whose type, "WB Ninja Sneak," was missing from the v3 taxonomy). The FAIL is real; how far it generalizes across other TMNT archetypes is **unknown**.
 
 ---
 
 ## Part 5 — Outcome routing
 
 - **Branch A — PASS (all A1–A6).** Phase 10a closes. Next: `phase_10a_report.md` final verdict, merge `phase-10a-profiler-production` → master, draft Phase 10a closeout artifact + Phase 10b scoping kickoff brief. Cowork updates PROJECT_STATE / SKILL.
-- **Branch B — FAIL on A1–A4.** Corrective cap exhausted → workflow-viability escalation. Cowork facilitates the Approach E pivot evaluation or the §3e re-derivation decision. Material Phase 10a rescope.
+- **Branch B — FAIL on A1–A4. → TRIGGERED (A3, 2026-06-04).** Corrective cap exhausted → workflow-viability escalation. Cowork facilitates the Approach E pivot evaluation or the §3e re-derivation decision. Material Phase 10a rescope.
+
+  **Escalation framing for Anthony's tiebreak (Rule 4 — roles may disagree on FAIL-vs-rescue; Anthony decides):**
+  - **Do NOT auto-route to Phase 10b.** Code's report framed the A3 miss as "diagnostic, not a framework failure" with a "known fix (add Ninja-tribal archetype type), same 10b routing as Prismari." That is an implementation-role overstep into a decision it doesn't own — and "patch the taxonomy → profiler would then pass" **is** the tune-and-re-run path the exhausted cap forbids as a way to claim §5 success. Treating it as routine 10b work would retroactively spend the corrective iteration we locked as gone.
+  - **Sub-path 1 — Approach E pivot evaluation.** Question the profiler workflow's viability: on its first true post-cutoff test, the one structural-prior archetype evaluated missed tolerance because its archetype type wasn't in the taxonomy. How many real sets will present archetypes the taxonomy doesn't cover?
+  - **Sub-path 2 — §3e re-derivation.** Argue the FAIL is partly a **test-design** failure (A3 ≥3/4 vs single-pool, under-powered N=1) and re-derive §5's A3 methodology to test multiple archetypes properly. **Feasibility constraint:** a valid multi-archetype §5 needs ≥2 high-confidence TMNT anchors; Anthony has one (the 7-1 pool — the other two TMNT events were 1-2, low confidence). A multi-archetype re-run on TMNT may not be possible without new sealed volume.
+  - **What both sub-paths must carry honestly:** the *positives are real* (P1 clean → genuine reasoning not recall; BG build-priority generalized; A4/A5/A6 pass; all 3 bias predictions fired as registered → well-characterized system). The *negatives are also real and pre-committed* (A3 failed; the cleanest generalization test the project will get produced a structural-prior miss on its one evaluable archetype). The escalation weighs both — it does not let the positives convert the FAIL into a PASS.
 - **Branch C — FAIL on A5 (cost).** §3d chunked-Sonnet evaluation triggers (40% cost-reduction threshold). Cowork reviews the Opus-vs-chunked-Sonnet cost/latency trade-off and recommends a path.
 
 ---
