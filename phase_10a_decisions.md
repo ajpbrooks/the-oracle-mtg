@@ -208,3 +208,23 @@ Anthony reviewed the §3a audit table (11 features; 1 High, 3 Medium-High, 5 Med
 - Stage 1 `base_quality` screen continues as the objective floor in the three-filter architecture. Documented caveats (format-speed dependence for ALPHA_CA/ALPHA_SINK, Witherbloom-archetype influence on ALPHA_DEF, set-specific `is_pseudo_removal` boundary risks) are monitored at §5, not pre-addressed.
 - **0.5 pseudo-removal weight: Path A adopted.** Value locked at 0.5 for Phase 10a as the cross-stage constant for Stage 1 `removal_eq`, LP structural gate, and §4.4 profiler observed-density calculation. Re-derivation flagged as a Phase 11 / per-set onboarding task. Path B (per-subtype weight emission from Stage 1) explicitly deferred to Phase 10b+.
 - §4.1–§4.4 implementation is unblocked. No §3a remediation step required before §4 proceeds.
+
+---
+
+## D10a-9 — §3b-ii lock-in: TMT (TMNT) selected as §5 calibration target
+
+**Date:** 2026-06-05
+**Authority:** Anthony confirmed via Cowork session 2026-06-04.
+**Source:** `phase_10a_section_3b_ii_DRAFT.md` (master); `phase_10a_investigation.md` §3b-ii.
+
+Selected **TMT (Teenage Mutant Ninja Turtles)** as the §5 generalization test set.
+
+- **§1.1 — Lower exposure (post-cutoff).** Set released ~7 months after the Aug 2025 training-data cutoff (MTG Arena 2026-03-03; tabletop ~2026-02-24 to 2026-03-06). Residual leakage is structurally near-zero — no TMNT-specific community content, tier lists, draft guides, or 17lands data could have entered training.
+- **§1.2 — 3 sealed events played.** Records: 7-1, 1-2, 1-2 (9-5 aggregate, 64.3% win rate). Clears the ≥3 floor.
+- **§1.3 — 7-1 BW anchor deck.** Pool source: TMNT "Set Collector's Box" sealed event 2026-03-13 → 2026-03-15 (Untapped.gg). Full 40-card list recorded; build rationale confirmed by Anthony (BW sneak + Alliance synergy shell). Record ≥3-win floor cleared.
+- **§1.4 — Mildly divergent.** ~50/50 of competent players land in BW; the non-obvious call is recognizing sneak + Alliance as the deck's spine rather than defaulting to a BW goodstuff pile.
+- **Overall: GO.**
+
+**Residual bias framing.** Training-data leakage is structurally near-zero (post-cutoff). The dominant epistemic risk for §5 is generic-prior fallback (P3) on structural axes, not recall leakage. A3/A4 are load-bearing; A2 carries moderate weight. Three predicted bias patterns (P1-P3) with falsifiable §5 checks are filed in `phase_10a_investigation.md` §3b-ii.
+
+**Selection-bias gate status.** §3b-ii committed before the profiler runs on TMT. Gate locked per §3b-i checklist step 11.
