@@ -138,7 +138,7 @@ def retry_api_call(
             with client.messages.stream(
                 model=model,
                 max_tokens=max_tokens,
-                thinking={"type": "adaptive", "budget_tokens": thinking_budget},
+                thinking={"type": "adaptive"},
                 system=_SYSTEM,
                 messages=[{"role": "user", "content": prompt}],
             ) as stream:
