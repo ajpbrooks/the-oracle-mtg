@@ -42,7 +42,7 @@ DEFAULT_PROMPT_VERSION = "v2"
 DEFAULT_SCHEMA_VERSION = "v1"
 DEFAULT_OUTPUT_DIR = "phase_10a_profiler_outputs"
 DEFAULT_THINKING_BUDGET = 16000   # Opus production default; D6 Phase 9 baseline
-DEFAULT_MAX_TOKENS = 64000        # 64K confirmed supported on claude-opus-4-6; 32K truncates 252-card SOS profile
+DEFAULT_MAX_TOKENS = 128000       # 128K for adaptive thinking: thinking tokens count against max_tokens pool; 64K truncated TMT §5 run
 
 logging.basicConfig(
     level=logging.INFO,
