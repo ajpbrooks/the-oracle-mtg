@@ -1,7 +1,7 @@
 # Phase 10a §5 — Readiness Checklist & Candidate-Set Worksheet
 
 **Created:** 2026-05-29 (Cowork)
-**Status:** Living worksheet. **Part 1 filled 2026-06-04 (Cowork)** — provisional pick = TMNT (TMT), post-cutoff anchor in hand; §5 calendar block effectively lifted (see 1b). Next: Part 2 (§3b-ii lock-in) + route the dry-run to Code. Complete the run sections after §3b-ii is committed.
+**Status:** Living worksheet. **Parts 1 + 2 drafted 2026-06-04 (Cowork).** Pick = TMNT (TMT), post-cutoff; §3b-ii bias assessment = **GO** (draft in `phase_10a_section_3b_ii_DRAFT.md`). §5 calendar block lifted. **Remaining before the run:** (1) Anthony confirms 2 ⚠️ fields (event ID/date + build rationale); (2) Code pastes §3b-ii into `phase_10a_investigation.md` + files D10a-9 + commits on `phase-10a-profiler-production`; (3) Code runs the `--dry-run` + `thinking.type=adaptive` check; (4) Anthony's go-ahead for the live run (API spend).
 **Purpose:** Make §5 a fill-in-and-execute step instead of a from-scratch scramble. §5 is the make-or-break generalization gate for Phase 10a; A7 has already passed (D10a-8), so §5 evaluates A1–A6 on a non-SOS set.
 
 > ⚠️ **§5 is a one-shot.** The single corrective-iteration cap was consumed by the v3/A7 cycle (D10a-3 made A7 share the A1–A4 cap). A §5 FAIL on A1–A4 routes straight to the workflow-viability escalation (Approach E pivot / §3e re-derivation) — there is no "tune and re-run" left. Choose the test set so an A3/A4 miss reflects the profiler, not a shaky anchor.
@@ -57,17 +57,21 @@ List Standard sets you could realistically play Arena sealed on, and score each 
 
 Fill the bias-assessment template in `phase_10a_investigation.md` §3b-ii. Capture here, then transcribe:
 
-- **Set code:** _______________   **Release date:** _______________
-- **Model training cutoff used for comparison (with citation):** _______________
-- **Recency bucket + one-sentence rationale:** _______________
-- **# sealed events played:** ______   **Per-event records (W-L):** _______________
-- **Sealed-volume floor met (≥3)?** ______  (if override to 2, note decision-log approval: _______________)
-- **Reference deck (one pool) — pool source / event ID + date:** _______________
-- **Reference deck list:** _______________
-- **Reference deck record + one-paragraph build rationale:** _______________
-- **Divergence-from-consensus bucket + rationale:** _______________
-- [ ] §3b-ii written into `phase_10a_investigation.md` and **locked** (committed) before any profiler run.
-- [ ] Decision-log entry filed (D10a-N) recording the set selection + any overrides.
+> ✅ **Drafted + Anthony-confirmed 2026-06-04 (Cowork).** Full ready-to-paste §3b-ii block is in **`phase_10a_section_3b_ii_DRAFT.md`** — no open ⚠️ fields. Code pastes it into `phase_10a_investigation.md` §3b-ii on the `phase-10a-profiler-production` branch and files D10a-9, then commits (selection-bias gate — before any profiler run).
+
+- **Set code:** TMT   **Release date:** 2026-03-03 (Arena); tabletop late Feb–early Mar 2026
+- **Model training cutoff used for comparison (with citation):** 2025-08 training-data cutoff (reliable knowledge cutoff May 2025) — Anthropic models overview, platform.claude.com/docs/en/about-claude/models/overview
+- **Recency bucket + one-sentence rationale:** **Lower exposure (post-cutoff)** — released ~7 months after the Aug 2025 training cutoff, so the model cannot have ingested any TMNT-specific community content; residual leakage structurally near-zero.
+- **# sealed events played:** 3   **Per-event records (W-L):** 7-1, 1-2, 1-2 (aggregate 9-5 = 64.3%)
+- **Sealed-volume floor met (≥3)?** Yes  (no override needed)
+- **Reference deck (one pool) — pool source / event ID + date:** TMNT "Set Collector's Box" sealed event, **2026-03-13 → 2026-03-15** (Untapped.gg)
+- **Reference deck list:** Captured in full in `phase_10a_section_3b_ii_DRAFT.md` (40 cards: 23 nonland + 17 land; BW). Full pool remainder also captured there for §5 archetype-support context.
+- **Reference deck record + one-paragraph build rationale:** 7-1. BW around the **sneak + Alliance** synergy and ETB/LTB triggers; *Don & Leo, Problem Solvers* included as Alliance support. Cut 3x Foot Mystic to SB for **mana-cost/curve preservation** (at most 1 ever in contention; first cuts to make room would've been High-Flying Ace or April O'Neil).
+- **Divergence-from-consensus bucket + rationale:** **Mildly divergent** — ~50/50 of competent players would land here; BW defensible but a real competing direction existed and the synergy angle was non-obvious. Implication: A2 = moderate evidence, A3/A4 load-bearing.
+- [ ] §3b-ii written into `phase_10a_investigation.md` and **locked** (committed) before any profiler run. → **[→ Code]** draft ready in `phase_10a_section_3b_ii_DRAFT.md`.
+- [ ] Decision-log entry filed (D10a-9) recording the set selection. → **[→ Code]** drafted in the DRAFT file; confirm D10a-9 is next free number.
+
+**Overall §3b-ii go/no-go: GO** (§1.2 + §1.3 both clear; §1.1 post-cutoff and §1.4 mildly-divergent recorded as informational).
 
 ---
 
