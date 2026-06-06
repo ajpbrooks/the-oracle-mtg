@@ -35,6 +35,29 @@ Stage 3 / the per-set profiler workflow is **calibrated** when a light human edi
 
 ---
 
+## 0.4 v3 Reframe (2026-06-05) — Structural priors are directional, not gating (D10a-11)
+
+**Why this section exists.** The Phase 10a §5 generalization test (TMNT, post-cutoff) surfaced that the structural-prior *gate* framing in §0.2 (A3 numeric ≤1.0 tolerance, A4 magnitude cap) is too rigid against real sealed pools. The TMNT WB-Ninja-Sneak case: the profiler's 4.5 removal prior vs Anthony's 7-1 deck's 3.0 was **not a miss** — the pool's additional removal was off-color/low-quality and a strong player correctly cut it. Anthony (calibration authority) ruled the 4.5 prior defensible; the apparent A3 "fail" was an artifact of (a) under-counting the deck's pseudo-removal and (b) treating a directional prior as a hard target. Grok-triangulated (`phase_10a_structural_priors_directional_grok_review_request_2026-06-05.md`): three independent sources (Anthony's lived experience, the Phase 8 unvalidated-targets lesson, Grok's sealed-domain read) concur.
+
+**Provenance.** New framework decision, logged as **D10a-11**, Grok-consulted per the framework-change trigger. Anthony tiebreaks (Rule 4).
+
+### What changes
+- **All three structural priors — removal density, curve, creature/archetype density — are now soft directional guidance, not near-hard targets.** They shape the build (directional weights) but do not gate it.
+- **`must_include` + `quality_sum` remain the hard anchors.** (Consistent with §0.1/§0.2 — must_include is a refinement input, but the LP's hard pins are the confirmed picks + the not-worse-than-Anthony quality floor.)
+- **Extreme-flag floors replace numeric tolerances as the objective backstop.** A per-axis flag fires only on genuinely fragile/broken builds (e.g., removal floor ~1.5–2.0, lower for evasive/tempo shells; curve flags on ~10+ at one bucket or zero 2–4 CMC playables; creatures <10 in a non-control deck). These keep the framework falsifiable rather than fully subjective. **Floor *numbers* are anchor-validated** against the 6 SOS decks + TMNT 7-1 before lock (Grok supplied the shapes, not the authority on our numbers).
+- **Archetype-specific floors deferred** (e.g., control removal ~4+) until the archetype-TYPE classifier is validated.
+- **Acceptance-criteria implication.** The A3 "≥3/4 within 1.0 tolerance" and A4 magnitude-cap framing in §0.2 is **superseded** by "directionally reasonable + no extreme-flag." (Also note the F3 spec defect: A3's "≥3/4 archetypes" was never compatible with single-pool §5 testing; multi-archetype test design is a Phase 10b item.)
+
+### What this does NOT change
+- The base_quality objective floor (§0.1 filter #2) is untouched — it remains the hard quality screen.
+- `must_include` + `quality_sum` hard anchors (above).
+- Hamming as context-only.
+- The headline metric (edit-pass-time-to-ship-ready).
+
+Implementation lives in Phase 10b (`phase_10b_kickoff_brief.md` §10b-B), gated on the anchor-validation pass.
+
+---
+
 ## 1. The Problem We're Fixing
 
 Phase 5 reported 0/6 on the Hamming-distance pass gate (LP output vs. Anthony's actual deck). At the close of that session, Anthony raised a structural concern: Hamming distance measures *similarity*, not *quality*, and his actual decks aren't an unbiased gold standard. His 4-12 record across the 6 pools is evidence that the builds, while defensible, were probably suboptimal on at least some axes.
