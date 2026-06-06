@@ -9,36 +9,36 @@
 ---
 
 ## Setup (clock NOT running)
-- [ ] Screened output accessible (+ raw pre-screen JSON to see what the base_quality screen dropped).
-- [ ] 7-1 WB anchor deck open (structural-prior yardstick).
-- [ ] TMNT pool / Scryfall handy (tier sanity).
-- [ ] "Ship-ready" defined: output you'd hand to Stage 3 LP as the TMNT calibration.
+- [x] Screened output accessible (+ raw pre-screen JSON to see what the base_quality screen dropped).
+- [x] 7-1 WB anchor deck open (structural-prior yardstick).
+- [x] TMNT pool / Scryfall handy (tier sanity).
+- [x] "Ship-ready" defined: output you'd hand to Stage 3 LP as the TMNT calibration.
 
 ---
 
 ## Timed pass
 
-**Start time:** ______   **End time:** ______   **Wall-clock duration:** ______
+**Start time:** 9:08a   **End time:** 9:38a   **Wall-clock duration:** :38
 
 ### Archetype layer
-- [ ] Archetype identification correct? Y/N — if N: ___
-- [ ] Color pairs correct? Y/N — if N: ___
-- [ ] Mechanic summaries accurate? Y/N — notes: ___
-- [ ] **WB Ninja-Sneak archetype present?** Y/N — if N, added as: ___
+- [Y] Archetype identification correct? Y/N — if N: ___
+- [Y] Color pairs correct? Y/N — if N: ___
+- [Y] Mechanic summaries accurate? Y/N — notes: ___
+- [Y] **WB Ninja-Sneak archetype present?** Y/N — if N, added as: ___
 
 ### Card tier fixes
 Egregious (S↔C, S↔noise):
-- _(card)_: profiler said ___, correct ___, archetype ___
+- None, I'm very happy with the cards that were rated S tier for their respective archetype
 
 Minor (adjacent tiers):
-- _(card)_: profiler said ___, correct ___
+- Squirrelanoids: profiler said B for all archetypes, correct B is very fair, you may be able to make an argument that it's an A card for a deck that brings back cheap cards from graveyard.
 
 ### must_include-style accuracy (vs your 7-1 build judgment)
 False negatives (your includes, profiler missed):
-- _(card)_ in archetype ___
+- I don't see any glaring false negatives. At worst there may be some cards that align strongly with WB Sneak, but I think a case can be made for situations where they wouldn't be included. They certainly aren't cards where a player thinks "wow, I need to have this in my deck" rather they might thing "this will support my deck if it can fit"
 
 False positives (profiler proposed, not actually a must-include):
-- _(card)_ in archetype ___
+- No false positives identified. I'm very impressed with the five cards that were identified, they are all strong choices that would be in a WB Sneak deck 99% of the time
 
 ### Structural prior accuracy (vs 7-1 WB deck)
 | Archetype | Profiler density | Actual | Profiler removal | Actual | Notes |
@@ -62,6 +62,6 @@ ___
 ---
 
 ## A1 verdict
-- **Duration:** ______  → **A1: PASS / FAIL** (≤30 min)
-- **Viability read from this pass:** ___ (feeds the §5 escalation decision: option (a) continue vs (b) Approach E)
+- **Duration:** PASS  → **A1: PASS / FAIL** (≤30 min)
+- **Viability read from this pass:** Viable (feeds the §5 escalation decision: option (a) continue vs (b) Approach E)
 - **Transcribe to:** `phase_10a_investigation.md` §5 (Code) + worksheet Part 4 A1 row.

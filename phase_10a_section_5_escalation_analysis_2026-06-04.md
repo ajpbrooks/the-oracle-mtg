@@ -1,3 +1,5 @@
+> ⛔ **SUPERSEDED 2026-06-05 — Branch B did not stand.** Independent verification (§3.1) + an A3 recount (deck removal 3.0 → deviation 1.5, not 2.5) + Anthony's Rule-4 ruling (4.5 prior defensible) flipped §5 to **PASS → Branch A**. This escalation analysis is retained for the audit trail only; do not action it. The validator-gate / reported-vs-true finding in §3.1 remains live and carries forward to Phase 10b. See `phase_10a_section_5_readiness_worksheet.md` Parts 4–5 for the canonical verdict.
+
 # Phase 10a §5 — Workflow-Viability Escalation Analysis (Branch B)
 
 **Created:** 2026-06-04 (Cowork). **Trigger:** §5 FAIL on A3 (TMNT, output `8f6daea`). **Role:** Cowork facilitation per AI-governance §workflow-viability escalation; **Anthony tiebreaks (Rule 4).** This doc does not decide — it frames the decision rigorously and recommends a sequence.
