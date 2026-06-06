@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Profiler Output v1",
+  "description": "Phase 10a profiler LLM output schema. Validated immediately after API response parse; _meta wrapper is added by run_profiler.py before disk write and is NOT part of this schema.",
+  "type": "object",
+  "required": ["archetypes", "card_assignments", "low_confidence_flags"],
+  "properties": {
+    "archetypes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per identified 2-color guild archetype.",
+      "items": {
+        "type": "object",
+        "required": ["name", "color_pair", "expected_structural"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable archetype name, e.g. 'Witherbloom Lifegain'"
+          },
+          "color_pair": {
+            "type": "string",
+            "description": "Two-letter color code in WUBRG order, e.g. WB, UR, BG"
+          },
+          "mechanic_summary": {
+            "type": "string",
+            "description": "Brief description of the archetype's mechanic loop"
+          },
+          "anchor_cards": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Card names that define or enable the archetype at S/top-A tier"
+          },
+          "expected_structural": {
+            "type": "object",
+            "required": ["removal_density", "archetype_density", "curve_target"],
+            "description": "Estimated build targets for a competently-built sealed deck of this archetype",
+            "properties": {
+              "removal_density": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Expected removal slot count in a 22-23-spell deck. Hard removal = 1.0, pseudo-removal = 0.5. Matches Stage 1 removal_eq convention per D10a-4."
+              },
+              "archetype_density": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Fraction of 22-23 non-land spells that should be archetype-aligned. Typical range 0.30-0.75."
+              },
+              "curve_target": {
+                "type": "object",
+                "description": "Approximate CMC distribution. Keys are CMC bucket strings: '1', '2', '3', '4', '5+'. Values are integer counts."
+              },
+              "role_notes": {
+                "type": "string",
+                "description": "Optional: notes on role coverage (removal, threats, enablers, etc.)"
+              }
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "Profiler's self-assessed confidence in this archetype identification"
+          },
+          "low_confidence_flags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Per-archetype flags for structural-prior uncertainty"
+          }
+        }
+      }
+    },
+    "card_assignments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per card in the input. Every card must appear.",
+      "items": {
+        "type": "object",
+        "required": ["name", "archetype_affinities"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Card name exactly as provided in input"
+          },
+          "archetype_affinities": {
+            "type": "array",
+            "description": "Multi-valued: a card can be tiered in multiple archetypes",
+            "items": {
+              "type": "object",
+              "required": ["archetype", "tier"],
+              "properties": {
+                "archetype": {
+                  "type": "string",
+                  "description": "Archetype name matching an entry in archetypes[]"
+                },
+                "tier": {
+                  "type": "string",
+                  "enum": ["S", "A", "B", "C", "noise"],
+                  "description": "S=archetype-defining, A=auto-include, B=good, C=filler, noise=off-archetype"
+                }
+              }
+            }
+          },
+          "is_must_include_candidate_for": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Archetype names for which this card is a must-include candidate (S or top-A tier)"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Reasoning for tier assignment; flag bias or uncertainty here"
+          }
+        }
+      }
+    },
+    "low_confidence_flags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Global flags covering cards or archetypes the profiler is uncertain about"
+    }
+  }
+}

@@ -1,0 +1,4030 @@
+{
+  "_meta": {
+    "prompt_template_version": "v3",
+    "schema_version": "v1",
+    "model_id": "claude-opus-4-6",
+    "set_code": "TMT",
+    "generated_at": "20260605T181351Z",
+    "elapsed_seconds": 1432.4,
+    "_usage": {
+      "input_tokens": 29408,
+      "output_tokens": 72249,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "set_code": "TMT",
+  "archetypes": [
+    {
+      "name": "WU Blink Value",
+      "color_pair": "WU",
+      "mechanic_summary": "Repeated blink of artifacts and creatures via Don & Leo, Problem Solvers (exile and return each end step) generates cascading ETB triggers. Donatello, Way with Machines grows from artifact re-entries; Henchbots provides repeatable temporary removal; Utrom Scientists provides repeatable stun. The engine: deploy ETB-rich creatures and artifacts, then blink them every turn for incremental value.",
+      "anchor_cards": [
+        "Don & Leo, Problem Solvers",
+        "Donatello, Way with Machines",
+        "Henchbots",
+        "Bespoke Bō"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.4,
+        "removal_density": 3.5,
+        "curve_target": {
+          "1": 1,
+          "2": 4,
+          "3": 6,
+          "4": 5,
+          "5+": 6
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "name": "WB Ninja Sneak",
+      "color_pair": "WB",
+      "mechanic_summary": "Ninja tribal fueled by the Sneak mechanic: return an unblocked attacker to hand during declare blockers to deploy a new Ninja tapped and attacking. Returning creatures triggers Disappear payoffs (Foot Mystic tokens, Ninja Teen drain). Splinter Radical Rat doubles Ninja triggered abilities. Dark Leo & Shredder provides deathtouch to attacking Ninjas and wins via Ninja token generation.",
+      "anchor_cards": [
+        "Dark Leo & Shredder",
+        "Splinter, Radical Rat",
+        "Karai, Future of the Foot",
+        "Turncoat Kunoichi",
+        "Leonardo, Sewer Samurai"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 4.5,
+        "curve_target": {
+          "1": 3,
+          "2": 5,
+          "3": 5,
+          "4": 5,
+          "5+": 4
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "WR Alliance Go-Wide",
+      "color_pair": "WR",
+      "mechanic_summary": "Alliance creatures trigger whenever another creature enters, rewarding token generation and go-wide strategies. The Neutrinos blinks an attacker (triggering Alliance and ETB), Raph & Leo provides extra combat phases, and Sally Pride creates massive token armies with counter placement. Win condition is overwhelming the board with creatures and combat tricks.",
+      "anchor_cards": [
+        "The Neutrinos",
+        "Raph & Leo, Sibling Rivals",
+        "Sally Pride, Lioness Leader",
+        "Go Ninja Go",
+        "Raphael, the Nightwatcher"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 3.5,
+        "curve_target": {
+          "1": 2,
+          "2": 6,
+          "3": 6,
+          "4": 4,
+          "5+": 4
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "WG Counters",
+      "color_pair": "WG",
+      "mechanic_summary": "+1/+1 counter placement is the core engine. Mikey & Leo, Chaos & Order draws a card whenever you place a counter. Agent Bishop places 2 counters per combat. Leader's Talent, The Ooze, and Michelangelo Weirdness to 11 amplify counter output. Mutagen tokens (artifacts that sacrifice to add +1/+1 counters) fuel the engine from both green and colorless sources.",
+      "anchor_cards": [
+        "Mikey & Leo, Chaos & Order",
+        "Agent Bishop, Man in Black",
+        "Leader's Talent",
+        "Michelangelo, Weirdness to 11",
+        "The Ooze"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.55,
+        "removal_density": 2.5,
+        "curve_target": {
+          "1": 2,
+          "2": 5,
+          "3": 6,
+          "4": 5,
+          "5+": 4
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "UB Disappear Control",
+      "color_pair": "UB",
+      "mechanic_summary": "Disappear payoffs reward permanents leaving the battlefield: Krang & Shredder casts opponents' exiled spells for free, Ninja Teen drains and eventually grants sneak from graveyard, Super Shredder grows from any permanent leaving. Sneak bouncing and sacrifice provide reliable Disappear triggers. Control shell with bounce, counters, and black removal grinds opponents out.",
+      "anchor_cards": [
+        "Krang & Shredder",
+        "Super Shredder",
+        "Ninja Teen"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.45,
+        "removal_density": 5.0,
+        "curve_target": {
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 5,
+          "5+": 5
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "name": "UR Artifacts",
+      "color_pair": "UR",
+      "mechanic_summary": "Artifact accumulation is the engine: Robot tokens from Mechanized Ninja Cavalry, Mouser Foundry, and Ravenous Robots feed payoffs like Donatello Way with Machines (grows per artifact ETB), Don & Raph (affinity for artifacts on spells), and Baxter Stockman (pumps artifact creatures). Brilliance Unleashed provides removal and artifact recursion. Does Machines animates artifacts into threats.",
+      "anchor_cards": [
+        "Baxter Stockman",
+        "Brilliance Unleashed",
+        "Ravenous Robots",
+        "Does Machines",
+        "Donatello, Mutant Mechanic"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.55,
+        "removal_density": 2.0,
+        "curve_target": {
+          "1": 3,
+          "2": 5,
+          "3": 5,
+          "4": 5,
+          "5+": 4
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "UG Mutagen Counters",
+      "color_pair": "UG",
+      "mechanic_summary": "Mutant creatures generate Mutagen tokens (artifact tokens that sacrifice to place +1/+1 counters). Genghis Frog creates Mutagen on any Mutant ETB. Mikey & Don Party Planners lets you cast from library with bonus counters. Michelangelo Weirdness to 11 doubles counter placement. Mutagen Man floods the board with free Mutagen activations. Counter creatures grow and become evasive via Michelangelo Mutant BFF.",
+      "anchor_cards": [
+        "Genghis Frog",
+        "Mikey & Don, Party Planners",
+        "Mutagen Man, Living Ooze",
+        "Michelangelo, Weirdness to 11",
+        "The Ooze"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.55,
+        "removal_density": 1.5,
+        "curve_target": {
+          "1": 1,
+          "2": 5,
+          "3": 6,
+          "4": 5,
+          "5+": 5
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "BR Aggro Sacrifice",
+      "color_pair": "BR",
+      "mechanic_summary": "Aggressive creatures with menace and deathtouch attack early. Tokka & Rahzar punishes cost-reduced spells (including opponents' Sneak). Sacrifice effects (Stomped by the Foot kicker, Shredder's Armor equip) provide value while enabling removal. Dense removal suite in both colors clears blockers for continued aggression.",
+      "anchor_cards": [
+        "Tokka & Rahzar, Terrible Twos",
+        "Shredder's Armor",
+        "Spicy Oatmeal Pizza"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.35,
+        "removal_density": 4.5,
+        "curve_target": {
+          "1": 3,
+          "2": 5,
+          "3": 6,
+          "4": 4,
+          "5+": 4
+        }
+      },
+      "confidence": "low"
+    },
+    {
+      "name": "BG Disappear Food",
+      "color_pair": "BG",
+      "mechanic_summary": "Disappear payoffs trigger when permanents leave: Pizza Face places 3 counters, Putrid Pals enters with bonus counters, Lord Dregg creates flying tokens, Michelangelo Game Master grows. Food tokens and sacrifice effects provide reliable permanent-leaving events. Tainted Treats is premium removal that also creates Food. The Last Ronin is a saga bomb: wrath, recursion, then a massive solo attacker.",
+      "anchor_cards": [
+        "Pizza Face, Gastromancer",
+        "The Last Ronin",
+        "Tainted Treats",
+        "Super Shredder"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 2.5,
+        "curve_target": {
+          "1": 1,
+          "2": 4,
+          "3": 6,
+          "4": 5,
+          "5+": 6
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "RG Mutant Aggro",
+      "color_pair": "RG",
+      "mechanic_summary": "Mutant creature tribal with Alliance triggers: Slash creates Mutant tokens while dealing 2 damage per Alliance, Raph & Mikey cheats creatures onto the battlefield when attacking. Trample and haste push through damage. Mutagen tokens and +1/+1 counters provide incremental growth. Green ramp enables casting expensive finishers ahead of curve.",
+      "anchor_cards": [
+        "Raph & Mikey, Troublemakers",
+        "Slash, Reptile Rampager"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.4,
+        "removal_density": 2.0,
+        "curve_target": {
+          "1": 1,
+          "2": 3,
+          "3": 5,
+          "4": 5,
+          "5+": 8
+        }
+      },
+      "confidence": "medium"
+    }
+  ],
+  "card_assignments": [
+    {
+      "name": "South Wind Avatar",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana deathtouch creature with death-trigger lifegain and lifegain-to-drain. Strong in BG where creatures leaving (Disappear) is common, generating lifegain chains. Generic good black creature elsewhere."
+    },
+    {
+      "name": "Don & Raph, Hard Science",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "Hybrid U/R; menace + affinity for artifacts on noncreature spells when attacking. Core UR payoff: each artifact reduces spell costs. Less impactful in non-artifact archetypes."
+    },
+    {
+      "name": "Rock Soldiers",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana artifact creature with ETB noncreature artifact destruction. Mainboard artifact hate is situational. Filler body in red archetypes."
+    },
+    {
+      "name": "Courier of Comestibles",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana creature that searches for Food or creates one. Excellent in BG: Food is an artifact for sacrifice/Disappear triggers and provides lifegain. Good curve filler in other green decks."
+    },
+    {
+      "name": "Tunnel Rats",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Rat with graveyard self-recursion for 4B. Repeatable creature for Disappear triggers (dies, comes back, dies again). Solid in all black archetypes as a recurring blocker/attacker."
+    },
+    {
+      "name": "Mind Transfer Protocol",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: target artifact or creature becomes 4/5 artifact creature, draw a card. In UR, turns a Robot token or Mutagen into a 4/5 threat while drawing. Cantrip makes it playable anywhere with U."
+    },
+    {
+      "name": "Turncoat Kunoichi",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "S"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Ninja Sneak"
+      ],
+      "notes": "3-mana Ninja with Sneak WB: ETB exiles creature temporarily, but with sneak the exile is permanent. In WB, this is premium sneak-into-play removal. In WU, blinkable for repeated tempo. Strong removal creature in any W deck."
+    },
+    {
+      "name": "Stomped by the Foot",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant -2/-2 or -5/-5 (kicker: sacrifice artifact/creature). Premium common removal in all B archetypes. Kicker sacrifice triggers Disappear in UB/BG. Counts as 1.0 removal when kicked, 0.5 when not."
+    },
+    {
+      "name": "Zoo Escapees",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana creature that creates Mutagen token when it leaves. Synergizes with Disappear (leaving = Mutagen) and counter themes. Decent curve filler in green decks."
+    },
+    {
+      "name": "Leader's Talent",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Counters"
+      ],
+      "notes": "Class enchantment: Level 1 puts counter on attacker, Level 2 gains life when countered creature leaves, Level 3 puts counter on ALL creatures when you cast a spell. Absurd in WG with Mikey & Leo drawing cards per counter. Strong in WR for growing attackers."
+    },
+    {
+      "name": "Bot Bashing Time",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana sorcery: 6 damage to creature with exile rider. Hard removal at common for any R deck. 6 damage kills nearly everything."
+    },
+    {
+      "name": "Turtle Power!",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Flash enchantment giving Turtles +2/+2. Very narrow tribal - tier depends entirely on Turtle density in sealed pool. Many legendary Turtles in the set but density at common is limited."
+    },
+    {
+      "name": "Michelangelo, Weirdness to 11",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Counters",
+        "UG Mutagen Counters"
+      ],
+      "notes": "2-mana legendary: ETB creates Mutagen token and doubles all +1/+1 counter placement. Turns every Mutagen activation from 1 counter to 2. Defines both counter archetypes as a must-have doubler."
+    },
+    {
+      "name": "Michelangelo, Improviser",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic Turtle with Sneak 2GG: combat damage puts creature + land from hand onto battlefield. Cheats mana and board presence. Best in RG where big creature deployment matters most."
+    },
+    {
+      "name": "Donatello's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana draw 2 with Sneak U. Incredibly efficient when sneaked (U to draw 2 while bouncing an attacker for Disappear). Strong card advantage in any U deck."
+    },
+    {
+      "name": "Donatello, Way with Machines",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "3-mana flying legendary: grows with +1/+1 counter whenever an artifact enters. Core UR payoff that snowballs with Robot tokens and artifact generation. In WU, Don & Leo blinks an artifact each turn for reliable growth."
+    },
+    {
+      "name": "April, Reporter of the Weird",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana legendary: combat damage draws cards equal to power then discards 1. Evasion-dependent card advantage. Decent in any U deck but requires connecting."
+    },
+    {
+      "name": "Genghis Frog",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Mutagen Counters"
+      ],
+      "notes": "Gold GU 2-mana: trample, Mutant ETB creates Mutagen token. Signpost uncommon for UG. Every Mutant entering generates a Mutagen, creating a counter-placement engine."
+    },
+    {
+      "name": "Henchbots",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana colorless artifact creature: ETB exile tapped creature until leaves. Repeatable removal when blinked by Don & Leo in WU. Artifact creature for UR. Generic good removal elsewhere."
+    },
+    {
+      "name": "Foot Mystic",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana lifelink Ninja with Disappear: creates 1/1 Ninja token if a permanent left this turn. In WB, Sneak bouncing reliably triggers this. In UB, Disappear synergy provides Ninja tokens for board presence."
+    },
+    {
+      "name": "Lita, Little Orphan Amphibian",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Turtle with Alliance: choose counter, Food, or scry 1 (each once per turn). Excellent multi-mode payoff in token-heavy WR and counter-focused WG. Flexible value in any W deck."
+    },
+    {
+      "name": "Krang & Shredder",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Disappear Control"
+      ],
+      "notes": "6-mana hybrid U/B legendary: ETB/attack exiles opponent's cards, Disappear lets you cast them free. Archetype-defining bomb for UB. Disappear trigger reliably fires in UB via Sneak bouncing and sacrifice."
+    },
+    {
+      "name": "Prehistoric Pet",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/2 that returns another creature to hand (activated). In WB, enables Sneak reuse and triggers Disappear. In WU, pseudo-blink engine. In WR, bounce triggers Alliance on re-entry. Cheap and versatile."
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana flash artifact: tap/untap creature on ETB or leave, sacrifice for draw 2. Cheap artifact for UR; in UB, sacrifice triggers Disappear; in WU, blink for repeated tap/untap."
+    },
+    {
+      "name": "Ninja Teen",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "S"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Disappear Control"
+      ],
+      "notes": "3-mana Class: Level 1 drains on creature leaving, Level 2 gives menace + pump, Level 3 grants sneak from graveyard. Transforms UB into a recursive engine. Strong in any B deck with creatures leaving the battlefield."
+    },
+    {
+      "name": "Raphael, Tough Turtle",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana common Turtle: Alliance deals 1 damage to opponent. Small but repeated drain in token-heavy archetypes. C-tier filler elsewhere."
+    },
+    {
+      "name": "Krang, Utrom Warlord",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "9-mana mythic artifact creature: flying, trample, indestructible, haste + grants all to artifact creatures. Devastating if cast but 9 mana is unreliable in sealed. UR has some artifact ramp (Purple Dragon Punks) but still a stretch."
+    },
+    {
+      "name": "Lord Dregg, Insect Invader",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana flying legendary: Disappear creates 1/1 flying Insect token, sac token draws card. In BG/UB, Disappear fires reliably for token generation and card draw. The draw ability works in any deck with tokens."
+    },
+    {
+      "name": "Mechanized Ninja Cavalry",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana hybrid R/W artifact creature Ninja: ETB creates Robot token. Triggers Alliance, creates artifact for UR, is a Ninja for WB. Premium common 2-drop in multiple archetypes."
+    },
+    {
+      "name": "EPF Point Squad",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid R/W: Alliance puts +1/+1 counter on self. Grows quickly in token-heavy WR. Counter synergy in WG. Solid aggressive body elsewhere."
+    },
+    {
+      "name": "Foot Ninjas",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana hybrid W/B Ninja with Sneak 3{W/B}: ETB gain 3 life. Overcosted without Sneak but decent sneak target. Life gain is minor upside. Playable filler in WB."
+    },
+    {
+      "name": "Squirrelanoids",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1 deathtouch Mutant. Excellent blocker and trade-up creature. Playable in any B deck as premium 1-drop."
+    },
+    {
+      "name": "Negate",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Standard 2-mana counterspell for noncreature spells. Playable in any U deck but doesn't counter creatures, limiting sealed value."
+    },
+    {
+      "name": "Leonardo, Leader in Blue",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana legendary Ninja Turtle with Sneak 3WW: sneaking in gives team +2/+0. First strike activation. In WR, the team pump is devastating with go-wide. In WB, Ninja with cheap body and Sneak synergy."
+    },
+    {
+      "name": "Wingnut, Bat on the Belfry",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana legendary: Alliance gives flying/menace/haste choice, attacking creatures get +1/+0. Key go-wide payoff in WR. Good aggressive creature in other R decks."
+    },
+    {
+      "name": "Bebop, Warthog Warrior",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana menace creature with Swampcycling. Expensive filler. Swampcycling provides fixing. C-tier in most B decks."
+    },
+    {
+      "name": "Putrid Pals",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana hybrid B/G: deathtouch, Disappear enters with two +1/+1 counters. In BG, reliably gets the bonus counters since the archetype constantly triggers Disappear. Decent without the bonus as a 4-mana deathtouch."
+    },
+    {
+      "name": "Insectoid Exterminator",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana flying creature: Disappear scry 1 at end step. Reliable evasive body in UB with ongoing card selection when Disappear fires. Good filler in other B decks."
+    },
+    {
+      "name": "Chrome Dome",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana artifact creature: other artifact creatures get +1/+0, 5-mana copy an artifact token. Artifact lord for UR. Copy ability is expensive but creates more artifacts. Low impact in non-artifact decks."
+    },
+    {
+      "name": "Kitsune's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana mill half library with Sneak 1U. Niche win condition. In sealed, milling half library rarely wins the game by itself. C-tier in U decks that can sneak it cheaply."
+    },
+    {
+      "name": "April O'Neil, Kunoichi Trainee",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Ninja: ETB scry 2, can't be blocked by power 3+. Evasive 2-drop with selection. Good in WB for sneak setup (unblockable by big things). Solid curve filler in all W decks."
+    },
+    {
+      "name": "Mouser Foundry",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana artifact: ETB/leave creates Robot token, sacrifice for 3 damage removal. In UR, creates two artifacts (itself + Robot), provides removal. Sacrifice triggers Disappear in UB and creates a third token on exit."
+    },
+    {
+      "name": "Weather Maker",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana artifact: landfall charge counters, mana production, 3 damage to any target at 3 counters. Slow but provides removal and mana fixing in any deck. Artifact for UR."
+    },
+    {
+      "name": "Splinter, Hamato Yoshi",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Ninja lord: menace, Sneak B, other Ninjas +1/+1. Premium in WB where Ninja density is highest. Sneak cost of B is extremely cheap for bouncing an attacker."
+    },
+    {
+      "name": "Michelangelo's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana sorcery, Sneak 3G: look at top 8, put 2 creatures (total MV 6 or less) onto battlefield. Cheats in creatures, great in RG. Sneak returns an attacker while deploying two new ones."
+    },
+    {
+      "name": "Buzz Bots",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flying vigilance artifact creature: draws card on death. Excellent common in UR (artifact, flying, cantrips on death). Good in any U deck as evasive 2-drop."
+    },
+    {
+      "name": "Ravenous Robots",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "2-mana rare: casting artifact spells creates Robot tokens, R/T gives tokens haste. Turns every artifact spell into a free creature. The engine that makes UR Artifacts snowball."
+    },
+    {
+      "name": "Triceraton Commander",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Mythic XXWW: flying, Dinosaurs get +1/+1 and flying, ETB creates X 2/2 Dino tokens. Absurd bomb in any W deck. Scales with mana. Creates massive token army + flying finisher. Not S in any single archetype since it's generically powerful rather than archetype-specific."
+    },
+    {
+      "name": "Go Ninja Go",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Alliance Go-Wide"
+      ],
+      "notes": "Gold RW 2-mana sorcery: blink own creature AND/OR deal damage equal to greatest power to opponent's creature. Blink triggers Alliance and ETBs. Removal mode clears blockers. Both modes together are devastating for 2 mana."
+    },
+    {
+      "name": "Mutagen Man, Living Ooze",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Mutagen Counters"
+      ],
+      "notes": "XGG: trample, artifact token activations cost 1 less, ETB creates X Mutagen tokens. Makes Mutagen free to activate (costs 1 normally, -1 from this). Floods board with counters. S-tier in UG; strong in WG for counter engine."
+    },
+    {
+      "name": "Null Group Biological Assets",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Mutant: first strike on your turn, attack to loot. Solid aggressive body with card filtering in any R deck. Not archetype-specific."
+    },
+    {
+      "name": "Improvised Arsenal",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Equipment: equipped creature gets +1/+0 per artifact, 4R copies itself, equip R. Scales massively in UR with many artifacts. Self-copying creates more artifacts. Low impact with few artifacts."
+    },
+    {
+      "name": "Technodrome",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mythic artifact creature: reach/trample, can't attack unless power 6+. T, sac artifact: draw + counter. Card draw engine that grows over time by eating artifacts. In UR, Robot/Mutagen tokens are expendable fuel."
+    },
+    {
+      "name": "Lessons from Life",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Gold GU 4-mana sorcery: draw 3, may put land from hand onto battlefield tapped. Premium card advantage + ramp in UG."
+    },
+    {
+      "name": "Krang, Master Mind",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "8-mana legendary artifact creature with affinity for artifacts: ETB draw up to 4, +1/+0 per artifact. In UR, affinity significantly reduces cost. Card draw refills hand. Less castable in non-artifact decks."
+    },
+    {
+      "name": "Mikey & Don, Party Planners",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Mutagen Counters"
+      ],
+      "notes": "4-mana hybrid G/U legendary: ward 2, play from top of library, Mutant/Ninja/Turtle spells from top enter with bonus counter. Card advantage engine that fuels the entire UG counter strategy. Must-include signpost."
+    },
+    {
+      "name": "Splinter's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana tutor (any card) with Sneak 1B. Tutoring is extremely powerful in sealed. Cheap sneak cost bounces an attacker for Disappear. Premium in every B archetype."
+    },
+    {
+      "name": "Raph & Leo, Sibling Rivals",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Alliance Go-Wide"
+      ],
+      "notes": "3-mana hybrid R/W legendary: attack trigger untaps attackers and grants additional combat phase. Doubles go-wide damage output. Absurd with tokens and pump effects."
+    },
+    {
+      "name": "Michelangelo, Game Master",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana common Turtle: Disappear puts +1/+1 counter at end step. Reliable grower in BG where Disappear fires every turn. Decent body in other G decks."
+    },
+    {
+      "name": "Shredder, Unrelenting",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana Ninja with Sneak 3B: deathtouch, ETB/attack gives another creature deathtouch. Sneak cost enables combat surprises. Deathtouch spread is strong in combat-oriented WB."
+    },
+    {
+      "name": "Frog Butler",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana deathtouch with mana fixing (T: any color) and reach option. Excellent utility creature in any G deck: fixes mana, blocks well, and trades up."
+    },
+    {
+      "name": "Shredder's Revenge",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery: opponent discards 2 OR you draw 2 lose 2 life. Flexible card advantage/disruption. Good in any B deck but not archetype-specific."
+    },
+    {
+      "name": "Primordial Pachyderm",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana reach/trample with ETB gain 2 life. Solid curve filler in any G deck. Life gain minor upside for South Wind Avatar synergy in BG."
+    },
+    {
+      "name": "Anchovy & Banana Pizza",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana BB: hard removal (ETB destroy creature) on a Food artifact. Premium common removal in every B deck. Food provides sacrifice potential for Disappear and lifegain."
+    },
+    {
+      "name": "Savanti Romero, Time's Exile",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana legendary: trample, combat gives +1/+1 counter and draws X/loses X where X = counters. Growing threat that generates cards. Risky if too many counters but powerful engine."
+    },
+    {
+      "name": "Tainted Treats",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BG Disappear Food"
+      ],
+      "notes": "Gold BG 3-mana instant: destroy artifact or creature, if MV 4 or less create Food. Premium removal that also generates a Food artifact for Disappear sacrifice and lifegain. Defining removal for BG."
+    },
+    {
+      "name": "Leonardo, Big Brother",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana legendary Ninja Turtle with Sneak W: gets +1/+0 per other creature. In WR go-wide, becomes a massive threat. In WB, Ninja with very cheap Sneak cost."
+    },
+    {
+      "name": "Bespoke Bō",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana artifact Equipment: ETB bounce nonland permanent, equipped creature +2/+1 vigilance. In WU, blink with Don & Leo for repeated bounce. Artifact for UR. Bounce triggers Disappear in UB."
+    },
+    {
+      "name": "Ray Fillet, Man Ray",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana flying legendary: ETB creates Mutagen, remove +1/+1 counter from creature to draw. In UG, generates Mutagen and converts counters to cards. Flying body good anywhere."
+    },
+    {
+      "name": "The Last Ronin's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana instant, Sneak 1W: creates 3 Ninja Turtle Spirit tokens (attacking if sneaked). Three tokens trigger Alliance 3 times. In WB, creates Ninjas. Outstanding in any W deck."
+    },
+    {
+      "name": "Renet, Temporal Apprentice",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana flash legendary: ETB bounces all nonland permanents that entered this turn. Situational but can be a blowout against opponents deploying multiple threats. Defensive tool."
+    },
+    {
+      "name": "Novel Nunchaku",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana artifact Equipment: ETB auto-equips and fights opponent's creature, +1/+1 trample. Fight is pseudo-removal (0.5). Good in any G deck as removal + Equipment."
+    },
+    {
+      "name": "Ragamuffin Raptor",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana creature: ETB return creature or Food from graveyard. In BG, recurs value creatures and Food. Expensive filler elsewhere."
+    },
+    {
+      "name": "Karai, Future of the Foot",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Ninja Sneak"
+      ],
+      "notes": "Gold WB 3-mana Ninja legendary: Sneak 2WB, combat damage returns creature from graveyard (to hand, or battlefield if sneaked). Archetype-defining recursion engine. Must-include signpost."
+    },
+    {
+      "name": "Omni-Cheese Pizza",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Food artifact: ETB draw a card, sacrifice for mana or life. Cantripping artifact is good everywhere. In UR, cheap artifact that replaces itself."
+    },
+    {
+      "name": "Madame Null, Power Broker",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana legendary: deathtouch, creature ETB → pay life = power for that many counters. Powerful in BG where creatures enter regularly and counters feed Disappear/Ooze loops. Life payment risky but high reward."
+    },
+    {
+      "name": "Leonardo, Sewer Samurai",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "S"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Ninja Sneak"
+      ],
+      "notes": "4-mana mythic Ninja Turtle: double strike, Sneak 2WW, cast power/toughness 1 or less creatures from graveyard with finality. In WB, recurs small Ninjas (Squirrelanoids, Dream Beavers). Double strike is a bomb finisher in any W deck."
+    },
+    {
+      "name": "Featherbrained Filcher",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana flying creature: leaves → Food token. Cheap evasive body. In WU, blink generates Food. In WR, cheap creature triggers Alliance on re-entry. In WB, Sneak bouncing creates Food."
+    },
+    {
+      "name": "Venus, Torn Between Worlds",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana legendary Mutant: damage dealt gives +1/+1 counters, countered creature combat damage → pay U to draw. In UG, synergizes with counter theme and provides card draw. Draw ability requires U which limits BG."
+    },
+    {
+      "name": "Metalhead",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana legendary artifact creature: ETB bounces artifact or creature, R sac artifact for counter + menace/haste. In UR, bounce artifact for re-ETB, sacrifice Robot tokens for growth. Bounce triggers Disappear in UB."
+    },
+    {
+      "name": "Saved by the Shell",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant (1 less with Turtle): +1/+1 counter, trample, hexproof, indestructible. Premium combat trick that places a counter (triggers Mikey & Leo draw). Protects key threats. Cheap with Turtles."
+    },
+    {
+      "name": "Turtles in Time",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "7-mana mythic sorcery: bounce all creatures, optional hand/graveyard shuffle into library and draw 7. Board reset that can refuel your hand. Best in WU where you can rebuild ETB value quickly."
+    },
+    {
+      "name": "Make Your Move",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: destroy artifact, enchantment, or creature with power 4+. Conditional creature removal but also hits artifacts/enchantments. Counts as 0.5 removal (conditional on power 4+)."
+    },
+    {
+      "name": "Raph & Mikey, Troublemakers",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "RG Mutant Aggro"
+      ],
+      "notes": "7-mana hybrid R/G legendary: trample, haste, attack reveals creature from library onto battlefield tapped and attacking. Cheats in creatures for free. Defines the RG top-end."
+    },
+    {
+      "name": "The Ooze",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Counters",
+        "UG Mutagen Counters"
+      ],
+      "notes": "2-mana legendary artifact: countered creature leaving creates Mutagen per counter; T: exile graveyard card for Mutagen. Creates a loop: place counters → creature leaves → get Mutagen → place more counters. Core engine artifact for both counter archetypes."
+    },
+    {
+      "name": "High-Flying Ace",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana flying creature with activated flying-grant ability. Evasive body in W decks. Minor utility giving flying to ground creatures."
+    },
+    {
+      "name": "Tokka & Rahzar, Terrible Twos",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BR Aggro Sacrifice"
+      ],
+      "notes": "2-mana hybrid B/R: can't be countered, menace, deals 3 damage to players who cast spells for less than mana value. Punishes Sneak and cost-reduction mechanics that are prevalent in this set. Aggressive signpost for BR."
+    },
+    {
+      "name": "Utrom Scientists",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana artifact creature: ETB tap + stun counter on creature. Pseudo-removal (0.5). In WU, blink with Don & Leo for repeated stun. Artifact creature for UR."
+    },
+    {
+      "name": "Slash, Reptile Rampager",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "S"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "RG Mutant Aggro"
+      ],
+      "notes": "5-mana legendary: Alliance deals 2 damage each opponent, attack creates 2/2 Mutant. Self-fueling Alliance engine - attack trigger creates token which triggers Alliance again. Excellent in any R deck with creatures entering."
+    },
+    {
+      "name": "Raphael, the Nightwatcher",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "S"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Alliance Go-Wide"
+      ],
+      "notes": "4-mana legendary: Sneak 1RR, attacking creatures have double strike. Devastating in WR go-wide: double strike on all attackers doubles damage output. Strong finisher in any R aggro deck."
+    },
+    {
+      "name": "Party Dude",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana Class: Level 1 creates Food for all, Level 2 draws when opponent's artifact dies, Level 3 pumps attacker by hand size. Level 2 is strong in BG where opponent's artifacts dying is common. Slow but value-generating."
+    },
+    {
+      "name": "Dimensional Exile",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana uncommon Aura: exile creature until Aura leaves. Cheap premium removal in every W deck. Vulnerability to enchantment removal is the only drawback."
+    },
+    {
+      "name": "Paramecia Coloniex",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana creature: ETB mill 3, dies → exile to put creature from graveyard on top. In UB/BG, sets up graveyard and provides recursion. Dying is a Disappear trigger."
+    },
+    {
+      "name": "Jennika's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant, Sneak R: 2 damage to each creature. Sweeper that clears small boards. Careful in WR as it kills your own tokens. Sneak cost R is very cheap. A-tier in BR which wants to clear the way."
+    },
+    {
+      "name": "West Wind Avatar",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "7-mana trample: ETB/attack sac token/land for 3 life, Disappear draws card at end step. Big finisher in BG with Disappear card draw and lifegain. Expensive but powerful top-end."
+    },
+    {
+      "name": "Leonardo, Cutting Edge",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana legendary Ninja Turtle: Sneak W, lifelink, lifegain puts +1/+1 counter. Self-growing lifelink threat in WB and WG. In WG, counter placement triggers Mikey & Leo draws."
+    },
+    {
+      "name": "Spicy Oatmeal Pizza",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Food artifact: ETB 4 damage any target (3 to you), sacrifice for 3 life. In UR, artifact that removes a creature. In BR, efficient removal. The 3 self-damage is offset by Food lifegain."
+    },
+    {
+      "name": "Uneasy Alliance",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Aura: creature can't attack/block (0.5 pseudo-removal). Sacrifice for 5 to exile creature and create Ninja token. In WB, eventual Ninja token is a bonus. Pseudo-removal in all W decks."
+    },
+    {
+      "name": "Grounded for Life",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana (or 2-mana vs tapped creatures) instant: destroy creature. Premium common removal in every W deck. In aggressive WR, opponents' creatures are often tapped from attacking."
+    },
+    {
+      "name": "Kitsune, Dragon's Daughter",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana legendary: vigilance, ETB/combat damage exchanges control of two creatures. Powerful but expensive and highly situational. Best when you have small tokens to exchange for big threats."
+    },
+    {
+      "name": "Mutant Town Musicians",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana trample Mutant: Alliance gives +1/+0. Decent aggressive body in R decks with creature ETBs. Not archetype-defining but solid curve filler."
+    },
+    {
+      "name": "Tenderize",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana fight spell (0.5 pseudo-removal). Your creature deals damage equal to its power to opponent's creature. Good with large green creatures."
+    },
+    {
+      "name": "Bebop & Rocksteady",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid B/G legendary: attack/block requires sacrifice or discard. Big body with downside. In BG, sacrifice triggers Disappear making the downside a synergy enabler."
+    },
+    {
+      "name": "Dream Beavers",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana flying creature: ETB drain 1, scry 1. Premium 1-drop in UB: evasive, card selection, and 1 power/toughness (recurable by Leonardo Sewer Samurai). Good in any B deck."
+    },
+    {
+      "name": "Cowabunga!",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana sorcery: look at top 4 for Mutant/Ninja/Turtle/land. Cheap card selection in creature-heavy G decks. Not archetype-specific but enables consistency."
+    },
+    {
+      "name": "Return to the Sewers",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana instant: put creature on top/bottom of library + Mutagen token. Pseudo-removal (0.5) that also generates a Mutagen token for UG counter engine. Good in any U deck as tempo play."
+    },
+    {
+      "name": "Don & Leo, Problem Solvers",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WU Blink Value"
+      ],
+      "notes": "5-mana hybrid W/U legendary: vigilance, end step blinks one artifact + one creature. The entire WU blink archetype revolves around this card. Repeated ETB triggers on every end step."
+    },
+    {
+      "name": "Rat King, Verminister",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana legendary: Disappear creates Rat token + counter, sac 3 Rats for mass recursion. In UB/BG, Disappear fires reliably for token/counter generation. The Rat sacrifice ability is a powerful late-game recursion engine."
+    },
+    {
+      "name": "Mikey & Leo, Chaos & Order",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Counters"
+      ],
+      "notes": "2-mana hybrid G/W legendary: draw a card whenever you put a counter on a creature (once per turn). Archetype-defining card draw engine for WG. Strong in UG where Mutagen tokens place counters constantly."
+    },
+    {
+      "name": "Action News Crew",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana vigilance creature: Channel 6 for +1/+1 counter on each creature + draw. Decent body and late-game channel ability. Counter placement triggers Mikey & Leo in WG."
+    },
+    {
+      "name": "Everything Pizza",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Food artifact: ETB searches basic land. 5-color activation is too expensive for sealed. Land search provides mana fixing. C-tier filler in most decks."
+    },
+    {
+      "name": "Hard-Won Jitte",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Equipment: double strike, equip 2. Double strike on any creature is game-warping. In WR with tokens, one pumped double-striker wins games. Artifact for UR."
+    },
+    {
+      "name": "Mouser Mark III",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana hybrid U/R artifact creature: can't attack without another artifact. In UR, always has artifact support for attacking. Weak without artifacts."
+    },
+    {
+      "name": "General Traag, Heart of Stone",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana legendary artifact creature: trample, ETB sac artifact for 4 damage to creature. In UR, Robot/Mutagen tokens are expendable sacrifice for premium removal."
+    },
+    {
+      "name": "Turtle Van",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Vehicle: attack puts +1/+1 counter on crew creature, doubles counters if Mutant/Ninja/Turtle. Incredible counter doubling in WG/UG. Artifact for UR. Crew 1 is easy to activate."
+    },
+    {
+      "name": "Brilliance Unleashed",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "Gold UR 6-mana sorcery: 5 damage to creature AND/OR return artifact from graveyard (non-creatures return as 3/3 flying Robots). Premium removal + artifact recursion in one card. Defines UR's late-game power."
+    },
+    {
+      "name": "The Neutrinos",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Alliance Go-Wide"
+      ],
+      "notes": "Gold RW 4-mana legendary: flying, Alliance +1/+0, attack blinks creature onto battlefield attacking. Signpost uncommon for WR. Blink triggers Alliance and ETBs. Flying + pump makes it a threat."
+    },
+    {
+      "name": "Crustacean Commando",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana creature: ETB creates Mutagen token. Cheap Mutagen generator for UG. Creates an artifact for UR. In WU, blink for repeated Mutagen."
+    },
+    {
+      "name": "North Wind Avatar",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana mythic flying: ETB gets card from outside the game (wish). Power level depends on sideboard options in sealed. Flying body is always relevant. In UR, multicolor costs are a stretch."
+    },
+    {
+      "name": "Casey Jones, Jury-Rig Justiciar",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana legendary: haste, ETB looks at top 4 for artifact. In UR, tutors for key artifacts while providing a haste body. Good curve filler in other R decks."
+    },
+    {
+      "name": "Sally Pride, Lioness Leader",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "S"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Alliance Go-Wide"
+      ],
+      "notes": "5-mana legendary: ETB creates X 2/2 tokens (X = nontoken creatures), attack puts counter on each creature. Massive go-wide bomb. Token generation triggers Alliance. Counter placement feeds WG draws."
+    },
+    {
+      "name": "Jennika, Bad Apple Big Sister",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana Ninja Turtle: ETB creates 2/2 Mutant token, Plainscycling. Token triggers Alliance in WR. Ninja type for WB. Plainscycling provides fixing. Expensive but solid."
+    },
+    {
+      "name": "Foot Elite",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid W/B Ninja: attack gives another creature +1/+0 and indestructible. Protects key attackers in WB. Indestructible prevents removal during combat. B-tier combat support in WR."
+    },
+    {
+      "name": "Super Shredder",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "S"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "S"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Disappear Control",
+        "BG Disappear Food"
+      ],
+      "notes": "2-mana mythic: menace, grows whenever ANY permanent leaves the battlefield (not just yours). In Disappear archetypes, grows explosively from Sneak bouncing, sacrifice, and tokens leaving. Must-include in both UB and BG."
+    },
+    {
+      "name": "Stockman, Mad Fly-entist",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana flying creature: ETB loot, Islandcycling. Evasive body with card filtering. Islandcycling provides fixing. Playable in any U deck."
+    },
+    {
+      "name": "Mouser Attack!",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: create Robot token OR +3/+0 first strike. Flexible: token mode for UR artifacts/WR Alliance, pump mode for combat. Not archetype-defining but versatile."
+    },
+    {
+      "name": "Donatello, Gadget Master",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana legendary Turtle: Sneak 1U, combat damage copies target artifact. In UR, copies key artifacts (Equipment, The Ooze, Chrome Dome). Sneak provides cheap combat trick entry."
+    },
+    {
+      "name": "Turtle Blimp",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana artifact Vehicle: flying, ETB creates 2/2 Mutant. Token triggers Alliance. Artifact + Vehicle for UR. Crew 2 is manageable."
+    },
+    {
+      "name": "Casey Jones, Vigilante",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana legendary: ETB draw 3, next upkeep discard 3 random. Aggressive card advantage in BR. Risky but provides fuel for fast starts. Playable in other R decks."
+    },
+    {
+      "name": "The Cloning of Shredder",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana mythic Saga: creates copies of graveyard creatures across 3 chapters. Powerful in any B deck with good creatures in graveyard. Three bodies from one card."
+    },
+    {
+      "name": "Shredder's Armor",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana artifact Equipment: +2/+1, auto-attach ETB, equip cost is sacrifice nonland permanent. In WB, sacrifice equip triggers Disappear. Strong Equipment in any B deck."
+    },
+    {
+      "name": "Fugitive Droid",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana artifact creature: unblockable if artifact entered this turn, sac to counter targeting spell. Evasive in artifact-heavy UR. Protection mode is situational but can save key threats."
+    },
+    {
+      "name": "Ooze Spill",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana counterspell + Mutagen token. Premium interaction that also generates a counter-enabling artifact. Strong in every U archetype."
+    },
+    {
+      "name": "Dark Leo & Shredder",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Ninja Sneak"
+      ],
+      "notes": "Gold WB mythic 2-mana legendary: Sneak WB, attacking Ninjas get deathtouch, combat damage creates Ninja token, 5+ Ninjas drains half life. The ultimate WB Ninja payoff and finisher."
+    },
+    {
+      "name": "Manhole Missile",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: 3 damage to creature + optional loot. Premium common burn removal in any R deck. Card filtering is a bonus."
+    },
+    {
+      "name": "Turtles Forever",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana instant: search for 4 legendary creatures, opponent picks 2 for your hand. Requires 4+ different legendaries in deck, unreliable in sealed. Card advantage if enabled but too conditional."
+    },
+    {
+      "name": "Oroku Saki, Shredder Rising",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana common Ninja: Sneak 1B, combat damage draws card. Reliable evasive card advantage engine in WB. Sneak bouncing triggers Disappear in UB. Good B curve creature."
+    },
+    {
+      "name": "Purple Dragon Punks",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana creature: T add R for artifacts/abilities only. Mana acceleration for artifacts in UR. Limited utility in non-artifact decks."
+    },
+    {
+      "name": "April O'Neil, Hacktivist",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana legendary: end step draws per card type cast. In UR, diverse spell types (artifact, instant, creature) maximizes draws. Good card advantage engine in any U deck."
+    },
+    {
+      "name": "Guac & Marshmallow Pizza",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana flash Food artifact: +2/+2 and untap target creature. Premium combat trick at common that's also a Food artifact for sacrifice/lifegain. Playable in all G decks."
+    },
+    {
+      "name": "Retro-Mutation",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana flash Aura: target creature becomes 0/1 Turtle, can't attack, loses abilities. Premium common pseudo-removal (0.5) in every U deck. Flash makes it a combat trick."
+    },
+    {
+      "name": "Shredder's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery, Sneak B: destroy creature or enchantment (lose 2 life if enchantment). Hard removal with very cheap Sneak cost. Premium in every B archetype."
+    },
+    {
+      "name": "Zog, Triceraton Castaway",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana legendary: reach, trample, ETB target can't block, Mountaincycling. Big body with pseudo-evasion. Mountaincycling provides fixing. Solid curve-topper in R decks."
+    },
+    {
+      "name": "Groundchuck & Dirtbag",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana legendary: trample, each land tapped adds extra G. Mana doubling enables massive spells. Best in RG where ramp fuels expensive creatures. Solid in other G decks."
+    },
+    {
+      "name": "Shark Shredder, Killer Clone",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana legendary: Sneak 3BB, first strike, combat damage reanimates from opponent's graveyard. In UB, steals opponent's creatures while sneak triggers Disappear. Aggressive in BR."
+    },
+    {
+      "name": "Skateboard",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana artifact Equipment: ETB taps permanent, +1/+0 haste, equip 1. Cheap artifact for UR. Haste enables sneak creatures to attack next turn. Tempo play with tap on ETB."
+    },
+    {
+      "name": "Does Machines",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "2-mana Class: Level 1 mills/draws/discards, Level 2 returns 2 artifacts from graveyard, Level 3 puts 3 counters on artifact and animates it. Complete artifact recursion and animation engine. Core UR card."
+    },
+    {
+      "name": "Punk Frogs",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana hybrid G/U: ward 3. Big body with strong protection. Playable curve-topper in UG but not archetype-specific."
+    },
+    {
+      "name": "Hamato Guardian Stance",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana instant: +1/+3, flying, scry 1. Premium combat trick in all W decks. Flying enables attackers to get through for sneak setups in WB."
+    },
+    {
+      "name": "Broadcast Takeover",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana mythic sorcery: steal all opponent artifacts until end of turn. Extremely narrow - depends on opponent having artifacts. Potential blowout but unreliable in sealed."
+    },
+    {
+      "name": "The Last Ronin",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BG Disappear Food"
+      ],
+      "notes": "Gold BG 6-mana mythic Saga: I wrath all creatures, II mills 4 and returns creature, III solo attacker gets 3 counters + trample/lifelink/indestructible. Absurd bomb that resets the board then wins alone."
+    },
+    {
+      "name": "Armaggon, Future Shark",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "8-mana flash legendary: ETB destroys up to 3 creatures. Massive removal bomb but very expensive. Flash makes it a combat trick. Playable in any B deck that can reach 8 mana."
+    },
+    {
+      "name": "East Wind Avatar",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana flying vigilance creature: Alliance gives +1/+0. Solid evasive body in all W decks. Alliance synergy is strongest in WR where creature ETBs are constant."
+    },
+    {
+      "name": "Karai's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Gold WB 3-mana sorcery, Sneak WB: +3/+3 AND/OR -3/-3. Flexible combat trick + pseudo-removal (0.5). Sneak cost returns attacker for Disappear while deploying a pump or kill."
+    },
+    {
+      "name": "Baxter Stockman",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "Gold UR 5-mana signpost uncommon: ETB creates Robot token, combat pumps artifact creature (+3/+0, first strike, vigilance). Defines UR's combat strategy around artifact creatures. Must-include."
+    },
+    {
+      "name": "Mona Lisa, Science Geek",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana legendary: reach, T add mana = power. Mana ramp that scales with +1/+1 counters. In UG/WG with counter themes, generates massive mana. Good utility in all G decks."
+    },
+    {
+      "name": "Pizza Face, Gastromancer",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BG Disappear Food"
+      ],
+      "notes": "Gold BG 5-mana signpost uncommon: ETB creates Food, Disappear puts 3 counters on artifact/creature (animates artifacts). Core BG engine - Food sacrifice triggers Disappear, which places counters. Self-reinforcing loop."
+    },
+    {
+      "name": "New Generation's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana sorcery, Sneak 2G: search 2 basic lands to battlefield tapped. Ramp + fixing with Sneak bounce for Disappear. Good in G decks wanting to cast expensive threats."
+    },
+    {
+      "name": "Koya, Death from Above",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana flying Ninja: ETB exile creature unless opponent pays 3B next end step. Excellent tempo removal on a flying body. In WU, blink for repeated exile. Strong in any W deck."
+    },
+    {
+      "name": "Old Hob, Alleycat Blues",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana legendary: combat creates 2/2 haste Mutant (dies at end step), W makes token indestructible. In WR, token triggers Alliance and can be kept with W indestructible. Token dying triggers Disappear."
+    },
+    {
+      "name": "Quintessential Katana",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana Equipment: +1/+1, combat damage untaps + gain 2 life, auto-attaches to Ninjas entering. Premium in WB where Ninjas constantly enter via Sneak. Lifegain feeds Leonardo Cutting Edge."
+    },
+    {
+      "name": "Leonardo's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana sorcery, Sneak 1W: return 1-2 creatures MV 3 or less from graveyard to battlefield. Mass recursion with cheap Sneak cost. In WB, recurs Ninjas. In WR, triggers Alliance."
+    },
+    {
+      "name": "Pain 101",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: gives deathtouch and dies-return. Combat trick that trades up and returns the creature. The death + return triggers both Disappear and Alliance/ETBs."
+    },
+    {
+      "name": "Mutant Chain Reaction",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery: destroy artifact/enchantment/flyer + Mutagen token. Conditional removal (0.5 for creature removal) but artifact/enchantment destruction is always useful. Mutagen token is bonus value for counter archetypes."
+    },
+    {
+      "name": "Transdimensional Bovine",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana rare: flying, T add 2 mana any color. Absurd mana production on a flying body. Enables splashing and ramping into expensive threats. Premium in every G archetype."
+    },
+    {
+      "name": "Raphael, Most Attitude",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana legendary: menace, Alliance exiles top card, attack plays exiled card. Card advantage engine in WR/RG with frequent creature ETBs. Not archetype-specific but strong in aggressive R decks."
+    },
+    {
+      "name": "Nobody",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid U/R artifact creature: ETB bounces other artifact + scry. In UR, bounces artifact for re-ETB (Mouser Foundry, Omni-Cheese Pizza). Artifact creature body. Decent in WU."
+    },
+    {
+      "name": "Leatherhead, Swamp Stalker",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana legendary: reach, trample, hexproof counter, combat damage removes counter to destroy artifact/enchantment. Big trampler with built-in protection and removal. Counter synergy with WG/UG. Strong in any G deck."
+    },
+    {
+      "name": "Agent Bishop, Man in Black",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Counters"
+      ],
+      "notes": "3-mana legendary: combat puts +1/+1 counter on each of up to 2 creatures. In WG, reliable counter placement draws cards via Mikey & Leo every turn. Good in WR for growing attackers."
+    },
+    {
+      "name": "Slithering Cryptid",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid G/U creature: ETB creates Mutagen token. Solid Mutagen generator in UG. Blink with Don & Leo for repeated tokens. Generic body elsewhere."
+    },
+    {
+      "name": "Raphael's Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana instant, Sneak 2R: each player may discard hand and draw 7. Powerful hand refill but symmetrical. Sneak cost is still 3 mana. Better when behind on cards."
+    },
+    {
+      "name": "Death in the Family",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: exile creature MV 3 or less. Efficient cheap removal. Misses expensive creatures but hits most early threats. Premium in every B archetype."
+    },
+    {
+      "name": "Donatello, Mutant Mechanic",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "S"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts"
+      ],
+      "notes": "4-mana mythic legendary: T puts 3 counters on artifact (makes it creature), artifact dying with counters moves counters to another. In UR, animates artifacts into 3/3+ threats. Counter movement prevents value loss. Powerful in any artifact-heavy deck."
+    },
+    {
+      "name": "Ice Cream Kitty",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "C"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana hybrid B/G Food artifact creature: sac creature for card draw, sac self for 3 life. Sacrifice outlet enables Disappear triggers in BG. Card draw is slow but useful."
+    },
+    {
+      "name": "Donatello, Turtle Techie",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana common Turtle: ETB draw if you control artifact. Conditional cantrip in any U deck with artifacts. In UR/WU, almost always draws. Solid curve filler."
+    },
+    {
+      "name": "Rocksteady, Crash Courser",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana legendary: can't be multi-blocked, Forestcycling. Big body with evasion. Forestcycling provides fixing. Expensive filler in G decks."
+    },
+    {
+      "name": "Mondo Gecko",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Disappear Control",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic legendary: discard for hexproof, combat damage draws per color among permanents. Potentially massive card draw engine. Best in multicolor-heavy UB. Discard fuels graveyard strategies."
+    },
+    {
+      "name": "Splinter, Radical Rat",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Ninja Sneak"
+      ],
+      "notes": "3-mana hybrid W/B legendary: Ninja triggered abilities trigger an additional time, 1U makes Ninja unblockable. Doubling Ninja triggers (Karai recursion, Dark Leo tokens) is game-breaking. Must-include for WB Ninja."
+    },
+    {
+      "name": "Mighty Mutanimals",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Ninja Sneak",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Blink Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana WW creature: ETB creates 2/2 Mutant, Alliance puts counter on creature. Token triggers Alliance chain. Counter placement feeds WG draws. Excellent in go-wide and counter strategies."
+    },
+    {
+      "name": "Raphael, Ninja Destroyer",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Aggro Sacrifice",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Alliance Go-Wide",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic legendary: must be blocked, enrage adds R mana. Forces blocks and generates mana when damaged. Best in RG where the mana fuels expensive follow-ups."
+    },
+    {
+      "name": "Michelangelo, Mutant BFF",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Mutagen Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Mutant Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Disappear Food",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana legendary: creatures with counters can't be multi-blocked, ETB/attack creates Mutagen. Evasion for countered creatures is excellent in UG/WG. Mutagen generation is reliable."
+    }
+  ],
+  "low_confidence_flags": [
+    "Card Turtle Power! — Narrow tribal requiring sufficient Turtle density in sealed pool; tier is uncertain without knowing pool composition",
+    "Card Krang, Utrom Warlord — 9 mana mythic bomb; S-tier if cast but sealed rarely reaches 9 mana reliably; assigned B-tier but could be noise in practice",
+    "Card Turtles Forever — Requires exactly 4 different legendary creature names in library; sealed pools may not have enough legendaries to enable reliably",
+    "Card Broadcast Takeover — Steals opponent artifacts until end of turn; tier depends on opponent's artifact density which is unknowable; assigned C-tier but could be noise or sideboard",
+    "Archetype BR Aggro Sacrifice — Weakest mechanical identity among the 10 archetypes; archetype is mostly 'good aggressive BR cards' rather than a specific synergy mechanic; Tokka & Rahzar's anti-cost-reduction ability is narrow",
+    "Cross-archetype S/A: Michelangelo, Weirdness to 11 — WG Counters S, UG Mutagen Counters S — Counter doubler is equally archetype-defining in both counter archetypes since both rely on +1/+1 counter placement as core loop",
+    "Cross-archetype S/A: Super Shredder — UB Disappear Control S, BG Disappear Food S — Grows whenever ANY permanent leaves; equally core to both Disappear-based archetypes",
+    "Cross-archetype S/A: The Ooze — WG Counters S, UG Mutagen Counters S — Creates Mutagen when countered creatures leave; core engine artifact in both counter archetypes",
+    "Cross-archetype S/A: Turncoat Kunoichi — WB Ninja Sneak S, WR Alliance Go-Wide A, WU Blink Value A — Permanent exile via sneak in WB; repeatable removal via blink in WU; strong removal creature in WR",
+    "Cross-archetype S/A: Sally Pride — WR Alliance Go-Wide S, WG Counters A, WB Ninja Sneak A, WU Blink Value A — Token generation + counter placement is generically powerful in all W archetypes; S in WR for go-wide, A everywhere else",
+    "Cross-archetype S/A: Donatello, Mutant Mechanic — UR Artifacts S, WU Blink Value A, UG Mutagen Counters A — Artifact animation is UR-defining; counter movement and artifact synergy make it A in WU/UG",
+    "Cross-archetype S/A: Leonardo, Sewer Samurai — WB Ninja Sneak S, WR Alliance A, WG Counters A, WU Blink Value A — Mythic bomb with double strike is generically powerful; S in WB for Ninja recursion synergy",
+    "Cross-archetype S/A: Raphael, the Nightwatcher — WR Alliance S, RG Mutant Aggro A, BR Aggro A — Double strike for all attackers is universally powerful but most devastating in go-wide WR",
+    "Pseudo-removal: Uneasy Alliance in WB Ninja Sneak — 'can't attack or block' Aura with 5-mana sacrifice to exile; counted as 0.5 pseudo-removal; non-obvious because the Ninja token creation adds archetype value beyond removal",
+    "Pseudo-removal: Retro-Mutation in UB Disappear Control — Flash Aura making creature 0/1 that can't attack and loses abilities; counted as 0.5 pseudo-removal; effectively permanent neutralization but vulnerable to enchantment removal",
+    "Archetype BG Disappear Food: observed removal_density 2.5 vs prior 4-5 → Disappear synergy-payoff classification caps removal density below color prior; BG needs creature/artifact slots for Disappear enablers and payoffs over additional removal",
+    "Archetype BG Disappear Food: color-prior estimate 4.5, archetype type Synergy-payoff, build-priority ceiling 2.5 → final removal_density 2.5"
+  ]
+}

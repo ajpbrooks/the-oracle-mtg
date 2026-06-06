@@ -39,6 +39,9 @@ sos_pool_scores.html
 # Sweep CSVs (regenerable from sweep scripts)
 *_sweep.csv
 
+# Phase 10a profiler runtime outputs (raw + screened JSON artifacts)
+phase_10a_profiler_outputs/
+
 # Other generated/local output
 calibration_report.txt
 engine_validation_report.txt
