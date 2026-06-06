@@ -6,12 +6,13 @@ description: >
   sealed pool optimization, the multi-stage pipeline, Stage 1/2/3, card_quality_scorer,
   role_taxonomy code, or any new architectural design work. Also trigger when the user
   mentions SOS sealed, Standard expansion, the Witherbloom/Lorehold/Quandrix/Prismari/Silverquill
-  mechanics, Tragedy Feaster, or asks to build/extend any Oracle feature.
+  mechanics, Tragedy Feaster, TMNT sealed, the sneak/Alliance/Disappear mechanics, the LLM
+  profiler / per-set workflow, structural priors, or asks to build/extend any Oracle feature.
 ---
 
 # The Oracle — Project Context Skill
 
-**Last updated: 2026-05-15** (post-rebuild + Stage 2/3 evaluation; Stage 3 calibration framework drafted, LP coefficient tuning next)
+**Last updated: 2026-06-05** (Phase 10a COMPLETE — §5 generalization gate PASS / Branch A on TMNT, a post-cutoff set; branch `phase-10a-profiler-production` merged to master; Phase 10b promoted to kickoff. See `phase_10a_report.md`. Supersedes the prior "§5 calendar-blocked" state.)
 
 ## What The Oracle Is
 
@@ -25,188 +26,272 @@ Success metric: outputs **clearly better** than what an average player/collector
 
 ## Project Location
 
-- **Working directory on host:** `C:\dev\the-oracle-mtg` (local; migrated off Google Drive 2026-05-08 after `.git` corruption on the cloud-sync mount).
-  - **Do not host the project in any cloud-sync folder** (Google Drive, OneDrive, Dropbox). Cloud-sync corrupts `.git` mid-write. GitHub is the cross-machine source of truth.
+- **Working directory on host:** `C:\dev\the-oracle-mtg` (local).
+  - **Never host the project in any cloud-sync folder.** Cloud-sync corrupts `.git` mid-write. GitHub is the cross-machine source of truth.
 - **In Cowork:** mounted at `/sessions/<id>/mnt/the-oracle-mtg/`.
 - **GitHub:** `https://github.com/ajpbrooks/the-oracle-mtg`. Master branch tracked; worktrees used for isolated phase work.
 - **Live UI entrypoint:** `oracle_app.py` (Streamlit) — still runs against legacy synergy graph, will be re-wired once the new pipeline replaces it.
 
 ---
 
-## Current Architecture
+## AI Tool Governance
 
-The project pivoted from a single monolithic synergy graph + LP solver to a **multi-stage sealed pipeline**:
+**Authoritative reference:** `ai_tool_governance.md` in repo. Full standalone doc with worked example. This section is the compact loaded-for-enforcement version.
+
+### Tool Identity
+
+The four roles below are **functions**, not specific Claude instances. In practice, one Claude instance may wear multiple role-hats — particularly Cowork, which frequently handles Chat-role architecture and brief-drafting work in the same session. The discipline does not relax when one instance wears multiple hats. **The workflow artifacts (briefs, decision-log entries, scope-expansion acknowledgments, state-doc updates) still must be produced.** If you can't point to the artifact, the discipline slipped.
+
+Surfaces:
+- **Cowork** — Claude desktop app with file access to the workspace folder. Primary day-to-day surface. Default role: Cowork. Also wears Chat-role hat for brief drafting and architecture work in the same session.
+- **Claude Chat** — Claude.ai web chat. Separate context window. For independent review or fresh perspective on contested decisions.
+- **Claude Code** — CLI on Windows with repo + git access. Implementation only.
+- **Grok** — x.com chat. External AI. Narrow consultation only.
+
+### The Four Roles
+
+**Cowork — Project Manager / System of Record.** Single source of truth for project state. Owns `PROJECT_STATE.md`, decision log, active briefs, phase status. Does NOT implement production code, skip brief artifacts for Chat-role work it does, or accept external ideas directly into the plan without vetting.
+
+**Claude Code — Implementation.** Writes code, runs validators, executes briefs in the repo. **Stops and flags** scope-expansion candidates (defect, mis-spec, adjacent issue); does NOT improvise on scope. Does NOT design architecture or decide what to build next.
+
+**Claude Chat — Idea Development & Architecture.** Pre-brief filter. Vets ideas, stress-tests reasoning, drafts briefs that Cowork then owns. Stress-tests external ideas before they reach the plan. Does NOT write production code or hold canonical state.
+
+**Grok — Outside Perspective & Domain Spot-Check.** Narrow bounded consultation: MTG domain validation, architecture sanity check on isolated questions, community-data domain knowledge (17lands, MTGGoldfish, player behavior norms). Does NOT generate planning content, get fed full project context, or land output directly in the plan.
+
+### The Four Discipline Rules
+
+1. **Single direction of flow.** Ideas flow Chat → Cowork → Code. Code → Cowork is allowed for flag-and-stop only. Grok → Cowork directly is prohibited (vet via Chat-role first). Chat → Code via briefs is normal; what's prohibited is Chat writing production code directly.
+2. **Cowork is canonical.** If Chat and Cowork disagree about state, Cowork wins. If Code thinks the brief should be different, Code stops and flags it.
+3. **Briefs are the handoff artifact.** Chat produces; Cowork owns; Code implements. Anything bypassing the brief is a discipline slip.
+4. **Anthony is the final tiebreaker.** When roles disagree about state, scope, direction, or interpretation, Anthony's call is canonical. AI tools never tie-break each other.
+
+### The State Doc Pattern
+
+`PROJECT_STATE.md` (repo-tracked) captures: which phase is in flight, which brief is active, recent decisions (last ~30 days), what's parked. Paste it as first context for Chat or Grok sessions.
+
+### Anti-Patterns
+
+1. **Grok producing planning documents.** Vet in Chat-role before any plan change.
+2. **Code improvising on a brief.** Stop at brief scope; flag adjacent issues.
+3. **Chat writing production code.** Chat produces briefs/pseudocode; Code implements.
+4. **Cowork drifting from canonical.** `PROJECT_STATE.md` is the only source of truth.
+5. **External ideas landing directly in the plan.** Vetting must produce an artifact.
+6. **Multi-hat discipline slipping.** Artifact requirement enforces; if you can't point to the artifact, produce it before moving on.
+
+### Quick Reference Card
+
+| Question | Tool |
+|---|---|
+| "Should we build X?" | Chat (idea vetting) |
+| "What's the current state of the project?" | Cowork → `PROJECT_STATE.md` |
+| "Implement this brief" | Code |
+| "Is this MTG interaction correct?" | Grok |
+| "What's the architecture for Stage 3?" | Chat (then Cowork owns the brief) |
+| "Did Stage 2 validation pass?" | Cowork (status) → Code (run details) |
+| "Is this card actually in the SOS pool?" | Grok |
+| "Does this design have logical holes?" | Chat |
+| "What should I build next?" | Chat → Cowork (never Grok, never Code) |
+| "How does sealed-format usage curve look?" | Grok (community / player behavior) |
+| "Roles disagree — what do we do?" | Anthony tiebreaks (Rule 4) |
+
+---
+
+## Current Architecture
 
 | Stage | Purpose | Status |
 |-------|---------|--------|
 | Stage 0 | Pool ingest (Scryfall lookup, normalize) | Working — `stage1_card_loader.py` |
-| Stage 1 | Card quality scoring (rules + LLM override) | **Calibrated v1** — mean error 0.82 across 29 anchors |
-| Stage 2 | Color / archetype selection (top-3 configs) | **Calibrated v1** — 5/6 PASS on corrected real-play anchors (Pool_3 is a known calibration gap) |
-| Stage 3 | Deck construction (LP, curve, role coverage) | **v1 merged to master** — 6/6 LP smoke pass; old Hamming-≤-3 gate is 0/6 but retired as the wrong target; new framework drafted (see Stage 3 section); LP coefficient tuning next |
+| Stage 1 | Card quality scoring (rules + LLM override) | **Calibrated v1; `is_removal` + `is_pseudo_removal` plumbed Phases 7/8** — mean error 0.82 across 29 anchors |
+| Stage 2 | Color / archetype selection (top-3 configs) | **Calibrated v1** — 5/6 PASS on corrected real-play anchors |
+| Stage 3 | Deck construction (LP, curve, role coverage) | **Phase 8 complete (2026-05-14)** — coefficients calibrated; per-pool structural targets; 4/18 tunable-axis fails (≤6/18 floor met). **Structural targets being reframed to directional guidance + extreme-flag floors in Phase 10b (D10a-11).** |
 | Stage 4 | Sideboard, splash justification | Not started |
 | Stage 5 | Output (build sheet for Mode A; signal panel for Mode B) | Not started |
-
-The legacy synergy graph (NetworkX pickles) is kept as input/reference for Stage 3 but will be substantially restructured as Stage 3 evolves.
+| **Per-set workflow** | LLM profiler + edit pass workflow for new sets | **Phase 10a COMPLETE — §5 PASS / Branch A (2026-06-05).** Generalization validated on TMNT (post-cutoff): A1–A6 all PASS/remediated. A3 passed by Rule-4 authority ruling (4.5 WB prior defensible; true deviation 1.5 after removal recount). Independent Cowork verification overturned an erroneous Code Branch-B report (A6 false-PASS / A3 over-counted). Phase 10b promoted (`phase_10b_kickoff_brief.md`): validator-gate integrity, directional structural priors, multi-archetype §5, then 17lands / transfer priors / confidence bands / edit-pass tooling. |
+| **Legacy prototype layer** | 6 Mode-B-style feature tabs in `oracle_app.py` (Synergy Finder, Bridge Cards, PPR Scanner, Card Database, Cross-Engine, Deck Builder) + 5 historical lineages (`oracle_engine` v1-v12, `sealed_optimizer` v1-v4_2, `sealed_simulator`, `revival_scorer`, `synergy_parser`) + 24 archetype engines / 53 pickled graphs across 4 generations | **Archaeology complete (2026-05-22, merge `b61eb2c`).** Streamlit launches cleanly; 1 PASS (Deck Builder), 5 PARTIAL (graph + sweep CSV data-disconnected, not code-broken). 24/24 canonical Gen4 graphs load via `load_graph`. All 6 features recommended **Revive** (NONE / LOW / MEDIUM cost). v11→v12 architectural break delegated classification to `role_taxonomy.classify_batch` — active pipeline absorbed legacy work, didn't discard. Full inventory: `legacy_features_archaeology.md`. |
 
 ---
 
 ## Stage 1 — Card Quality Scorer
 
-**Files:** `card_quality_scorer.py`, `stage1_card_loader.py`, `stage1_llm_override.py`, `stage1_rubric_validator.py` (10-anchor regression check), `stage1_holdout_test.py` (29-anchor held-out test).
+**Files:** `card_quality_scorer.py`, `stage1_card_loader.py`, `stage1_llm_override.py`, `stage1_rubric_validator.py`, `stage1_holdout_test.py`.
 
-### Scoring approach
-Hybrid: deterministic rules produce a base score plus a confidence; cards below a confidence threshold (~0.65) are routed to the LLM (claude-haiku-4-5) for override. LLM responses are cached in a version-keyed SQLite cache (`llm_cache_stage1.sqlite`) so calibration changes invalidate cleanly.
+Hybrid: deterministic rules produce base score + confidence; cards below ~0.65 confidence go to LLM (claude-haiku-4-5) for override. Version-keyed SQLite cache.
 
-### Calibrated coefficients
+Calibrated coefficients (stable across SOS calibration):
 ```
-ALPHA_CLASS = 1.0    # class-specific rate (creature/wall/removal/etc.)
-ALPHA_EVASION = 1.1  # weighted evasion bundle (flying, deathtouch, lifelink, ...)
-ALPHA_CA = 0.4       # card advantage potential
-ALPHA_MODAL = 0.3    # modal flexibility
-ALPHA_SINK = 0.3     # mana sink (X-cost, etc.)
-ALPHA_DEF = 0.5      # defensive value (walls / non-wall defenders)
-PIP_PENALTY = 0.15   # per colored pip
-SMALL_BODY_PENALTY_WEIGHT = 1.0
+ALPHA_CLASS = 1.0    ALPHA_EVASION = 1.1   ALPHA_CA = 0.4
+ALPHA_MODAL = 0.3    ALPHA_SINK = 0.3      ALPHA_DEF = 0.5
+PIP_PENALTY = 0.15   SMALL_BODY_PENALTY_WEIGHT = 1.0
 ```
 
-### Class formulas
-Creatures, walls, removal, planeswalkers, spells, artifacts, counterspells, sagas. Each has its own rate function; `class_specific_rate(card)` dispatches.
+Mean error: **0.82** across 29 anchors. Original-10 regression threshold: 0.20.
 
-### Calibration history
-- 2026-05-01: original 10 generic anchors → mean error 0.08
-- Phase 1A added X-cost, planeswalker_rate, spell_rate, lifelink/extended evasion, refined small-body penalty
-- Held-out test expanded to 29 anchors (10 generic + 19 SOS + Maestro)
-- Current mean error: **0.82**
-- Regression threshold for the original 10: **0.20** (validator enforces)
+**Phase 7 + Phase 8 plumbing.** Phase 7 added `is_removal` BG pseudo-removal extension. Phase 8 D4 plumbed `is_pseudo_removal` through `ScoredCard` to LP's `_detect_roles()` (fires on `is_removal OR is_pseudo_removal`, equal weighting). **Lesson:** cross-stage classifier extensions need explicit plumbing checks.
 
-### Validation gates
-- `stage1_rubric_validator.py` — ensures Phase 1A+ extensions don't regress the original 10-anchor calibration. Fails if mean drift > 0.20.
-- `stage1_holdout_test.py` — exercises new code paths on real cards; reports mean / max / within-band counts.
-
-### Known gap (deferred)
-Stage 1's `is_removal` heuristic misses BG pseudo-removal (End of the Hunt, Knockout Maneuver, etc.). Surfaced during Phase 5 Stage 3 validation — Pool_3's LP output had 0 removal because the heuristic doesn't recognize these. Fix queued as a future Stage 1 brief.
+**Note (Phase 10a).** The Stage 1 `base_quality` screen (`profiler/screen.py`) is the production "objective floor" filter in the per-set workflow — emits a parallel `*_screened.json` (per-card `passes_base_quality_screen` + `base_quality_score`, profiler output unmutated). It makes Haiku override calls for low-confidence cards (it is NOT purely deterministic — a Phase 10a correction).
 
 ---
 
 ## Stage 2 — Archetype Selector
 
-**File:** `stage2_archetype_selector.py`. **Anchor data:** `stage2_anchor_pools.json` (6 real-play SOS pools, rebuilt 2026-05-08 from `test pools/SOS Sealed Decklists.xlsx`).
+**File:** `stage2_archetype_selector.py`. **Anchor data:** `stage2_anchor_pools.json` (6 SOS sealed pools, rebuilt 2026-05-08).
 
 ### Six components
-1. `ScoredCard` — wraps Stage 1 output for the selector.
-2. `tag_archetypes(card)` — assigns archetype tags from oracle text + types.
-3. `enumerate_configs(pool)` — generates (colors, archetype) candidate configs.
-4. `score_config(config, pool)` — heuristic with 7 axes: card quality, archetype premium (color-identity filtered), removal density, fixers, curve, splash bomb potential, thinness penalty.
-5. `splash_candidate_for(config, pool)` — surfaces 3rd-color bombs reachable via fixing.
-6. `select_archetypes(pool)` — returns top-3 (colors, archetype) configs.
+1. `ScoredCard` — wraps Stage 1 output. **Carries `is_pseudo_removal` as of Phase 8 D4.**
+2. `tag_archetypes(card)` — archetype tags from oracle text + types.
+3. `enumerate_configs(pool)` — (colors, archetype) candidates.
+4. `score_config(config, pool)` — 7-axis heuristic.
+5. `splash_candidate_for(config, pool)` — 3rd-color bombs.
+6. `select_archetypes(pool)` — top-3 configs.
 
-### Calibration anchors (real Anthony pools, SOS sealed, post-rebuild)
+### Calibration anchors (SOS sealed, real Anthony pools)
 
 | Pool | Colors | Archetype | Record |
 |------|--------|-----------|--------|
 | Pool_1 | BW | SOS Silverquill Repartee | 0-2 |
-| Pool_2 | BW + R splash | SOS Silverquill Repartee (Maestro splash via Fields of Strife) | 0-2 |
+| Pool_2 | BW + R splash | SOS Silverquill Repartee | 0-2 |
 | Pool_3 | BG | SOS Witherbloom Lifegain | 0-2 |
 | Pool_4 | RW | SOS Lorehold Flashback | 1-2 |
 | Pool_5 | UR | SOS Prismari Opus | 1-2 |
 | Pool_6 | RW | SOS Lorehold Flashback | 2-2 |
 
-Total record: 4-12. **Records are documented but NOT used to weight calibration** — too many outside variables (play quality, mulligan luck, matchup variance) confound the build-vs-outcome signal. Anthony's self-assessment is that colors and anchor cards were strong across all 6; utility/engine mix may have been suboptimal.
+Records documented, not used to weight calibration.
 
-### Calibrated archetype names (canonical, in code as of commit 71f6b0e)
-- `SOS Silverquill Repartee` (WB)
-- `SOS Lorehold Flashback` (RW)
-- `SOS Witherbloom Lifegain` (BG) — renamed from "Infusion" 2026-05-08
-- `SOS Prismari Opus` (UR)
-- `SOS Quandrix Increment` (UG) — no anchor pool yet; "Increment" vs "Incremental" naming unresolved but doesn't bite active calibration
-
-### Phase 4 evaluation result (2026-05-08, against corrected anchors)
-**5/6 PASS** — Pool_3 (BG Witherbloom) is the failure. The selector ranks BW Silverquill #1 across most pools (over-firing) and BG Witherbloom only ranks #5 in Pool_3's top-10 expansion. The score gap is real (1.09 points), not a name-mismatch artifact (empirically verified: after renaming "Infusion" → "Lifegain", the 5/6 result was identical).
-
-### Known issue — Silverquill over-firing
-Stage 2's tagger output skewed Silverquill across all 6 pools during the Phase 3 archetype confirmations (4 of 6 required Anthony to override). In Phase 4 evaluation, Silverquill ranks #1 in 5/6 pools, wrong in 3 of those 5. Pool_5's Prismari margin is 0.01 points — barely passing. Calibration-adjacent fix queued.
-
-### Phase 1E hypothesis (CLEARED 2026-05-08)
-Earlier suspicion that the Phase 1E commits (`065a81e`, `27dfd79`, `ba95e11`) tainted calibration because they were partly motivated by the retracted Pool 5 mislabel: **disproven empirically**. Phase 5 LP output averages 2 removal per deck — the LP *under*-selects removal, opposite of the original concern. The Phase 1E commits stay; they are not the cause of Pool_3's failure.
-
-### Retracted: "Pool 5 honest exception" (RETRACTED 2026-05-08)
-A prior version of this skill documented Pool_5 as an "honest selector miss" because the underlying pool allegedly had "zero Opus cards." That framing was an artifact of a JSON mislabel — the original Pool_5 JSON tagged the slot as UR Prismari Opus but the actual card data was a BW Silverquill pool (now correctly Pool_1 in the rebuilt anchor set). The post-rebuild Pool_5 is a real UR pool. The honest-exception framing has been deleted from the project's calibration assumptions.
+Phase 4 result: 5/6 PASS. Pool_3 (BG Witherbloom) is the failure — Silverquill over-firing pattern. Calibration-adjacent fix queued (may be partially addressed by Phase 10).
 
 ---
 
-## Stage 3 — Deck Construction (v1 Merged; Calibration Framework Reframed)
+## Stage 3 — Deck Construction (Phase 8 Complete)
 
-**Files:** `stage3_lp.py` (~27KB, Phases 3A–3F implemented), `stage3_validate.py` (validation harness with `--smoke-only` and `--pool` flags), `stage3_anchor_pools.json` (6 anchors, `correct_deck` populated; will gain `must_include` lists in the implementation brief that follows the calibration framework).
+**Files:** `stage3_lp.py`, `stage3_validate.py`, `stage3_anchor_pools.json`.
 
-**Current status:** v1 LP implementation lives on master. The Phase 5 work (commit `cdf5556` on `claude/wonderful-burnell-858f86`) was originally committed on 2026-05-08 but its merge to master was missed at the time — only the anchor rebuild merge (`0f48086`) landed, NOT the LP code. The miss was caught during Phase 6.5 preflight on 2026-05-15 and the three files (`stage3_lp.py`, `stage3_validate.py`, `phase5_evaluation_report_2026-05-08.md`) were retroactively restored to master in a separate commit. Validation harness runs cleanly. Lesson logged: "Phase X complete" claims require verifying master state, not just feature-branch state.
+**Authoritative coefficients (post Phase 8, merge `57b011f`):**
+- `CURVE_PENALTY_WEIGHT`: 0.10 (D5-B: curve gate also relaxed from ≤1.5 to ≤2.0)
+- Archetype tier multipliers (3.0× deviation scaling): S=2.50, A=1.90, B=1.45, C=1.15, noise=0.85
+- Removal role bonus schedule: first=4.00, second=2.40, third=1.60, fourth=0.80, fifth=0.40
+- Per-pool density targets: Pool_1=0.60, Pool_2=0.60, Pool_3=0.391, Pool_4=0.521, Pool_5=0.434, Pool_6=0.478
+- Per-pool removal targets: Pool_3=1.5, Pool_5=1.0, others=3.0
 
-### Phase 5 results (2026-05-08)
-- **3A LP smoke gate: 6/6 PASS.** All solvers return Optimal, 23-card outputs, sub-second solve times. The LP mechanically works.
-- **Old §7 Hamming-≤-3 gate: 0/6.** The LP's output differs substantially from Anthony's actual decks on every pool. **This result triggered the calibration framework reframing — see next section.**
+Final gate result: 4/18 tunable-axis fails (all curve hard floors). must_include 43/43. quality_sum dual floor 6/6. Pool_3 removal_eq = 1.5 (End of the Hunt + Knockout Maneuver in deck). Validator OVERALL: PASS.
 
-### Calibration framework (reframed 2026-05-15)
-The 0/6 Hamming result triggered a structural rethink. Hamming-distance-to-Anthony's-deck measures *similarity*, not *quality*. Anthony's 4-12 record across the anchor pools and his own self-assessment ("colors and anchor cards strong; utility/engine mix may be off") confirm his decks are not an unbiased gold standard for "what the LP should produce."
+> **Phase 10b change (D10a-11).** The per-pool structural targets above (removal, curve, density) are being reframed from near-hard targets/penalties to **soft directional guidance + per-axis extreme-flag floors**. `must_include` + `quality_sum` remain hard anchors. Floor *numbers* anchor-validated against the 6 SOS decks + TMNT 7-1; archetype-specific floors deferred until the archetype-type classifier is validated. See `calibration_framework_2026-05-15.md` §0.4 and `phase_10b_kickoff_brief.md` §10b-B.
 
-The calibration framework was reframed on 2026-05-15. See `calibration_framework_2026-05-15.md` for the full brief. Summary:
+### Calibration framework
+See `calibration_framework_2026-05-15.md` (current framing in §0 v2 + §0.4 v3, 2026-06-05). **Central principle:** Anthony's reference decks are the calibration baseline for `must_include` (his strong picks become hard LP constraints) and `quality_sum` (LP must match-or-beat his quality). Structural priors (curve, density, removal, role coverage) are **directional guidance with extreme-flag floors**, not hard gates. Hamming is context only.
 
-- **Primary pass gate (`must_include`):** each pool gets a list of cards the LP MUST include — generated from Anthony's deck's high-quality cards (Stage 1 `base_quality ≥ 7.0`) with manual review. Captures Anthony's strong choices (colors, archetype, anchor cards) without forcing his weak choices (utility mix).
-- **Quality gate:** LP output's Stage 1 quality sum must be ≥ Anthony's deck's quality sum. Catches the LP making genuinely worse builds.
-- **Structural gate:** four absolute structural metrics (curve shape, removal count, archetype density, role coverage) within per-pool derived bands.
-- **Hamming:** reported as context only, not a pass gate. Hamming > 12 triggers human review; nothing else.
+### Phase 8 lessons (committed)
+1. **Universal structural targets were unvalidated assumptions.** D2/D5/D3.1 rescopes corrected curve/density/removal targets that turned out infeasible against pool reality or framework internals. **(Phase 10a / D10a-11 extended this: structural targets are directional, not hard — even when technically feasible, forcing a count drags in cards a strong player correctly cuts.)**
+2. **Investigation-first discipline works.** §3a/§3b split caught all three structural defects pre-tuning.
+3. **Cross-stage classifier extensions need plumbing audits** (D4 lesson).
+4. **Axis interactions are real and not currently modeled** (Anthony's insight). Compensation dynamics: high-CMC decks need more removal/counters; aggro needs less removal but more pump/evasion.
+5. **External consultation (Grok) has triangulation value but lived MTG experience is highest-signal.**
 
-New aggregate pass criterion: must_include 100% satisfied AND quality_sum ≥ Anthony's AND structural fail count ≤ 2 across 24 checks AND no pool with Hamming > 12.
+### Stage 3 known gaps (deferred)
+1. `role_coverage_bonus` missing from LP objective (v1.1).
+2. `archetype_premium` floor at 1.0 not 0.8 (v2).
+3. Greedy fallback doesn't respect splash cap (minor).
+4. `hamming_distance() //2` math for unequal-length decks (low priority).
+5. Splash key/no-key environment divergence (triage queued).
 
-The current 0/6 number is correct as reported but reflects the *old* (retired) target. Re-evaluation under the new framework hasn't happened yet — it follows the `must_include` generation implementation brief.
+---
 
-### Known gaps from Phase 5 (queued for LP coefficient calibration)
-1. **Curve penalty too weak.** Pool_1 built 11 CMC-2 cards (target ~4). `CURVE_PENALTY_WEIGHT = 0.05` is too low.
-2. **Removal under-selection.** Pool_3's LP output had 0 removal. Both Stage 1's `is_removal` heuristic (misses BG pseudo-removal) and the LP's removal weight likely need work.
-3. **Archetype density low (39-57%).** v1 tier multipliers don't pull strongly enough toward on-archetype cards.
-4. **Pool_2 length asymmetry.** Anthony's Pool_2 deck is 22 spells (intentional sealed build with extra fixing land); LP outputs 23. `hamming_distance()` `//2` math breaks for unequal lengths. Under the new framework, this is less urgent (Hamming is context only) but still worth fixing eventually.
-5. **Splash key/no-key divergence.** Phase 4 found Spectacular Skywhale beating Maestro as splash candidate when no LLM API key is present. Calibration should be environment-independent. Triage queued.
+## Per-Set Calibration Workflow (Phase 10a COMPLETE — §5 PASS)
 
-### Stage 3 v1 known gaps (from original code review; mostly deferred)
-1. `role_coverage_bonus` missing from LP objective. Brief §3 specified tiered role weights with diminishing returns. Deferred to v1.1.
-2. `archetype_premium` floor at 1.0 not 0.8 — anti-synergy detection deferred to v2.
-3. Greedy fallback doesn't respect splash cap — minor edge case.
+The Phase 9 strategic investigation tested whether an LLM set profiler can accelerate per-set calibration enough to support a new MTG set within its commercially relevant window (~4-6 weeks). Outcome: **Build (Phase 10).** Merged at `42fd62d`. Phase 10a then built the production workflow and **validated generalization** on a post-cutoff set (TMNT) — §5 PASS / Branch A (2026-06-05). See `phase_10a_report.md`.
+
+### Phase 10a §5 outcome (2026-06-05)
+- **§5 PASS on TMNT (post-cutoff)** — A1 edit-pass 30 min, A2 archetype-ID strong (10/10 named correctly from oracle text), A3 PASS (Rule-4 ruling — profiler's 4.5 WB removal prior defensible; recount put true deviation at 1.5), A4/A5 PASS, A6 remediated.
+- **Discipline win.** Cowork independent verification overturned an erroneous Code report (A6 false-PASS — screen never ran; A3 over-counted deviation — missed Turncoat Kunoichi). Lesson → Phase 10b 10b-A: the validator gate must verify the committed artifact, not the reported claim.
+- **Caveats carried to 10b.** A3 passed on authority ruling over a marginal metric; structural validation is N=1 (one archetype/pool — F3 spec defect: A3's ≥3/4 threshold incompatible with single-anchor §5).
+
+### Phase 9 outcome summary
+- **Edit-pass time: 20 minutes** (Opus 4.6 profiler output → Oracle-ready calibration). Decisively inside <30 min Build threshold. (TMNT §5 confirmed 30 min on a harder post-cutoff set.)
+- **Archetype identification: 5/5 post bug fix** (D10 ARCHETYPE_ALIASES audit). Blind subset: 3/3.
+- **Structural priors: 3/4 archetypes PASS.** Prismari removal error 2.0 was the one miss — prompt-engineering target addressed in Phase 10a §3e/§4.4.
+- **must_include recall: 35.1% post bug fix.** Reframed: the metric measured agreement with one subjective baseline, not correctness. See philosophy section below.
+
+Sonnet 4.6 timed out on all 4 SOS profiler runs (D9). Opus 4.6 is the cost/latency baseline (~28 min/run for SOS; TMNT ~$5.86/run). Grok skipped (D11) — Opus result was decisive.
+
+### Philosophy shift on must_include subjectivity (Phase 9 close, 2026-05-21)
+
+Anthony's pool-specific `must_include` selections are **one defensible opinion among several**, not epistemically privileged over an LLM profiler's archetype-best nominations. Concrete example: Anthony included Ennis Debate Moderator as must_include for SOS Silverquill Repartee; a peer reviewer saw it as filler. Two experienced humans, two defensible answers.
+
+This doesn't mean the model is "right." It means must_include selection is **inherently subjective and pool-dependent**, and the Phase 6.5 recall metric was measuring agreement with one subjective baseline rather than absolute correctness. The right metric is **edit-pass-time-to-ship-ready** (Phase 9: 20 min; TMNT §5: 30 min) rather than recall against pool-specific GT.
+
+### Phase 10 architectural principle (locked at Phase 9 close)
+
+Per-set calibration workflow has three filters in series:
+1. **LLM profiler** nominates archetype-best candidates per archetype (fast, broad, set-aware).
+2. **Stage 1 `base_quality` screen** drops anything below threshold (objective, automatic — the "regression to mediocre" mitigation; `profiler/screen.py`).
+3. **Human edit pass** intervenes only on edge cases that survive both filters (light, subjective, ~20-30 min).
+
+This preserves objective quality grounding (Stage 1's base_quality framework remains the floor) while accepting LLM judgment at the margins where ambiguity is genuine.
+
+### Known gaps / Phase 10b scope (`phase_10b_kickoff_brief.md`)
+- **10b-A — Validator-gate integrity (highest priority).** Verify committed artifacts, not reported claims (A6 false-PASS + the 5/29 A7-JSON gitignore trap both slipped the gate).
+- **10b-B — Directional structural priors + extreme-flag floors (D10a-11).** Anchor-validate floor numbers; defer archetype-specific floors.
+- **10b-C — Multi-archetype §5 test design.** Fix the N=1 / F3 under-powering.
+- **10b-1 — 17lands ingestion** for Stage 1 `base_quality` priors (win-rate signal only).
+- **10b-2 — Transfer-prior loader (Approach G).** Now unblocked: N=2 (SOS + TMNT calibrated).
+- **10b-3 — Coarse confidence-band system** (emission + consumer).
+- **10b-4 — Edit-pass tooling** (design input = TMNT §5 edit-pass observations).
 
 ---
 
 ## Design Philosophy (Non-Negotiable)
 - **Anchors before formulas, formulas before code.** No coefficient gets tuned without a numeric target.
-- **Briefs before code.** Investigation briefs before fix briefs. Don't reason from the outside about coefficient interactions; instrument and look.
+- **Briefs before code.** Investigation briefs before fix briefs.
 - **Bands only for ratings.** S/A/B/C/noise tiers or coarse 1-10 quality. Never false-precision percentages.
 - **Math where possible, honest subjectivity elsewhere.** LP for sealed, scored quality for cards, explicit flags for uncertain calls.
-- **Validate relentlessly.** Held-out anchors, real-play pools, regression gates, validator subagent on every "passed" claim.
+- **Validate relentlessly.** Held-out anchors, real-play pools, regression gates, validator subagent on every "passed" claim. **And verify the committed artifact, not the reported claim** (Phase 10a A6 lesson).
 - **Cold hard truth over optimism.** Surface problems early.
+- **Anthony's reference decks are the calibration baseline FOR `quality_sum` AND `must_include`** (Phase 8 principle). Universal numbers drift from this and produce unvalidated structural targets.
+- **must_include selection is inherently subjective** (Phase 9 principle). Anthony's specific choices are one defensible answer; LLM profiler nominations are another. The framework respects both by screening profiler output through Stage 1 base_quality (objective floor) and accepting LLM judgment at the subjective margin via light human edit pass.
+- **Structural priors are directional, not gating** (Phase 10a / D10a-11 principle). Removal density, curve, and creature/archetype density shape the build as soft directional guidance with **extreme-flag floors** — they do not hard-gate it. `must_include` + `quality_sum` remain the hard anchors. Floor *shapes* + archetype-dependence come from sealed-domain reasoning (Grok-triangulated); floor *numbers* are anchor-validated against Anthony's reference decks before lock. Rationale: pool availability + reasonable-player disagreement mean a forced removal/curve/creature count drags in cards a strong player correctly cuts.
 
 ---
 
-## Workflow Discipline
+## Operational Discipline
+
+The AI Tool Governance section defines roles, rules, and flow. This section captures operational specifics that complement governance.
 
 ### Briefs and worktrees
-- **Briefs:** every phase gets a `.md` brief before code. Briefs live in the project folder and are committed.
-- **Worktrees:** isolated phase work uses git worktrees; merged to master via `--no-ff` merge commit so each phase is a visible block in history.
-- **Anchors:** every scoring/selection change must be tested against held-out anchors before merge.
+- Every phase gets a `.md` brief before code, committed to repo.
+- Isolated phase work uses git worktrees; merged via `--no-ff`.
+- **Phase 8 lesson:** Direct Claude Code to the explicit Phase worktree in the kickoff prompt, otherwise it spawns its own internal `.claude/worktrees/`.
+- **Phase 9 lesson:** Work may commit directly to the phase branch (e.g., `phase-9-llm-profiler-viability`) rather than a `claude/<adjective>-<name>` sub-branch. Either pattern works; just be consistent within a phase.
 
 ### Validator subagent gate
-- **`oracle-validator` subagent** lives at `.claude/agents/oracle-validator.md` (project-level) and `C:\Users\ajpbr\.claude\agents\oracle-validator.md` (user-level fallback for the Claude Code worktree-discovery bug — Issue #25816).
-- The validator is read-only (Bash, Read, Grep, Glob; no Edit/Write), runs on Opus 4.6, and verifies specific claims with structured CLAIM / EVIDENCE / VERDICT / CONFIDENCE / NOTES output.
-- **Every implementation phase that ends with a "passed" or "working" claim MUST invoke the validator on specific testable sub-claims before declaring done.** This pattern caught real defects across Phases 3, 4, and 5 (e.g., confirming that the Witherbloom-Infusion-vs-Lifegain rename did NOT mask Pool_3's score gap — the score gap was independently real).
-- Treat skipping the validator gate as a regression in discipline.
+- `oracle-validator` at `.claude/agents/oracle-validator.md` + user-level fallback at `C:\Users\ajpbr\.claude\agents\oracle-validator.md`.
+- Read-only (Bash, Read, Grep, Glob). Opus 4.6. Structured CLAIM / EVIDENCE / VERDICT / CONFIDENCE / NOTES output.
+- **Required for every implementation phase ending in a "passed" or "working" claim.**
+- May return INCONCLUSIVE on metric-definition ambiguity; resolve via decision-log entry, not autonomous validator ruling.
+- Validator may PASS pending-Anthony fields under OR-clauses where required actor is named (Phase 9 pattern). Watch for placeholders that should be substantive content.
+- **Verify the committed artifact, not the reported claim (Phase 10a A6 lesson).** Phase 10a §5 reported A6 PASS while the base_quality screen had never run, and the A7 JSONs were gitignored-not-committed (5/29). The gate must confirm each acceptance criterion's *committed artifact* exists and substantiates the claim — including a "gitignored-but-required → must be `git add -f`'d" check. Phase 10b §10b-A hardens this.
 
 ### Git from Cowork — hard rule
-- **Never run `git` commands from inside Cowork mode.** Two `.git` index corruption incidents (one on Google Drive, one on local virtiofs) trace to running git through Linux/cowork against the Windows filesystem.
-- The fix is workflow: Cowork edits files; Claude Code or PowerShell on the Windows side runs all git operations. The 30 seconds saved by running `git commit` from Cowork is not worth the 5-30 minute recovery from a corrupted index.
+- **Never run `git` from inside Cowork.** Two corruption incidents trace to this.
+- Cowork edits files; Claude Code or PowerShell handles git.
 
-### Model selection in handoffs
-- **Sonnet 4.6 (with extended thinking)** is the default for implementation work — executing well-specified briefs, running validators, multi-file refactors.
-- **Opus 4.6** for reasoning-about-correctness work — architectural decisions, calibration triage, validation. The validator subagent runs Opus by default.
-- Every brief should declare a recommended model in its header.
+### Model selection
+- **Sonnet 4.6 (extended thinking)** for implementation work where Sonnet's context is sufficient.
+- **Opus 4.6** for reasoning-about-correctness work, the validator subagent, and any LLM-as-component work where Sonnet's effective output capacity might be a problem (Phase 9 D9: Sonnet timed out on 220-card profiling).
+- Every brief declares recommended model in header.
 
-### Diagnosis errors
-- When Cowork diagnoses a failure from outside the code, write an *investigation* brief first and let Claude Code instrument the actual cause before writing a fix brief. Cowork has been wrong at least three times on this pattern (Phase 1E, Phase 1E revision, the Pool 5 LLM gap that turned out to be a JSON mislabel).
-- Treat prior Claude Code reports as claims requiring verification, not ground truth. Phantom-pass reports happened three times in pre-validator sessions.
+### Decision log
+- Anthony-via-chat decisions during a phase get a `phase_N_decisions.md` entry with timestamp. Validator-readable audit trail.
+- Phase 8 D1-D7 + Phase 9 D9-D11 + Phase 10a D10a-1–11 are the pattern examples.
+
+### Brief discipline
+- **Investigation-first split** (Phase 8 + 9 standard): §3 of any tuning/calibration/investigation brief is mandatory observation (inventory + baseline) before §4 prescriptive work.
+- **Reference-deck principle:** for any structural metric or threshold, prefer derivation from `correct_deck` per pool over universal numbers.
+- **Audit-driven fixes over patch-driven** (Phase 9 D10 pattern): when a bug surfaces in a comparison/alias/mapping table, enumerate the full universe of inputs and add all missing mappings — don't patch only the named case.
+
+### External consultation (Grok)
+- **Trigger phrase:** "this would change the framework, the calibration philosophy, or a sealed-MTG assumption I'm making."
+- **Pattern:** Cowork drafts review request → Anthony carries across → response → Cowork triangulates with Anthony tiebreaking.
+- **Don't institutionalize for routine decisions.** Latency tax is real.
+- **Grok strength varies by sub-domain.** Strong on community/product/player-behavior questions (Phase 9 scalability cycle; the D10a-11 structural-priors-directional consult). Less strong on framework calibration math (Phase 8 cycle). Treat Anthony's MTG-specific gut as the heaviest vote regardless.
 
 ---
 
@@ -214,44 +299,59 @@ The current 0/6 number is correct as reported but reflects the *old* (retired) t
 - FP&A Manager: strong SQL, data modeling, ETL, Power BI, DAX.
 - Python: emerging — write clear, commented, production-ready code with explanations.
 - MBA Finance + Competitive Strategy; probabilistic/EV thinking from 10+ years futures trading.
-- MTG Arena player, collector/sealed market interest, plays SOS sealed regularly.
+- MTG Arena player, collector/sealed market interest, plays SOS sealed regularly; also played TMNT sealed (the §5 generalization anchor).
 - **Preferred code style:** complete runnable scripts, detailed comments on *what* and *why*, explicit flags on sections needing validation.
 - **Preferred feedback style:** direct, critical, surface problems early. Cold hard truth over optimism.
 
 ---
 
-## Cowork + Claude Code Collaboration Model
-- **Cowork (this surface):** project management, briefs, calibration anchors, diagnostic reasoning, light editing. Never runs git.
-- **Claude Code:** heavy implementation, multi-file refactors, instrumentation, running validators, diagnosis from inside the code. Native Windows; runs git freely.
-- **oracle-validator subagent (within Claude Code):** independent verification of "passed" claims. Read-only.
-- Anthony decides which surface to use; Cowork hands off briefs to Claude Code, Claude Code reports back with validator-confirmed results that Cowork digests into the next brief.
+## Cowork + Claude Code + Grok Collaboration Model
+- **Cowork:** project management, briefs, calibration anchors, diagnostic reasoning, light editing, brief QA, independent verification of reported results. Never runs git.
+- **Claude Code:** heavy implementation, multi-file refactors, instrumentation, running validators. Native Windows; runs git freely.
+- **oracle-validator subagent (Claude Code):** independent verification of "passed" claims. Read-only. Opus 4.6.
+- **Grok (external):** triangulation on framework-level structural decisions per consultation discipline above.
+- Anthony decides which surface(s) to engage; lived MTG experience is the heaviest vote when AIs disagree or converge on something his gut flags.
 
 ---
 
 ## Session Startup Checklist
-1. Confirm working directory: `C:\dev\the-oracle-mtg` (or the equivalent Cowork mount under `/sessions/<id>/mnt/the-oracle-mtg/`).
-2. Check git status and current branch.
-3. Read the most recent brief in the project folder to see where the last session left off.
-4. Confirm scope: which stage are we working on, and is it a brief / implementation / calibration / diagnosis task?
-5. If diagnosis: write an investigation brief first.
-6. If kicking off any implementation phase: confirm the model recommendation, confirm the validator gate is in the brief, and confirm the brief is committed before Claude Code starts.
+1. Read `PROJECT_STATE.md` for current state.
+2. Confirm working directory: `C:\dev\the-oracle-mtg` (or Cowork mount).
+3. Check git status and current branch (PowerShell, not Cowork).
+4. Read the most recent brief in the project folder.
+5. Confirm scope: which stage / brief / implementation / calibration / diagnosis?
+6. If diagnosis: write an investigation brief first.
+7. If kicking off any implementation phase: confirm model recommendation, validator gate in brief, brief committed before Claude Code starts.
 
 ---
 
-## Next Priorities (as of 2026-05-15)
+## Next Priorities (as of 2026-06-05)
 
-Priority order, derived from `calibration_framework_2026-05-15.md` §10:
+1. **Phase 10b — Polish, Scale & Harden (top priority).** Promoted to kickoff (`phase_10b_kickoff_brief.md`). Sequence: **10b-A validator-gate integrity** (verify committed artifacts vs reported claims — highest leverage) → **10b-B directional structural priors** (anchor-validate floors, defer archetype floors) → **10b-2 transfer priors** (now N=2 with SOS+TMNT) → data/calendar-gated items (**10b-C multi-archetype §5**, **10b-1 17lands**). 10b-3 confidence bands / 10b-4 edit-pass tooling follow a consumer.
 
-1. **`must_include` generation + schema update implementation brief.** Operationalize the calibration framework: generate the per-pool `must_include` lists (Stage 1 quality scoring + Anthony's review), update `stage3_anchor_pools.json` to schema 1.2 with the new fields, update the validation harness to enforce the new pass criteria. ~1-2 sessions.
-2. **LP coefficient calibration brief.** Tune `CURVE_PENALTY_WEIGHT`, archetype premium, splash tax against the new framework. The four Phase 5 gaps (curve, removal, archetype density, length asymmetry) are addressed here. ~1-2 sessions.
-3. **Stage 1 `is_removal` extension.** Add BG pseudo-removal patterns (End of the Hunt, Knockout Maneuver, etc.). Smaller scope, ~1 session.
-4. **Stage 2 Silverquill over-firing fix.** Investigate why Silverquill payoffs trigger on so many non-Silverquill cards. ~1 session.
-5. **Per-set calibration overlay (longer-term direction).** Replace hardcoded structural targets (≥3 removal, ≥60% density) with set-specific calibration derived from analyzing each new set's card distribution and mechanics. Likely architecture: agent or coordinated agent team that profiles a new set (by card type and mechanic) and emits prescriptions like "this set's removal density is 1.2× standard." Connects to the existing "two-tier format-overlay architecture for Stage 1" roadmap item. Not next; on the horizon.
-6. **Mode A orchestrator design.** Depends on Stage 3 being calibrated. Real product work after the calibration sequence completes.
+2. **Cheap legacy revival follow-ons.** Deck Builder is PASS (use as-is). Synergy Finder + Bridge Cards revived (merge `efe2723`). PPR Scanner + Card Database + Cross-Engine need a small adapter layer over Phase 10 profile data (deferred — see `PROJECT_STATE.md` parked items; the "Phase 10 produces sweeps as byproduct" framing was corrected 2026-05-29).
+
+3. **Stage 2 Silverquill over-firing fix.** ~1 session. May be partially addressed by profiler-driven archetype assignment.
+
+4. **`role_coverage_bonus` implementation (Stage 3 v1.1).** Independent of Phase 10.
+
+5. **Legacy cleanup decisions** (remaining items + Gen archive). Cheap operational decisions; small dedicated session.
+
+6. **Mode A orchestrator design.** Depends on Phase 10 producing a working per-set workflow (now validated) + Mode B design decisions.
+
+7. **Friend-group involvement design.** Not blocking; review board for architecture/feature milestones.
 
 **Held / not blocking:**
-- Streamlit deprecation (`st.components.v1.html` removal) — only blocks if/when we re-wire the UI to the new pipeline.
-- Legacy `_diag_pool*.py` and `_build_anchor_pools.py` scripts — archived to `legacy/diag_2026-05-pre-rebuild/`; reference material only.
-- Bottom-up archetype discovery (Louvain clustering, seed-card expansion) — roadmap, not active.
-- `hamming_distance()` `//2` math fix for unequal-length decks — needed for clean Pool_2 reporting; lower priority under the new framework where Hamming is context only.
-- Splash key/no-key environment divergence — separate triage needed.
+- Streamlit deprecation (`use_container_width` past 2025-12-31 cutoff; only blocks if Streamlit is upgraded).
+- Legacy diag scripts (archived to `legacy/diag_2026-05-pre-rebuild/`).
+- Bottom-up archetype discovery (Louvain clustering, seed-card expansion).
+- `hamming_distance() //2` math, splash key/no-key triage.
+- Worktree cleanup: `the-oracle-mtg-phase-8/9/legacy-archaeology` safe to `git worktree remove`; `the-oracle-mtg-phase-10a` removable once the Phase 10a merge is confirmed.
+
+**Recently completed (audit trail):**
+- 2026-06-05: **Phase 10a COMPLETE — §5 PASS / Branch A** on TMNT (post-cutoff generalization validated). A1–A6 all PASS/remediated; A3 by Rule-4 ruling. Independent Cowork verification overturned an erroneous Code Branch-B report. Structural-priors-as-directional reframe decided (D10a-11, Grok-triangulated). `phase_10a_report.md`; Phase 10b promoted. D10a-9/10/11 filed.
+- 2026-05-29: PROJECT_STATE refresh + calibration framework v2 reframe + D10a-1–8 audit sweep.
+- 2026-05-28: Phase 10a §3+§4 (profiler production, base_quality screen, §3e priors, v3 corrective); A7 PASS 5/6.
+- 2026-05-22: Legacy features archaeology merged at `b61eb2c`; Phase 10a brief + 10b stub committed `c7171c1`; ideas backlog consolidated `878ae03`.
+- 2026-05-21: Phase 9 LLM profiler viability merged at `42fd62d` (Build outcome); AI tool governance finalized; `PROJECT_STATE.md` established.
+- 2026-05-14: Phase 8 LP coefficient calibration merged at `57b011f` (D1-D7); Phase 6.5 must_include + four-axis harness; Phase 7 hard LP must_include + Stage 1 `is_removal`.
