@@ -70,6 +70,7 @@ from stage2_archetype_selector import (
     ARCHETYPE_COLORS,
 )
 from role_taxonomy import classify_card
+from profiler.structural_flags import structural_extreme_flags
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -91,10 +92,23 @@ SPLASH_TAX_DEFAULT = 0.85
 # Format: {role: [(count_threshold, bonus_awarded), ...]}
 # The LP awards bonus_awarded when at least count_threshold cards with that
 # role are included. Each entry represents an incremental tier.
+#
+# Phase 10b-B (D10a-11): the removal schedule is DEMOTED from a near-hard target
+# (Phase 8 first=4.0 — large enough to swap a quality-7 card for a quality-3
+# removal, i.e. "drag in a card to hit a removal count") to a low DIRECTIONAL
+# nudge (first=0.50, diminishing fast, capped at 4 pieces). The nudge only breaks
+# ties toward interaction among similar-quality cards; it cannot override a
+# must_include (a hard constraint) or pull the deck below quality_sum (shrinking
+# an additive bonus can only raise the realized base-quality sum). The objective
+# backstop against a genuinely removal-LESS build is now the post-build
+# `removal < 1.0` extreme-flag (profiler/structural_flags.py), surfaced for human
+# attention — NOT a forced count. The other role-coverage bonuses are already
+# nudge-level and are functional role coverage (threat/CA/finisher), not the
+# removal/curve/density structural priors the D10b-3 reframe targets — left as-is.
 # ─────────────────────────────────────────────────────────────────────────────
 
 ROLE_BONUS_SCHEDULE: dict[str, list[tuple[int, float]]] = {
-    "removal":   [(1, 4.00), (2, 2.40), (3, 1.60), (4, 0.80), (5, 0.40)],  # Phase 8 §5: first=4.0 (was 0.50); proportional scaling preserves t1:t2=0.60
+    "removal":   [(1, 0.50), (2, 0.30), (3, 0.15), (4, 0.05)],  # Phase 10b-B: demoted from [(1,4.0),(2,2.4),(3,1.6),(4,0.8),(5,0.4)] to a directional nudge (D10a-11)
     "card_draw": [(1, 0.30), (2, 0.15), (3, 0.05)],
     "evasion":   [(1, 0.20), (2, 0.10), (3, 0.05)],
     "fixer":     [(1, 0.15), (2, 0.10)],
@@ -118,8 +132,17 @@ CURVE_TARGETS: dict[str, dict[int, int]] = {
 DEFAULT_LEAN = "midrange"
 
 # Penalty weight per card of deviation from curve target per CMC bucket.
-# Low v1 value to avoid over-constraining the objective; calibration pending.
-CURVE_PENALTY_WEIGHT = 0.10  # Phase 8 §5: 0.05 → 0.10 (D5-B candidate; marginal Pool_1 improvement, no QS regression)
+# Phase 10b-B (D10a-11): this is now explicitly a LOW-WEIGHT DIRECTIONAL NUDGE,
+# not a target the build must hit. At 0.10 it is already dominated by base_quality
+# (~5.5/card) — the LP freely deviates (e.g. Pool_1 stacks 11 two-drops), so it
+# imposes no hard cliff and cannot pull the deck below quality_sum. There is NO
+# curve hard floor in the LP; the prior ≤2.0 "curve hard floor" was a gate in
+# stage3_validate.py (max_bucket_ratio), demoted to directional in this phase. The
+# objective backstop against a genuinely broken curve is the post-build extreme-flag
+# set (single-bucket ≥11 / empty 2-4 band / smoothed adjacent ratio >10), surfaced
+# for human attention — not a forced shape. Weight left at the Phase 8 value:
+# lowering it only spikes curves further (more flagged LP outputs), no QS benefit.
+CURVE_PENALTY_WEIGHT = 0.10  # Phase 8 §5: 0.05 → 0.10; Phase 10b-B: reframed as directional nudge (hard floor removed from validator)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Archetype premium — role_taxonomy tier → objective multiplier mapping.
@@ -517,6 +540,15 @@ def build_deck(pool: list, config: dict, must_include: Optional[list] = None) ->
     close_cuts     = _build_close_cuts(candidates, selected, eff_values, card_roles)
     obj_val        = pulp.value(prob.objective)
 
+    # Phase 10b-B (D10a-11): post-build extreme-flag surface. The structural priors
+    # (removal/curve/density) are directional nudges in the objective above; these
+    # five flags are the objective backstop, computed AFTER the solve and attached to
+    # the rationale for the human (Mode B signal / build-sheet annotation / edit-pass).
+    # They do NOT re-run the LP and never auto-correct the deck. Single source of truth
+    # is profiler/structural_flags.py — ScoredCard exposes cmc_raw/type_line/is_removal/
+    # is_pseudo_removal, which that module's accessors read directly.
+    extreme_flags = structural_extreme_flags(selected)
+
     return {
         "deck":         deck_names,
         "splash_flags": splash_flags,
@@ -535,6 +567,7 @@ def build_deck(pool: list, config: dict, must_include: Optional[list] = None) ->
             "curve_distribution":        curve_dist,
             "curve_penalty":             round(curve_pen_val, 4),
             "archetype_synergy_density": round(arch_density, 4),
+            "extreme_flags":             extreme_flags,
             "selected_with_reasoning":   selected_with_reasoning,
             "close_cuts":                close_cuts,
             "splash_candidates_considered": splash_candidates_considered,
@@ -647,6 +680,7 @@ def _infeasible_result(config: dict, splash_considered: list, t_start: float,
             "curve_distribution":            {},
             "curve_penalty":                 0.0,
             "archetype_synergy_density":     0.0,
+            "extreme_flags":                 None,  # not evaluated — no deck was built
             "selected_with_reasoning":       [],
             "close_cuts":                    [],
             "splash_candidates_considered":  splash_considered,

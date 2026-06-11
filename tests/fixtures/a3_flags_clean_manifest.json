@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1.0",
+  "phase": "a3_flags_clean_test",
+  "description": "Teeth fixture manifest (Phase 10b-B A3 reframe): A3-style criterion pointing at a structurally sane deck. Expect OVERALL PASS — no extreme-flag trips.",
+  "criteria": [
+    {
+      "criterion_id": "A3_CLEAN",
+      "claim": "a structurally sane built deck trips no extreme-flag",
+      "artifact_glob": "tests/fixtures/a3_clean_deck.json",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": true,
+      "required_fields": ["deck"],
+      "deck_flag_check": {"deck_key": "deck"},
+      "unmutated_source_pattern": null,
+      "notes": "Test-only manifest. Exercises the deck_flag_check card-list path on a clean deck."
+    }
+  ]
+}

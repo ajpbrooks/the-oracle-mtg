@@ -1,0 +1,143 @@
+{
+  "_doc": "Teeth fixture: a structurally sane 23-card deck \u2014 clears all five extreme-flags. Card-list form.",
+  "deck": [
+    {
+      "cmc": 1,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 1,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 1,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 1,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 2,
+      "is_creature": true,
+      "is_removal": true,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 2,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 2,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 2,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 2,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 2,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 3,
+      "is_creature": false,
+      "is_removal": true,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 3,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 3,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 3,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 3,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 4,
+      "is_creature": false,
+      "is_removal": true,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 4,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 4,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 4,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 5,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 5,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 6,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    },
+    {
+      "cmc": 6,
+      "is_creature": true,
+      "is_removal": false,
+      "is_pseudo_removal": false
+    }
+  ]
+}

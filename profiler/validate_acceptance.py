@@ -39,6 +39,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+from profiler.structural_flags import (
+    structural_extreme_flags,
+    structural_extreme_flags_from_metrics,
+    tripped_flag_names,
+)
+
 MANIFEST_DEFAULT = Path("profiler") / "acceptance_manifest.json"
 
 PASS = "PASS"
@@ -221,6 +227,59 @@ def check_unmutation(screened_blob, source_label, source_blob):
 
 
 # ---------------------------------------------------------------------------
+# Computed check: extreme-flags on a built-deck artifact (Phase 10b-B A3 reframe)
+# ---------------------------------------------------------------------------
+
+def _extract_deck_data(obj, deck_key):
+    """
+    Navigate to the deck data inside a parsed artifact.
+    Returns (kind, data, error) where kind is "cards" (a list of card dicts) or
+    "metrics" (a precomputed-axes dict with removal_eq/creature_count/curve).
+    """
+    node = obj
+    if deck_key:
+        node, err = _nav_dotted_path(obj, deck_key)
+        if err:
+            return None, None, err
+    if isinstance(node, list):
+        return "cards", node, None
+    if isinstance(node, dict) and any(
+        k in node for k in ("removal_eq", "creature_count", "curve")
+    ):
+        return "metrics", node, None
+    where = f"'{deck_key}'" if deck_key else "top level"
+    return None, None, f"deck data at {where} is neither a card list nor a metrics object"
+
+
+def check_deck_flags(blob, label, deck_key):
+    """
+    Run the five structural extreme-flags on a committed/working deck artifact.
+    PASS iff NO flag trips (the A3 reframe's falsifiable backstop). Single source of
+    truth is profiler/structural_flags.py — thresholds are never duplicated here.
+
+    Returns (passed: bool, lines: list[str]).
+    """
+    obj, err = _parse_json(blob, label)
+    if obj is None:
+        return False, [f"deck_flag_check: {err}"]
+    kind, data, err = _extract_deck_data(obj, deck_key)
+    if err:
+        return False, [f"deck_flag_check: {err}"]
+
+    result = (structural_extreme_flags(data) if kind == "cards"
+              else structural_extreme_flags_from_metrics(data))
+    tripped = tripped_flag_names(result)
+    m = result["measured"]
+    measured = (f"[removal_eq={m['removal_eq']} creatures={m['creature_count']} "
+                f"max_bucket={m['max_single_bucket']} mid_sum={m['mid_band_sum']} "
+                f"adj_ratio={m['max_adjacent_ratio_smoothed']}]")
+    if tripped:
+        return False, [f"deck_flag_check: EXTREME-FLAG(S) tripped {tripped} {measured} "
+                       f"-> structurally fragile build, surfaced as FAIL/attention"]
+    return True, [f"deck_flag_check: no extreme-flag tripped {measured}"]
+
+
+# ---------------------------------------------------------------------------
 # Gitignore guard: produce the right diagnostic message
 # ---------------------------------------------------------------------------
 
@@ -259,6 +318,7 @@ def check_criterion_committed(criterion, ref):
     exclude_pattern = criterion.get("exclude_pattern")
     req_fields = criterion.get("required_fields", [])
     unmutated_pattern = criterion.get("unmutated_source_pattern")
+    deck_flag_cfg = criterion.get("deck_flag_check")
 
     lines = []
     fails = []
@@ -301,6 +361,12 @@ def check_criterion_committed(criterion, ref):
                     marker = "[OK]  " if passed else "[FAIL]"
                     (lines if passed else fails).append(f"  {marker} unmutation: {msg}")
 
+        # Extreme-flag check (Phase 10b-B A3 reframe): no flag may trip on the built deck.
+        if deck_flag_cfg:
+            passed, dlines = check_deck_flags(blob, artifact_path, deck_flag_cfg.get("deck_key"))
+            for ln in dlines:
+                (lines if passed else fails).append(f"  {'[OK]  ' if passed else '[FAIL]'} {ln}")
+
     if fails:
         return FAIL, lines + fails
     return PASS, lines
@@ -327,6 +393,7 @@ def check_criterion_working_tree(criterion):
     must_commit = criterion.get("must_be_committed", False)
     req_fields = criterion.get("required_fields", [])
     unmutated_pattern = criterion.get("unmutated_source_pattern")
+    deck_flag_cfg = criterion.get("deck_flag_check")
 
     lines = []
     fails = []
@@ -388,6 +455,12 @@ def check_criterion_working_tree(criterion):
                     passed, msg = check_unmutation(blob, source_path_str, source_blob)
                     marker = "[OK]  " if passed else "[FAIL]"
                     (lines if passed else fails).append(f"  {marker} unmutation: {msg}")
+
+        # Extreme-flag check (Phase 10b-B A3 reframe): no flag may trip on the built deck.
+        if deck_flag_cfg:
+            passed, dlines = check_deck_flags(blob, str(artifact_path), deck_flag_cfg.get("deck_key"))
+            for ln in dlines:
+                (lines if passed else fails).append(f"  {'[OK]  ' if passed else '[FAIL]'} {ln}")
 
     if fails:
         return FAIL, lines + fails

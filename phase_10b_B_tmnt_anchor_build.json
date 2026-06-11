@@ -1,0 +1,15 @@
+{
+  "_provenance": "TMNT 7-1 reference deck (phase_10a_section_3b_ii_DRAFT.md, Anthony-defended BW sneak/Alliance, 7-1 record). deck_metrics are the analysis-MEASURED axes from phase_10b_B_anchor_validation_analysis.md §1 (removal_eq is the A3 recount including Turncoat Kunoichi). directional_priors here are HAND-AUTHORED representative labels (the v4 profiler was NOT run this phase — no API key / oracle_cards.json in the worktree), chosen to match the measured deck: removal 3.0 is below the BW color prior (5-6) -> 'lighter'; 17 creatures -> 'creature-heavy'; the 2/6/8/3/2/2 curve -> 'balanced'. This is the committed built-deck record the Phase 10b-B A3 reframe checks. Going forward each profiled set commits a record in this shape with directional_priors emitted by the v4 profiler and deck/deck_metrics from the Stage 3 LP.",
+  "set": "TMT",
+  "anchor": "TMNT 7-1 BW sneak/Alliance",
+  "directional_priors": {
+    "removal":   {"direction": "lighter", "believed_extreme": false},
+    "curve":     {"direction": "balanced", "believed_extreme": false},
+    "creatures": {"direction": "creature-heavy", "believed_extreme": false}
+  },
+  "deck_metrics": {
+    "removal_eq": 3.0,
+    "creature_count": 17,
+    "curve": {"le1": 2, "2": 6, "3": 8, "4": 3, "5": 2, "ge6": 2}
+  }
+}

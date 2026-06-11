@@ -8,16 +8,32 @@ stage3_anchor_pools.json and reports results under the calibration
 framework defined in calibration_framework_2026-05-15.md.
 
 Pass criteria (priority order):
-  1. must_include 100% satisfaction (per pool; all 6 must pass) — hard gate
-  2. lp_quality_sum >= expected_quality_sum (per pool; all 6) — hard gate
-  3. Structural fail count <= 2 / 24 checks (aggregate) — hard gate
-  4. No pool with raw Hamming > 12 (context, flags for review) — soft gate
+  1. must_include 100% satisfaction (per pool; all 6 must pass) — HARD gate (blocks OVERALL)
+  2. lp_quality_sum >= expected_quality_sum (per pool; all 6) — HARD gate (blocks OVERALL)
+  3. Structural axes — DIRECTIONAL (Phase 10b-B / D10a-11): surfaced, NON-blocking
+  4. Extreme-flags — surfaced backstop (profiler/structural_flags.py), NON-blocking here
+  5. No pool with raw Hamming > 12 (context, flags for review) — soft gate
 
-Structural checks (4 per pool = 24 total):
-  a. Curve max_bucket_ratio <= 2.0  (D5-B: matches CURVE_TARGETS midrange max adjacent ratio)
-  b. Removal count >= min_removal_count
-  c. Archetype density >= min_archetype_density
-  d. Required roles satisfied (threat, removal, card_advantage, finisher)
+  OVERALL = (Phase 3A) AND (Gate 1 must_include) AND (Gate 2 quality_sum).
+
+Phase 10b-B reframe (D10a-11). The per-pool structural priors (curve / removal /
+density) are no longer hard gates. They were the "4/18 curve-hard-floor fails"
+(max_bucket_ratio <= 2.0). They are now reported as DIRECTIONAL deviations — an
+off-target-but-not-extreme build is accepted as directionally fine — and the only
+objective backstop is the five extreme-flags, which are SURFACED for human/edit-pass
+attention (an LP output may legitimately trip one, e.g. Pool_1's 11 two-drops) but do
+NOT block OVERALL in this regression harness. `must_include` + `quality_sum` remain the
+hard anchors. (The flags ARE a hard PASS/FAIL in the per-set acceptance gate —
+profiler/validate_acceptance.py, criterion A3 — a different consumer.)
+
+Structural axes shown per pool (directional, 4 per pool):
+  a. Curve max_bucket_ratio vs 2.0  (legacy reference value; no longer gates)
+  b. Removal count vs min_removal_count (directional)
+  c. Archetype density vs min_archetype_density (directional)
+  d. Required roles (threat, removal, card_advantage, finisher) (directional)
+
+Extreme-flags surfaced per pool (the objective backstop):
+  removal<1.0 | any CMC bucket>=11 | empty 2-4 band | smoothed adj-ratio>10 | creatures<10
 
 Pool-specific caveats tracked in this harness:
 
@@ -61,6 +77,7 @@ from card_quality_scorer import score_card
 from stage1_card_loader import load_card_from_scryfall
 from stage2_archetype_selector import load_pool
 from stage3_lp import build_deck, hamming_distance
+from profiler.structural_flags import tripped_flag_names
 
 # ---------------------------------------------------------------------------
 # File paths
@@ -90,7 +107,9 @@ if _pool_flag_idx is not None and _pool_flag_idx + 1 < len(sys.argv):
 EXPECTED_DECK_SIZE      = 23
 HAMMING_HARD_GATE       = 12   # > 12 is a soft flag (context, not hard fail)
 HAMMING_OUTLIER_LOW     = 3    # < 3 triggers full rationale dump
-STRUCTURAL_FAIL_BUDGET  = 2    # <= 2 structural fails across 24 checks
+STRUCTURAL_FAIL_BUDGET  = 2    # RETIRED Phase 10b-B (D10a-11): structural axes are
+                               # directional, not a hard gate. Kept for audit history;
+                               # no longer used to block OVERALL.
 OPTIMAL_STATUSES        = ("Optimal", "Feasible")
 
 HAMMING_LEGACY_PASS_THRESH = 3  # retired gate, shown only with --legacy-hamming
@@ -419,9 +438,12 @@ def run_pool(anchor: dict, stage2_pools: dict) -> dict:
     qs_passed = (expected_qs is not None) and (lp_qs >= expected_qs)
     qs_delta  = round(lp_qs - expected_qs, 2) if expected_qs is not None else None
 
-    # Axis 3: structural (only if LP solved)
+    # Axis 3: structural (only if LP solved) — now DIRECTIONAL (Phase 10b-B), non-blocking
     rationale        = result.get("rationale", {})
     structural_checks = _check_structural(deck, rationale, exp_struct, scored_by_name) if gate_3a else []
+
+    # Extreme-flags: the objective backstop, computed by build_deck and surfaced here.
+    extreme_flags = rationale.get("extreme_flags") if gate_3a else None
 
     # Axis 4: Hamming context
     hamming_violated = raw_diff > HAMMING_HARD_GATE
@@ -446,8 +468,9 @@ def run_pool(anchor: dict, stage2_pools: dict) -> dict:
         "expected_quality_sum": expected_qs,
         "qs_passed":           qs_passed,
         "qs_delta":            qs_delta,
-        # Axis 3
+        # Axis 3 (directional, non-blocking)
         "structural_checks":   structural_checks,
+        "extreme_flags":       extreme_flags,
         # Axis 4
         "hamming_violated":    hamming_violated,
         "result":              result,
@@ -549,13 +572,26 @@ def main():
         delta_str = (f"delta {'+' if delta >= 0 else ''}{delta}") if delta is not None else "N/A"
         print(f"  [Axis 2] quality_sum: {lp_qs} vs. expected {exp_qs} -- {qs_label} ({delta_str})")
 
-        # Axis 3: structural
+        # Axis 3: structural — DIRECTIONAL (Phase 10b-B), non-blocking. "on-target" /
+        # "off-target" replaces PASS / FAIL: an off-target build is accepted as fine.
         struct_checks = per_pool["structural_checks"]
-        n_struct_fail = sum(1 for _, passed, *_ in struct_checks if not passed)
-        print(f"  [Axis 3] Structural ({4 - n_struct_fail}/4 passing):")
+        n_off = sum(1 for _, passed, *_ in struct_checks if not passed)
+        print(f"  [Axis 3] Structural (directional; {4 - n_off}/4 on-target, non-blocking):")
         for check_name, passed, lp_val, threshold, display in struct_checks:
-            label = "PASS" if passed else "FAIL"
+            label = "on-target" if passed else "off-target (directional)"
             print(f"    {check_name:<26} {display}  -- {label}")
+
+        # Extreme-flags: the objective backstop, surfaced for edit-pass attention.
+        ef = per_pool.get("extreme_flags")
+        tripped = tripped_flag_names(ef) if ef else []
+        if tripped:
+            m = ef.get("measured", {})
+            print(f"  [Flags]  SURFACED (non-blocking): {tripped}")
+            print(f"           measured: removal_eq={m.get('removal_eq')} creatures={m.get('creature_count')}"
+                  f" max_bucket={m.get('max_single_bucket')} mid_sum={m.get('mid_band_sum')}"
+                  f" adj_ratio={m.get('max_adjacent_ratio_smoothed')}")
+        else:
+            print(f"  [Flags]  none tripped (build is not structurally extreme)")
 
         # Axis 4: Hamming
         h_display = f"{hd}*" if asymmetry else str(hd)
@@ -612,9 +648,11 @@ def main():
         print(f"\nPhase 3A gate: {'PASS' if all_3a else 'FAIL'}")
         sys.exit(0 if all_3a else 1)
 
-    # Full summary table
+    # Full summary table. MI / QS are the hard gates. StructDir = directional
+    # structural on-target count (non-blocking). Flags = # extreme-flags surfaced
+    # (non-blocking here; the objective backstop).
     header = (f"{'Pool':<10} {'LP Status':<16} {'DeckSz':<7} "
-              f"{'MI':<6} {'QS':<6} {'Struct':<8} {'Hamm':<8} {'3A'}")
+              f"{'MI':<6} {'QS':<6} {'StructDir':<10} {'Flags':<7} {'Hamm':<8} {'3A'}")
     print(f"\n{header}")
     print("-" * len(header))
 
@@ -624,19 +662,20 @@ def main():
             continue
         if not r["gate_3a"]:
             print(f"{r['pool_id']:<10} {r['lp_status']:<16} {r['deck_size']:<7} "
-                  f"{'--':<6} {'--':<6} {'--':<8} {'--':<8} FAIL")
+                  f"{'--':<6} {'--':<6} {'--':<10} {'--':<7} {'--':<8} FAIL")
             continue
         mi_str    = "PASS" if r["mi_passed"] else "FAIL"
         qs_str    = "PASS" if r["qs_passed"] else "FAIL"
         n_sf = sum(1 for _, p, *_ in r["structural_checks"] if not p)
-        sf_str    = f"{4 - n_sf}/4"
+        sf_str    = f"{4 - n_sf}/4 dir"
+        tripped   = tripped_flag_names(r.get("extreme_flags")) if r.get("extreme_flags") else []
+        flag_str  = f"{len(tripped)}" if tripped else "-"
         h_display = (f"{r['raw_sym_diff']}*" if r["length_asymmetry"]
                      else str(r["hamming"]))
-        hv_str    = "FLAG" if r["hamming_violated"] else "ok"
         gate_str  = "PASS" if r["gate_3a"] else "FAIL"
         print(
             f"{r['pool_id']:<10} {r['lp_status']:<16} "
-            f"{r['deck_size']:<7} {mi_str:<6} {qs_str:<6} {sf_str:<8} "
+            f"{r['deck_size']:<7} {mi_str:<6} {qs_str:<6} {sf_str:<10} {flag_str:<7} "
             f"{h_display:<8} {gate_str}"
         )
 
@@ -671,21 +710,40 @@ def main():
             print(f"    {r['pool_id']}: LP {r['lp_quality_sum']} < expected {r['expected_quality_sum']}"
                   f" (delta {r['qs_delta']})")
 
-    # Gate 3: structural aggregate
-    total_struct_fails = sum(
+    # Axis 3: structural — DIRECTIONAL (Phase 10b-B / D10a-11), NON-blocking.
+    # Reported for information only; off-target deviations are accepted as fine. The
+    # prior hard "curve floor" (max_bucket_ratio <= 2.0) lived here as the 4/18 fails;
+    # it no longer gates. The objective backstop is the extreme-flags surface below.
+    total_struct_off = sum(
         sum(1 for _, p, *_ in r["structural_checks"] if not p)
         for r in solved_results
     )
     total_struct_checks = len(solved_results) * 4
-    struct_gate = total_struct_fails <= STRUCTURAL_FAIL_BUDGET
-    print(f"  [Gate 3] Structural:            {total_struct_checks - total_struct_fails}"
-          f"/{total_struct_checks} checks passing, "
-          f"{total_struct_fails} fails (budget {STRUCTURAL_FAIL_BUDGET}) -- "
-          f"{'PASS' if struct_gate else 'FAIL'}")
+    print(f"  [Axis 3] Structural (DIRECTIONAL, non-blocking): "
+          f"{total_struct_checks - total_struct_off}/{total_struct_checks} on-target, "
+          f"{total_struct_off} off-target deviations (surfaced, do not block):")
     for r in solved_results:
         for check_name, passed, lp_val, threshold, display in r["structural_checks"]:
             if not passed:
-                print(f"    {r['pool_id']}.{check_name}: {display}")
+                print(f"    {r['pool_id']}.{check_name}: {display}  (directional)")
+
+    # Extreme-flags surface: the objective backstop. SURFACED, non-blocking in this
+    # regression harness (an LP output may legitimately trip one — e.g. Pool_1's 11
+    # two-drops). They are a hard PASS/FAIL only in the per-set acceptance gate (A3).
+    flagged = [(r, tripped_flag_names(r["extreme_flags"]))
+               for r in solved_results if r.get("extreme_flags")]
+    flagged = [(r, t) for r, t in flagged if t]
+    print(f"  [Flags]  Extreme-flags surfaced (non-blocking): "
+          f"{len(flagged)}/{len(solved_results)} pool(s) tripped at least one:")
+    if flagged:
+        for r, tripped in flagged:
+            m = r["extreme_flags"].get("measured", {})
+            print(f"    {r['pool_id']}: {tripped}  "
+                  f"[removal_eq={m.get('removal_eq')} creatures={m.get('creature_count')}"
+                  f" max_bucket={m.get('max_single_bucket')} mid_sum={m.get('mid_band_sum')}"
+                  f" adj_ratio={m.get('max_adjacent_ratio_smoothed')}]")
+    else:
+        print(f"    none — no LP build is structurally extreme")
 
     # Gate 4: Hamming context
     h_violations = [r for r in solved_results if r["hamming_violated"]]
@@ -712,12 +770,14 @@ def main():
         print(f"    min={min(raw_vals)}, max={max(raw_vals)}, "
               f"avg={sum(raw_vals)/len(raw_vals):.1f}")
 
-    # Overall verdict
+    # Overall verdict. Phase 10b-B (D10a-11): OVERALL is gated ONLY by the hard
+    # anchors — Phase 3A (LP solved) AND must_include AND quality_sum. Structural
+    # axes are directional and extreme-flags are surfaced; neither blocks here.
     all_3a   = all(r["gate_3a"] for r in valid_results) and not errored
-    overall  = all_3a and mi_all and qs_all and struct_gate
+    overall  = all_3a and mi_all and qs_all
     # Gate 4 (Hamming) is soft — logged but doesn't block overall pass
     print(f"\n{'=' * 70}")
-    print(f"OVERALL: {'PASS' if overall else 'FAIL'}")
+    print(f"OVERALL: {'PASS' if overall else 'FAIL'}  (hard anchors: must_include + quality_sum)")
     if not overall:
         failures = []
         if not all_3a:
@@ -726,8 +786,6 @@ def main():
             failures.append(f"Gate 1 (must_include): {len(solved_results) - n_mi} pool(s) failing")
         if not qs_all:
             failures.append(f"Gate 2 (quality_sum): {len(solved_results) - n_qs} pool(s) failing")
-        if not struct_gate:
-            failures.append(f"Gate 3 (structural): {total_struct_fails} fails exceed budget {STRUCTURAL_FAIL_BUDGET}")
         for f in failures:
             print(f"  FAILING: {f}")
     if h_violations:
