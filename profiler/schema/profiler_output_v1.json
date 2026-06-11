@@ -56,6 +56,33 @@
               }
             }
           },
+          "directional_priors": {
+            "type": "object",
+            "description": "Phase 10b-B (D10a-11): DIRECTIONAL structural priors. Per flag axis, a direction label + a believed_extreme boolean keyed to the five universal extreme-flags in profiler/structural_flags.py. Optional in the v1 schema (non-breaking; v2/v3 outputs omit it); the v4 prompt populates it. The numeric estimates remain in expected_structural and are no longer treated as targets the build must hit.",
+            "properties": {
+              "removal": {
+                "type": "object",
+                "properties": {
+                  "direction": {"type": "string", "enum": ["heavier", "average", "lighter"]},
+                  "believed_extreme": {"type": "boolean", "description": "Profiler believes a competent build would trip the removal<1.0 flag"}
+                }
+              },
+              "curve": {
+                "type": "object",
+                "properties": {
+                  "direction": {"type": "string", "enum": ["low", "balanced", "top-heavy"]},
+                  "believed_extreme": {"type": "boolean", "description": "Profiler believes a competent build would trip a curve flag (single bucket >=11 / empty 2-4 band / smoothed adjacent ratio >10)"}
+                }
+              },
+              "creatures": {
+                "type": "object",
+                "properties": {
+                  "direction": {"type": "string", "enum": ["creature-heavy", "balanced", "spell-heavy"]},
+                  "believed_extreme": {"type": "boolean", "description": "Profiler believes a competent build would trip the creatures<10 flag"}
+                }
+              }
+            }
+          },
           "confidence": {
             "type": "string",
             "enum": ["high", "medium", "low"],

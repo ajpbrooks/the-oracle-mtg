@@ -121,14 +121,24 @@
     },
     {
       "criterion_id": "A3",
-      "claim": "structural-prior alignment >= 3/4 archetypes within tolerance",
-      "artifact_glob": "DEFER",
+      "claim": "structural-prior alignment (Phase 10b-B reframe): the profiler emits DIRECTIONAL priors AND the built deck trips NO extreme-flag. The numeric removal-density <=1.0 tolerance is RETIRED (D10a-11 / D10b-3).",
+      "artifact_glob": "phase_10b_B_tmnt_anchor_build.json",
       "exclude_pattern": null,
-      "must_be_committed": false,
-      "mechanically_checkable": false,
-      "required_fields": [],
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "directional_priors",
+        "directional_priors.removal",
+        "directional_priors.curve",
+        "directional_priors.creatures",
+        "deck_metrics"
+      ],
+      "deck_flag_check": {
+        "deck_key": "deck_metrics",
+        "_doc": "Runs profiler/structural_flags.structural_extreme_flags on deck_metrics (a precomputed-axes object) or a card list; PASS iff no extreme-flag trips. Thresholds are NOT duplicated here — single source of truth is profiler/structural_flags.py."
+      },
       "unmutated_source_pattern": null,
-      "notes": "DEFERRED to Phase 10b-B per D-2. Criterion is being reframed from numeric tolerance (<=1.0) to directional guidance + extreme-flag floors. Do not build A3-specific assertion in 10b-A; build the clean seam for 10b-B to slot the A3 content rule into the criterion-agnostic machinery."
+      "notes": "Phase 10b-B reframe of the deferred A3 (D-2 -> D10a-11). OLD: removal_density within 1.0 of Anthony's deck on >=3/4 archetypes (numeric tolerance). NEW: PASS = (directional_priors present and well-formed -> 'directionally reasonable vs the reference deck') AND (deck_metrics/deck trips no extreme-flag). The committed artifact is the TMNT 7-1 anchor build (provenance in-file; deck axes from phase_10b_B_anchor_validation_analysis.md). Going forward each profiled set commits its build record in this shape: directional_priors from the v4 profiler, deck/deck_metrics from the Stage 3 LP. A deliberately-broken deck (0-removal / 12-at-one-CMC) trips the corresponding flag -> FAIL; see tests/test_a3_extreme_flags.py."
     }
   ]
 }

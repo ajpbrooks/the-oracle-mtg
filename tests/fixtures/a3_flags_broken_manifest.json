@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1.0",
+  "phase": "a3_flags_broken_test",
+  "description": "Teeth fixture manifest (Phase 10b-B A3 reframe): A3-style criterion pointing at a deliberately-broken 0-removal deck. Expect OVERALL FAIL — the removal extreme-flag must trip.",
+  "criteria": [
+    {
+      "criterion_id": "A3_BROKEN",
+      "claim": "a 0-removal built deck trips the removal extreme-flag",
+      "artifact_glob": "tests/fixtures/a3_broken_deck.json",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": true,
+      "required_fields": ["deck"],
+      "deck_flag_check": {"deck_key": "deck"},
+      "unmutated_source_pattern": null,
+      "notes": "Test-only manifest. The deck has removal_eq=0.0 (< 1.0) — must FAIL via the removal flag."
+    }
+  ]
+}
