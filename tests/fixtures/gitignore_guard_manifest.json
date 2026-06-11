@@ -1,0 +1,20 @@
+{
+  "manifest_version": "1.0",
+  "phase": "gitignore_guard_test",
+  "description": "Minimal manifest for the gitignore guard teeth test. Points to a file in phase_10a_profiler_outputs/ (a gitignored directory) to verify the guard fires correctly.",
+  "criteria": [
+    {
+      "criterion_id": "GUARD",
+      "claim": "gitignore guard fires when required artifact is gitignored-and-untracked",
+      "artifact_glob": "phase_10a_profiler_outputs/_gitignore_guard_test.json",
+      "exclude_pattern": null,
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "_test_marker"
+      ],
+      "unmutated_source_pattern": null,
+      "notes": "Test-only manifest. The artifact path lives in phase_10a_profiler_outputs/ which is gitignored. Tests whether validate_acceptance.py correctly fires the gitignore guard when the file exists locally but is not committed."
+    }
+  ]
+}
