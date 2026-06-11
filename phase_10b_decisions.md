@@ -30,3 +30,16 @@ Floors validated against all 7 defended decks (6 SOS + TMNT 7-1); see `phase_10b
 - **Creatures:** flag if creatures < 10 (kept from Grok; min observed = 12 → headroom). "Non-control" qualifier couples to the deferred type classifier; applied universally for now (Pool_5 at 15 clears comfortably).
 
 Hard anchors unchanged: `must_include` + `quality_sum` remain hard LP constraints. These five flags are the falsifiable backstop on the otherwise-directional priors.
+
+## D10b-4 — 10b-B COMPLETE + independently verified (2026-06-11)
+
+Directional structural priors + extreme-flag floors implemented (D10a-11 / D10b-3). Branch `phase-10b-b-directional-priors` (commits `b67c98f` §3, `09de965` §4); merge SHA _[Anthony/Code to fill on `--no-ff`]_.
+
+**Load-bearing §3 finding:** the per-pool structural targets lived in the **validator** (`stage3_validate.py` gates), not the LP objective. So the reframe removed the curve hard floor (`max_bucket_ratio ≤ 2.0`) and retired `STRUCTURAL_FAIL_BUDGET`; validator OVERALL is now `must_include AND quality_sum` only (curve/removal/density reported as directional, non-blocking). LP removal role-bonus demoted `[(1,4.0)…(5,0.4)] → [(1,0.5),(2,0.3),(3,0.15),(4,0.05)]` (directional nudge, breaks ties toward interaction without dragging in a worse card). No QS regression; **Pool_3 QS +2.35** — the LP stopped forcing a 0.5 pseudo-removal piece a strong player cuts (the D10a-11 thesis demonstrated). Five flags live in one pure module `profiler/structural_flags.py` (zero Oracle imports; thresholds nowhere else). A3 reframed: ≤1.0 tolerance retired → `deck_flag_check` (directional_priors present AND no extreme-flag); teeth verified (broken deck → FAIL).
+
+**Cowork independent verification:** ran `structural_flags` directly on the 7 defended decks (all CLEAR) + 5 teeth (each fires its target flag, incl. adjacent-ratio isolated at smoothed 11.0); confirmed thresholds = D10b-3 exactly + single-source/no-duplication; confirmed A3 manifest reframe + LP/validator changes by artifact read. oracle-validator: OVERALL PASS / HIGH (Claim 2 MEDIUM — honest: live Stage-1 curve bucketing differs ≤1 card from analysis; TMNT clears on analysis axes, not live card scoring).
+
+**Carry-forwards (non-blocking):**
+1. **Profiler v4 directional_priors *emission* NOT exercised on a live run this phase** (no API key / `oracle_cards.json` in build env → TMNT priors hand-authored, `deck_metrics` = analysis axes). A3 plumbing + teeth verified; generation un-run end-to-end. **Exercise on the next real profiler run.**
+2. **Production-path binding adjacent-ratio headroom = 9.0** (vs analysis 8.0; cause: Stage-1 vs raw-cmc bucketing ≤1 card). Still clears the >10.0 flag (~1.0 headroom, not ~2.0). A future spikier deck could trip it → surfaced, non-blocking.
+3. **`run_profiler.py` default v2→v4** (a v2 default emits non-directional priors that A3 now rejects) — endorsed, keep.
