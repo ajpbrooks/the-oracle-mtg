@@ -79,6 +79,7 @@ A "passed/working" claim on 10b-B is accepted only if oracle-validator confirms,
 ---
 
 ## §6 Decisions / open items
+- **STANDING ARTIFACT-COMMIT REQUIREMENT (from 10b-A verification).** Every profiler run in this phase (and onward) must **force-add the cost/audit log** (`run_audit.log`) and the screened JSON alongside the profiler output JSON — all three live under gitignored `phase_*_profiler_outputs/`, so use `git add -f`. Rationale: 10b-A found A5 (production cost) is mechanically *unverifiable* because `run_audit.log` was never committed in 10a. Committing it makes A5 gateable by `validate_acceptance.py` going forward.
 - **Floors are locked (D10b-3) — do not re-open in implementation.** If a number feels wrong mid-build, STOP and flag to Anthony (calibration authority); do not improvise.
 - **Archetype-specific floors are deferred to the D-4 classifier.** Do not add control/tempo-specific removal floors in this phase, even though §2.1 makes the universal removal floor permissive as a result.
 - **Directional weight magnitudes are a tuning choice** — pick low weights such that no structural nudge can override a `must_include` or pull the deck below `quality_sum`. Confirm the chosen weights don't silently re-create a hard target.
