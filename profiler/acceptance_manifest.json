@@ -1,0 +1,134 @@
+{
+  "manifest_version": "1.0",
+  "phase": "phase_10a",
+  "description": "Phase 10a §5 acceptance criteria: per-set profiler workflow (TMNT generalization test)",
+  "merge_ref_canonical": "5d2a3e7",
+  "investigation_findings": [
+    "A5: NO committed artifact — run_audit.log lives in gitignored phase_10a_profiler_outputs/ and was never force-added. Cost evidence is narrative prose in phase_10a_investigation.md only. A5 cannot be mechanically verified under the current setup. Recommendation: force-add run_audit.log alongside each profiler JSON, or embed cost in _meta.",
+    "A2: no committed reference archetype list to check against. Checker verifies artifact existence and field presence; recall comparison requires human/agent review.",
+    "A4: only removal_density anchors are committed (validate_a7.py, SOS-specific). Full-axis comparison (archetype_density, curve_target) lacks committed reference data.",
+    "A3: DEFERRED to Phase 10b-B per D-2. Criterion is being reframed from numeric tolerance to directional guidance + extreme-flag floors.",
+    "GITIGNORE TRAP: entire phase_10a_profiler_outputs/ directory is gitignored. All artifacts in it must be force-added via 'git add -f'. This is the root cause of both F1 (A7 JSONs, 2026-05-29) and A6 false-PASS (TMNT screened file, 2026-06-04)."
+  ],
+  "required_in_commit_allowlist": [
+    {
+      "pattern": "phase_10a_profiler_outputs/*.json",
+      "reason": "Raw profiler outputs and screened outputs; both required for A6/A7/A2/A4 verification",
+      "force_add_required": true,
+      "gitignore_rule": "phase_10a_profiler_outputs/"
+    },
+    {
+      "pattern": "phase_10a_profiler_outputs/run_audit.log",
+      "reason": "Cost/usage audit log; currently NOT committed (A5 gap — force-add in future phases)",
+      "force_add_required": true,
+      "status": "MISSING — A5 unverifiable without this"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "A6",
+      "claim": "base_quality screen ran and audit-trail artifact is committed and fully annotated",
+      "artifact_glob": "phase_10a_profiler_outputs/tmt_*_screened.json",
+      "exclude_pattern": null,
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "all(card_assignments[*].passes_base_quality_screen)",
+        "all(card_assignments[*].base_quality_score)",
+        "_screen_meta",
+        "_screen_meta.threshold",
+        "_screen_meta.screened_at",
+        "_screen_meta.total_unique_cards",
+        "_screen_meta.passes",
+        "_screen_meta.fails",
+        "_screen_meta.null_unscored"
+      ],
+      "unmutated_source_pattern": "strip_screened",
+      "notes": "The screened file is a parallel artifact — screen.py writes *_screened.json alongside the source, never modifying it. The mutation check verifies that the source file (same timestamp, without _screened) does not contain _screen_meta or passes_base_quality_screen. Both files live under phase_10a_profiler_outputs/ which is gitignored; both must be force-added. This criterion was the A6 false-PASS failure mode: the screen never ran, yet PASS was reported."
+    },
+    {
+      "criterion_id": "A7",
+      "claim": "removal-density priors within 1.0 of Anthony's decks on >=5/6 SOS pools",
+      "artifact_glob": "phase_10a_profiler_outputs/sos_*.json",
+      "exclude_pattern": "_screened",
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "archetypes",
+        "archetypes[0].name",
+        "archetypes[0].expected_structural",
+        "archetypes[0].expected_structural.removal_density"
+      ],
+      "unmutated_source_pattern": null,
+      "notes": "validate_a7.py measures the A7 pass/fail threshold (>=5/6 pools within 1.0 of anchor values). This manifest entry checks that the artifact is committed with required fields present. Path is gitignored — force-add required."
+    },
+    {
+      "criterion_id": "A1",
+      "claim": "edit-pass wall-clock time <= 30 minutes",
+      "artifact_glob": "phase_10a_section_5_a1_edit_pass_log.md",
+      "exclude_pattern": null,
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "contains:Wall-clock duration",
+        "contains:Start time",
+        "contains:End time"
+      ],
+      "unmutated_source_pattern": null,
+      "notes": "Log is a Markdown file. Checker verifies file is committed and contains required timing fields. Actual PASS/FAIL on the <=30 min threshold requires parsing the time values (human/agent review). The file must be committed to master, not just the phase branch."
+    },
+    {
+      "criterion_id": "A2",
+      "claim": "archetype identification recall >= 4/5 (>= 80%) vs Anthony's lived-experience archetypes",
+      "artifact_glob": "phase_10a_profiler_outputs/tmt_*.json",
+      "exclude_pattern": "_screened",
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "archetypes",
+        "archetypes[0].name",
+        "archetypes[0].color_pair"
+      ],
+      "unmutated_source_pattern": null,
+      "notes": "FINDING: A2 has no committed reference archetype list. Checker verifies the artifact exists and has archetype entries with name/color_pair. Recall comparison (>=4/5) requires human/agent review against a pre-committed reference list. Recommendation: add a 'reference_archetypes' list to the manifest for future phases so this comparison can be automated."
+    },
+    {
+      "criterion_id": "A4",
+      "claim": "max single-axis structural-prior error <= 3.0 across all archetypes vs reference decks",
+      "artifact_glob": "phase_10a_profiler_outputs/tmt_*.json",
+      "exclude_pattern": "_screened",
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "archetypes",
+        "archetypes[0].expected_structural.removal_density",
+        "archetypes[0].expected_structural.archetype_density",
+        "archetypes[0].expected_structural.curve_target"
+      ],
+      "unmutated_source_pattern": null,
+      "notes": "FINDING: A4's full-axis threshold comparison (<=3.0 max deviation) requires reference deck values for all archetypes. Only removal_density anchors are committed (validate_a7.py, SOS-specific). Checker verifies structural fields are present in artifact; the threshold comparison requires agent review or a committed anchor data file in future phases."
+    },
+    {
+      "criterion_id": "A5",
+      "claim": "production cost <= $500/yr at intended cadence",
+      "artifact_glob": "NONE",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": false,
+      "required_fields": [],
+      "unmutated_source_pattern": null,
+      "notes": "FINDING: A5 has no committed artifact. The run_audit.log lives in phase_10a_profiler_outputs/ (gitignored) and was never force-added. Cost evidence exists only as narrative prose in phase_10a_investigation.md §5 (~$5.86/run, well under $500/yr envelope). This criterion cannot be mechanically verified. Recommendation: force-add run_audit.log alongside each profiler JSON output so cost can be computed from committed evidence."
+    },
+    {
+      "criterion_id": "A3",
+      "claim": "structural-prior alignment >= 3/4 archetypes within tolerance",
+      "artifact_glob": "DEFER",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": false,
+      "required_fields": [],
+      "unmutated_source_pattern": null,
+      "notes": "DEFERRED to Phase 10b-B per D-2. Criterion is being reframed from numeric tolerance (<=1.0) to directional guidance + extreme-flag floors. Do not build A3-specific assertion in 10b-A; build the clean seam for 10b-B to slot the A3 content rule into the criterion-agnostic machinery."
+    }
+  ]
+}
