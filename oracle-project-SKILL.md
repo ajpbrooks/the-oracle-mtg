@@ -12,7 +12,7 @@ description: >
 
 # The Oracle — Project Context Skill
 
-**Last updated: 2026-06-05** (Phase 10a COMPLETE — §5 generalization gate PASS / Branch A on TMNT, a post-cutoff set; branch `phase-10a-profiler-production` merged to master; Phase 10b promoted to kickoff. See `phase_10a_report.md`. Supersedes the prior "§5 calendar-blocked" state.)
+**Last updated: 2026-06-11** (**Phase 10b CLOSED.** 10b-A validator-gate integrity ✅ + 10b-B directional priors + extreme-flag floors ✅ both merged + independently verified; 10b-2 transfer priors = NO-GO (10b-B obviated the payload — D10b-5); D-4 archetype-type classifier = NO-GO (non-auditable: only 2/15 types recorded — D10b-6). All remaining work is **10c** with explicit unblocks. See `phase_10b_decisions.md` (D10b-1..6) + `phase_10b_2_transfer_prior_gate_decision.md` §5. Phase 10a closed 2026-06-05.)
 
 ## What The Oracle Is
 
@@ -227,14 +227,17 @@ Per-set calibration workflow has three filters in series:
 
 This preserves objective quality grounding (Stage 1's base_quality framework remains the floor) while accepting LLM judgment at the margins where ambiguity is genuine.
 
-### Known gaps / Phase 10b scope (`phase_10b_kickoff_brief.md`)
-- **10b-A — Validator-gate integrity (highest priority).** Verify committed artifacts, not reported claims (A6 false-PASS + the 5/29 A7-JSON gitignore trap both slipped the gate).
-- **10b-B — Directional structural priors + extreme-flag floors (D10a-11).** Anchor-validate floor numbers; defer archetype-specific floors.
-- **10b-C — Multi-archetype §5 test design.** Fix the N=1 / F3 under-powering.
-- **10b-1 — 17lands ingestion** for Stage 1 `base_quality` priors (win-rate signal only).
-- **10b-2 — Transfer-prior loader (Approach G).** Now unblocked: N=2 (SOS + TMNT calibrated).
-- **10b-3 — Coarse confidence-band system** (emission + consumer).
-- **10b-4 — Edit-pass tooling** (design input = TMNT §5 edit-pass observations).
+### Phase 10b outcome (CLOSED 2026-06-11) + 10c scope
+**Phase 10b shipped:**
+- **10b-A — Validator-gate integrity ✅ merged + verified.** Deterministic `profiler/validate_acceptance.py` checks *committed* artifacts (criterion→artifact→field→check) + gitignore force-add guard; pre-merge gate + oracle-validator evidence source. Teeth confirmed (8f6daea→A6 FAIL; 5d2a3e7→A6 PASS).
+- **10b-B — Directional priors + extreme-flag floors ✅ merged + verified (D10b-3).** Five flags in one pure module `profiler/structural_flags.py` (removal<1.0; single-bucket≥11; empty-2–4; smoothed adj-ratio>10.0; creatures<10); curve hard floor removed from validator; A3 reframed. All 7 defended decks clear.
+- **10b-2 — Transfer-prior loader (Approach G) = NO-GO (D10b-5).** 10b-B retired the hard-target regime it transferred; per-set priors are now profiler-generated/directional, remaining LP coefficients universal. → 10c, gated behind payload-re-derivation (may *retire* it) + D-4 + a 3rd clean set.
+- **D-4 — Archetype-TYPE classifier = NO-GO (D10b-6).** The type is not a structured field — recorded for only 2/15 archetypes; WB Ninja Sneak silent high-conf error confirmed. → archetype-specific floors deferred; redesign (instrument type emission + novel/none branch + decouple flag) is 10c.
+
+**10c — Scale & Refine (each carries an explicit unblock; see `phase_10b_2_transfer_prior_gate_decision.md` §5):**
+- **Classifier instrumentation redesign** — unblocks archetype-specific floors + any archetype-type transfer. Natural first 10c pickup.
+- **10b-C — Multi-archetype §5** — needs ≥2 high-conf anchors on one post-cutoff set (new sealed volume).
+- **10b-2 transfer priors (re-scoped)** / **10b-1 17lands** / **10b-3 confidence bands** (needs consumer) / **10b-4 edit-pass tooling** (needs consumer).
 
 ---
 
@@ -325,9 +328,9 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 
 ---
 
-## Next Priorities (as of 2026-06-05)
+## Next Priorities (as of 2026-06-11)
 
-1. **Phase 10b — Polish, Scale & Harden (top priority).** Promoted to kickoff (`phase_10b_kickoff_brief.md`). Sequence: **10b-A validator-gate integrity** (verify committed artifacts vs reported claims — highest leverage) → **10b-B directional structural priors** (anchor-validate floors, defer archetype floors) → **10b-2 transfer priors** (now N=2 with SOS+TMNT) → data/calendar-gated items (**10b-C multi-archetype §5**, **10b-1 17lands**). 10b-3 confidence bands / 10b-4 edit-pass tooling follow a consumer.
+1. **Phase 10b — CLOSED.** Shipped 10b-A (validator-gate integrity) + 10b-B (directional priors + extreme-flag floors), both merged + independently verified. 10b-2 transfer priors + D-4 classifier both resolved NO-GO. **Next is Phase 10c — Scale & Refine**, top candidate the **archetype-type classifier instrumentation redesign** (D10b-6: emit type as a structured field + novel/none branch + decouple the flag) — it unblocks archetype-specific floors and any future type-based transfer. Other 10c items (multi-archetype §5, 17lands, transfer priors re-scoped, confidence bands, edit-pass tooling) are data/consumer-gated — see `phase_10b_2_transfer_prior_gate_decision.md` §5.
 
 2. **Cheap legacy revival follow-ons.** Deck Builder is PASS (use as-is). Synergy Finder + Bridge Cards revived (merge `efe2723`). PPR Scanner + Card Database + Cross-Engine need a small adapter layer over Phase 10 profile data (deferred — see `PROJECT_STATE.md` parked items; the "Phase 10 produces sweeps as byproduct" framing was corrected 2026-05-29).
 

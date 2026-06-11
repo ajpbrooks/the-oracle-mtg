@@ -33,7 +33,7 @@ Hard anchors unchanged: `must_include` + `quality_sum` remain hard LP constraint
 
 ## D10b-4 — 10b-B COMPLETE + independently verified (2026-06-11)
 
-Directional structural priors + extreme-flag floors implemented (D10a-11 / D10b-3). Branch `phase-10b-b-directional-priors` (commits `b67c98f` §3, `09de965` §4); merge SHA _[Anthony/Code to fill on `--no-ff`]_.
+Directional structural priors + extreme-flag floors implemented (D10a-11 / D10b-3). Branch `phase-10b-b-directional-priors` (commits `b67c98f` §3, `09de965` §4); merged `9869284`.
 
 **Load-bearing §3 finding:** the per-pool structural targets lived in the **validator** (`stage3_validate.py` gates), not the LP objective. So the reframe removed the curve hard floor (`max_bucket_ratio ≤ 2.0`) and retired `STRUCTURAL_FAIL_BUDGET`; validator OVERALL is now `must_include AND quality_sum` only (curve/removal/density reported as directional, non-blocking). LP removal role-bonus demoted `[(1,4.0)…(5,0.4)] → [(1,0.5),(2,0.3),(3,0.15),(4,0.05)]` (directional nudge, breaks ties toward interaction without dragging in a worse card). No QS regression; **Pool_3 QS +2.35** — the LP stopped forcing a 0.5 pseudo-removal piece a strong player cuts (the D10a-11 thesis demonstrated). Five flags live in one pure module `profiler/structural_flags.py` (zero Oracle imports; thresholds nowhere else). A3 reframed: ≤1.0 tolerance retired → `deck_flag_check` (directional_priors present AND no extreme-flag); teeth verified (broken deck → FAIL).
 
