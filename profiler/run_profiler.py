@@ -117,9 +117,16 @@ def main(
     logger.info("Prompt built: %d chars", len(prompt))
 
     # -- API call --
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        logger.error("ANTHROPIC_API_KEY environment variable not set")
+    # Resolve the key via config.get_api_key(), which loads .env at import time
+    # (config.py's documented contract), instead of reading os.environ directly.
+    # This lets a .env-only setup work — the onboarding runbook's "key in .env at
+    # the project root" guidance was previously broken for the profiler because
+    # run_profiler never imported config, so config._load_dotenv() never ran (D10c-5).
+    from config import get_api_key
+    try:
+        api_key = get_api_key()
+    except RuntimeError as exc:
+        logger.error("%s", exc)
         sys.exit(1)
 
     client = anthropic.Anthropic(api_key=api_key)
