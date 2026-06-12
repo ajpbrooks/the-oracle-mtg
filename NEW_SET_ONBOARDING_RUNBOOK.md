@@ -98,7 +98,8 @@ git commit -m "Onboard <SET>: profiler run + screen + edit pass + type labels"
 |---|---|---|
 | `No cards found for set code '<X>'` | Wrong code (used uppercase) or stale data | Use Scryfall **lowercase** code; run Step 1 refresh. New set may lag Scryfall bulk by ~1 day. |
 | Re-run returns identical output after a prompt edit | **Cache version trap** (D10c-4) — cache keys on `prompt_version`, not text | Add `--force-refresh`, or bump the prompt version / content-hash the key (durable fix). |
-| `ANTHROPIC_API_KEY is not set` | Key not in `.env` or shell | Set it in `.env` at repo root or export in shell. |
+| `ANTHROPIC_API_KEY is not set` | Key not in `.env` or shell | The key lives in a **gitignored `.env` at the main repo root**. Set it there or export in shell. |
+| Same error, but **only when running from a worktree** | Git worktrees don't share gitignored files — the main repo's `.env` isn't present in the worktree | Copy `.env` into the worktree root (it's gitignored there too — verify with `git check-ignore .env`), **or** promote the key to a Windows **user env var** (`setx`) so cwd/worktree never matters (shell env wins over `.env`). Never paste the key into chat or a tracked file. |
 | `oracle_cards.json not found` | Bulk file missing | `python refresh_data.py --download-only`. |
 | Profiler run hangs / times out | Sonnet on a full set (D9) | Use `--model claude-opus-4-6`. |
 | Zero `low_confidence_flags` for a 200+ card set | Not credible per prompt contract | Re-run / inspect — the prompt requires a non-empty flag list. |
