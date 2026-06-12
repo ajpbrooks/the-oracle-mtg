@@ -1,6 +1,26 @@
 # Phase 10b-B Profiler Prompt — v4
 #
-# Status: FINAL (directional-priors reframe, 2026-06-11).
+# Status: FINAL (directional-priors reframe, 2026-06-11; classifier instrumentation, 2026-06-12).
+#
+# Changes in Phase 10c (D10c-1, D10c-2 — archetype-type classifier instrumentation;
+# v4 stays the version, edited in place per the 10c brief §4):
+# - archetype_type + type_confidence are now STRUCTURED, MANDATORY fields on every
+#   archetype (schema required[] + validate.py fallback), not buried in build-priority
+#   flag prose. Makes the classifier auditable 15/15 (was 2/15 — only ceiling-movement
+#   archetypes left a trace).
+# - Step 1 category labels aligned to the locked enum tokens (synergy-payoff,
+#   spell-velocity, aggro, control, midrange, combo) + a new `novel` branch (W1): fits
+#   none of the six anchors → archetype_type="novel", type_confidence="low", NO
+#   type-ceiling applied, forced flag. (lifegain-synergy → synergy-payoff so the token
+#   generalizes beyond lifegain.)
+# - Type→ceiling table: added a `novel` row (no ceiling, color-prior as-is); row labels
+#   tokenized.
+# - New Trigger 7 (W2): forces a low_confidence_flag when archetype_type=="novel" OR
+#   type_confidence=="low", DECOUPLED from ceiling-movement (Trigger 6 stays as the
+#   separate ceiling-movement signal). Closes the WB Ninja Sneak silent high-confidence
+#   path.
+# - WORKED EXAMPLES 1-3 emit the two new fields (Witherbloom + Silverquill synergy-payoff,
+#   Lorehold spell-velocity; all type_confidence high).
 #
 # Changes from v3 (Phase 10b-B / D10a-11 — structural priors become DIRECTIONAL):
 # - Structural priors (removal/curve/density) reframed from TARGETS the build must hit
@@ -53,7 +73,7 @@ You are an expert MTG sealed-format analyst. Your task is to profile a Magic: Th
 
 Analyze the provided card data and produce a JSON output containing:
 
-1. **Archetypes**: Identify the 2-color guild archetypes in this set. For each archetype, provide its color pair, a brief mechanic summary, anchor cards (the payoff cards that define it), estimated structural build targets (`expected_structural`), **directional structural priors** (`directional_priors` — see below), and a confidence level.
+1. **Archetypes**: Identify the 2-color guild archetypes in this set. For each archetype, provide its color pair, a brief mechanic summary, anchor cards (the payoff cards that define it), estimated structural build targets (`expected_structural`), **directional structural priors** (`directional_priors` — see below), an **archetype-type classification** (`archetype_type` — exactly one of the seven enum tokens `synergy-payoff`, `spell-velocity`, `aggro`, `control`, `midrange`, `combo`, `novel`, using `novel` when no anchored type fits) and your **type confidence** (`type_confidence` — `high`/`medium`/`low`, distinct from the identification-confidence below), and a confidence level. `archetype_type` and `type_confidence` are **mandatory for every archetype** — see Step 1 of the build-priority constraint for how to assign them.
 
 2. **Card assignments**: For every card in the input, assign archetype affinities using the S/A/B/C/noise tier system. A card can appear in multiple archetypes at different tiers (this is expected — many cards are generically playable or bridge archetypes).
 
@@ -163,37 +183,52 @@ check against the archetype's game plan. The color prior is an UPPER BOUND
 on removal density, not a target. If the archetype's mandatory slots crowd
 out the budget, scale down.
 
-Step 1 — Identify the archetype type.
+Step 1 — Identify the archetype type. Emit it as the structured field
+`archetype_type` using the exact lowercase-hyphenated enum token shown in
+bold for each category below, and emit `type_confidence` (high/medium/low) —
+your confidence in the TYPE assignment, distinct from the archetype
+identification `confidence`. Both fields are MANDATORY for every archetype.
 
 Use these observable patterns as anchors when deciding archetype type
 (do not treat them as exhaustive):
 
-- **Lifegain / synergy-payoff**: language like "if you gained life this
-  turn", "Pest", "whenever you gain life", Infusion-style payoffs, or
-  heavy +1/+1 counter synergy triggers.
-- **Spell-velocity**: "whenever you cast", "spells-matter", "flashback",
+- **`synergy-payoff`** (a build-around payoff engine that wants its slots for
+  enablers/payoffs over removal; lifegain is the SOS instance): language like
+  "if you gained life this turn", "Pest", "whenever you gain life",
+  Infusion-style payoffs, or heavy +1/+1 counter synergy triggers.
+- **`spell-velocity`**: "whenever you cast", "spells-matter", "flashback",
   looting tied to spell count, or "draw a card" triggers that fire on
   casting spells.
-- **Aggro**: low-CMC aggressive creatures, haste, reach, or pressure-focused
+- **`aggro`**: low-CMC aggressive creatures, haste, reach, or pressure-focused
   language with few card-advantage or payoff engines.
-- **Control**: heavy card draw, sweepers, counterspells, or finishers that
+- **`control`**: heavy card draw, sweepers, counterspells, or finishers that
   suggest a long game plan.
-- **Midrange**: balanced mix of threats and answers with no dominant
+- **`midrange`**: balanced mix of threats and answers with no dominant
   velocity, lifegain, or combo signals.
-- **Combo**: tutors ("search your library"), protection, or specific
+- **`combo`**: tutors ("search your library"), protection, or specific
   piece-assembly language.
 
 If multiple patterns appear, choose the dominant game plan signaled by the
 highest-density language.
 
+- **`novel`** (none-of-the-anchors branch): if the archetype's dominant game
+  plan fits none of the six anchored types above — or fits only weakly /
+  ambiguously — set `archetype_type: "novel"` and `type_confidence: "low"`.
+  Do NOT force-fit a novel archetype into the nearest anchor: a brand-new set
+  is expected to contain novel types by construction. (If you DO recognize an
+  anchor but only ambiguously, emit that best-guess token at
+  `type_confidence: "low"` rather than `novel` — Trigger 7 below forces a flag
+  either way.)
+
 | Type | Typical removal_density |
 |---|---|
-| Lifegain / synergy-payoff | 1.0–2.5 regardless of color prior |
-| Spell-velocity | 1.5–3.0 — color prior is a ceiling, not a target. Do NOT shift upward on signal #3 (X-damage burn) when archetype is spell-velocity. |
-| Aggro | Color prior minus 1.0 typical |
-| Control | Color prior or higher |
-| Midrange | Match color prior |
-| Combo | 1.0–2.0 regardless of color prior |
+| `synergy-payoff` | 1.0–2.5 regardless of color prior |
+| `spell-velocity` | 1.5–3.0 — color prior is a ceiling, not a target. Do NOT shift upward on signal #3 (X-damage burn) when archetype is spell-velocity. |
+| `aggro` | Color prior minus 1.0 typical |
+| `control` | Color prior or higher |
+| `midrange` | Match color prior |
+| `combo` | 1.0–2.0 regardless of color prior |
+| `novel` | **No type-ceiling applied** — use the color-prior-with-signals estimate as-is, and emit the forced novelty flag (Trigger 7). Do NOT silently cap or inflate. |
 
 Step 2 — Apply the constraint.
 
@@ -208,11 +243,11 @@ build-priority ceiling [Y] → final removal_density [Z]"
 Worked examples (SOS):
 
 - BG Witherbloom Infusion: color-prior-with-signals → 4.5; archetype type
-  → Lifegain/synergy-payoff (ceiling 1.0-2.5); final → 2.0 with
+  → `synergy-payoff` (ceiling 1.0-2.5); final → 2.0 with
   build-priority flag.
 
 - UR Prismari Opus: color-prior-with-signals → 3.0 (signal #3 burn upshift);
-  archetype type → Spell-velocity (ceiling 1.5-3.0, do NOT shift upward on
+  archetype type → `spell-velocity` (ceiling 1.5-3.0, do NOT shift upward on
   signal #3); final → 1.5 with build-priority flag noting signal #3
   suppression.
 
@@ -221,7 +256,7 @@ Worked examples (SOS):
 
 ### Low-confidence flags
 
-Populate `low_confidence_flags` with a string entry for each of the following six triggers:
+Populate `low_confidence_flags` with a string entry for each of the following seven triggers:
 
 **Trigger 1 — Ambiguous tier assignment.** You assigned a tier but expressed explicit uncertainty in the card's `notes` field. Emit: `"Card [NAME] — [brief reason for uncertainty]"`
 
@@ -234,6 +269,8 @@ Populate `low_confidence_flags` with a string entry for each of the following si
 **Trigger 5 — High-tier multi-archetype bridge.** You assigned the same card at S-tier in one archetype and A-tier or better in a second archetype. These are the cases most likely to have over-fired. Emit: `"Cross-archetype S/A: [NAME] — [arch1] S, [arch2] A — [one-sentence justification for both]"`
 
 **Trigger 6 — Archetype-build-priority adjustment.** Your archetype-type constraint pulled removal_density below the color-prior-with-signals estimate by more than 1.0 slot. Emit using the build-priority flag format from the constraint section.
+
+**Trigger 7 — Archetype-type uncertainty (forced).** If `archetype_type == "novel"` OR `type_confidence == "low"`, emit a flag naming the archetype **independently of any ceiling-movement**: `"Archetype [NAME] — type classified as [TYPE] at [type_confidence] confidence; removal_density [Z] uses the color-prior with NO type-ceiling — verify archetype type and removal target by hand."` (If the type is a recognized anchor at low confidence and a type-ceiling *was* applied in Step 2, replace "uses the color-prior with NO type-ceiling" with "type-ceiling applied at low confidence".) This trigger fires independently of ceiling-movement — it is the safety net that Trigger 6 (which fires only when a ceiling actually moves the estimate) is not: a `novel` type that gets no ceiling still surfaces here. Keep Trigger 6 as a separate, secondary signal.
 
 A set profile with zero `low_confidence_flags` is not credible for a 200+ card set. If a trigger category genuinely doesn't apply, include a single entry: `"No [category] flags for this set — [reason]"`.
 
@@ -269,9 +306,13 @@ Below is the correct output for the Witherbloom Lifegain archetype. Study the fo
     "curve":     {"direction": "balanced", "believed_extreme": false},
     "creatures": {"direction": "creature-heavy", "believed_extreme": false}
   },
-  "confidence": "high"
+  "confidence": "high",
+  "archetype_type": "synergy-payoff",
+  "type_confidence": "high"
 }
 ```
+
+`archetype_type` reasoning: **`synergy-payoff`** at **high** confidence — Infusion ("if you gained life this turn") + Pest lifegain triggers are a textbook build-around payoff engine that spends slots on enablers/payoffs rather than removal.
 
 `directional_priors` reasoning: removal **lighter** — the BG color prior is ~4.5, but the Lifegain/synergy-payoff game plan needs its slots for Pest generators and Infusion payoffs, so it runs below the color prior (not removal-LESS, so `believed_extreme: false`). Curve **balanced**. Creatures **creature-heavy** — Pest tokens and Infusion bodies; nowhere near the `<10` floor.
 
@@ -358,9 +399,13 @@ Below is the correct output for the Witherbloom Lifegain archetype. Study the fo
     "curve":     {"direction": "balanced", "believed_extreme": false},
     "creatures": {"direction": "balanced", "believed_extreme": false}
   },
-  "confidence": "high"
+  "confidence": "high",
+  "archetype_type": "spell-velocity",
+  "type_confidence": "high"
 }
 ```
+
+`archetype_type` reasoning: **`spell-velocity`** at **high** confidence — Flashback + "whenever one or more cards leave your graveyard" payoffs make this a spells-matter velocity engine; do NOT shift removal upward on signal #3 for this type.
 
 `directional_priors` reasoning: removal **lighter** — WR color prior is ~4-5, but as a Spell-velocity archetype the build wants flashback fuel and graveyard-leaves payoffs over a high one-shot-removal count, so it sits a touch below the color prior. Curve **balanced**. Creatures **balanced** — runs the archaeologist payoff bodies plus spells; comfortably above the `<10` floor.
 
@@ -435,9 +480,13 @@ This example demonstrates the **over-firing pattern** to avoid when a set has a 
     "curve":     {"direction": "low", "believed_extreme": false},
     "creatures": {"direction": "creature-heavy", "believed_extreme": false}
   },
-  "confidence": "high"
+  "confidence": "high",
+  "archetype_type": "synergy-payoff",
+  "type_confidence": "high"
 }
 ```
+
+`archetype_type` reasoning: **`synergy-payoff`** at **high** confidence — Repartee creatures grow "whenever you cast a spell that targets one or more creatures you control"; the deck spends slots on creature-targeting tricks that double as payoff fuel, the defining synergy-payoff shape (lifegain is not required for the token).
 
 `directional_priors` reasoning: removal **lighter** — WB color prior is ~5-6, but Repartee spends slots on creature-targeting tricks (which double as Repartee fuel) rather than maxing pure removal, so it lands below the color prior. Curve **low** — the 1-2 band is the heaviest (3 + 6), an aggressive snowball curve. Creatures **creature-heavy** — Repartee bodies are the win condition; far from the `<10` floor.
 
