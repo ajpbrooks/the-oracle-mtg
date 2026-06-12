@@ -104,6 +104,18 @@ Type→ceiling table (lines 189–196): add a row —
 
 This is the exact WB fix: novel → no silent ceiling, color-prior preserved, **but the human is cued.** (Also align the existing table's first-row label — "Lifegain / synergy-payoff" — to the locked `synergy-payoff` token; the row's ceiling and pattern anchors are unchanged.)
 
+### Change 2b — Step-1 boundary clarity for set-signature mechanics (D10c-3)
+
+Added after the TMNT re-run: type accuracy was 8/10 against Anthony's locked labels, both misses being `synergy-payoff` read as `midrange` in the Sneak/Disappear value-engine cluster (WU Sneak Blink, UB Disappear Value), both at `medium` confidence. The model swept the whole signature-mechanic cluster coarsely. Add to **Step 1** a define-vs-ride disambiguation:
+
+> *A set-signature mechanic (e.g. TMNT's Sneak / Disappear) appears across archetypes of different types — classify by whether the mechanic **defines** the game plan or merely **rides** it:*
+> - *Dedicated **value engine** built ON the mechanic (repeated ETB re-triggers, token / Disappear / blink payoff loops as the win condition) → **`synergy-payoff`**.*
+> - *Pure **combat-tempo** deck using the mechanic for evasion/value incidentally (e.g. a Ninja tribal aggro deck) → **`aggro`**.*
+> - *A **value-grind** deck where the mechanic is one of several engines, not the dedicated core (lifegain / Food / removal alongside) → **`midrange`**.*
+> *Worked contrast (TMNT): UB Disappear Value (Krang & Shredder token-and-free-spell engine) **defines** → synergy-payoff; WB Ninja Ambush (Ninja combat tempo) **rides** → aggro; BG Disappear Midrange (Food/lifegain value grind) → midrange.*
+
+This is a **prompt-clarity** edit, not a coefficient/heuristic tune — it sharpens existing Step-1 guidance with a worked contrast. Heavier options (Trigger-7-to-medium, mechanic-density priors) were **rejected for now** (D10c-3): Trigger-7-to-medium fires at 2/6 precision on this run (alarm fatigue), and a density prior is N=1 calibration. Those are deferred to a post-Marvel pass with N=2.
+
 ### Change 3 — Decouple the flag from ceiling-movement (W2)
 
 In the **Low-confidence flags** section (~line 236), add a new trigger (keep the existing ceiling-movement build-priority flag as a *separate, secondary* signal — it still has value when a real ceiling fires):
@@ -119,7 +131,7 @@ Net effect on the WB regression case: type = `novel`, `type_confidence` = `low`,
 A brief ending in a "working" claim must name its gate (discipline §7). This gate has three parts, all over committed artifacts via `profiler/validate_acceptance.py` (extend its manifest with these criteria):
 
 1. **Structured-field completeness.** Every archetype object in the post-redesign run carries `archetype_type` ∈ enum **and** `type_confidence` ∈ {high,medium,low}. Target: **N/N archetypes** (e.g., 10/10 on a TMNT re-run), vs the old 2/15. A single archetype missing either field = FAIL.
-2. **WB Ninja Sneak silent-path closed (the regression test).** Re-run TMNT through the redesigned v4. The WB Ninja Sneak archetype MUST emit `archetype_type: "novel"` (or `"control"`/other at `type_confidence: "low"`) **AND** a Trigger-7 forced flag in its `low_confidence_flags`. Assert: **the old silent path — `confidence: high`, no type, no flag — can no longer occur.** This is the artifact-level proof the fix works on the actual historical failure.
+2. **Type-accuracy vs locked labels (RE-SPEC, D10c-3).** The original "WB = `novel` + forced flag" criterion was built on a **false premise** — ground truth (Anthony, Rule 4) is that WB Ninja Ambush is `aggro`, and TMNT contains **no genuinely novel type** (0/10 by lived-experience labels in `phase_10c_tmnt_type_labeling_sheet.md`). Replaced with: on the **post-edit (Change 2b) TMNT re-run**, `archetype_type` matches Anthony's locked labels for **≥ 9/10** archetypes, improving on the pre-edit **8/10** baseline, with **no regression** on a previously-correct archetype — specifically **BG Disappear Midrange must stay `midrange`** (the over-correction risk the edit is worded to avoid). If a previously-correct archetype flips, Code **stops and reports** for adjudication rather than auto-merging (LLM-noise vs real regression). The **novel branch is NOT asserted here** — it never fires on TMNT by construction; its real validation is the **Marvel** run (§7).
 3. **Artifact discipline (carry-forward #2).** The run force-adds `run_audit.log` + the `*_screened.json` alongside the output JSON (all under gitignored `phase_*_profiler_outputs/`) so the gate is mechanically checkable. `validate_acceptance --committed <ref>` must read these from the commit, not the working tree.
 
 The **oracle-validator** subagent runs `validate_acceptance.py --committed <merge-ref>` and reads the per-criterion table as the evidence source. Do not accept a Code "PASS" report without it (Phase 10a A6 lesson).
