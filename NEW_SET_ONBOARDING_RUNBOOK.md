@@ -4,6 +4,8 @@
 **Frequency:** As needed — once per new sealed-relevant set release
 **Last updated:** 2026-06-12 · **Last run:** TMNT, 2026-06-05 (inside the Phase 10a §5 investigation — first *routine* run will be Marvel)
 
+> **Next set — Marvel Super Heroes (pre-flight confirmed 2026-06-12).** Scryfall main-set code **`msh`** (~384 cards), release **2026-06-26**. It's Universes Beyond → **post-cutoff** (a real novel-type test for the 10c classifier) and **larger than SOS/TMNT** (~384 vs ~200–250) → expect higher profiler cost/time and **definitely use `--model claude-opus-4-6`** (Sonnet timed out at 220 cards, D9). Run command will be `python -m profiler.run_profiler --set msh --model claude-opus-4-6 --force-refresh`. Confirm `msh` has a sealed/draftable product before treating it as a sealed set (some UB sets are Commander-only).
+
 > **Why this exists.** Until now the per-set workflow lived across the profiler code, phase briefs, and decision logs — never one procedure. TMNT was onboarded with Code + Cowork hand-holding each step. This runbook makes the next onboarding (Marvel, ~2026-06-19) repeatable and auditable from step one. Run it end-to-end on Marvel as the low-stakes shake-out; fix any step that snags.
 
 > **Scope honesty — where this workflow currently ENDS.** This produces a **validated, committed set-profile artifact** (archetype types + structural priors + screened card nominations). As of 2026-06-12 **nothing in Stage 2/3 consumes that profile automatically** — there is no live "load this profile and build a deck" path yet. That consumer is part of the unbuilt Mode A orchestrator workstream (see PROJECT_STATE parked items). So "onboarded" today means "the set is profiled, screened, edited, validated, and committed," not "the tool can build a deck for this set in a UI."
@@ -117,4 +119,4 @@ Profiling is non-destructive — it only writes new artifacts. To undo: delete t
 | Date | Run by | Notes |
 |---|---|---|
 | 2026-06-05 | Code + Cowork | TMNT, inside Phase 10a §5 (not yet a routine run). Edit pass 30 min; A6 screen initially skipped → caught by Cowork verification. |
-| _next_ | _Marvel ~2026-06-19_ | First routine run; also the post-10c novel-branch validation + N=2 calibration anchor. Pair with `--force-refresh`. |
+| _next_ | _Marvel Super Heroes (`msh`), 2026-06-26_ | First routine run; ~384 cards (Opus, higher cost/time); post-10c novel-branch validation + N=2 calibration anchor. Pair with `--force-refresh`. |
