@@ -108,3 +108,43 @@ Full committed object (TMNT):
 1. **v1 schema becomes breaking for pre-10c outputs.** Adding `archetype_type`+`type_confidence` to `required` means the OLD SOS/TMNT outputs (which lack the fields) would FAIL full Draft7 validation against the edited `profiler_output_v1.json`. Per the brief §4 this in-place edit is *explicitly directed* (not my improvisation), and validation runs only on **fresh** v4 output (which will comply). I will **verify** during Step 3 that the existing `validate_acceptance.py` A-criteria (which check specific field presence, not whole-schema conformance) and any profiler tests still pass; **if anything breaks, I STOP and flag a version-bump question** rather than improvise (per the scope-discipline note).
 2. **Carry-forward #3 watch (live run).** Brief §6 — production adjacent-ratio headroom is 9.0 (vs 8.0 analysis); if the live TMNT re-run trips/nears the smoothed adj-ratio `>10` flag I surface it, not absorb it.
 3. **Taxonomy discipline.** No 7th "Ninja Sneak" category added — the `novel` branch is the generalization mechanism (brief §0 / D10c-1).
+
+---
+
+## §4/§5 — Live TMT v4 run + gate disposition (2026-06-12)
+
+**Run.** `claude-opus-4-6`, prompt v4 (10c-edited), schema v1, `--force-refresh`, 182 TMT cards. API 1268.5s (~21 min); input 31,690 / output 67,679 tok. **Schema validation PASS** — proves all 10 archetypes emitted the two newly-required fields (a single miss would have failed the run). Output `tmt_claude_opus_4_6_20260612T143713Z.json`; base_quality screen 181/181 pass. All three artifacts force-added + committed at **`b58471a`** (output JSON + `_screened.json` + `run_audit.log`), readable via `--committed`.
+
+**Census (read from committed `b58471a`):**
+
+| Archetype | archetype_type | type_confidence | id_confidence | removal_density |
+|---|---|---|---|---|
+| WU Sneak Blink | midrange | medium | medium | 3.0 |
+| **WB Ninja Ambush** | **aggro** | **medium** | **high** | **4.5** |
+| WR Alliance Aggro | aggro | high | high | 3.5 |
+| WG Counter Synergy | synergy-payoff | high | high | 2.0 |
+| UB Disappear Value | midrange | medium | high | 5.0 |
+| UR Artifact Synergy | synergy-payoff | high | high | 1.5 |
+| UG Mutagen Counters | synergy-payoff | high | high | 1.5 |
+| BR Disappear Aggro | aggro | medium | medium | 5.0 |
+| BG Disappear Midrange | midrange | medium | high | 4.0 |
+| RG Stompy Midrange | midrange | medium | medium | 2.5 |
+
+- Type distribution: `midrange 4 / aggro 3 / synergy-payoff 3`. type_confidence: `medium 6 / high 4`. **No `novel`, no `low`, no `control`/`spell-velocity`/`combo`.**
+- `directional_priors` emitted for all 10 — **carry-forward #1 CLOSED** (first live v4 emission). No `believed_extreme=true` on any axis — **carry-forward #3 clear**.
+- Non-fatal: one Haiku override fell back (`The Last Ronin` — malformed JSON); deterministic score used; 181/181 pass.
+
+**Gate disposition (Cowork-ruled 2026-06-12; Cowork independently verified the committed artifact and confirmed the Code report):**
+- **§5.1 structured-field completeness — PASS.** 10/10 emit `archetype_type` + `type_confidence`. The D-4 invisibility defect (2/15) is **closed.** This is the real win and it holds.
+- **§5.2 (WB = `novel` + forced Trigger-7 flag) — IN ABEYANCE.** Not failed, **not re-spec'd by Code.** The criterion hard-coded the assumption that WB Ninja Ambush is `novel`; the data doesn't support it — the model classified it `aggro` / `type_confidence: medium`, a defensible read (Anthony ruled the 4.5 WB removal prior defensible in 10a). Failing the run on a possibly-wrong criterion would be as wrong as quietly re-defining it to pass. Held for Anthony's lived-experience labels (Rule 4).
+- **§5.3 artifact discipline — satisfied** (`b58471a`). Formal manifest criterion to be added when the gate is finalized.
+
+**The actual finding (record, per Cowork) — NOT "novel under-fired":** the model **parked its uncertainty at `medium`.** 6/10 archetypes are `type_confidence: medium`; it never used `low` or `novel`. Trigger 7 fires on `novel` OR `low`, so it fired **zero times across the six self-flagged-uncertain archetypes.** **The forced-flag safety net is inert in the exact confidence band where the model placed its doubt.** This is the substantive carry-forward, distinct from the WB-label question.
+
+**Ship-vs-tune — gated on Anthony's lived-experience labels (Rule 4), pending:**
+- Sneak/Disappear cluster → midrange/aggro ⇒ instrument validated, 0-novel correct, §5.2 was mis-specified ⇒ re-spec §5.2 to "10/10 visibility + type-accuracy ≥ threshold," then merge.
+- Sneak/Disappear cluster → synergy-payoff/novel while the model said midrange/aggro at medium ⇒ confirmed force-fit-at-medium ⇒ targeted tune (e.g., extend Trigger 7 to `medium`, or recalibrate the novel branch) before any merge.
+
+**Scope of the validated claim:** *instrument / auditability validated; novelty-detection deferred.* The `novel` branch is **NOT validated by TMNT** — it never fired, and TMNT may contain no genuinely novel type. Its definitive test is the **Marvel** run (~1 week out, fully post-cutoff → maximal novel-type pressure).
+
+**Status:** branch `phase-10c-classifier-redesign` **HELD (not merged).** Code's next action gated on the label comparison → Cowork relays the disposition (the §5.2 re-spec, or a tune brief).
