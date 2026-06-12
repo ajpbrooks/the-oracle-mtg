@@ -13,7 +13,7 @@
 ---
 
 ## Prerequisites
-- [ ] `ANTHROPIC_API_KEY` set — in `.env` at the project root or the shell environment (`config.py` resolves it; shell wins over `.env`).
+- [ ] `ANTHROPIC_API_KEY` available as a **shell / Windows user env var** — the reliable method, and cwd/worktree-independent (`setx ANTHROPIC_API_KEY "..."`, then open a new shell). **NOTE:** `.env`-at-project-root is *not* currently read by the profiler — `run_profiler` reads `os.environ` directly, bypassing `config.py`'s `.env` loader (**D10c-5** fix pending). Until that lands, use an env var, not `.env`.
 - [ ] `oracle_cards.json` present at the repo root (Scryfall bulk, ~170 MB, gitignored). Step 1 refreshes it.
 - [ ] Python deps: `pip install anthropic jsonschema` (`--break-system-packages` if needed).
 - [ ] The set's **Scryfall set code** in **lowercase** (e.g. `sos`, `tmt`). Confirm it on Scryfall before running — the loader filters `oracle_cards.json` by exact lowercase code.
@@ -98,8 +98,8 @@ git commit -m "Onboard <SET>: profiler run + screen + edit pass + type labels"
 |---|---|---|
 | `No cards found for set code '<X>'` | Wrong code (used uppercase) or stale data | Use Scryfall **lowercase** code; run Step 1 refresh. New set may lag Scryfall bulk by ~1 day. |
 | Re-run returns identical output after a prompt edit | **Cache version trap** (D10c-4) — cache keys on `prompt_version`, not text | Add `--force-refresh`, or bump the prompt version / content-hash the key (durable fix). |
-| `ANTHROPIC_API_KEY is not set` | Key not in `.env` or shell | The key lives in a **gitignored `.env` at the main repo root**. Set it there or export in shell. |
-| Same error, but **only when running from a worktree** | Git worktrees don't share gitignored files — the main repo's `.env` isn't present in the worktree | Copy `.env` into the worktree root (it's gitignored there too — verify with `git check-ignore .env`), **or** promote the key to a Windows **user env var** (`setx`) so cwd/worktree never matters (shell env wins over `.env`). Never paste the key into chat or a tracked file. |
+| `ANTHROPIC_API_KEY is not set` | Var not set in this shell. **`.env` does NOT work** — `run_profiler` reads `os.environ` directly, bypassing `config.py`'s `.env` loader (D10c-5 fix pending) | Set a **shell / Windows user env var** (`setx ANTHROPIC_API_KEY "..."`, then open a NEW shell). Verify value-safely with `python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --dry-run`. |
+| Same error **only from a worktree**, even with a main-repo `.env` | (a) worktrees don't share the gitignored `.env`, and (b) the profiler doesn't read `.env` anyway | Use an env var — cwd/worktree-independent and immune to the resolver bug. Never paste the key into chat or a tracked file. Once D10c-5 lands, a gitignored `.env` at the run root becomes a valid alternative. |
 | `oracle_cards.json not found` | Bulk file missing | `python refresh_data.py --download-only`. |
 | Profiler run hangs / times out | Sonnet on a full set (D9) | Use `--model claude-opus-4-6`. |
 | Zero `low_confidence_flags` for a 200+ card set | Not credible per prompt contract | Re-run / inspect — the prompt requires a non-empty flag list. |
