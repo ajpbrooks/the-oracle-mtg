@@ -4,7 +4,7 @@
 **Frequency:** As needed — once per new sealed-relevant set release
 **Last updated:** 2026-06-12 · **Last run:** TMNT, 2026-06-05 (inside the Phase 10a §5 investigation — first *routine* run will be Marvel)
 
-> **Next set — Marvel Super Heroes (pre-flight confirmed 2026-06-12).** Scryfall main-set code **`msh`** (~384 cards), release **2026-06-26**. It's Universes Beyond → **post-cutoff** (a real novel-type test for the 10c classifier) and **larger than SOS/TMNT** (~384 vs ~200–250) → expect higher profiler cost/time and **definitely use `--model claude-opus-4-6`** (Sonnet timed out at 220 cards, D9). Run command will be `python -m profiler.run_profiler --set msh --model claude-opus-4-6 --force-refresh`. Confirm `msh` has a sealed/draftable product before treating it as a sealed set (some UB sets are Commander-only).
+> **Next set — Marvel Super Heroes (pre-flight confirmed 2026-06-12).** Scryfall main-set code **`msh`** (~384 cards), official release **2026-06-26**, but the **prerelease is ~June 19** and WOTC publishes the full setlist on/before prerelease — so the **complete pool should be on Scryfall by ~the 19th**, and onboarding can start then (no need to wait for the 26th). The only completeness risk is jumping the gun mid-spoiler-season *before* the full list is up — so as a cheap confirm, **sanity-check the downloaded count is ~384 before the calibration run** (Step 1 dry-run); if it's well short, the full list isn't up yet — wait, or use the partial pull for a runbook *dry-run* only. It's Universes Beyond → **post-cutoff** (a real novel-type test for the 10c classifier) and **larger than SOS/TMNT** (~384 vs ~200–250) → higher profiler cost/time; **use `--model claude-opus-4-6`** (Sonnet timed out at 220 cards, D9). Run command: `python -m profiler.run_profiler --set msh --model claude-opus-4-6 --force-refresh`. Confirm `msh` has a sealed/draftable product before treating it as a sealed set (some UB sets are Commander-only).
 
 > **Why this exists.** Until now the per-set workflow lived across the profiler code, phase briefs, and decision logs — never one procedure. TMNT was onboarded with Code + Cowork hand-holding each step. This runbook makes the next onboarding (Marvel, ~2026-06-19) repeatable and auditable from step one. Run it end-to-end on Marvel as the low-stakes shake-out; fix any step that snags.
 
@@ -31,6 +31,7 @@ python refresh_data.py --check          # exit 0 = up to date, exit 2 = newer da
 python refresh_data.py --download-only   # fetch fresh oracle_cards.json (skip sweep/graphs)
 ```
 **Expected result:** `oracle_cards.json` updated with the new set's cards.
+**Verify completeness before profiling (esp. during spoiler season):** run the dry-run and check the logged card count against the set's known size — `python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --dry-run` (logs "Set 'X': N cards loaded …"). If N is well short of expected (e.g. ≪384 for `msh`), the set is **still spoiling** — wait for the full list before the calibration run; a partial pool yields a wrong profile.
 **If it fails:** Scryfall regenerates the bulk file daily — if the set just released, the bulk file may lag a day. Retry the next day. Do NOT hand-edit `oracle_cards.json`.
 
 ### Step 2 — Run the profiler on the set
