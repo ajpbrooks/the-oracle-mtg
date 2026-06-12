@@ -21,6 +21,11 @@
 #   path.
 # - WORKED EXAMPLES 1-3 emit the two new fields (Witherbloom + Silverquill synergy-payoff,
 #   Lorehold spell-velocity; all type_confidence high).
+# - Change 2b (D10c-3, after the TMNT re-run): Step 1 gains a set-signature-mechanic
+#   define-vs-ride disambiguation (mechanic DEFINES the plan → synergy-payoff; RIDES it as
+#   combat-tempo → aggro; one of several value engines → midrange) with a TMNT worked
+#   contrast (UB Disappear Value / WB Ninja Ambush / BG Disappear Midrange). Prompt-clarity
+#   only — sharpens the 8/10 synergy-payoff<->midrange boundary; no coefficient/ceiling change.
 #
 # Changes from v3 (Phase 10b-B / D10a-11 — structural priors become DIRECTIONAL):
 # - Structural priors (removal/curve/density) reframed from TARGETS the build must hit
@@ -210,6 +215,24 @@ Use these observable patterns as anchors when deciding archetype type
 
 If multiple patterns appear, choose the dominant game plan signaled by the
 highest-density language.
+
+**Set-signature-mechanic disambiguation (define-vs-ride).** A set-signature
+mechanic (e.g. TMNT's Sneak / Disappear) appears across archetypes of
+different types — do not sweep the whole cluster into one type. Classify by
+whether the mechanic **defines** the game plan or merely **rides** it:
+
+- Dedicated **value engine** built ON the mechanic (repeated ETB re-triggers,
+  token / Disappear / blink payoff loops as the win condition) →
+  **`synergy-payoff`**.
+- Pure **combat-tempo** deck using the mechanic for evasion/value incidentally
+  (e.g. a Ninja tribal aggro deck) → **`aggro`**.
+- A **value-grind** deck where the mechanic is one of several engines, not the
+  dedicated core (lifegain / Food / removal alongside) → **`midrange`**.
+
+Worked contrast (TMNT): UB Disappear Value (Krang & Shredder token-and-free-
+spell engine) **defines** → `synergy-payoff`; WB Ninja Ambush (Ninja combat
+tempo) **rides** → `aggro`; BG Disappear Midrange (Food/lifegain value grind)
+→ `midrange`.
 
 - **`novel`** (none-of-the-anchors branch): if the archetype's dominant game
   plan fits none of the six anchored types above — or fits only weakly /
