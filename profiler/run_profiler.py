@@ -19,8 +19,9 @@ Design decisions (from phase_10a_investigation.md §3f):
 - Slim card format: name + oracle_text + mana_cost + type_line + rarity only.
   No quality scores, no classification flags. Profiler reasons from card text.
 - Thinking budget: 16000 tokens (Opus default). Configurable via --thinking-budget.
-- Cache key: prompt_version + schema_version + model + sorted card content.
-  Prompt version bump invalidates cache; content changes invalidate cache.
+- Cache key: prompt CONTENT + schema CONTENT + model + sorted card content
+  (version strings folded in as salt). Editing the prompt or schema in place —
+  not just bumping the version string — invalidates the cache (D10c-4 fix).
 - stage1_card_loader.py is not called here; card loading lives in prompt_builder.py.
   If Stage 1 loader needs extension, surface as a separate change with own validator.
 """
@@ -100,7 +101,9 @@ def main(
     schema = load_schema(schema_version)
 
     # -- Cache check --
-    cache_key = compute_cache_key(prompt_version, schema_version, model, cards)
+    # Pass prompt + schema CONTENT (not just version strings) so an in-place v4
+    # edit auto-invalidates instead of returning a stale pre-edit cache (D10c-4).
+    cache_key = compute_cache_key(prompt_version, schema_version, model, cards, template, schema)
     logger.info("Cache key (first 16): %s...", cache_key[:16])
 
     if dry_run:

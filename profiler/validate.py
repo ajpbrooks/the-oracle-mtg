@@ -27,6 +27,11 @@ except ImportError:
 
 _SCHEMA_DIR = Path(__file__).parent / "schema"
 
+# Archetype-type enums (D10c-2). Kept in sync with profiler_output_v1.json so the
+# no-jsonschema fallback enforces enum membership the same way Draft7Validator does.
+_ARCHETYPE_TYPE_ENUM = ("synergy-payoff", "spell-velocity", "aggro", "control", "midrange", "combo", "novel")
+_TYPE_CONFIDENCE_ENUM = ("high", "medium", "low")
+
 # Transient HTTP status codes that warrant a retry
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504, 529}
 
@@ -80,9 +85,13 @@ def _fallback_validate(output: dict) -> tuple[bool, list[str]]:
             errors.append("archetypes must be a non-empty array")
         else:
             for i, arch in enumerate(output["archetypes"]):
-                for req in ("name", "color_pair", "expected_structural"):
+                for req in ("name", "color_pair", "expected_structural", "archetype_type", "type_confidence"):
                     if req not in arch:
                         errors.append(f"archetypes[{i}] missing required field: {req}")
+                if "archetype_type" in arch and arch["archetype_type"] not in _ARCHETYPE_TYPE_ENUM:
+                    errors.append(f"archetypes[{i}].archetype_type not in enum: {arch['archetype_type']!r}")
+                if "type_confidence" in arch and arch["type_confidence"] not in _TYPE_CONFIDENCE_ENUM:
+                    errors.append(f"archetypes[{i}].type_confidence not in enum: {arch['type_confidence']!r}")
                 if "expected_structural" in arch:
                     es = arch["expected_structural"]
                     for req in ("removal_density", "archetype_density", "curve_target"):

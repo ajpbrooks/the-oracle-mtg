@@ -11,7 +11,7 @@
       "description": "One entry per identified 2-color guild archetype.",
       "items": {
         "type": "object",
-        "required": ["name", "color_pair", "expected_structural"],
+        "required": ["name", "color_pair", "expected_structural", "archetype_type", "type_confidence"],
         "properties": {
           "name": {
             "type": "string",
@@ -87,6 +87,16 @@
             "type": "string",
             "enum": ["high", "medium", "low"],
             "description": "Profiler's self-assessed confidence in this archetype identification"
+          },
+          "archetype_type": {
+            "type": "string",
+            "enum": ["synergy-payoff", "spell-velocity", "aggro", "control", "midrange", "combo", "novel"],
+            "description": "Step-1 archetype-type classification (D10c-2). 'synergy-payoff' = build-around payoff engine that wants its slots for enablers/payoffs over removal (lifegain/Infusion/+1+1-counter synergy is the SOS instance; the token is generalized so it does not mis-anchor on future sets). 'novel' = fits none of the six anchored types (W1 branch). Structured + mandatory so every assignment is auditable (D10b-6)."
+          },
+          "type_confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "Confidence in the archetype_type assignment, distinct from `confidence` (which is identification confidence). 'low' or type=='novel' forces a low_confidence_flag (W2 decouple)."
           },
           "low_confidence_flags": {
             "type": "array",
