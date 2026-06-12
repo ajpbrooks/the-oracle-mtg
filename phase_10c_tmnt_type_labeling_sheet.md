@@ -2,6 +2,8 @@
 
 **Purpose:** lock your lived-experience archetype-TYPE label for each of the 10 TMNT archetypes from the redesigned-v4 re-run (`tmt_..._20260612T143713Z.json`). Comparing your labels against the model's resolves the ship-vs-tune call from ground truth instead of the WB case alone (D10c-2 §4).
 
+> **STATUS (2026-06-12) — superseded as the canonical label store.** The authoritative TMNT type labels now live in `profiler/acceptance_manifest.json` → `reference_labels_by_color_pair`, keyed by **color pair** (robust to the run-to-run archetype *name* drift that makes the name-keyed fill-in fields below fragile). The labels themselves are recorded in `phase_10c_decisions.md` D10c-3. This sheet is retained as the **human-readable record** of the original 10-archetype labeling exercise; the blank fill-in fields below are intentionally left as-is — refer to the manifest for the canonical, name-drift-proof labels.
+
 **How to fill:** for each archetype put your label in **`YOUR TYPE`** — one of:
 `synergy-payoff · spell-velocity · aggro · control · midrange · combo · novel`
 Use **`novel`** if it fits none of the six anchored types (a genuinely new game-plan family). Add a one-line note if you're uncertain or if your confidence is low/medium (that itself is data on whether the model's `medium` parking is honest).
