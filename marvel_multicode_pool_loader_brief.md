@@ -35,19 +35,23 @@ After the data refresh (`refresh_data.py --download-only` so `msh`/`mar` are pre
 
 ---
 
-## §4 — Implementation (after §3 sign-off)
+## §4 — Implementation — DECIDED post-§3 (D10c-8). Implement exactly this.
 
-1. **Generalize the pool spec.** `load_set_cards` should resolve a **pool specification** — a primary set plus zero or more additional "source slices," each a `(set_code, filter)` — and **union** the resulting slim dicts, **deduped by oracle identity** (`oracle_id` / name). **Backward-compatible:** a plain `--set sos` / `--set tmt` still behaves exactly as today (single-code, single-bulk).
-2. **Register the Marvel pool:** `msh` (full main set via existing logic) ∪ (`mar` filtered to the 60 MSH Source Material via the §3 discriminator). Resolve each Source Material card to correct `oracle_text`/`mana_cost`/`type_line`/`rarity`; use the **front face** for the `//` DFC-styled entries (several Source Material cards render as `Name //` in the gallery), mirroring the existing DFC handling.
-3. **Surface:** keep it declarative and reusable for the next bonus-sheet set — e.g. a small registered pool definition expanded by `--set msh` (or an explicit `--pool marvel`). **Flag the CLI/config choice in your report**; don't build a heavy config framework.
-4. **Tag provenance:** mark Source Material cards on the slim dict (e.g. `"source": "bonus_sheet"`) so downstream can distinguish them. Only change the **prompt** card-block format if that's a deliberate, called-out choice — default to leaving the prompt shape unchanged.
+> **Dependency:** the refresh-tooling fix (`refresh_tooling_fix_code_kickoff.md`) lands **first** — it's what makes `default-cards.json` fetchable and unbreaks Step 1. Implement §4 against a repo where that's merged (or rebase onto it).
+
+1. **Pool-spec abstraction (Code's §3 proposal, accepted).** `load_set_cards` resolves a **pool = list of slices**, each `(bulk, set_code, predicate)`; union the resulting slim dicts, **dedup by `oracle_id`**, pick a representative print for multi-print cards (e.g. Heroic Intervention ×3). A plain `--set sos` / `--set tmt` = one slice on `oracle_cards.json` → **byte-identical to today** (regression-guarded by 252 / 181).
+2. **msh source = ALL-DEFAULT (ruling 1).** Load the **msh main set from `default-cards.json`** (not `oracle_cards.json`), with the same dedup/representative-print machinery — this fixes the 2-card dedup-bulk leak (Crimson Operative, Hero in Training) → **256 nonland**. The whole Marvel pool then resolves from one bulk. Do **not** change the `sos`/`tmt` path.
+3. **Marvel spec.** `msh` (full main set, ALL-DEFAULT) ∪ (`mar` filtered to **`released_at == "2026-06-26"`** — the 60 MSH Source Material; the `collector_number` 41–100 split independently confirms it). Do **not** key on `promo_types` (the §3 trap). No DFC handling needed (0 of the 60 are DFC; layout=normal). The 60 self-resolve their `oracle_text`/`mana_cost`/`type_line`/`rarity` from `default-cards.json` (all mythic).
+4. **CLI = auto-expand `--set msh` (ruling 2).** A `POOL_SPECS` registry keyed by primary code: `--set msh` → expands to the Marvel pool; unregistered codes fall through to the single-code path. **No `--pool` flag.** Net effect: `--set msh --force-refresh` "just works" and returns the full composite pool — the runbook command doesn't change.
+5. **Tag provenance:** mark the 60 with `"source": "bonus_sheet"` on the slim dict; leave the **prompt** card-block shape unchanged.
 
 ---
 
-## §5 — Validation gate
-- **Dry-run count:** the assembled Marvel pool logs **≈ 276 (msh) + 60 (MSH Source Material) = 336 unique** (± documented land/token/DFC handling). Assert the **40 Spider-Man Source Material are excluded** — spot-check a Spider-Man-only card (e.g. Spider-Gwen / Doc Ock / Venom) is **absent** from the pool.
-- **Backward-compat regression:** `--set tmt` and `--set sos` return the same pools as before this change.
-- **oracle-validator** confirms the count + the Spider-Man exclusion from the committed dry-run log (or a small test). Keep this **off** the classifier gate — it's data-loading infra (same separation as D10c-4/-5).
+## §5 — Validation gate — DECIDED (D10c-8)
+- **Dry-run count ≈ 314 unique nonland** = **256 (msh, ALL-DEFAULT)** + **58 (MSH Source Material; 60 prints − 2 Heroic-Intervention dups)**, deduped by `oracle_id`. (NOT 336 — that double-counted the 20 lands the loader skips.)
+- **Exclusion spot-check (corrected):** assert no **`released_at == "2025-09-26"`** `mar` card is in the pool — e.g. **Counterspell #9 / Path to Exile #4** absent. (The 40 are generic reprints, *not* Spider-Man characters; Spider-Gwen/Doc Ock/Venom aren't in `mar` at all, so the old character spot-check passed vacuously.)
+- **Backward-compat regression:** `--set sos` → 252, `--set tmt` → 181, unchanged.
+- **oracle-validator** confirms the count + the 2025-09-26 exclusion from the committed dry-run log (or a small test). Keep this **off** the classifier gate — data-loading infra (D10c-4/-5 separation).
 
 ## Stop-and-report triggers
 - The 60-vs-40 discriminator isn't cleanly available → flag, don't hardcode a name list.

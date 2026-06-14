@@ -90,3 +90,25 @@ Pre-Marvel pool investigation (Cowork, live Scryfall + code read) corrected two 
 **Loader consequence + decision:** `profiler/prompt_builder.py::load_set_cards` filters `oracle_cards.json` by a single exact lowercase code. Two problems for Marvel: (a) the pool spans two codes; (b) **`oracle_cards.json` is the Oracle-dedup bulk**, so the 60 reprints' single oracle entry is filed under their *original* set, not `mar` — a `set=='mar'` filter likely returns ~0 of them. Anthony chose the **proper fix: extend the loader** to assemble a multi-code/multi-source pool (over a manual per-run merge or an msh-only profile). Scoped as an **investigation-first Code brief**: `marvel_multicode_pool_loader_brief.md` (§3 mandatory observation of where the 60 live in the bulk + the robust 60-vs-40 discriminator, before §4 implementation). A **second pre-Marvel Code item alongside §5.3**; data-loading infra, kept **off** the classifier gate. Explicit worktree; Cowork + oracle-validator verify before `--no-ff`.
 
 **Follow-ups (Cowork, doc edits):** correct `NEW_SET_ONBOARDING_RUNBOOK.md` (Marvel codes `msh`+`mar`-slice, count ~336 not ~384, the two-code pool + Spider-Man exclusion, dry-run as the real completeness gate) once the loader mechanism is defined. Skill/PROJECT_STATE Marvel pointers updated at next state refresh.
+
+## D10c-8 — Marvel pool §3 investigation outcome + §4 design rulings (2026-06-13, Code-investigated, Anthony Rule-4 ruled)
+
+The investigation-first §3 of `marvel_multicode_pool_loader_brief.md` returned (Code), empirical against fresh **2026-06-13** bulks (`oracle_cards.json` 176 MB / `default-cards.json` 547 MB; repo copies were stale Apr/Mar, pre-Marvel).
+
+**§3 findings (verified):**
+- **Landmine confirmed.** `set=='mar'` in `oracle_cards.json` (dedup bulk) returns **7**, not 60 — it files 51 of the 58 in-scope reprints under their original sets. The 60 must come from `default-cards.json` (full slice present: 60 prints → **58 unique nonland**, all self-resolving oracle text).
+- **Discriminator = `released_at`, clean + robust.** Within `mar`: `2026-06-26` == exactly the 60 MSH Source Material (IN); `2025-09-26` == exactly the 40 Spider-Man Source Material (OUT). `collector_number` (41–100 vs 1–40) independently confirms. `promo_types` rejected as a trap (sourcematerial on 40/40 SPM but only 13/60 MSH) — the fragile-subtag the brief warned against. No name allowlist.
+- **Collisions.** 60 ↔ msh main = 0 (oracle_id + name). 0 of the 60 are DFC (all `layout=normal`) — the "//" worry is moot for Marvel. One in-slice dup: Heroic Intervention ×3 → dedup-by-oracle_id needed regardless.
+- **msh leak.** The dedup bulk also drops **2 real nonland msh cards** (Crimson Operative, Hero in Training) → 254 loaded vs **256** true draftable-nonland. Same landmine, on the primary set.
+- **Count correction.** True playable pool ≈ **314** (256 msh-nonland + 58 MSH-SM-nonland), NOT 336 — the 336 double-counted the 20 lands the loader skips.
+
+**Rulings (Anthony Rule-4):**
+1. **msh source = ALL-DEFAULT.** Load msh from `default-cards.json` with representative-print dedup (the machinery the 60 need anyway) → fixes the 2-card leak (256 nonland); the entire Marvel pool resolves from one bulk. `sos`/`tmt` stay on the `oracle_cards` single-code path (unchanged, no regression). HYBRID (312, silently drops 2) rejected — silent incompleteness is the exact defect this brief exists to fix.
+2. **CLI = auto-expand `--set msh`.** A `POOL_SPECS` registry expands `--set msh` to the composite pool; unregistered codes fall through to single-code (sos/tmt byte-identical). The complete pool is the **default** path — can't be forgotten during onboarding. Accepted trade-off: `--set msh` no longer returns the literal main-set-only (no current need; escape hatch is YAGNI).
+3. **Refresh-tooling fix = SPLIT, land first.** UA headers + `default_cards` fetch as their own small `data_manager.py` change, merged **before** the loader branch. It's a live BLOCKER (Step 1 `refresh_data.py --download-only` 400s — Scryfall hard-rejects no-User-Agent) on the critical path for *any* onboarding, and orthogonal to loader logic → off the classifier gate (D10c-4/-5 separation). Loader branch depends on it. Kickoff: `refresh_tooling_fix_code_kickoff.md`.
+
+**§5 gate re-spec (adopted):** assert pool ≈ **314** unique nonland (msh 256 + MSH-SM 58), deduped by oracle_id; exclusion spot-check targets a real **2025-09-26** `mar` card (Counterspell #9 / Path to Exile #4) **absent** — not Spider-Man characters (not in `mar`; the original check passed vacuously). Backward-compat: `--set sos`/`tmt` return 252/181 as before. oracle-validator confirms from the committed dry-run.
+
+**Latent caveat (flagged, NOT acted on):** if the dedup bulk leaks 2 of msh's 256, `sos`/`tmt` (same load path) may also be quietly short vs their true draftable size. Those pools are calibrated/shipped — re-loading now is out of scope + a regression risk. Parked as a known caveat.
+
+**Cowork follow-ups:** brief §4/§5 updated to the decided spec; refresh-infra kickoff issued; runbook correction (codes / ~314 / refresh-prereq / dry-run gate) on loader settle.
