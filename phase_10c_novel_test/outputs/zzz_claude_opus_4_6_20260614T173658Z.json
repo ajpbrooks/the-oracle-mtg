@@ -1,0 +1,331 @@
+{
+  "_meta": {
+    "prompt_template_version": "v4",
+    "schema_version": "v1",
+    "model_id": "claude-opus-4-6",
+    "set_code": "ZZZ",
+    "generated_at": "20260614T173658Z",
+    "elapsed_seconds": 435.4,
+    "_usage": {
+      "input_tokens": 11918,
+      "output_tokens": 19758,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "set_code": "ZZZ",
+  "archetypes": [
+    {
+      "name": "UR Chaos",
+      "color_pair": "UR",
+      "mechanic_summary": "Coin-flip and dice-roll cards are the set's UR identity. Twin-Faced Oracle (flip two coins, ignore one) and Loaded Dice (roll twice, pick either) are static manipulation enablers that dramatically improve every randomness card in the deck. The loop: deploy manipulation pieces → cast coin-flip and dice-roll spells with skewed-favorable outcomes → accumulate damage, card advantage, and tempo from 'winning' random events at 75%+ rates. Without manipulation the cards are high-variance but still functional; with manipulation they become above-rate threats and removal.",
+      "anchor_cards": [
+        "Twin-Faced Oracle",
+        "Loaded Dice",
+        "Flickerflip Drake",
+        "Roulette Ringmaster"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.6,
+        "removal_density": 2.0,
+        "curve_target": {
+          "1": 2,
+          "2": 5,
+          "3": 6,
+          "4": 5,
+          "5+": 4
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "average",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "balanced",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "synergy-payoff",
+      "type_confidence": "low"
+    },
+    {
+      "name": "WG Aggro",
+      "color_pair": "WG",
+      "mechanic_summary": "Straightforward combat-creature aggro. White contributes efficient soldiers with first strike, a lord (Brightleaf Captain, +1/+0 to team), and an attack-trigger pump (Rallying Banner-Bearer). Green contributes hasty tramplers at 2 and 5 mana. The plan: curve out with cheap, keyword-dense creatures, pump the team, and close before the opponent stabilizes. No set-specific keyword mechanic; power comes from raw stats, keywords, and anthem effects.",
+      "anchor_cards": [
+        "Brightleaf Captain",
+        "Gnarlroot Behemoth",
+        "Rallying Banner-Bearer"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 1.0,
+        "curve_target": {
+          "1": 3,
+          "2": 6,
+          "3": 5,
+          "4": 4,
+          "5+": 4
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "lighter",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "low",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "low",
+      "archetype_type": "aggro",
+      "type_confidence": "high"
+    }
+  ],
+  "card_assignments": [
+    {
+      "name": "Flickerflip Drake",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Chaos"
+      ],
+      "notes": "3-mana UR rare flyer with a coin-flip attack trigger. On win: +2/+0 and double strike (potentially 8+ damage in the air). On loss: taps itself and deals 3 to you. With Twin-Faced Oracle the win rate is ~75%. A flying double-strike threat at 3 mana is deck-warping in this archetype; defines the aggro-tempo angle of UR Chaos."
+    },
+    {
+      "name": "Doublethink Diviner",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common 1U creature with an ETB coin flip: win draws two cards, loss discards two. One-shot effect with extreme variance. With Twin-Faced Oracle the draw outcome is ~75% likely, making this an excellent 2-drop. Without manipulation it's a risky include. B-tier because the base case is too swingy for a higher tier, but the upside with manipulation is strong."
+    },
+    {
+      "name": "Roulette Ringmaster",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Chaos"
+      ],
+      "notes": "Uncommon 2R creature with a tap ability: coin flip, win deals 4 to any target, loss deals 4 to a random creature you control. Repeatable removal/reach that improves dramatically with Twin-Faced Oracle (75% correct targeting). 4 damage kills most creatures in limited. A-tier as the archetype's best repeatable interaction piece."
+    },
+    {
+      "name": "Wildmagic Savant",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Uncommon 1UR creature with a d20 ETB. Results 1–9 (45%) deal damage to you; 10–19 (50%) draw a card; 20 (5%) extra turn. With Loaded Dice you roll twice and pick: probability of 10+ jumps to ~70%. One-shot ETB limits ceiling. B-tier — solid curve filler with manipulation, risky without it."
+    },
+    {
+      "name": "Tumbledice Tinkerer",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common 2R creature with tap: roll d6, deal that damage to any target (on a 1, deal it to you instead). Repeatable pseudo-removal. Average damage 3.5 to target, with only a 1/6 misdirect. Loaded Dice makes this extremely reliable (roll twice, pick better). A-tier as a common repeatable damage source that scales with dice manipulation."
+    },
+    {
+      "name": "Avatar of Pandemonium",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Rare 2UR creature with two abilities: end-step coin flip that sacrifices it and deals 4 to you on loss; and {1},{T} to force a random discard then draw (targets any player). Without manipulation, 50% chance to die each end step is brutal. With Twin-Faced Oracle, survival is ~75% per turn. The activated ability provides card filtering or opponent disruption. A-tier because the body plus activated ability are powerful, but the self-sacrifice risk caps it below S even with manipulation."
+    },
+    {
+      "name": "Maelstrom of Whims",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Rare 3UR enchantment: each player's upkeep, that player flips a coin — win draws a card, loss discards at random. Symmetric effect but Twin-Faced Oracle only improves YOUR flips, creating asymmetry. 5 mana for a do-nothing enchantment that needs several turns to generate advantage. B-tier — strong with manipulation over a long game but slow and symmetric baseline."
+    },
+    {
+      "name": "Twin-Faced Oracle",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Chaos"
+      ],
+      "notes": "Uncommon 1U creature with a static replacement effect: 'If you would flip a coin, instead flip two coins and ignore one of them.' This is THE coin-flip manipulation piece. Converts every 50/50 coin flip in the deck to a ~75% favorable outcome. Transforms Flickerflip Drake, Roulette Ringmaster, Chaos Tithe, Avatar of Pandemonium, and Maelstrom of Whims from high-variance gambles into reliable powerhouses. Deck-defining S-tier; you would never cut this."
+    },
+    {
+      "name": "Loaded Dice",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Chaos"
+      ],
+      "notes": "Uncommon artifact (2 mana, colorless): 'If you would roll a die, instead roll that die twice and use either result.' The dice-roll counterpart to Twin-Faced Oracle. Improves Tumbledice Tinkerer, Wildmagic Savant, Fortune's Fool, and Last Laugh Lottery. Colorless, so fits any build containing dice-roll cards. The self-damage tap ability ({2},{T}: roll d6, deal damage to you) is rarely activated voluntarily but exists. S-tier as the key dice-manipulation enabler."
+    },
+    {
+      "name": "Chaos Tithe",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common 1R instant: flip a coin, win deals 3 damage to target creature, loss deals 3 to a random creature you control. As baseline removal it's a 50/50 gamble — terrible. With Twin-Faced Oracle it becomes 75% reliable 3-damage removal for 1R, which is excellent. B-tier because the base case is very unreliable but the manipulation upside is real. Counted as 0.5 pseudo-removal for density purposes."
+    },
+    {
+      "name": "Pandemonium Bolt",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Rare XRR sorcery: flip X coins, each win deals 2 to any target, each loss deals 2 to you. At X=3 (5 mana): expected 1.5 wins = 3 damage to targets, 1.5 losses = 3 to you. With Twin-Faced Oracle each flip is 75%: expected 2.25 wins = 4.5 damage. Scalable removal/finisher. A-tier — strong but rare, requires mana investment, and even with manipulation you take some self-damage."
+    },
+    {
+      "name": "Last Laugh Lottery",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Mythic 3UR sorcery: roll d20; 20 = win the game, 1 = lose the game, 2–19 = both players discard hands and draw cards equal to result. With Loaded Dice, chance of rolling 1 on both dice is 1/400. You can pick the higher result for more cards. Still symmetric hand refill. B-tier — high variance, potentially game-swinging with manipulation but risky and symmetric even in the best case."
+    },
+    {
+      "name": "Fortune's Fool",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Chaos",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Uncommon 2UR creature: ETB roll d6. 1–2 sacrifice it (33%). 3–5 haste (50%). 6 haste + draw a card (17%). With Loaded Dice: probability of 3+ on at least one die is ~89%. Becomes a very reliable hasty body with card-draw upside. Without manipulation, 1-in-3 chance of immediate sacrifice is bad. B-tier — playable filler that improves with dice manipulation."
+    },
+    {
+      "name": "Sunpath Vanguard",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common W 1-drop with first strike. Efficient aggressive creature for curve-out starts. First strike is strong on offense and defense. A-tier for WG Aggro as a critical 1-drop that enables the fast starts the archetype demands."
+    },
+    {
+      "name": "Thornscrub Charger",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common 1G creature with trample and haste. A 2-mana hasty trampler is the ideal aggro curve play. Haste provides immediate pressure, trample pushes through chump blockers. A-tier as a premium 2-drop for the aggro game plan."
+    },
+    {
+      "name": "Brightleaf Captain",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Aggro",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Aggro"
+      ],
+      "notes": "Uncommon 1W creature: 'Other creatures you control get +1/+0.' A 2-mana lord effect that pumps the entire team's power. In a creature-heavy aggro deck this adds 3–5 damage per attack. Archetype-defining anthem that rewards the go-wide creature plan. S-tier; never cut from WG Aggro."
+    },
+    {
+      "name": "Wildgrowth Stalker",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common 2G creature with trample. Vanilla 3-drop body with a relevant keyword. Fills the curve and benefits from Brightleaf Captain's anthem. B-tier — solid but unexciting curve filler with no additional synergy text."
+    },
+    {
+      "name": "Rallying Banner-Bearer",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "Common 2W creature: 'Whenever ~ attacks, another target attacking creature gets +1/+1 until end of turn.' Repeatable combat pump on attack. Pairs well with tramplers (Thornscrub Charger, Wildgrowth Stalker, Gnarlroot Behemoth) to push extra damage through. A-tier as a key enabler for the aggro alpha-strike plan."
+    },
+    {
+      "name": "Gnarlroot Behemoth",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Aggro",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Aggro"
+      ],
+      "notes": "Uncommon 4G creature with trample and haste. A 5-mana hasty trampler is the ideal top-end finisher for an aggro deck. Closes games immediately when the opponent stabilizes. With Brightleaf Captain's anthem, trample pushes massive damage. S-tier as the archetype's premier finisher."
+    }
+  ],
+  "low_confidence_flags": [
+    "Card Last Laugh Lottery — extremely high variance; power depends on Loaded Dice presence and d20 result; tier could range from C (no manipulation, symmetric hand refill) to A (with Loaded Dice, safe asymmetric advantage)",
+    "Card Chaos Tithe — 50% base misdirect rate makes tier uncertain; B-tier assumes access to Twin-Faced Oracle in some games, but without it the card approaches C-tier",
+    "Card Avatar of Pandemonium — uncertain between A and S tier; powerful body with repeatable card filtering but 50% base self-sacrifice rate each turn is a major liability",
+    "Archetype WG Aggro — only 6 cards in pool with no multicolor signpost card; archetype identity inferred from combat-keyword creature clustering rather than explicit cross-color mechanic synergy",
+    "Pseudo-removal: Chaos Tithe in UR Chaos — coin-flip conditional instant dealing 3 damage to target creature; counted at 0.5 because 50% of the time it misfires and hits a random creature you control instead",
+    "Pseudo-removal: Roulette Ringmaster in UR Chaos — coin-flip activated ability dealing 4 damage to any target; counted at 0.5 because 50% of the time it deals 4 to a random creature you control",
+    "Pseudo-removal: Tumbledice Tinkerer in UR Chaos — d6 damage tap ability to any target; counted at 0.5 due to variable damage output (1–6) and 1/6 probability of self-targeting on a roll of 1",
+    "Archetype WG Aggro: observed removal_density 1.0 vs prior 2-3 → Zero removal-text cards observed in the WG portion of this 19-card pool; the aggro type further reduces need but the total absence of removal is notable for any color pair",
+    "No cross-archetype S/A flags for this set — the two identified archetypes (UR and WG) share zero color overlap, making it impossible for any card to appear at S-tier in one and A-tier in the other",
+    "No build-priority adjustment flags (Trigger 6) for this set — neither archetype's type ceiling moved the color-prior estimate by more than 1.0 slot",
+    "Archetype UR Chaos — type classified as synergy-payoff at low confidence; type-ceiling applied at low confidence — verify archetype type and removal target by hand. Coin-flip/dice-roll manipulation (Twin-Faced Oracle, Loaded Dice) resembles the synergy-payoff pattern (build-around enablers rewarding density of a specific card type) but uses static replacement effects rather than the triggered-ability payoff language typical of the synergy-payoff archetype."
+  ]
+}
