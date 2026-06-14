@@ -280,6 +280,105 @@ def check_deck_flags(blob, label, deck_key):
 
 
 # ---------------------------------------------------------------------------
+# Computed check: run-audit freshness (Phase 10c §5.3 — D10c-6 residual)
+# ---------------------------------------------------------------------------
+
+def _normalize_generated_at(generated_at):
+    """
+    Normalize a profiler _meta.generated_at stamp to second-precision ISO.
+    '20260612T172620Z' -> '2026-06-12T17:26:20'. Returns None if unparseable.
+    """
+    m = re.match(r'^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})', str(generated_at))
+    if not m:
+        return None
+    y, mo, d, h, mi, s = m.groups()
+    return f"{y}-{mo}-{d}T{h}:{mi}:{s}"
+
+
+def _truncate_ts_seconds(ts):
+    """
+    Truncate a run_audit.log ISO `ts` to second precision, dropping the
+    fractional/offset tail: '2026-06-12T17:26:20.414615+00:00' -> '2026-06-12T17:26:20'.
+    Returns None if the leading second-precision prefix is absent.
+    """
+    m = re.match(r'^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})', str(ts))
+    return m.group(1) if m else None
+
+
+def check_run_audit_freshness(audit_blob, output_blob, output_label):
+    """
+    Freshness check (vs mere presence): verify the run_audit.log actually records the
+    run that produced the gated output, by deriving the expected entry FROM the output
+    — no hardcoded timestamp (Phase 10c §5.3, D10c-6 residual).
+
+    Correlation key (both written by the same profiler run):
+      - output._meta.generated_at, normalized to second precision, matches a log
+        entry's `ts` (also truncated to seconds).
+      - output._meta._usage {input_tokens, output_tokens} equals that entry's usage.
+        Usage is the stronger key: a swapped/old log fails on usage even if a ts
+        coincidentally collides.
+
+    PASS iff at least one log entry satisfies BOTH. A stale log (right ts, wrong usage)
+    or one missing the run entirely FAILs, printing the expected triple and what the
+    log actually contained.
+
+    Returns (passed: bool, lines: list[str]).
+    """
+    # 1. Parse the gated output; read the correlation key from _meta.
+    out_obj, err = _parse_json(output_blob, output_label)
+    if out_obj is None:
+        return False, [f"run_audit_freshness: {err}"]
+    meta = out_obj.get("_meta")
+    if not isinstance(meta, dict):
+        return False, [f"run_audit_freshness: output '{output_label}' has no '_meta' object"]
+    generated_at = meta.get("generated_at")
+    usage = meta.get("_usage")
+    if not generated_at:
+        return False, [f"run_audit_freshness: output '{output_label}' missing _meta.generated_at"]
+    if not isinstance(usage, dict) or "input_tokens" not in usage or "output_tokens" not in usage:
+        return False, [f"run_audit_freshness: output '{output_label}' missing "
+                       "_meta._usage.input_tokens/output_tokens"]
+    expected_ts = _normalize_generated_at(generated_at)
+    if expected_ts is None:
+        return False, [f"run_audit_freshness: cannot normalize _meta.generated_at "
+                       f"'{generated_at}' (expected YYYYMMDDThhmmssZ)"]
+    expected_in = usage["input_tokens"]
+    expected_out = usage["output_tokens"]
+
+    # 2. Parse the audit log line-by-line (skip blanks; a non-JSON line is a FAIL).
+    text = audit_blob.decode("utf-8", errors="replace")
+    entries = []  # (lineno, ts_sec, input_tokens, output_tokens) — for legible reporting
+    for lineno, raw in enumerate(text.splitlines(), start=1):
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except (json.JSONDecodeError, ValueError) as e:
+            return False, [f"run_audit_freshness: run_audit.log line {lineno} is not valid JSON: {e}"]
+        entry_usage = entry.get("usage") or {}
+        entries.append((
+            lineno,
+            _truncate_ts_seconds(entry.get("ts")),
+            entry_usage.get("input_tokens"),
+            entry_usage.get("output_tokens"),
+        ))
+
+    # 3. PASS iff one entry matches ts (second precision) AND usage (in + out).
+    for lineno, ts_sec, in_tok, out_tok in entries:
+        if ts_sec == expected_ts and in_tok == expected_in and out_tok == expected_out:
+            return True, [f"run_audit_freshness: log records the gated run "
+                          f"(ts={expected_ts} in={expected_in} out={expected_out}) at line {lineno} "
+                          f"[derived from {output_label}]"]
+
+    # 4. No match -> FAIL with the expected triple and what the log actually held.
+    expected = f"(ts={expected_ts}, in={expected_in}, out={expected_out})"
+    found = "; ".join(f"L{ln}:(ts={t}, in={i}, out={o})" for ln, t, i, o in entries) or "<no entries>"
+    return False, [f"run_audit_freshness: no log entry records the gated run derived from "
+                   f"'{output_label}'. expected {expected}; log contained {found}"]
+
+
+# ---------------------------------------------------------------------------
 # Gitignore guard: produce the right diagnostic message
 # ---------------------------------------------------------------------------
 
@@ -319,6 +418,7 @@ def check_criterion_committed(criterion, ref):
     req_fields = criterion.get("required_fields", [])
     unmutated_pattern = criterion.get("unmutated_source_pattern")
     deck_flag_cfg = criterion.get("deck_flag_check")
+    freshness_cfg = criterion.get("run_audit_freshness")
 
     lines = []
     fails = []
@@ -367,6 +467,29 @@ def check_criterion_committed(criterion, ref):
             for ln in dlines:
                 (lines if passed else fails).append(f"  {'[OK]  ' if passed else '[FAIL]'} {ln}")
 
+        # Run-audit freshness (Phase 10c §5.3): the matched artifact (run_audit.log)
+        # must record the run that produced the gated output at run_audit_freshness.output_glob.
+        if freshness_cfg:
+            output_glob = freshness_cfg.get("output_glob")
+            out_paths = [p for p in committed_paths_matching(output_glob, ref)
+                         if "_screened" not in p] if output_glob else []
+            if not output_glob:
+                fails.append("  [FAIL] run_audit_freshness: manifest entry missing 'output_glob'")
+            elif not out_paths:
+                fails.append(f"  [FAIL] run_audit_freshness: no committed output matching "
+                             f"'{output_glob}' to correlate against")
+            else:
+                for out_path in out_paths:
+                    out_blob = get_committed_blob(out_path, ref)
+                    if out_blob is None:
+                        fails.append(f"  [FAIL] run_audit_freshness: could not read output blob "
+                                     f"'{out_path}' at ref '{ref}'")
+                        continue
+                    passed, flines = check_run_audit_freshness(blob, out_blob, out_path)
+                    for ln in flines:
+                        (lines if passed else fails).append(
+                            f"  {'[OK]  ' if passed else '[FAIL]'} {ln}")
+
     if fails:
         return FAIL, lines + fails
     return PASS, lines
@@ -394,6 +517,7 @@ def check_criterion_working_tree(criterion):
     req_fields = criterion.get("required_fields", [])
     unmutated_pattern = criterion.get("unmutated_source_pattern")
     deck_flag_cfg = criterion.get("deck_flag_check")
+    freshness_cfg = criterion.get("run_audit_freshness")
 
     lines = []
     fails = []
@@ -461,6 +585,26 @@ def check_criterion_working_tree(criterion):
             passed, dlines = check_deck_flags(blob, str(artifact_path), deck_flag_cfg.get("deck_key"))
             for ln in dlines:
                 (lines if passed else fails).append(f"  {'[OK]  ' if passed else '[FAIL]'} {ln}")
+
+        # Run-audit freshness (Phase 10c §5.3): the matched artifact (run_audit.log)
+        # must record the run that produced the gated output at run_audit_freshness.output_glob.
+        if freshness_cfg:
+            output_glob = freshness_cfg.get("output_glob")
+            out_matched = [p for p in Path(".").glob(output_glob)
+                           if "_screened" not in str(p)] if output_glob else []
+            if not output_glob:
+                fails.append("  [FAIL] run_audit_freshness: manifest entry missing 'output_glob'")
+            elif not out_matched:
+                fails.append(f"  [FAIL] run_audit_freshness: no working-tree output matching "
+                             f"'{output_glob}' to correlate against")
+            else:
+                for out_path in out_matched:
+                    with open(out_path, "rb") as fh:
+                        out_blob = fh.read()
+                    passed, flines = check_run_audit_freshness(blob, out_blob, str(out_path))
+                    for ln in flines:
+                        (lines if passed else fails).append(
+                            f"  {'[OK]  ' if passed else '[FAIL]'} {ln}")
 
     if fails:
         return FAIL, lines + fails

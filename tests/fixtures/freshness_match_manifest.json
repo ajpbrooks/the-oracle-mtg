@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1.0",
+  "phase": "run_audit_freshness_match_test",
+  "description": "Teeth fixture (Phase 10c §5.3): freshness criterion whose committed log records the gated run. Expect OVERALL PASS.",
+  "criteria": [
+    {
+      "criterion_id": "FRESH_MATCH",
+      "claim": "run_audit.log records the run that produced the gated output",
+      "artifact_glob": "tests/fixtures/freshness_audit_match.log",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": true,
+      "required_fields": [],
+      "run_audit_freshness": {"output_glob": "tests/fixtures/freshness_output.json"},
+      "unmutated_source_pattern": null,
+      "notes": "Test-only manifest. Log carries the gated run's (ts, in, out) -> PASS. The decoy 14:37 entry proves the check selects the matching entry rather than the first one."
+    }
+  ]
+}

@@ -184,11 +184,13 @@
       "exclude_pattern": null,
       "must_be_committed": true,
       "mechanically_checkable": true,
-      "required_fields": [
-        "contains:2026-06-12T17:26:20"
-      ],
+      "required_fields": [],
+      "run_audit_freshness": {
+        "output_glob": "phase_10a_profiler_outputs/tmt_*172620Z.json",
+        "_doc": "Assert this run_audit.log records the run that produced the gated output: _meta.generated_at (second precision) AND _meta._usage {input_tokens, output_tokens} match a single committed log entry. Derived from the output -- no hardcoded timestamp. For a new set, point output_glob at the new run's output (e.g. msh_*Z.json); no manifest timestamp edit needed. _screened outputs are excluded -- freshness keys off the primary run output."
+      },
       "unmutated_source_pattern": null,
-      "notes": "Phase 10c §5.3. run_audit.log lives under gitignored phase_10a_profiler_outputs/ and must be force-added (git add -f). 'contains:' confirms the committed log records the 172620Z re-run usage entry (ts 2026-06-12T17:26:20, in=32003/out=80756). Closes the A5 carry-forward for this run. The screened-file presence + source-unmutation for 172620Z is covered by A6 (its tmt_*_screened.json glob now also matches tmt_..._172620Z_screened.json)."
+      "notes": "Phase 10c §5.3 (D10c-6 residual: presence -> freshness). run_audit.log lives under gitignored phase_10a_profiler_outputs/ and must be force-added (git add -f). The artifact_glob enforces PRESENCE; run_audit_freshness enforces FRESHNESS -- it derives the expected (ts, input_tokens, output_tokens) from the gated output's _meta and asserts a single committed log entry matches, so a stale/swapped log (right ts, wrong usage) or one missing the run FAILs. Replaces the retired hardcoded 'contains:2026-06-12T17:26:20' (which passed on mere substring presence and had to be hand-edited per run -- the silent-manual-step trust defect). Closes the A5 carry-forward for the 172620Z run. The screened-file presence + source-unmutation for 172620Z is covered by A6. Teeth: tests/test_run_audit_freshness.py."
     }
   ]
 }

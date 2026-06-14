@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1.0",
+  "phase": "run_audit_freshness_stale_test",
+  "description": "Teeth fixture (Phase 10c §5.3): freshness criterion whose log has an entry with the RIGHT ts but WRONG usage. Expect OVERALL FAIL — this is the case the retired 'contains:ts' check passed.",
+  "criteria": [
+    {
+      "criterion_id": "FRESH_STALE",
+      "claim": "a stale log (right ts, wrong usage) must NOT pass the freshness check",
+      "artifact_glob": "tests/fixtures/freshness_audit_stale.log",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": true,
+      "required_fields": [],
+      "run_audit_freshness": {"output_glob": "tests/fixtures/freshness_output.json"},
+      "unmutated_source_pattern": null,
+      "notes": "Test-only manifest. The 17:26:20 entry has the gated ts but the 14:37 run's usage (in=31690/out=67679). A naive 'contains:2026-06-12T17:26:20' check would PASS this; the freshness check must FAIL because usage is the discriminating key."
+    }
+  ]
+}
