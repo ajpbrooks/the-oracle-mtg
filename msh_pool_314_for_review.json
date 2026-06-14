@@ -1,0 +1,2891 @@
+{
+  "set": "msh",
+  "pool_size": 314,
+  "note": "Authoritative 314-card pool the profiler ingested + base_quality from the run screened file.",
+  "cards": [
+    {
+      "name": "Taskmaster, Mercenary Mimic",
+      "oracle_text": "Photographic Reflexes — At the beginning of your first main phase, until your next turn, Taskmaster becomes a copy of up to one target creature on the battlefield or creature card in a graveyard, except his name is Taskmaster, Mercenary Mimic and he's a legendary Human Mercenary Villain creature.",
+      "mana_cost": "{2}{U}{B}",
+      "type_line": "Legendary Creature — Human Mercenary Villain",
+      "rarity": "rare",
+      "base_quality_score": 6.02,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Scientist Supreme of A.I.M.",
+      "oracle_text": "Pay 2 life: Copy target activated or triggered ability you control from an artifact source. You may choose new targets for the copy. Activate only during your turn and only once each turn. (Mana abilities can't be targeted.)",
+      "mana_cost": "{U}{B}",
+      "type_line": "Legendary Creature — Human Scientist Villain",
+      "rarity": "rare",
+      "base_quality_score": 4.86,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Coming of Galactus",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Destroy up to one target nonland permanent.\nII, III — Each opponent loses 2 life.\nIV — Create Galactus, a legendary 16/16 black Elder Alien creature token with flying, trample, and \"Whenever Galactus attacks, destroy target land.\"",
+      "mana_cost": "{2}{B}{B}{G}",
+      "type_line": "Enchantment — Saga",
+      "rarity": "mythic",
+      "base_quality_score": 7.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Doctor Doom",
+      "oracle_text": "When Doctor Doom enters, create two 3/3 colorless Robot Villain artifact creature tokens named Doombot.\nAs long as you control an artifact creature or a Plan, Doctor Doom has indestructible.\nAt the beginning of your end step, you draw a card and lose 1 life.",
+      "mana_cost": "{4}{B}{B}",
+      "type_line": "Legendary Creature — Human Scientist Villain",
+      "rarity": "mythic",
+      "base_quality_score": 4.66,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hydraulic Helper",
+      "oracle_text": "Defender\n{T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Artifact Creature — Robot",
+      "rarity": "common",
+      "base_quality_score": 4.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Arnim Zola, Bio-Fanatic",
+      "oracle_text": "{3}, {T}: Create a tapped 2/1 black Villain creature token with menace. Activate only if there are two or more creature cards in your graveyard. (It can't be blocked except by two or more creatures.)",
+      "mana_cost": "{2}{B}",
+      "type_line": "Legendary Artifact Creature — Scientist Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.16,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Mighty Thor, Jane Foster",
+      "oracle_text": "Flying\nWhenever The Mighty Thor attacks, exile up to one target nontoken artifact or creature, then return that card to the battlefield tapped under its owner's control.\nWhenever an Equipment you control enters, draw a card.",
+      "mana_cost": "{1}{W}{U}",
+      "type_line": "Legendary Creature — Human God Hero",
+      "rarity": "rare",
+      "base_quality_score": 7.57,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "S.H.I.E.L.D. Flying Car",
+      "oracle_text": "Flash\nFlying\nWhen this Vehicle enters, exile up to one target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.\nCrew 1",
+      "mana_cost": "{2}{U}",
+      "type_line": "Artifact — Vehicle",
+      "rarity": "rare",
+      "base_quality_score": 4.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Mister Fantastic, Reed Richards",
+      "oracle_text": "Reach\nWhenever one or more tokens you control enter, you may draw a card.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Legendary Creature — Human Scientist Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.03,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Elektra, Daughter of the Hand",
+      "oracle_text": "Sneak {1}{B}{B} (You may cast this spell for {1}{B}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. She enters tapped and attacking.)\nWhen Elektra enters, destroy target creature an opponent controls with power 3 or less.",
+      "mana_cost": "{2}{B}{B}",
+      "type_line": "Legendary Creature — Human Ninja Villain",
+      "rarity": "rare",
+      "base_quality_score": 4.32,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Bruce Banner // The Incredible Hulk",
+      "oracle_text": "{X}{X}, {T}: Draw X cards. Activate only as a sorcery.\n{2}{R}{R}{G}{G}: Transform Bruce Banner. Activate only as a sorcery.",
+      "mana_cost": "{U}",
+      "type_line": "Legendary Creature — Human Scientist Hero // Legendary Creature — Gamma Berserker Hero",
+      "rarity": "mythic",
+      "base_quality_score": 4.96,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "HULK SMASH!",
+      "oracle_text": "Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)\nChoose one. If this spell was cast using teamwork, choose both instead.\n• Destroy target noncreature artifact.\n• Target creature you control deals damage equal to its power to target creature an opponent controls.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Thor Odinson",
+      "oracle_text": "Flying, vigilance, prowess, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn twice.)",
+      "mana_cost": "{3}{R}{W}",
+      "type_line": "Legendary Creature — God Warrior Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.84,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Mind Stone",
+      "oracle_text": "Indestructible\n{T}: Add {W}.\n{5}{W}, {T}: Harness The Mind Stone. (Once harnessed, its ∞ ability is active.)\n∞ — At the beginning of your end step, exile up to one other target nonland permanent you control, then return that card to the battlefield under its owner's control.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Legendary Artifact — Infinity Stone",
+      "rarity": "mythic",
+      "base_quality_score": 6.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "King T'Challa // Black Panther, Hope Enduring",
+      "oracle_text": "Flash\nWhenever a player draws their second card each turn, you draw a card.\n{4}{W}{U}: Transform King T'Challa. Activate only as a sorcery.",
+      "mana_cost": "{1}{W}{U}",
+      "type_line": "Legendary Creature — Human Noble Hero // Legendary Creature — Human Warrior Hero",
+      "rarity": "mythic",
+      "base_quality_score": 5.63,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Baron Strucker, HYDRA Overlord",
+      "oracle_text": "Villain spells you cast cost {1} less to cast.\nWhenever another Villain you control enters, you may have it connive. Do this only once each turn. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+      "mana_cost": "{2}{B}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 4.18,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Mockingbird, Ace Agent",
+      "oracle_text": "Double strike\nWhenever you cast a spell that targets a creature you control, put a +1/+1 counter on Mockingbird.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Legendary Creature — Human Spy Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 4.58,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hero in Training",
+      "oracle_text": "When this creature enters, draw a card. If you control another Hero, you gain 2 life.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Hero",
+      "rarity": "common",
+      "base_quality_score": 5.68,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Bold Biochemist",
+      "oracle_text": "Power-up — {5}{U}: Put a +1/+1 counter on this creature and draw two cards. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Human Scientist",
+      "rarity": "common",
+      "base_quality_score": 5.46,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Agent 13, Sharon Carter",
+      "oracle_text": "Whenever a creature you control attacks alone, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "mana_cost": "{2}{W}",
+      "type_line": "Legendary Creature — Human Spy Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.18,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Pet Avengers",
+      "oracle_text": "Reach\nPower-up — {6}{G}: Put a +1/+1 counter on this creature and create a 3/2 white Hero creature token with vigilance. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Dragon Cat Dog Bird Frog Hero",
+      "rarity": "common",
+      "base_quality_score": 7.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Serpent Society",
+      "oracle_text": "Deathtouch\nWard—Get five poison counters. (A player with ten or more poison counters loses the game.)\nWhenever another creature you control with deathtouch dies, each opponent sacrifices a nontoken creature of their choice.",
+      "mana_cost": "{1}{B}{G}",
+      "type_line": "Legendary Creature — Human Snake Villain",
+      "rarity": "rare",
+      "base_quality_score": 8.72,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Armor Wars",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — You may draw a card for each artifact you control. If you do, each opponent draws a card.\nII — Artifact spells you cast this turn cost {1} less to cast.\nIII — This Saga deals X damage to target opponent, where X is the greatest mana value among artifacts you control.",
+      "mana_cost": "{2}{U}{R}",
+      "type_line": "Enchantment — Saga",
+      "rarity": "rare",
+      "base_quality_score": 6.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super-Skrull",
+      "oracle_text": "Flying\n{2}{W}: Create a 0/4 colorless Wall creature token with defender.\n{3}{G}: Super-Skrull gets +4/+4 until end of turn.\n{4}{R}: Super-Skrull deals 4 damage to target creature.\n{5}{U}: Target player draws four cards.",
+      "mana_cost": "{1}{B}{B}{B}",
+      "type_line": "Legendary Creature — Skrull Shapeshifter Villain",
+      "rarity": "rare",
+      "base_quality_score": 7.59,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Atlantean Cavalry",
+      "oracle_text": "Vigilance\nWhenever you draw your second card each turn, put a +1/+1 counter on this creature.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Merfolk Soldier",
+      "rarity": "common",
+      "base_quality_score": 5.64,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Agent Phil Coulson",
+      "oracle_text": "Vigilance\n{T}: Put a +1/+1 counter on each other Hero you control.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Legendary Creature — Human Spy Hero",
+      "rarity": "rare",
+      "base_quality_score": 5.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "oracle_text": "Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)\nCounter target spell unless its controller pays {2}. Counter that spell unless its controller pays {4} instead if this spell was cast using teamwork.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Instant — Arcane",
+      "rarity": "common",
+      "base_quality_score": 4.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Patriot, Shield Wielder",
+      "oracle_text": "{2}, {T}: Another target creature you control gets +2/+0 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+      "mana_cost": "{1}{W}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.02,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ultron Drone",
+      "oracle_text": "Power-up — {6}: Put two +1/+1 counters on this creature and create a 2/2 colorless Robot Villain artifact creature token. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{3}",
+      "type_line": "Artifact Creature — Robot Villain",
+      "rarity": "common",
+      "base_quality_score": 5.65,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Daredevil, Man Without Fear",
+      "oracle_text": "Vigilance, haste\nRadar Sense — You may look at the top card of your library any time.\nWhenever you attack, you may exile the top card of your library. If that card is a Hero card, Daredevil gets +2/+1 until end of turn. You may play that card this turn.",
+      "mana_cost": "{2}{R}{W}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.42,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Go Nuts!",
+      "oracle_text": "Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)\nChoose one. If this spell was cast using teamwork, choose both instead.\n• Put a +1/+1 counter on target creature.\n• Target creature you control fights target creature an opponent controls.",
+      "mana_cost": "{G}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Crossbones, Malicious Mercenary",
+      "oracle_text": "Deathtouch\nWhenever another Villain you control enters, put a +1/+1 counter on Crossbones. He deals 2 damage to each opponent. This ability triggers only once each turn.",
+      "mana_cost": "{3}{B}",
+      "type_line": "Legendary Creature — Human Mercenary Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.12,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Astonishing Ant-Man",
+      "oracle_text": "Whenever you draw a card, put a +1/+1 counter on The Astonishing Ant-Man.\n{2}{G}, {T}, Remove any number of +1/+1 counters from The Astonishing Ant-Man: Create that many 1/1 green Insect creature tokens.",
+      "mana_cost": "{G}{U}",
+      "type_line": "Legendary Creature — Human Scientist Hero",
+      "rarity": "rare",
+      "base_quality_score": 3.08,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Thing, Ben Grimm",
+      "oracle_text": "Trample\nWhenever one or more Heroes you control deal damage to a player, put two +1/+1 counters on The Thing.",
+      "mana_cost": "{5}{G}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 8.26,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Kingpin of Crime",
+      "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nWhenever you attack, you may pay 2 life. If you do, until end of turn, creatures you control with toughness greater than their power assign combat damage equal to their toughness rather than their power.",
+      "mana_cost": "{1}{W}{B}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "rare",
+      "base_quality_score": 4.75,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Doc Samson, Super Psychiatrist",
+      "oracle_text": "If you would put one or more counters on a permanent you control, put that many plus one of each of those kinds of counters on that permanent instead.\n{T}: Add X mana of any one color, where X is Doc Samson's power.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Legendary Creature — Gamma Doctor Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.89,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Moonstone, Harsh Mistress",
+      "oracle_text": "Flying\nWhenever you discard a card, you may exile that card from your graveyard. If you do, until the end of your next turn, you may play that card.",
+      "mana_cost": "{3}{B}",
+      "type_line": "Legendary Creature — Human Doctor Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.68,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Blazing Crescendo",
+      "oracle_text": "Target creature gets +3/+1 until end of turn.\nExile the top card of your library. Until the end of your next turn, you may play that card.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super Villain Lockup",
+      "oracle_text": "Flash\nWhen this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Enchantment",
+      "rarity": "uncommon",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Mole Man, Moloid Master",
+      "oracle_text": "You may play lands from your graveyard.\nLandfall — Whenever a land you control enters, create a 1/1 green Minion creature token named Moloid with \"Whenever this token attacks, you may mill a card.\"",
+      "mana_cost": "{2}{G}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "rare",
+      "base_quality_score": 2.14,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super Strength",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +4/+4 and has trample and ward {1}. (Whenever enchanted creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+      "mana_cost": "{4}{G}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "common",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Cosmic Cube",
+      "oracle_text": "Ward {2}\nWhenever you attack, look at the top six cards of your library. You may cast a spell from among them with mana value less than or equal to the greatest power among attacking creatures you control without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+      "mana_cost": "{5}",
+      "type_line": "Artifact",
+      "rarity": "mythic",
+      "base_quality_score": 6.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ares, God of War",
+      "oracle_text": "Ares attacks each combat if able.\nWhenever an attacking creature you control dies, return that card to its owner's hand.",
+      "mana_cost": "{1}{B}{R}",
+      "type_line": "Legendary Creature — God Warrior Villain",
+      "rarity": "rare",
+      "base_quality_score": 6.21,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Wonder Man, Hollywood Hero",
+      "oracle_text": "Flying\nEach power-up ability of permanents you control can be activated an additional time.\nPower-up — {5}{R}{R}: Put two +1/+1 counters on Wonder Man. (Activate each power-up ability only . . . once? Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{3}{R}{R}",
+      "type_line": "Legendary Creature — Human Performer Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.42,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Baron Helmut Zemo",
+      "oracle_text": "Whenever you cast a black spell from your hand, Baron Helmut Zemo connives.\nBoast — Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.)",
+      "mana_cost": "{B}{B}{B}",
+      "type_line": "Legendary Creature — Human Noble Villain",
+      "rarity": "rare",
+      "base_quality_score": 6.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "oracle_text": "Flying\nWhen Thor enters, exile target Equipment, instant, or sorcery card from your graveyard. Until the end of your next turn, you may play that card.\nWhenever you cast a noncreature spell, Thor deals damage equal to that spell's mana value to any target.",
+      "mana_cost": "{3}{R}{R}",
+      "type_line": "Legendary Creature — God Warrior Hero",
+      "rarity": "mythic",
+      "base_quality_score": 7.01,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Falcon's Wing Harness",
+      "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +1/+1 and has flying and ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {2}{U} ({2}{U}: Attach to target creature you control. Equip only as a sorcery.)",
+      "mana_cost": "{1}{U}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "uncommon",
+      "base_quality_score": 6.09,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Brave Brawler",
+      "oracle_text": "Lifelink\nPower-up — {4}{W}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Warrior Hero",
+      "rarity": "common",
+      "base_quality_score": 5.05,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Ten Rings",
+      "oracle_text": "Your maximum hand size is ten.\nAt the beginning of your end step, if you have fewer than ten cards in hand, draw cards equal to the difference.",
+      "mana_cost": "{8}",
+      "type_line": "Legendary Artifact",
+      "rarity": "mythic",
+      "base_quality_score": 4.0,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "oracle_text": "Whenever a player or permanent becomes the target of an ability you control, draw a card. This ability triggers only once each turn.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Legendary Creature — God Sorcerer Villain",
+      "rarity": "rare",
+      "base_quality_score": 4.27,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Construct a Cosmic Cube",
+      "oracle_text": "Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace and put a plan counter on this enchantment.\nWhen the seventh plan counter is put on this enchantment, sacrifice it. When you do, you control target opponent during their next turn. (You see all cards that player could see and make all decisions for them.)",
+      "mana_cost": "{2}{B}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "rare",
+      "base_quality_score": 4.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hex Magic",
+      "oracle_text": "Exile all the cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled this way.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Sorcery — Arcane",
+      "rarity": "uncommon",
+      "base_quality_score": 6.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ant-Man, Colony Commander",
+      "oracle_text": "Whenever Ant-Man attacks, you may pay {1}. When you do, put a +1/+1 counter on target creature.\nWhenever you put a +1/+1 counter on a creature, create a 1/1 green Insect creature token. This ability triggers only once each turn.",
+      "mana_cost": "{1}{G}{U}",
+      "type_line": "Legendary Creature — Human Rogue Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 3.87,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Vision Quest",
+      "oracle_text": "Search your library and/or graveyard for an artifact creature card with mana value X or less and put it onto the battlefield with X additional +1/+1 counters on it. If X is 4 or greater, it gains haste until end of turn. If you search your library this way, shuffle.",
+      "mana_cost": "{X}{U}{R}",
+      "type_line": "Sorcery",
+      "rarity": "rare",
+      "base_quality_score": 4.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain Mar-Vell, Space-Born",
+      "oracle_text": "Flying, vigilance\nCosmic Awareness — As long as an opponent has cast a spell this turn, you may cast spells as though they had flash.",
+      "mana_cost": "{4}{W}",
+      "type_line": "Legendary Creature — Kree Soldier Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.99,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Vision",
+      "oracle_text": "Flying, vigilance\nWhenever you cast a noncreature spell, choose one that hasn't been chosen this turn —\n• Solar Beam — The Vision gains double strike until end of turn.\n• Density Control — The Vision gains indestructible until end of turn.\n• Technopathy — Draw a card.",
+      "mana_cost": "{4}",
+      "type_line": "Legendary Artifact Creature — Robot Hero",
+      "rarity": "rare",
+      "base_quality_score": 7.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Rick Jones, Destined Sidekick",
+      "oracle_text": "{3}, {T}: Mill four cards. You may put a Hero or enchantment card from among those cards into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)",
+      "mana_cost": "{G}",
+      "type_line": "Legendary Creature — Human Advisor",
+      "rarity": "uncommon",
+      "base_quality_score": 4.24,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Thanos, the Mad Titan",
+      "oracle_text": "Deathtouch, lifelink\nPower-up — {C}{W}{U}{B}{R}{G}: Put two +1/+1 counters on Thanos. Choose odd or even. Destroy each other creature with mana value of the chosen quality. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn. Zero is even.)",
+      "mana_cost": "{R}{W}{B}",
+      "type_line": "Legendary Creature — Eternal Villain",
+      "rarity": "mythic",
+      "base_quality_score": 9.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super Speed",
+      "oracle_text": "Flash\nEnchant creature\nWhen this Aura enters, enchanted creature gains first strike until end of turn.\nEnchanted creature gets +1/+0 and has haste.",
+      "mana_cost": "{R}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "common",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Storm, Windrider",
+      "oracle_text": "Flying\nCreatures with flying can't attack you or block creatures you control.\nWhenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
+      "mana_cost": "{1}{G}{W}{W}",
+      "type_line": "Legendary Creature — Mutant Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.86,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Abomination, Terrifying Titan",
+      "oracle_text": "Trample\nPower-up — {5}{R/G}{R/G}: Put a +1/+1 counter on Abomination. He fights up to one target creature an opponent controls. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{3}{R/G}",
+      "type_line": "Legendary Creature — Gamma Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.97,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Okoye, Dora Milaje Leader",
+      "oracle_text": "When Okoye enters, create two 1/1 white Soldier creature tokens.\nAttacking creature tokens you control have first strike.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Legendary Creature — Human Warrior Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.02,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Leader, Super-Genius",
+      "oracle_text": "If a creature you control would connive, instead you draw a card, then that creature connives.\nAt the beginning of combat on your turn, target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+      "mana_cost": "{2}{U}{U}",
+      "type_line": "Legendary Creature — Gamma Scientist Villain",
+      "rarity": "rare",
+      "base_quality_score": 4.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain America's Shield",
+      "oracle_text": "Indestructible\nEquipped creature gets +0/+8 and has vigilance.\nWhenever equipped creature attacks, tap target creature defending player controls.\nEquip {2}",
+      "mana_cost": "{2}",
+      "type_line": "Legendary Artifact — Equipment",
+      "rarity": "rare",
+      "base_quality_score": 5.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Quicksilver, Brash Blur",
+      "oracle_text": "If Quicksilver, Brash Blur is in your opening hand, you may begin the game with him on the battlefield.\nHaste\nPower-up — {4}{R}: Put a +1/+1 counter and a double strike counter on Quicksilver. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{R}",
+      "type_line": "Legendary Creature — Mutant Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.84,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "oracle_text": "You may activate abilities of creatures you control as though those creatures had haste.\n{T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Legendary Creature — Human Warrior Hero",
+      "rarity": "mythic",
+      "base_quality_score": 5.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Invisible Woman, Sue Storm",
+      "oracle_text": "Lifelink\nWhenever you put one or more +1/+1 counters on one or more other Heroes you control, you may create a 0/4 colorless Wall creature token with defender.",
+      "mana_cost": "{4}{W}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.3,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Human Torch, Johnny Storm",
+      "oracle_text": "Flying\nWhenever you draw a card, if you control another Hero, Human Torch deals 1 damage to target opponent.\nPower-up — {6}{R}: Put three +1/+1 counters on Human Torch. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{2}{R}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Nick Fury, Agent of S.H.I.E.L.D.",
+      "oracle_text": "Power-up — {W}{U}{B}{R}{G}: Put two +1/+1 counters on Nick Fury, then look at the top seven cards of your library. You may put a Hero, Equipment, or Vehicle card from among them onto the battlefield. If it's a double-faced card, you may transform it. Put the rest on the bottom of your library in a random order. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{W}",
+      "type_line": "Legendary Creature — Human Spy Hero",
+      "rarity": "rare",
+      "base_quality_score": 7.07,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain America, Wings of Freedom",
+      "oracle_text": "Flying, first strike, ward {1}\nWhenever Captain America attacks, each other Hero you control gets +X/+X until end of turn, where X is Captain America's toughness.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Legendary Creature — Human Soldier Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.58,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Evil's Thrall",
+      "oracle_text": "Gain control of target creature until end of turn. If you control a Villain with greater mana value than that creature, gain control of that creature until the end of your next turn instead. Untap that creature. It gains haste until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Sorcery",
+      "rarity": "uncommon",
+      "base_quality_score": 4.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Night Nurse, Healer of Heroes",
+      "oracle_text": "Flash\nLifelink\nWhen Night Nurse enters, choose target permanent card in your graveyard that was put there from anywhere this turn. Return it to your hand.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Legendary Creature — Human Doctor Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 4.81,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Super Hero Civil War",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Gain control of up to two target creatures with total mana value 6 or less for as long as this Saga remains on the battlefield.\nII — Creatures you control get +1/+1 and gain vigilance until end of turn.\nIII — Target creature you control fights up to one other target creature.",
+      "mana_cost": "{3}{R}{W}",
+      "type_line": "Enchantment — Saga",
+      "rarity": "rare",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Monica Rambeau // Photon, Living Light",
+      "oracle_text": "Flying, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\n{2}{R}{W}{W}: Transform Monica Rambeau. Activate only as a sorcery.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Legendary Creature — Human Hero // Legendary Creature — Elemental Hero",
+      "rarity": "mythic",
+      "base_quality_score": 7.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Heroic Feast",
+      "oracle_text": "When this enchantment enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you gain life, choose up to that many target creatures you control. Put a +1/+1 counter on each of them.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Enchantment",
+      "rarity": "rare",
+      "base_quality_score": 4.49,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ultron, Artificial Malevolence",
+      "oracle_text": "Whenever another nontoken artifact you control enters, you may pay {2}. If you do, create a token that's a copy of it. If the token isn't a creature, it becomes a 2/2 Robot Villain creature in addition to its other types.",
+      "mana_cost": "{3}",
+      "type_line": "Legendary Artifact Creature — Robot Villain",
+      "rarity": "mythic",
+      "base_quality_score": 6.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain America, Super-Soldier",
+      "oracle_text": "First strike\nCaptain America enters with a shield counter on him. (If he would be dealt damage or destroyed, remove a shield counter from him instead.)\nAs long as Captain America has a shield counter on him, you and other Heroes you control have hexproof.",
+      "mana_cost": "{1}{W}{W}",
+      "type_line": "Legendary Creature — Human Soldier Hero",
+      "rarity": "mythic",
+      "base_quality_score": 6.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Arc Reactor",
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nThis artifact enters tapped.\n{T}: Add {C}{C}{C}.",
+      "mana_cost": "{5}",
+      "type_line": "Artifact",
+      "rarity": "rare",
+      "base_quality_score": 4.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "H.E.R.B.I.E. Scout Unit",
+      "oracle_text": "Flying\nWhen this creature enters, draw a card, then you may put a land card from your hand onto the battlefield tapped.",
+      "mana_cost": "{4}",
+      "type_line": "Artifact Creature — Robot Scout",
+      "rarity": "common",
+      "base_quality_score": 5.89,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Iron Lad, Diverging Destiny",
+      "oracle_text": "Flying, vigilance\nYou may look at the top card of your library any time.\n{T}: Reveal the top card of your library. If it's an artifact card, draw a card.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Legendary Artifact Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.49,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Absorbing Man",
+      "oracle_text": "Vigilance\nAt the beginning of your first main phase, until your next turn, Absorbing Man becomes a copy of up to one target artifact, non-Aura enchantment, or land, except his name is Absorbing Man, he's a legendary 4/4 Human Villain creature in addition to his other types, and he has vigilance.",
+      "mana_cost": "{1}{G}{U}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "rare",
+      "base_quality_score": 7.41,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "U.S.Agent, John Walker",
+      "oracle_text": "When U.S.Agent enters, create a colorless Equipment artifact token named Sturdy Shield with \"Equipped creature gets +1/+2\" and equip {2}. Attach it to U.S.Agent.",
+      "mana_cost": "{3}{W/B}",
+      "type_line": "Legendary Creature — Human Soldier Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.72,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Iron Man Armor",
+      "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+1 and has flying.\n{2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.\nEquip {2}",
+      "mana_cost": "{3}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "mythic",
+      "base_quality_score": 5.14,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "S.H.I.E.L.D. Helicarrier",
+      "oracle_text": "Flying\nWhen this Vehicle enters, create two 1/1 white Soldier creature tokens.\nCrew 6 (Tap any number of creatures you control with total power 6 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "mana_cost": "{4}",
+      "type_line": "Artifact — Vehicle",
+      "rarity": "uncommon",
+      "base_quality_score": 4.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Worlds Within Worlds",
+      "oracle_text": "Exile all creatures. Each player may put any number of creature cards from their hand onto the battlefield. Then put all cards exiled this way into their owners' hands. Exile Worlds Within Worlds.",
+      "mana_cost": "{5}{G}{U}",
+      "type_line": "Sorcery",
+      "rarity": "rare",
+      "base_quality_score": 2.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Depower",
+      "oracle_text": "This spell costs {2} less to cast if it targets an attacking creature.\nTarget creature gets -4/-0 until end of turn.\nDraw a card.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.61,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "oracle_text": "Flying, lifelink\nMental Organism — Pay 3 life: M.O.D.O.K. connives. Activate only during your turn. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nDesigned Only for Killing — Creatures your opponents control get -1/-1.",
+      "mana_cost": "{3}{B}{B}",
+      "type_line": "Legendary Artifact Creature — Villain",
+      "rarity": "mythic",
+      "base_quality_score": 5.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ironheart, Clever Champion",
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying\nNoncreature spells you cast have improvise.",
+      "mana_cost": "{4}{U}",
+      "type_line": "Legendary Artifact Creature — Human Hero",
+      "rarity": "rare",
+      "base_quality_score": 7.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Scarlet Witch",
+      "oracle_text": "Instant and sorcery spells you cast with mana value 4 or greater cost {X} less to cast, where X is The Scarlet Witch's power.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Legendary Creature — Mutant Warlock Hero",
+      "rarity": "rare",
+      "base_quality_score": 5.26,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Luke Cage, Power Man",
+      "oracle_text": "Unbreakable Skin — Whenever Luke Cage attacks alone, he gets +2/+0 and gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy him.)",
+      "mana_cost": "{3}{W}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 7.05,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Avengers: Under Siege",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create two 2/1 black Villain creature tokens with menace.\nII — This Saga deals 2 damage to each non-Villain creature and each opponent.\nIII — Create a Treasure token for each Villain you control.",
+      "mana_cost": "{2}{B}{R}",
+      "type_line": "Enchantment — Saga",
+      "rarity": "rare",
+      "base_quality_score": 6.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hawkeye, Young Avenger",
+      "oracle_text": "Reach\nIf a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, instead it deals that much damage plus X, where X is Hawkeye's power.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Legendary Creature — Human Archer Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.47,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Mister Hyde, Monster Within",
+      "oracle_text": "At the beginning of your upkeep, choose one —\n• Put a +1/+1 counter on Mister Hyde.\n• Remove a counter from a creature you control. If you do, draw a card.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Alien Invasion",
+      "oracle_text": "At the beginning of combat on your turn, create a 1/1 red Alien creature token with haste and \"This token attacks each combat if able.\" Put a +1/+1 counter on it for each invasion counter on this enchantment, then put an invasion counter on this enchantment.",
+      "mana_cost": "{1}{R}{R}{G}",
+      "type_line": "Enchantment",
+      "rarity": "rare",
+      "base_quality_score": 3.95,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Sentry, Golden Guardian",
+      "oracle_text": "Flying, vigilance, indestructible\nWhen The Sentry enters, target opponent creates The Void, a legendary 5/5 black Horror Villain creature token with flying, indestructible, and \"The Void attacks each combat if able.\"",
+      "mana_cost": "{3}{W}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "rare",
+      "base_quality_score": 10.18,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Kree Commandos",
+      "oracle_text": "Flying, vigilance\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Kree Soldier Villain",
+      "rarity": "common",
+      "base_quality_score": 4.9,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Atlantis Attacks",
+      "oracle_text": "Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)\nChoose one. If this spell was cast using teamwork, choose both instead.\n• Target player creates a 6/5 blue Leviathan creature token with hexproof.\n• Return one or two target nonland permanents to their owners' hands.",
+      "mana_cost": "{5}{U}{U}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "HYDRA Troopers",
+      "oracle_text": "When this creature enters, create a tapped 2/1 black Villain creature token with menace if there are two or more creature cards in your graveyard. Otherwise, mill two cards. (Put the top two cards of your library into your graveyard.)",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Soldier Villain",
+      "rarity": "common",
+      "base_quality_score": 5.64,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Panther Pounce",
+      "oracle_text": "Target player investigates. Target creature gets +1/+0 and gains flying until end of turn. Untap it. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 6.55,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Moon Girl and Devil Dinosaur",
+      "oracle_text": "Whenever you draw your second card each turn, until end of turn, Moon Girl and Devil Dinosaur's base power and toughness become 6/6 and they gain trample.\nWhenever an artifact you control enters, draw a card. This ability triggers only once each turn.",
+      "mana_cost": "{1}{G}{U}",
+      "type_line": "Legendary Creature — Human Dinosaur Hero",
+      "rarity": "rare",
+      "base_quality_score": 4.62,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "War Machine, Legacy of Iron",
+      "oracle_text": "Flying\nAt the beginning of combat on your turn, another target creature you control gets +X/+0 until end of turn, where X is War Machine's power.",
+      "mana_cost": "{2}{R/W}",
+      "type_line": "Legendary Artifact Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Epic Fight",
+      "oracle_text": "Choose one or both —\n• Double target creature's power and toughness until end of turn.\n• Target creature you control fights target creature an opponent controls.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Sorcery",
+      "rarity": "rare",
+      "base_quality_score": 5.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Namor the Sub-Mariner",
+      "oracle_text": "Flying\nNamor's power is equal to the number of Merfolk you control.\nWhenever you cast a noncreature spell with one or more blue mana symbols in its mana cost, create that many 1/1 blue Merfolk creature tokens.",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Legendary Creature — Mutant Merfolk Villain",
+      "rarity": "mythic",
+      "base_quality_score": 5.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Reptil, Dinomorpher",
+      "oracle_text": "Brontosaurus — {3}: Until end of turn, Reptil becomes a Dinosaur Hero with base power and toughness 3/5 and gains vigilance and reach.\nTyrannosaurus Rex — {6}: Until end of turn, Reptil becomes a Dinosaur Hero with base power and toughness 6/6 and gains trample.",
+      "mana_cost": "{G}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 8.75,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "oracle_text": "Flash\nFlying\nWasp's Sting — When The Wondrous Wasp enters, tap up to one target creature. It loses all abilities for as long as The Wondrous Wasp remains on the battlefield.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "rare",
+      "base_quality_score": 5.36,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "oracle_text": "Equipped creature gets +1/+0 and has reach.\nWhenever equipped creature becomes tapped, it deals 1 damage to each opponent.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "mana_cost": "{R}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "common",
+      "base_quality_score": 6.27,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "S.H.I.E.L.D. Spy Kit",
+      "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks alone, untap it and scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "mana_cost": "{W}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "common",
+      "base_quality_score": 6.27,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Dark Deed",
+      "oracle_text": "Target creature gets -4/-4 until end of turn.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Instant",
+      "rarity": "uncommon",
+      "base_quality_score": 6.65,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Mjölnir, Hammer of Thor",
+      "oracle_text": "When Mjölnir enters, it deals 4 damage to up to one target creature.\nDouble all damage equipped creature would deal.\nEquip worthy {1} (A creature is worthy if it's a legendary non-Villain that's red and/or white.)\n{2}{R}, Discard this card: It deals 2 damage to each creature.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Legendary Artifact — Equipment",
+      "rarity": "mythic",
+      "base_quality_score": 4.09,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Wakandan Drone Flock",
+      "oracle_text": "Flying\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+      "mana_cost": "{3}{W}",
+      "type_line": "Artifact Creature — Robot",
+      "rarity": "common",
+      "base_quality_score": 6.12,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Grim Reaper, Lethal Legionnaire",
+      "oracle_text": "Whenever Grim Reaper attacks, you may pay {3}{B}. When you do, return target creature card from your graveyard to the battlefield tapped and attacking with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)",
+      "mana_cost": "{3}{B}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.11,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Crowd of True Believers",
+      "oracle_text": "{T}: Target creature you control that's attacking alone gets +1/+0 until end of turn. You gain 1 life.",
+      "mana_cost": "{W}",
+      "type_line": "Creature — Human Citizen",
+      "rarity": "common",
+      "base_quality_score": 7.11,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Tony Stark // The Invincible Iron Man",
+      "oracle_text": "{1}, {T}: Look at the top four cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\n{4}{U}{R}: Transform Tony Stark. Activate only as a sorcery.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Legendary Creature — Human Artificer Hero // Legendary Artifact Creature — Human Hero",
+      "rarity": "mythic",
+      "base_quality_score": 4.34,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Ruinous Wrecking Crew",
+      "oracle_text": "The Ruinous Wrecking Crew enters with X +1/+1 counters on it.\nWhen The Ruinous Wrecking Crew enters, choose up to X —\n• Discard a card, then draw a card.\n• Target opponent loses 2 life.\n• Destroy target token.\n• Each player sacrifices a creature of their choice.",
+      "mana_cost": "{X}{B}{R}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "rare",
+      "base_quality_score": 6.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Madame Hydra",
+      "oracle_text": "Whenever you cast a Villain spell, create a 2/1 black Villain creature token with menace. (It can't be blocked except by two or more creatures.)",
+      "mana_cost": "{2}{B}{R}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.24,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Volcanic Villain",
+      "oracle_text": "Haste\nPower-up — {5}{R}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Elemental Villain",
+      "rarity": "common",
+      "base_quality_score": 5.66,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Vibranium Energy Daggers",
+      "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this Equipment.)\nEquipped creature gets +2/+2.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "mana_cost": "{1}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "common",
+      "base_quality_score": 5.74,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Killmonger, Scourge of Wakanda",
+      "oracle_text": "When Killmonger enters, you may sacrifice another creature. When you do, destroy target nonland permanent an opponent controls.\nAs long as there are two or more creature cards in your graveyard, Killmonger gets +2/+1.",
+      "mana_cost": "{2}{B}{G}",
+      "type_line": "Legendary Creature — Human Mercenary Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 4.32,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hire a Crew",
+      "oracle_text": "Create a 2/1 black Villain creature token with menace, then creatures you control get +1/+0 until end of turn. (A creature with menace can't be blocked except by two or more creatures.)",
+      "mana_cost": "{2}{R}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Cloak and Dagger, Entwined",
+      "oracle_text": "Deathtouch, lifelink\nWhen Cloak and Dagger enter, choose target opponent and up to one target creature they control. They reveal their hand. You may exile a nonland card from their hand or the chosen creature until Cloak and Dagger leave the battlefield.",
+      "mana_cost": "{1}{W}{B}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.22,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "World War Hulk",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — The next red or green creature spell you cast this turn can be cast without paying its mana cost.\nII — Put three +1/+1 counters on target creature you control.\nIII — Choose target creature you control. Until end of turn, double its power and toughness and it gains trample.",
+      "mana_cost": "{3}{G}{G}",
+      "type_line": "Enchantment — Saga",
+      "rarity": "rare",
+      "base_quality_score": 7.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Take Up the Shield",
+      "oracle_text": "Put a +1/+1 counter on target creature. It gains lifelink and indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "mana_cost": "{1}{W}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Multiversal Incursion",
+      "oracle_text": "For each nontoken creature you control, create a token that's a copy of that creature, except it isn't legendary.",
+      "mana_cost": "{5}{U}{U}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "base_quality_score": 3.9,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Loki Laufeyson",
+      "oracle_text": "{1}, {T}: When you next cast an instant or sorcery spell with mana value less than or equal to Loki's power this turn, copy that spell. You may choose new targets for the copy.\nPower-up — {4}{R}: Put two +1/+1 counters on Loki. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{1}{R}",
+      "type_line": "Legendary Creature — God Sorcerer Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 3.95,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Kang the Conqueror",
+      "oracle_text": "Flying\nPower-up — {5}{U}{U}{U}: Put a +1/+1 counter on Kang. Take an extra turn after this one. During that turn, power-up abilities can't be activated. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{2}{U}{U}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "mythic",
+      "base_quality_score": 8.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Vision of Love",
+      "oracle_text": "You may sacrifice an artifact or discard a card. If you do, draw two cards.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 6.27,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Savage Land Dinosaur",
+      "oracle_text": "Trample\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+      "mana_cost": "{4}{G}{G}",
+      "type_line": "Creature — Dinosaur",
+      "rarity": "common",
+      "base_quality_score": 8.08,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "White Widow, Free Agent",
+      "oracle_text": "When White Widow enters, choose one —\n• Put a +1/+1 counter on each of up to two target creatures.\n• Return target artifact or enchantment card from your graveyard to your hand.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Legendary Creature — Human Hero Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Project Deathlok Soldier",
+      "oracle_text": "{2}{B}: Return this card from your graveyard to your hand.",
+      "mana_cost": "{B}",
+      "type_line": "Artifact Creature — Zombie Soldier",
+      "rarity": "common",
+      "base_quality_score": 7.99,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Kid Loki",
+      "oracle_text": "Each creature you control that you've put one or more +1/+1 counters on this turn has hexproof.\nWhenever you draw your second card each turn, put a +1/+1 counter on Kid Loki.",
+      "mana_cost": "{U}",
+      "type_line": "Legendary Creature — God Hero Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.28,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Iron Fist, Living Weapon",
+      "oracle_text": "Whenever you cast a spell that targets a creature you control, Iron Fist gains \"{T}: Iron Fist deals damage equal to his power to any other target\" until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Legendary Creature — Human Warrior Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.26,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Wiccan, Rising Magician",
+      "oracle_text": "Flying\nWhenever you cast a noncreature spell, exile another target nonland, nontoken permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+      "mana_cost": "{4}{U}",
+      "type_line": "Legendary Creature — Mutant Warlock Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.33,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super-Adaptoid",
+      "oracle_text": "Super-Adaptoid's power is equal to the number of legendary creatures you control.\nWhenever Super-Adaptoid enters or attacks, choose another target creature. If that creature has haste and Super-Adaptoid doesn't, put a haste counter on Super-Adaptoid. Do the same for flying, first strike, double strike, deathtouch, indestructible, lifelink, menace, reach, trample, and vigilance.",
+      "mana_cost": "{2}",
+      "type_line": "Legendary Artifact Creature — Robot Villain",
+      "rarity": "rare",
+      "base_quality_score": 13.87,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Thirst for Knowledge",
+      "oracle_text": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "rarity": "uncommon",
+      "base_quality_score": 7.63,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Truck Toss",
+      "oracle_text": "This spell costs {2} less to cast if you control a Vehicle.\nTruck Toss deals 4 damage to any target.",
+      "mana_cost": "{2}{R}{R}",
+      "type_line": "Instant",
+      "rarity": "uncommon",
+      "base_quality_score": 4.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Jennifer Walters // The Sensational She-Hulk",
+      "oracle_text": "Your opponents can't cast spells during your turn.\n{3}{G}{W}{W}: Transform Jennifer Walters. Activate only as a sorcery.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Legendary Creature — Human Advisor Hero // Legendary Creature — Gamma Hero",
+      "rarity": "mythic",
+      "base_quality_score": 7.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ant-Man's Army",
+      "oracle_text": "When this creature enters, create a Food token or a Treasure token. (A Food token is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\" A Treasure token is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Insect",
+      "rarity": "common",
+      "base_quality_score": 6.82,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Trickster's Stratagem",
+      "oracle_text": "The owner of target creature an opponent controls puts it into their library second from the top or on the bottom. Then up to one target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+      "mana_cost": "{3}{U}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 4.81,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Black Widow, Super Spy",
+      "oracle_text": "Menace\nWhenever Black Widow deals combat damage to a player, that player exiles cards from the top of their library until they exile a nonland card. You may put a +1/+1 counter on Black Widow. If you don't, you may cast the exiled nonland card until end of turn and mana of any type can be spent to cast that spell.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Legendary Creature — Human Spy Hero",
+      "rarity": "mythic",
+      "base_quality_score": 4.37,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Kingpin's Enforcers",
+      "oracle_text": "Lifelink\n{2}{B}, Sacrifice an artifact or creature: Draw a card.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Villain",
+      "rarity": "common",
+      "base_quality_score": 7.16,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Shuri, Wakandan Inventor",
+      "oracle_text": "Artifact spells you cast cost {1} less to cast.\n{1}, {T}: Target artifact you control becomes a copy of a second target artifact you control until end of turn, except it isn't legendary. Activate only as a sorcery.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Legendary Creature — Human Artificer Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 3.83,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain America, Living Legend",
+      "oracle_text": "Vigilance\nWhenever a creature you control becomes tapped during your turn, if it's the first time that creature has become tapped this turn, untap it.",
+      "mana_cost": "{1}{W}{U}",
+      "type_line": "Legendary Creature — Human Soldier Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 7.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Swordsman, Sharp Scoundrel",
+      "oracle_text": "Whenever another Villain you control enters, attach up to one target Equipment you control to target creature you control.\nWhenever an equipped creature you control attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+      "mana_cost": "{1}{B}",
+      "type_line": "Legendary Creature — Human Hero Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.57,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Masters of Evil",
+      "oracle_text": "Other Villains you control get +2/+1.\n{1}{B}, Discard this card: Search your library for a Plan card, reveal it, put it into your hand, then shuffle.",
+      "mana_cost": "{5}{B}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Roxxon Brutes",
+      "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever you draw your second card each turn, put a +1/+1 counter on target creature.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+      "mana_cost": "{4}{B}",
+      "type_line": "Creature — Human Berserker Villain",
+      "rarity": "common",
+      "base_quality_score": 5.58,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hulk, Gamma Goliath",
+      "oracle_text": "Reach, trample\nPower-up abilities of other creatures you control cost {3} less to activate.\nPower-up — {6}{R}{G}: Put five +1/+1 counters on Hulk. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{3}{R}{G}",
+      "type_line": "Legendary Creature — Gamma Berserker Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 8.31,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ninja of the Hand",
+      "oracle_text": "Deathtouch\nPower-up — {4}{B}: Each opponent discards a card. Put a +1/+1 counter on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Ninja Villain",
+      "rarity": "common",
+      "base_quality_score": 5.51,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Misty Knight, Hero for Hire",
+      "oracle_text": "{2}, {T}, Discard a card: Draw a card for each card you've discarded this turn.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Legendary Creature — Human Detective Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Avengers Assemble!",
+      "oracle_text": "Flash\nHeroes you control get +2/+2.\nAt the beginning of each end step, if you attacked with a Hero this turn or a Hero entered the battlefield under your control this turn, draw a card.",
+      "mana_cost": "{4}{W}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "base_quality_score": 4.41,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Helicarrier Strike",
+      "oracle_text": "Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)\nHelicarrier Strike deals 2 damage to target attacking or blocking creature. If this spell was cast using teamwork, it deals 4 damage to that creature instead.",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Whiplash, Vengeful Engineer",
+      "oracle_text": "Whiplash enters tapped.\nWhenever Whiplash attacks, if he's equipped, each opponent loses X life and you gain X life, where X is the number of Equipment attached to him.",
+      "mana_cost": "{B}",
+      "type_line": "Legendary Creature — Human Artificer Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 9.17,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Stark Industries Executive",
+      "oracle_text": "{2}, {T}: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "mana_cost": "{R}",
+      "type_line": "Creature — Human Advisor",
+      "rarity": "common",
+      "base_quality_score": 7.75,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Speed, Young Avenger",
+      "oracle_text": "Haste\nWhenever you cast a noncreature spell, you may pay {1}. When you do, target creature with haste can't be blocked this turn except by creatures with haste.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Legendary Creature — Mutant Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Serpent Specialist",
+      "oracle_text": "Deathtouch\nPower-up — {3}{G}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{G}",
+      "type_line": "Creature — Human Snake Villain",
+      "rarity": "common",
+      "base_quality_score": 6.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Avengers Disassembled",
+      "oracle_text": "Choose one or both —\n• Avengers Disassembled deals 3 damage to each creature.\n• Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "mana_cost": "{1}{R}{R}",
+      "type_line": "Sorcery",
+      "rarity": "rare",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Tigra, Feline Fury",
+      "oracle_text": "Flash\nTrample\nWhenever you gain life, put a +1/+1 counter on Tigra.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Legendary Creature — Cat Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 4.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Winter Soldier, Icy Assassin",
+      "oracle_text": "Vigilance, menace\nWinter Soldier gets +2/+0 for each Equipment attached to him.\n{3}{W}{B}: Return this card from your graveyard to the battlefield with a finality counter on him. Then you may attach an Equipment you control to him. (If a creature with a finality counter on it would die, exile it instead.)",
+      "mana_cost": "{W}{B}",
+      "type_line": "Legendary Creature — Human Assassin Villain",
+      "rarity": "rare",
+      "base_quality_score": 7.06,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Fin Fang Foom",
+      "oracle_text": "Flying\nWhenever you cast an instant or sorcery spell that targets an artifact or land, copy that spell. You may choose new targets for the copy. Put two +1/+1 counters on Fin Fang Foom.",
+      "mana_cost": "{2}{R}{R}",
+      "type_line": "Legendary Creature — Alien Dragon Villain",
+      "rarity": "rare",
+      "base_quality_score": 7.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Red Hulk",
+      "oracle_text": "Reach, trample\nEnrage — Whenever Red Hulk is dealt damage, put a +1/+1 counter on him. When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.",
+      "mana_cost": "{4}{R}{R}",
+      "type_line": "Legendary Creature — Gamma Berserker Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 8.49,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Powerful Broker",
+      "oracle_text": "{T}: For each kind of counter on target permanent or player, give that permanent or player another counter of that kind. Activate only as a sorcery.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Villain",
+      "rarity": "common",
+      "base_quality_score": 5.51,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Machinesmith Automaton",
+      "oracle_text": "Trample\nWhenever another artifact you control enters, put a +1/+1 counter on this creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Artifact Creature — Robot Villain",
+      "rarity": "common",
+      "base_quality_score": 4.21,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "oracle_text": "Flash\nFlying, lifelink\nPower-up — {5}{W}{W}: Put a +1/+1 counter and an indestructible counter on Captain Marvel. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)",
+      "mana_cost": "{3}{W}{W}",
+      "type_line": "Legendary Creature — Human Kree Hero",
+      "rarity": "mythic",
+      "base_quality_score": 9.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Repulsor Blast",
+      "oracle_text": "Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)\nRepulsor Blast deals 5 damage to target creature. If this spell was cast using teamwork, it also deals 2 damage to that creature's controller.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 2.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super-Soldier Serum",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has first strike and vigilance, and is a legendary Soldier in addition to its other types.\nWhenever enchanted creature attacks or blocks, attach any number of target Equipment you control to it.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "rare",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Agents of HYDRA",
+      "oracle_text": "When this creature dies, create a 2/1 black Villain creature token with menace. (It can't be blocked except by two or more creatures.)",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Spy Villain",
+      "rarity": "common",
+      "base_quality_score": 3.49,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Viv Vision, Teen Synthezoid",
+      "oracle_text": "Flying\nCybernetic Senses — Whenever Viv Vision attacks, draw a card if her power is 4 or greater.\nPower-up — {7}: Put two +1/+1 counters on Viv Vision. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)",
+      "mana_cost": "{3}",
+      "type_line": "Legendary Artifact Creature — Robot Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.22,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Bullseye, Death Dealer",
+      "oracle_text": "When Bullseye enters, you may sacrifice an artifact or discard a nonland card. When you do, Bullseye deals 2 damage to any target.\n{3}, {T}, Sacrifice an artifact or discard a nonland card: Bullseye deals 2 damage to any target.",
+      "mana_cost": "{2}{B/R}",
+      "type_line": "Legendary Creature — Human Assassin Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.54,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Spider-Man, To the Rescue",
+      "oracle_text": "Flash\nVigilance, reach\nNo One Dies! — When Spider-Man enters, you may tap him. When you do, another target nonattacking creature you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "mana_cost": "{2}{G/W}",
+      "type_line": "Legendary Creature — Spider Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 7.44,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Lightning Strike",
+      "oracle_text": "Lightning Strike deals 3 damage to any target.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Origin of the Avengers",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Scry 2.\nII — You may put a Hero creature card with mana value 3 or less from your hand onto the battlefield. If you don't, draw a card.\nIII — Put a +1/+1 counter on each creature you control.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Enchantment — Saga",
+      "rarity": "rare",
+      "base_quality_score": 7.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Colleen Wing, Street Samurai",
+      "oracle_text": "Whenever you cast a spell that targets a creature you control, put a +1/+1 counter on Colleen Wing. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "mana_cost": "{1}{W}",
+      "type_line": "Legendary Creature — Human Samurai Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.01,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Falcon, Winged Wonder",
+      "oracle_text": "Flying\nAvian Telepathy — When Falcon enters, create Redwing, a legendary 1/1 blue Bird Scout creature token with flying and \"Whenever Redwing attacks, surveil 1.\" (Look at the top card of your library. You may put it into your graveyard.)",
+      "mana_cost": "{4}{U}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.34,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Iron Man, Master of Machines",
+      "oracle_text": "Flying, vigilance\nIron Man gets +1/+0 for each other artifact you control.\nWhenever Iron Man attacks, if an artifact entered the battlefield under your control this turn, draw a card.",
+      "mana_cost": "{2}{U}{R}",
+      "type_line": "Legendary Artifact Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 7.31,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hulkling, Burgeoning Bruiser",
+      "oracle_text": "Vigilance\nWhenever another creature you control enters, if it has greater power or toughness than Hulkling, put a +1/+1 counter on Hulkling.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Legendary Creature — Kree Skrull Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.92,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Undercover Skrull",
+      "oracle_text": "As long as there are two or more creature cards in your graveyard, this creature gets +2/+2 and is all creature types.\n{T}: Add one mana of any color.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Skrull Shapeshifter Villain",
+      "rarity": "common",
+      "base_quality_score": 1.43,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Thunderbolts Conspiracy",
+      "oracle_text": "Flash\nWhenever a Villain you control dies, return it to the battlefield under its owner's control with a finality counter on it. That creature is a Hero in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)",
+      "mana_cost": "{3}{B}",
+      "type_line": "Enchantment",
+      "rarity": "rare",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Rewrite History",
+      "oracle_text": "Whenever one or more creatures you control become tapped, draw a card, then discard a card and put a plan counter on this enchantment.\nWhen the fourth plan counter is put on this enchantment, sacrifice it. When you do, return up to two target instant and/or sorcery cards from your graveyard to your hand.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "uncommon",
+      "base_quality_score": 4.41,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Pym Particles",
+      "oracle_text": "Target creature gains vigilance until end of turn and can't be blocked this turn.\nDraw a card.",
+      "mana_cost": "{U}",
+      "type_line": "Sorcery",
+      "rarity": "uncommon",
+      "base_quality_score": 5.41,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Quake, Agent of S.H.I.E.L.D.",
+      "oracle_text": "Seismic Takedown — Whenever you cast a noncreature spell, tap target creature or land.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Legendary Creature — Inhuman Spy Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.51,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hawkeye, Master Marksman",
+      "oracle_text": "First strike, reach\nTrick Arrows — Whenever Hawkeye becomes tapped, you may pay {1} up to three times. When you do, choose up to that many.\n• Net — Target creature can't block this turn.\n• Explosive — Hawkeye deals 2 damage to target player.\n• Boomerang — Discard a card, then draw a card.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Legendary Creature — Human Archer Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.56,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Secret Invasion",
+      "oracle_text": "Enchant creature you control\nWhen this Aura enters, exile up to one target creature other than enchanted creature until this Aura leaves the battlefield. Enchanted creature becomes a copy of that creature until this Aura leaves the battlefield.\nEnchanted creature has ward {2}.",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "rare",
+      "base_quality_score": 3.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Murdock's Crusade",
+      "oracle_text": "Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)\nChoose one. If this spell was cast using teamwork, choose both instead.\n• Street Justice — Exile target creature with toughness 4 or greater.\n• Legal Justice — Exile target enchantment with mana value 4 or greater.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 6.9,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Web Up",
+      "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment",
+      "rarity": "common",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Doom Reigns Supreme",
+      "oracle_text": "Whenever a Villain you control enters, each opponent loses 1 life and you gain 1 life. Put a plan counter on this enchantment.\nWhen the fifth plan counter is put on this enchantment, sacrifice it. When you do, target opponent exiles the top five cards of their library. You may cast up to two spells from among the exiled cards without paying their mana costs.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "rare",
+      "base_quality_score": 3.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Wakandan Royal Guard",
+      "oracle_text": "Vigilance\nWhen this creature enters, put a +1/+1 counter on target creature. If that creature is another Hero, put two +1/+1 counters on it instead.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Human Soldier Hero",
+      "rarity": "common",
+      "base_quality_score": 5.34,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "I Am Iron Man",
+      "oracle_text": "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness 4/4 and gains flying.\nDraw a card.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.51,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ms. Marvel, Kamala Khan",
+      "oracle_text": "Vigilance, reach\nYou have no maximum hand size.\nEmbiggen Fist — Whenever you cast a spell that targets a creature you control, draw a card. Until end of turn, Ms. Marvel gains \"Ms. Marvel's base power is equal to the number of cards in your hand.\"",
+      "mana_cost": "{2}{U}",
+      "type_line": "Legendary Creature — Mutant Inhuman Hero",
+      "rarity": "rare",
+      "base_quality_score": 7.13,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hour of Defeat",
+      "oracle_text": "Destroy target creature. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "mana_cost": "{3}{B}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 6.75,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Black Panther, Vanguard",
+      "oracle_text": "Whenever another nontoken Hero you control enters, choose one —\n• Create a 1/1 white Soldier creature token.\n• Creatures you control get +1/+1 until end of turn.",
+      "mana_cost": "{2}{G}{W}",
+      "type_line": "Legendary Creature — Human Warrior Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Agent Maria Hill",
+      "oracle_text": "Whenever Agent Maria Hill becomes tapped to pay a teamwork cost, put a +1/+1 counter on her and draw a card.",
+      "mana_cost": "{W}",
+      "type_line": "Legendary Creature — Human Spy Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 7.63,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Spider-Woman, Secret Agent",
+      "oracle_text": "Flash\nWhen Spider-Woman enters, tap target creature an opponent controls. That creature can't become untapped for as long as you control Spider-Woman.",
+      "mana_cost": "{3}{W/U}",
+      "type_line": "Legendary Creature — Spider Human Spy Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 4.24,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Training Regimen",
+      "oracle_text": "Creatures you control with +1/+1 counters on them have trample.\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature you control.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Enchantment",
+      "rarity": "uncommon",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Punishing Punch",
+      "oracle_text": "This spell costs {2} less to cast if there are two or more creature cards in your graveyard.\nTarget creature you control deals damage equal to twice its power to target creature an opponent controls.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Instant",
+      "rarity": "uncommon",
+      "base_quality_score": 4.95,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Futurist Forge",
+      "oracle_text": "When this artifact enters, draw a card.\n{3}{U}, Sacrifice this artifact: Draw two cards.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Artifact",
+      "rarity": "common",
+      "base_quality_score": 6.97,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Beast, Erudite Aerialist",
+      "oracle_text": "As long as you've put one or more +1/+1 counters on Beast this turn, he has flying.\nWhenever Beast deals combat damage to a player, draw a card.",
+      "mana_cost": "{3}{G/U}",
+      "type_line": "Legendary Creature — Mutant Scientist Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.73,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Frozen in Ice",
+      "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature loses all abilities and can't become untapped.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "common",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Agent of Atlas",
+      "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Spy Hero",
+      "rarity": "common",
+      "base_quality_score": 5.01,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Black Widow, Double Agent",
+      "oracle_text": "Deathtouch\nWhenever a creature you control attacks alone, it gains first strike and menace until end of turn. (It can't be blocked except by two or more creatures.)",
+      "mana_cost": "{1}{W}{B}",
+      "type_line": "Legendary Creature — Human Hero Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 7.69,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "A.I.M. Scientists",
+      "oracle_text": "When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Human Scientist Villain",
+      "rarity": "common",
+      "base_quality_score": 5.27,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "oracle_text": "Reach\nSacrifice this creature: Destroy target noncreature artifact or noncreature enchantment. Activate only as a sorcery.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Ape Soldier Hero",
+      "rarity": "common",
+      "base_quality_score": 5.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Robot Domination",
+      "oracle_text": "Whenever one or more creature cards are put into your graveyard from anywhere, you draw a card, lose 1 life, and put a plan counter on this enchantment.\nWhen the third plan counter is put on this enchantment, sacrifice it and create three 2/2 colorless Robot Villain artifact creature tokens.",
+      "mana_cost": "{3}{B}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "uncommon",
+      "base_quality_score": 4.41,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Earth's Mightiest Heroes",
+      "oracle_text": "Teamwork 5 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 5 or more.)\nReveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. If this spell was cast using teamwork, put any number of creature cards from among them onto the battlefield instead. Put the rest into your graveyard.",
+      "mana_cost": "{4}{G}{G}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "base_quality_score": 3.5,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Jessica Jones, Private Eye",
+      "oracle_text": "{T}, Put a stun counter on Jessica Jones: Exile the top X cards of your library, where X is Jessica Jones's power. You may play those cards this turn. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "mana_cost": "{2}{R}",
+      "type_line": "Legendary Creature — Human Detective Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.26,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Kree Sentinel",
+      "oracle_text": "Reach\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+      "mana_cost": "{4}{R}",
+      "type_line": "Artifact Creature — Kree Robot Villain",
+      "rarity": "common",
+      "base_quality_score": 6.19,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Borough Backup",
+      "oracle_text": "Create two 3/2 white Hero creature tokens with vigilance.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+      "mana_cost": "{4}{W}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 6.49,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Dependable Quinjet",
+      "oracle_text": "Flying\n{T}: Add one mana of any color.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "mana_cost": "{3}",
+      "type_line": "Artifact — Vehicle",
+      "rarity": "common",
+      "base_quality_score": 4.9,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Red Guardian, Super-Soldier",
+      "oracle_text": "Flash\nWhen Red Guardian enters, destroy target creature an opponent controls that dealt damage this turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Legendary Creature — Human Soldier Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 3.62,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "White Tiger, Ava Ayala",
+      "oracle_text": "Power-up — {5}{G}: Put a +1/+1 counter on White Tiger and create The Tiger God, a legendary 4/4 green Cat God creature token with \"The Tiger God can't be blocked by more than one creature.\" (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)",
+      "mana_cost": "{1}{G}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Wolverine, Fierce Fighter",
+      "oracle_text": "Haste\nWhen Wolverine enters, he fights up to one other target creature.\nIf damage would be dealt to Wolverine, instead that damage is dealt, but all other damage already dealt to him is healed.",
+      "mana_cost": "{2}{R}{G}",
+      "type_line": "Legendary Creature — Mutant Berserker Hero",
+      "rarity": "rare",
+      "base_quality_score": 6.46,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ghost, Spectral Saboteur",
+      "oracle_text": "Flash\nIntangibility — Ghost can't be blocked.",
+      "mana_cost": "{2}{U/B}",
+      "type_line": "Legendary Creature — Human Rogue Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 3.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Titania, Rugged Rumbler",
+      "oracle_text": "As an additional cost to cast this spell, discard a card or pay {2}.\nWard—Discard a card or pay {2}. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card or pays {2}.)",
+      "mana_cost": "{2}{B/G}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 7.04,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "HYDRA Infiltration",
+      "oracle_text": "When this enchantment enters, target opponent discards two cards.\nWhenever a creature you control attacks alone, target opponent loses 1 life and you gain 1 life.",
+      "mana_cost": "{3}{B}",
+      "type_line": "Enchantment",
+      "rarity": "common",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "S.H.I.E.L.D. Deployment Drone",
+      "oracle_text": "Flying\nWhen this creature enters, create a 1/1 white Soldier creature token.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Artifact Creature — Robot",
+      "rarity": "common",
+      "base_quality_score": 6.87,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Attuma, Atlantean Warlord",
+      "oracle_text": "Other Merfolk you control get +1/+1.\nWhenever one or more Merfolk you control attack a player, draw a card.",
+      "mana_cost": "{2}{U}{U}",
+      "type_line": "Legendary Creature — Merfolk Warrior Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.88,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Crimson Operative",
+      "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Artifact Creature — Human Villain",
+      "rarity": "common",
+      "base_quality_score": 4.07,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Klaw, Sonic Subjugator",
+      "oracle_text": "Sonic Attack — When Klaw enters, target player reveals a number of cards from their hand equal to one plus the number of creature cards in your graveyard. You choose one of them. That player discards that card.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Legendary Creature — Human Rogue Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ka-Zar of the Savage Land",
+      "oracle_text": "You may look at the top card of your library any time.\nYou may play lands from the top of your library.\nWhen Ka-Zar enters, create Zabu, a legendary 2/2 green Cat creature token with \"Landfall — Whenever a land you control enters, put a +1/+1 counter on Zabu.\"",
+      "mana_cost": "{4}{G}",
+      "type_line": "Legendary Creature — Human Barbarian Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 3.53,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Echo, Perceptive Prodigy",
+      "oracle_text": "Vigilance\n{1}, {T}: Copy target activated or triggered ability you control from a creature source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+      "mana_cost": "{2}{U}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 6.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Unliving Legionnaire",
+      "oracle_text": "Flying\nPower-up — {5}{B}{B}: Return up to one target creature card from your graveyard to your hand. Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{3}{B}",
+      "type_line": "Creature — Vampire Villain",
+      "rarity": "common",
+      "base_quality_score": 6.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Claim the Kingdom",
+      "oracle_text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control and a plan counter on this enchantment.\nWhen the fourth plan counter is put on this enchantment, sacrifice it. When you do, put an indestructible counter on target creature you control.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "uncommon",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "She-Hulk, Jade Defender",
+      "oracle_text": "Reach, trample\nPower-up — {4}{G}{G}: Destroy up to one target artifact or enchantment. Put a +1/+1 counter on She-Hulk. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)",
+      "mana_cost": "{3}{G}",
+      "type_line": "Legendary Creature — Gamma Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 7.37,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hercules, Prince of Power",
+      "oracle_text": "Power-up — {4}{G}: Put a +1/+1 counter on Hercules. He gains vigilance, indestructible, and haste until end of turn. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "mana_cost": "{2}{G}",
+      "type_line": "Legendary Creature — Demigod Warrior Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 8.17,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Rapid Rescue",
+      "oracle_text": "Mill two cards. You may put a permanent card from among the milled cards into your hand. You gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)",
+      "mana_cost": "{G}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Hellcat, Undying Vigilante",
+      "oracle_text": "Haste\nWhen Hellcat dies, return her to the battlefield under her owner's control with a +1/+1 counter on her. She loses all abilities and gains haste.",
+      "mana_cost": "{G}{G}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.3,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Decoy Ploy",
+      "oracle_text": "Choose one or both —\n• Return target Villain card from your graveyard to your hand.\n• Return target Hero card from your graveyard to your hand.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Cruel Alliance",
+      "oracle_text": "Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)\nExile target creature with mana value 3 or less. If this spell was cast using teamwork, instead exile target creature and you gain 3 life.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 5.75,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "oracle_text": "Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token.\nI LOVE Squirrels! — {1}{G}{G}{G}: Create X 1/1 green Squirrel creature tokens, where X is the number of Squirrels you control.",
+      "mana_cost": "{1}{G}{G}{G}",
+      "type_line": "Legendary Creature — Squirrel Human Hero",
+      "rarity": "rare",
+      "base_quality_score": 5.73,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Yellowjacket, Heartless Marauder",
+      "oracle_text": "Flying\nWhenever another Villain you control enters, Yellowjacket gets +1/+0 and gains lifelink until end of turn.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Legendary Creature — Human Rogue Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 6.58,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Agents of S.H.I.E.L.D.",
+      "oracle_text": "Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Spy Hero",
+      "rarity": "common",
+      "base_quality_score": 4.0,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Giant-Sized Flying Ant",
+      "oracle_text": "Flash\nFlying\nWhen this creature enters, choose one —\n• Tap target nonland permanent.\n• Untap target nonland permanent.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Insect",
+      "rarity": "common",
+      "base_quality_score": 6.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Team Tactics",
+      "oracle_text": "Teamwork 1 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 1 or more.)\nTarget creature gains double strike until end of turn. If this spell was cast using teamwork, that creature also gains trample until end of turn.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Instant",
+      "rarity": "uncommon",
+      "base_quality_score": 4.95,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Stolen Stark Tech",
+      "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control. That creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)\nEquipped creature gets +1/+0.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "mana_cost": "{1}{B}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "common",
+      "base_quality_score": 5.17,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Restorative Technique",
+      "oracle_text": "Target player gains 2 life, then searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles. Put a +1/+1 counter on up to one target creature.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 4.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Widow's Bite",
+      "oracle_text": "Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)\nChoose one. If this spell was cast using teamwork, choose both instead.\n• Target creature gains deathtouch until end of turn.\n• Target creature gets -2/-2 until end of turn.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Call Damage Control",
+      "oracle_text": "Choose up to two. Return those cards from your graveyard to your hand.\n• Target artifact card.\n• Target creature card.\n• Target enchantment card.\n• Target land card.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Sorcery",
+      "rarity": "common",
+      "base_quality_score": 5.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Political Triumph",
+      "oracle_text": "Whenever a creature you control enters, scry 1 and put a plan counter on this enchantment.\nWhen the fourth plan counter is put on this enchantment, sacrifice it, draw a card, and put a +1/+1 counter on each creature you control.",
+      "mana_cost": "{W}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "uncommon",
+      "base_quality_score": 4.41,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Speedball, New Warrior",
+      "oracle_text": "Whenever a player casts a spell that targets Speedball, he gets +2/+2 until end of turn. You may choose new targets for that spell.",
+      "mana_cost": "{2}{U/R}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 3.67,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "HYDRA Assault Robot",
+      "oracle_text": "Whenever another Villain and/or artifact you control enters, this creature deals 1 damage to target opponent.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Artifact Creature — Robot Villain",
+      "rarity": "common",
+      "base_quality_score": 4.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Kang, Temporal Tyrant",
+      "oracle_text": "Whenever Kang attacks, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nWhenever you draw your second card each turn, each opponent loses 1 life and you gain 1 life.",
+      "mana_cost": "{2}{U}{B}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.88,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "K'un-Lun Warrior",
+      "oracle_text": "When this creature enters, you may sacrifice an artifact or discard a card. If you do, draw a card.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Warrior Hero",
+      "rarity": "common",
+      "base_quality_score": 5.57,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Aerial Doombot",
+      "oracle_text": "Flying\nPower-up — {5}{U}: Put three +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "mana_cost": "{U}",
+      "type_line": "Artifact Creature — Robot Villain",
+      "rarity": "common",
+      "base_quality_score": 6.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super Suit",
+      "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control. Untap that creature.\nEquipped creature gets +1/+2.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "mana_cost": "{1}{U}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "common",
+      "base_quality_score": 5.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Justice, Vance Astrovik",
+      "oracle_text": "Flying\nWhen Justice enters, return up to one target nonland, nontoken permanent to its owner's hand.\nWhenever another nonland permanent you control is returned to its owner's hand, put a +1/+1 counter on Justice.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Legendary Creature — Mutant Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.27,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Super Intelligence",
+      "oracle_text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player draws a card.",
+      "mana_cost": "{U}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "uncommon",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "A.I.M. Synthoids",
+      "oracle_text": "When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "mana_cost": "{2}",
+      "type_line": "Artifact Creature — Robot Villain",
+      "rarity": "common",
+      "base_quality_score": 4.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Death to Our Enemies",
+      "oracle_text": "Whenever you cast a noncreature spell, create a tapped Treasure token and put a plan counter on this enchantment.\nWhen the fourth plan counter is put on this enchantment, sacrifice it. When you do, it deals 7 damage divided as you choose among one or two targets.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Enchantment — Plan",
+      "rarity": "uncommon",
+      "base_quality_score": 4.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Knight of Wundagore",
+      "oracle_text": "Trample\nWhenever you put a +1/+1 counter on another creature, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Cat Knight Villain",
+      "rarity": "common",
+      "base_quality_score": 4.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Too Evil to Stay Dead",
+      "oracle_text": "Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)\nChoose target creature card in your graveyard with mana value 4 or less. If this spell was cast using teamwork, instead choose target creature card in your graveyard. Return the chosen card to the battlefield.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Sorcery",
+      "rarity": "uncommon",
+      "base_quality_score": 4.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Red Room Recruit",
+      "oracle_text": "When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Spy Villain",
+      "rarity": "common",
+      "base_quality_score": 4.39,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Madame Masque",
+      "oracle_text": "When Madame Masque enters, she connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nWhenever you draw your second card each turn, create a 2/1 black Villain creature token with menace. (It can't be blocked except by two or more creatures.)",
+      "mana_cost": "{4}{B}",
+      "type_line": "Legendary Creature — Human Villain",
+      "rarity": "uncommon",
+      "base_quality_score": 5.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ronin, Shadow Stalker",
+      "oracle_text": "Pay 2 life: Add two mana of any one color. Spend this mana only to cast Equipment spells or activate equip abilities. Activate only once each turn.\n{T}, Sacrifice an Equipment attached to Ronin: Target creature gets -4/-4 until end of turn. Activate only as a sorcery.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Legendary Creature — Human Rogue Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 5.51,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Photon Blast Barrage",
+      "oracle_text": "When you cast this spell, copy it X times. You may choose new targets for the copies.\nPhoton Blast Barrage deals 1 damage to target creature.",
+      "mana_cost": "{X}{R}{R}",
+      "type_line": "Sorcery",
+      "rarity": "uncommon",
+      "base_quality_score": 2.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Visions of Villainy",
+      "oracle_text": "This spell costs {1} less to cast if you control a Villain.\nYou draw two cards and lose 2 life.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 6.07,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Raft Security Officer",
+      "oracle_text": "{2}, {T}: Tap target creature. This ability costs {1} less to activate if it targets a creature with power 3 or less.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Soldier",
+      "rarity": "common",
+      "base_quality_score": 4.34,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Giant Growth",
+      "oracle_text": "Target creature gets +3/+3 until end of turn.",
+      "mana_cost": "{G}",
+      "type_line": "Instant",
+      "rarity": "common",
+      "base_quality_score": 5.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Stature, Size Shifter",
+      "oracle_text": "Stature can't be blocked if her power is 1 or less.\nPower-up — {X}{U}{U}: Put X +1/+1 counters on Stature. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)",
+      "mana_cost": "{U}",
+      "type_line": "Legendary Creature — Human Hero",
+      "rarity": "uncommon",
+      "base_quality_score": 4.96,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Narset's Reversal",
+      "oracle_text": "Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy.",
+      "mana_cost": "{U}{U}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.0,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Privileged Position",
+      "oracle_text": "({G/W} can be paid with either {G} or {W}.)\nOther permanents you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)",
+      "mana_cost": "{2}{G/W}{G/W}{G/W}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.69,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Captain America, First Avenger",
+      "oracle_text": "Throw ... — {3}, Unattach an Equipment from Captain America: He deals damage equal to that Equipment's mana value divided as you choose among one, two, or three targets.\n... Catch — At the beginning of combat on your turn, attach up to one target Equipment you control to Captain America.",
+      "mana_cost": "{R}{W}{U}",
+      "type_line": "Legendary Creature — Human Soldier Hero",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.84,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Storm, Force of Nature",
+      "oracle_text": "Flying, vigilance\nCeaseless Tempest — Whenever Storm deals combat damage to a player, the next instant or sorcery spell you cast this turn has storm. (When you cast it, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+      "mana_cost": "{1}{G}{U}{R}",
+      "type_line": "Legendary Creature — Mutant Hero",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 7.48,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Heroic Intervention",
+      "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.15,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Iron Man, Titan of Innovation",
+      "oracle_text": "Flying, haste\nGenius Industrialist — Whenever Iron Man attacks, create a Treasure token, then you may sacrifice a noncreature artifact. If you do, search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield tapped, then shuffle.",
+      "mana_cost": "{3}{U}{R}",
+      "type_line": "Legendary Artifact Creature — Human Hero",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 7.02,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Mechanized Production",
+      "oracle_text": "Enchant artifact you control\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+      "mana_cost": "{2}{U}{U}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 4.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Chaos Warp",
+      "oracle_text": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 4.95,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Sundering Growth",
+      "oracle_text": "Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)",
+      "mana_cost": "{G/W}{G/W}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.49,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Lord of Atlantis",
+      "oracle_text": "Other Merfolk get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)",
+      "mana_cost": "{U}{U}",
+      "type_line": "Creature — Merfolk",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 4.86,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Fiery Emancipation",
+      "oracle_text": "If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead.",
+      "mana_cost": "{3}{R}{R}{R}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.55,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Rancor",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+      "mana_cost": "{G}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Counterspell",
+      "oracle_text": "Counter target spell.",
+      "mana_cost": "{U}{U}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Primal Vigor",
+      "oracle_text": "If one or more tokens would be created, twice that many of those tokens are created instead.\nIf one or more +1/+1 counters would be put on a creature, twice that many +1/+1 counters are put on that creature instead.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Steelshaper's Gift",
+      "oracle_text": "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
+      "mana_cost": "{W}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Archangel of Thune",
+      "oracle_text": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever you gain life, put a +1/+1 counter on each creature you control.",
+      "mana_cost": "{3}{W}{W}",
+      "type_line": "Creature — Angel",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 7.29,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Fury of the Horde",
+      "oracle_text": "You may exile two red cards from your hand rather than pay this spell's mana cost.\nUntap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+      "mana_cost": "{5}{R}{R}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.5,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ephemerate",
+      "oracle_text": "Exile target creature you control, then return it to the battlefield under its owner's control.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 8.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Defense of the Heart",
+      "oracle_text": "At the beginning of your upkeep, if an opponent controls three or more creatures, sacrifice this enchantment, search your library for up to two creature cards, put those cards onto the battlefield, then shuffle.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Unnatural Growth",
+      "oracle_text": "At the beginning of each combat, double the power and toughness of each creature you control until end of turn.",
+      "mana_cost": "{1}{G}{G}{G}{G}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.4,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Concerted Effort",
+      "oracle_text": "At the beginning of each upkeep, creatures you control gain flying until end of turn if a creature you control has flying. The same is true for fear, first strike, double strike, landwalk, protection, trample, and vigilance.",
+      "mana_cost": "{2}{W}{W}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Roaming Throne",
+      "oracle_text": "Ward {2}\nAs this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nIf a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+      "mana_cost": "{4}",
+      "type_line": "Artifact Creature — Golem",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Massacre Girl",
+      "oracle_text": "Menace\nWhen Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.",
+      "mana_cost": "{3}{B}{B}",
+      "type_line": "Legendary Creature — Human Assassin",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.19,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Anthem of Champions",
+      "oracle_text": "Creatures you control get +1/+1.",
+      "mana_cost": "{G}{W}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Escape to the Wilds",
+      "oracle_text": "Exile the top five cards of your library. You may play cards exiled this way until the end of your next turn.\nYou may play an additional land this turn.",
+      "mana_cost": "{3}{R}{G}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.9,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Reconnaissance Mission",
+      "oracle_text": "Whenever a creature you control deals combat damage to a player, you may draw a card.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "mana_cost": "{2}{U}{U}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.06,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Dig Through Time",
+      "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nLook at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+      "mana_cost": "{6}{U}{U}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "No Mercy",
+      "oracle_text": "Whenever a creature deals damage to you, destroy it.",
+      "mana_cost": "{2}{B}{B}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Sword of Fire and Ice",
+      "oracle_text": "Equipped creature gets +2/+2 and has protection from red and from blue.\nWhenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.\nEquip {2}",
+      "mana_cost": "{3}",
+      "type_line": "Artifact — Equipment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.26,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Cyberdrive Awakener",
+      "oracle_text": "Flying\nOther artifact creatures you control have flying.\nWhen this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of turn.",
+      "mana_cost": "{5}{U}",
+      "type_line": "Artifact Creature — Construct",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.77,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Wolverine, Best There Is",
+      "oracle_text": "Unrivaled Lethality — Double all damage Wolverine would deal.\nAt the beginning of each end step, if Wolverine dealt damage to another creature this turn, put a +1/+1 counter on him.\n{1}{G}: Regenerate Wolverine. (The next time he would be destroyed this turn, instead tap him, remove him from combat, and heal all damage on him.)",
+      "mana_cost": "{1}{R}{G}",
+      "type_line": "Legendary Creature — Mutant Berserker Hero",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.59,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Monstrous Rage",
+      "oracle_text": "Target creature gets +2/+0 until end of turn. Create a Monster Role token attached to it. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has trample.)",
+      "mana_cost": "{R}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.75,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Black Panther, Wakandan King",
+      "oracle_text": "First strike\nSurvey the Realm — Whenever Black Panther or another creature you control enters, put a +1/+1 counter on target land you control.\nMine Vibranium — {3}: Move all +1/+1 counters from target land you control onto target creature. If one or more +1/+1 counters are moved this way, you gain that much life and draw a card.",
+      "mana_cost": "{G}{W}",
+      "type_line": "Legendary Creature — Human Noble Hero",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.21,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Final Showdown",
+      "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1} — All creatures lose all abilities until end of turn.\n+ {1} — Choose a creature you control. It gains indestructible until end of turn.\n+ {3}{W}{W} — Destroy all creatures.",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 8.3,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Show and Tell",
+      "oracle_text": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 4.45,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Beast Within",
+      "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.05,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Warleader's Call",
+      "oracle_text": "Creatures you control get +1/+1.\nWhenever a creature you control enters, this enchantment deals 1 damage to each opponent.",
+      "mana_cost": "{1}{R}{W}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Return to the Ranks",
+      "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nReturn X target creature cards with mana value 2 or less from your graveyard to the battlefield.",
+      "mana_cost": "{X}{W}{W}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.8,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "oracle_text": "When this artifact enters, scry 2.\nWhenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"",
+      "mana_cost": "{2}{U}",
+      "type_line": "Artifact",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Three Steps Ahead",
+      "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1}{U} — Counter target spell.\n+ {3} — Create a token that's a copy of target artifact or creature you control.\n+ {2} — Draw two cards, then discard a card.",
+      "mana_cost": "{U}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 8.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Final Act",
+      "oracle_text": "Choose one or more —\n• Destroy all creatures.\n• Destroy all planeswalkers.\n• Destroy all battles.\n• Exile all graveyards.\n• Each opponent loses all counters.",
+      "mana_cost": "{4}{B}{B}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 7.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Steely Resolve",
+      "oracle_text": "As this enchantment enters, choose a creature type.\nCreatures of the chosen type have shroud. (They can't be the targets of spells or abilities.)",
+      "mana_cost": "{1}{G}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Teferi's Protection",
+      "oracle_text": "Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.)\nExile Teferi's Protection.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 4.95,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Don't Move",
+      "oracle_text": "Destroy all tapped creatures. Until your next turn, whenever a creature becomes tapped, destroy it.",
+      "mana_cost": "{3}{W}{W}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.9,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "oracle_text": "Nonbasic lands are Islands.",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Creature — Merfolk Wizard",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.47,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Ravenous Tyrannosaurus",
+      "oracle_text": "Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)\nWhenever this creature attacks, it deals damage equal to its power to up to one other target creature. Excess damage is dealt to that creature's controller instead.",
+      "mana_cost": "{4}{R}{G}",
+      "type_line": "Creature — Dinosaur",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.36,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Deadly Dispute",
+      "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "mana_cost": "{1}{B}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.47,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Bedlam",
+      "oracle_text": "Creatures can't block.",
+      "mana_cost": "{2}{R}{R}",
+      "type_line": "Enchantment",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Seize the Day",
+      "oracle_text": "Untap target creature. After this main phase, there is an additional combat phase followed by an additional main phase.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "mana_cost": "{3}{R}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Path to Exile",
+      "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 8.35,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Horn of Greed",
+      "oracle_text": "Whenever a player plays a land, that player draws a card.",
+      "mana_cost": "{3}",
+      "type_line": "Artifact",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.1,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Force of Vigor",
+      "oracle_text": "If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.\nDestroy up to two target artifacts and/or enchantments.",
+      "mana_cost": "{2}{G}{G}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 4.6,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Righteous Fury",
+      "oracle_text": "Destroy all tapped creatures. You gain 2 life for each creature destroyed this way.",
+      "mana_cost": "{4}{W}{W}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 5.7,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nIf a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.\n{T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.",
+      "mana_cost": "{B}{B}",
+      "type_line": "Creature — Dauthi Rogue",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.2,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Fight to the Death",
+      "oracle_text": "Destroy all blocking creatures and all blocked creatures.",
+      "mana_cost": "{R}{W}",
+      "type_line": "Instant",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 7.0,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Aurelia, the Warleader",
+      "oracle_text": "Flying, vigilance, haste\nWhenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+      "mana_cost": "{2}{R}{R}{W}{W}",
+      "type_line": "Legendary Creature — Angel",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.46,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Extinction Event",
+      "oracle_text": "Choose odd or even. Exile each creature with mana value of the chosen quality. (Zero is even.)",
+      "mana_cost": "{3}{B}",
+      "type_line": "Sorcery",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 6.25,
+      "passes_base_quality_screen": true
+    },
+    {
+      "name": "Light of Promise",
+      "oracle_text": "Enchant creature\nEnchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\"",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment — Aura",
+      "rarity": "mythic",
+      "source": "bonus_sheet",
+      "base_quality_score": 3.85,
+      "passes_base_quality_screen": true
+    }
+  ]
+}
