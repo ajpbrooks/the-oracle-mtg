@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1.0",
+  "phase": "run_audit_freshness_missing_test",
+  "description": "Teeth fixture (Phase 10c §5.3): freshness criterion whose log records only a DIFFERENT run; the gated run is absent. Expect OVERALL FAIL — the swapped/old-log case.",
+  "criteria": [
+    {
+      "criterion_id": "FRESH_MISSING",
+      "claim": "a log missing the gated run entirely must NOT pass the freshness check",
+      "artifact_glob": "tests/fixtures/freshness_audit_missing.log",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": true,
+      "required_fields": [],
+      "run_audit_freshness": {"output_glob": "tests/fixtures/freshness_output.json"},
+      "unmutated_source_pattern": null,
+      "notes": "Test-only manifest. The log holds only the 14:37 run; the gated 17:26:20 run is absent -> FAIL (a swapped or pre-run log that was never refreshed for the gated output)."
+    }
+  ]
+}
