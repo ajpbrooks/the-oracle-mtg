@@ -282,7 +282,7 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
   - **Profiler (`run_profiler --model`) → `claude-opus-4-6`.** Opus is *necessary* here, not a luxury: Sonnet 4.6 timed out on full-set profiling (D9, 220 cards) and `opus-4-6` is the validated cost/latency baseline (~$5–6/run). Do **not** bump to a newer Opus without re-validation — the profiler model is a calibration variable, not a free swap.
   - **Base-quality screen / Stage 1 overrides → `claude-haiku-4-5`** (cheap; already the floor).
 - Every brief declares its recommended model in the header.
-- **Config note:** set the oracle-validator agent config (`.claude/agents/oracle-validator.md`) to Opus 4.8 to match (a one-line bump; fine to defer if mid-verification).
+- **Config note:** the oracle-validator agent uses `model: opus` in `.claude/agents/oracle-validator.md` — an alias that already resolves to the **latest Opus (4.8)**, so it tracks this convention automatically; no version-pin needed.
 
 ### Decision log
 - Anthony-via-chat decisions during a phase get a `phase_N_decisions.md` entry with timestamp. Validator-readable audit trail.
