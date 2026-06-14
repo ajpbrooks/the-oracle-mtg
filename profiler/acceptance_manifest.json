@@ -179,18 +179,47 @@
     },
     {
       "criterion_id": "C10c-3",
-      "claim": "Artifact discipline (carry-forward #2): the TMNT re-run's run_audit.log is force-added/committed alongside the output + screened JSON.",
+      "claim": "Artifact discipline (carry-forward #2): the gated run's run_audit.log is force-added/committed alongside the output + screened JSON. Repointed to the Marvel (msh) onboarding run (D10c-9).",
       "artifact_glob": "phase_10a_profiler_outputs/run_audit.log",
       "exclude_pattern": null,
       "must_be_committed": true,
       "mechanically_checkable": true,
       "required_fields": [],
       "run_audit_freshness": {
-        "output_glob": "phase_10a_profiler_outputs/tmt_*172620Z.json",
+        "output_glob": "phase_10a_profiler_outputs/msh_*Z.json",
         "_doc": "Assert this run_audit.log records the run that produced the gated output: _meta.generated_at (second precision) AND _meta._usage {input_tokens, output_tokens} match a single committed log entry. Derived from the output -- no hardcoded timestamp. For a new set, point output_glob at the new run's output (e.g. msh_*Z.json); no manifest timestamp edit needed. _screened outputs are excluded -- freshness keys off the primary run output."
       },
       "unmutated_source_pattern": null,
       "notes": "Phase 10c §5.3 (D10c-6 residual: presence -> freshness). run_audit.log lives under gitignored phase_10a_profiler_outputs/ and must be force-added (git add -f). The artifact_glob enforces PRESENCE; run_audit_freshness enforces FRESHNESS -- it derives the expected (ts, input_tokens, output_tokens) from the gated output's _meta and asserts a single committed log entry matches, so a stale/swapped log (right ts, wrong usage) or one missing the run FAILs. Replaces the retired hardcoded 'contains:2026-06-12T17:26:20' (which passed on mere substring presence and had to be hand-edited per run -- the silent-manual-step trust defect). Closes the A5 carry-forward for the 172620Z run. The screened-file presence + source-unmutation for 172620Z is covered by A6. Teeth: tests/test_run_audit_freshness.py."
+    },
+    {
+      "criterion_id": "MSH-1",
+      "claim": "Classifier instrument (Marvel): every archetype in the msh onboarding run emits a structured archetype_type + type_confidence (10/10, 0 novel by ground truth).",
+      "artifact_glob": "phase_10a_profiler_outputs/msh_*Z.json",
+      "exclude_pattern": "_screened",
+      "must_be_committed": true,
+      "mechanically_checkable": true,
+      "required_fields": [
+        "all(archetypes[*].archetype_type)",
+        "all(archetypes[*].type_confidence)"
+      ],
+      "unmutated_source_pattern": null,
+      "notes": "Phase 10c Marvel onboarding (D10c-9), the S5.1 structured-visibility analog. Confirms structured-field presence on every archetype in the committed msh blob. Marvel run came back 10/10 typed, 0 novel (correct -- UB set reskins known mechanics). Glob msh_*Z.json; _screened excluded."
+    },
+    {
+      "criterion_id": "MSH-2",
+      "claim": "(DEFERRED to post-Marvel N=2) archetype_type matches Anthony's Rule-4, Grok-triangulated Marvel labels. Stored here as the canonical label store; accuracy is measured in the post-Marvel D-4 N=2 pass, not at this commit.",
+      "artifact_glob": "DEFER",
+      "exclude_pattern": null,
+      "must_be_committed": false,
+      "mechanically_checkable": false,
+      "reference_labels_by_color_pair": {
+        "WU": "synergy-payoff", "WB": "aggro", "WR": "spell-velocity", "WG": "midrange",
+        "UB": "synergy-payoff", "UR": "synergy-payoff", "UG": "synergy-payoff",
+        "BR": "aggro", "BG": "midrange", "RG": "midrange"
+      },
+      "unmutated_source_pattern": null,
+      "notes": "Phase 10c Marvel labels (D10c-9). Grok-triangulated (9/10 agree) + Anthony Rule-4 ratified; all 10 = the model's output. UB stays synergy-payoff (type correct); the color-blind removal ceiling is the separate bug -> color-pair/removal-depth-aware ceilings is the lead post-Marvel item (UB proof case: 12 main-set black removal cards). artifact_glob 'DEFER' => SKIP in the gate now; the N=2 type-accuracy measurement consumes these labels. Pre-release/spoiler-grounded -> accuracy claim stays hedged."
     }
   ]
 }

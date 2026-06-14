@@ -1,0 +1,5694 @@
+{
+  "_meta": {
+    "prompt_template_version": "v4",
+    "schema_version": "v1",
+    "model_id": "claude-opus-4-6",
+    "set_code": "MSH",
+    "generated_at": "20260614T150313Z",
+    "elapsed_seconds": 1652.6,
+    "_usage": {
+      "input_tokens": 47775,
+      "output_tokens": 83926,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "set_code": "MSH",
+  "archetypes": [
+    {
+      "name": "WU Second Draw Value",
+      "color_pair": "WU",
+      "mechanic_summary": "Draw your second card each turn to trigger payoffs like Atlantean Cavalry and Kid Loki gaining +1/+1 counters. King T'Challa rewards second-card triggers with additional draws. The Mighty Thor Jane Foster provides ETB flicker value and draws from Equipment entering. Cantrips, Clue tokens (investigate), and flicker effects ensure a consistent second draw each turn.",
+      "anchor_cards": [
+        "King T'Challa // Black Panther, Hope Enduring",
+        "The Mighty Thor, Jane Foster",
+        "Atlantean Cavalry",
+        "Kid Loki"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.4,
+        "removal_density": 2.5,
+        "curve_target": {
+          "1": 2,
+          "2": 5,
+          "3": 6,
+          "4": 5,
+          "5+": 4
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "lighter",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "balanced",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "medium",
+      "archetype_type": "synergy-payoff",
+      "type_confidence": "high"
+    },
+    {
+      "name": "WB Equipment Valor",
+      "color_pair": "WB",
+      "mechanic_summary": "Equipment-centric aggro with attacks-alone payoffs. Winter Soldier returns from the graveyard and grows with Equipment; Captain America's Shield provides massive stat boosts. Cards rewarding attacking alone (Black Widow Double Agent, Agent 13, Luke Cage) combine with Equipment for a voltron strategy. Black adds removal and Villain bodies.",
+      "anchor_cards": [
+        "Winter Soldier, Icy Assassin",
+        "Captain America's Shield",
+        "Black Widow, Double Agent",
+        "Super-Soldier Serum"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.45,
+        "removal_density": 4.5,
+        "curve_target": {
+          "1": 3,
+          "2": 6,
+          "3": 5,
+          "4": 4,
+          "5+": 4
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "lighter",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "low",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "aggro",
+      "type_confidence": "high"
+    },
+    {
+      "name": "WR Prowess Spellslinger",
+      "color_pair": "WR",
+      "mechanic_summary": "Prowess creatures (Thor Odinson with double prowess, Kree Commandos, Agent of Atlas, Monica Rambeau) grow with each noncreature spell cast. Combat tricks, removal, and auras double as prowess fuel. Sub-theme: 'spell that targets creature you control' payoffs (Mockingbird, Iron Fist, Colleen Wing) reward the same trick-heavy spell suite. Quake taps creatures on noncreature casts for tempo.",
+      "anchor_cards": [
+        "Thor Odinson",
+        "Monica Rambeau // Photon, Living Light",
+        "Kree Commandos",
+        "Quake, Agent of S.H.I.E.L.D."
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 3.0,
+        "curve_target": {
+          "1": 3,
+          "2": 5,
+          "3": 6,
+          "4": 4,
+          "5+": 4
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "lighter",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "balanced",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "spell-velocity",
+      "type_confidence": "high"
+    },
+    {
+      "name": "WG Hero Counters",
+      "color_pair": "WG",
+      "mechanic_summary": "Hero tribal combined with +1/+1 counter accumulation. Black Panther Wakandan King uses landfall to place counters on lands, then moves them to creatures for lifegain and card draw. Storm Windrider gives flying to creatures targeted by your spells. Green provides counter support (Training Regimen, Knight of Wundagore) while White delivers Hero bodies and protection.",
+      "anchor_cards": [
+        "Black Panther, Wakandan King",
+        "Storm, Windrider",
+        "Black Panther, Vanguard",
+        "Training Regimen"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.45,
+        "removal_density": 2.5,
+        "curve_target": {
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 5,
+          "5+": 5
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "average",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "midrange",
+      "type_confidence": "high"
+    },
+    {
+      "name": "UB Villain Connive",
+      "color_pair": "UB",
+      "mechanic_summary": "Villain tribal with connive as the engine. Baron Strucker connives a Villain on ETB and reduces Villain costs. Leader doubles connive draws. Connive's draw-then-discard enables 'draw your second card' payoffs (Kang Temporal Tyrant, Construct a Cosmic Cube, Madame Masque). Moonstone recasts discarded cards. Plan enchantments provide late-game payoffs.",
+      "anchor_cards": [
+        "Kang, Temporal Tyrant",
+        "Baron Strucker, HYDRA Overlord",
+        "Leader, Super-Genius",
+        "Construct a Cosmic Cube",
+        "M.O.D.O.K."
+      ],
+      "expected_structural": {
+        "archetype_density": 0.55,
+        "removal_density": 2.0,
+        "curve_target": {
+          "1": 1,
+          "2": 4,
+          "3": 6,
+          "4": 5,
+          "5+": 6
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "lighter",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "top-heavy",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "balanced",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "synergy-payoff",
+      "type_confidence": "high"
+    },
+    {
+      "name": "UR Artifacts Matter",
+      "color_pair": "UR",
+      "mechanic_summary": "Artifact synergy centered on Iron Man variants. Tony Stark searches for artifacts, Iron Man Master of Machines draws on artifact ETB, Ironheart grants improvise to noncreature spells. Treasure tokens, Equipment, and artifact creatures provide density. Vision Quest tutors artifact creatures. The archetype rewards maximizing artifact count for improvise mana, ETB draw triggers, and Iron Man's power bonus.",
+      "anchor_cards": [
+        "Iron Man, Master of Machines",
+        "Tony Stark // The Invincible Iron Man",
+        "Iron Man, Titan of Innovation",
+        "Ironheart, Clever Champion",
+        "Ultron, Artificial Malevolence"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.55,
+        "removal_density": 2.0,
+        "curve_target": {
+          "1": 2,
+          "2": 4,
+          "3": 5,
+          "4": 5,
+          "5+": 6
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "average",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "top-heavy",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "balanced",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "synergy-payoff",
+      "type_confidence": "high"
+    },
+    {
+      "name": "UG Counters and Tokens",
+      "color_pair": "UG",
+      "mechanic_summary": "+1/+1 counters convert into creature tokens via Ant-Man variants. Astonishing Ant-Man gains counters on each draw and converts them to Insect tokens. Colony Commander places counters that trigger token creation. Doc Samson doubles all counters. Moon Girl rewards second-card draws and artifact ETBs with card draw. The loop: draw cards → gain counters → create tokens → draw more (Mister Fantastic).",
+      "anchor_cards": [
+        "The Astonishing Ant-Man",
+        "Ant-Man, Colony Commander",
+        "Moon Girl and Devil Dinosaur",
+        "Doc Samson, Super Psychiatrist"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 2.0,
+        "curve_target": {
+          "1": 2,
+          "2": 5,
+          "3": 6,
+          "4": 4,
+          "5+": 5
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "average",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "medium",
+      "archetype_type": "synergy-payoff",
+      "type_confidence": "high"
+    },
+    {
+      "name": "BR Villain Aggro",
+      "color_pair": "BR",
+      "mechanic_summary": "Villain tribal aggro producing 2/1 menace tokens. Madame Hydra creates a token for each Villain spell cast. Crossbones gains counters and deals 2 damage per Villain ETB. Avengers Under Siege provides tokens, a board sweeper for non-Villains, and Treasure ramp. Aggressive creatures with menace push through damage while Black removal clears blockers.",
+      "anchor_cards": [
+        "Madame Hydra",
+        "Avengers: Under Siege",
+        "Crossbones, Malicious Mercenary",
+        "The Ruinous Wrecking Crew"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.5,
+        "removal_density": 4.5,
+        "curve_target": {
+          "1": 2,
+          "2": 5,
+          "3": 6,
+          "4": 4,
+          "5+": 5
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "lighter",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "aggro",
+      "type_confidence": "high"
+    },
+    {
+      "name": "BG Graveyard Midrange",
+      "color_pair": "BG",
+      "mechanic_summary": "Graveyard-matters midrange leveraging 'two or more creature cards in your graveyard' payoffs. HYDRA Troopers and Arnim Zola create tokens when the GY threshold is met. Undercover Skrull gains +2/+2. Killmonger sacrifices creatures for removal and grows from the GY count. The Serpent Society chains deathtouch deaths into opponent sacrifices. Mill and trade-offs fill the graveyard early.",
+      "anchor_cards": [
+        "Killmonger, Scourge of Wakanda",
+        "The Serpent Society",
+        "The Coming of Galactus",
+        "Arnim Zola, Bio-Fanatic"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.4,
+        "removal_density": 4.5,
+        "curve_target": {
+          "1": 1,
+          "2": 4,
+          "3": 6,
+          "4": 5,
+          "5+": 6
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "average",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "balanced",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "midrange",
+      "type_confidence": "high"
+    },
+    {
+      "name": "RG Power-up Beatdown",
+      "color_pair": "RG",
+      "mechanic_summary": "Power-up creatures enter cheaply and activate power-up abilities on-curve (cost reduced by mana cost if entered that turn). Hulk Gamma Goliath reduces other power-up costs by {3}. Shang-Chi provides haste for power-up activations and mana for abilities. Fight effects serve as removal. World War Hulk Saga provides a free creature, counters, and power doubling. The plan is to curve into increasingly large threats.",
+      "anchor_cards": [
+        "Hulk, Gamma Goliath",
+        "Wolverine, Fierce Fighter",
+        "Shang-Chi, Master of Kung Fu",
+        "World War Hulk"
+      ],
+      "expected_structural": {
+        "archetype_density": 0.45,
+        "removal_density": 2.5,
+        "curve_target": {
+          "1": 2,
+          "2": 3,
+          "3": 5,
+          "4": 5,
+          "5+": 7
+        }
+      },
+      "directional_priors": {
+        "removal": {
+          "direction": "average",
+          "believed_extreme": false
+        },
+        "curve": {
+          "direction": "top-heavy",
+          "believed_extreme": false
+        },
+        "creatures": {
+          "direction": "creature-heavy",
+          "believed_extreme": false
+        }
+      },
+      "confidence": "high",
+      "archetype_type": "midrange",
+      "type_confidence": "medium"
+    }
+  ],
+  "card_assignments": [
+    {
+      "name": "Taskmaster, Mercenary Mimic",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana Villain that copies any creature on board or in graveyard each turn. Flexible threat in UB Villain shell. Not connive-specific but raw power is high."
+    },
+    {
+      "name": "Scientist Supreme of A.I.M.",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Villain that copies artifact activated/triggered abilities. Excellent in UR for doubling artifact triggers. Villain typing helps UB."
+    },
+    {
+      "name": "The Coming of Galactus",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BG Graveyard Midrange"
+      ],
+      "notes": "Saga bomb: Chapter I destroys a permanent, II-III drain, IV creates a 16/16 flying trampler that destroys lands. Defines BG's endgame. 2BBG is color-intensive but the payoff is overwhelming."
+    },
+    {
+      "name": "Doctor Doom",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana mythic: creates two 3/3 artifact creature tokens, indestructible with artifact/Plan, draws a card each end step. End-step draw enables second-card-draw triggers in UB. Artifact creatures matter for UR. 4BB is demanding."
+    },
+    {
+      "name": "Hydraulic Helper",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana artifact creature with defender and artifact-only mana. Ramps artifacts in UR. Low impact elsewhere."
+    },
+    {
+      "name": "Arnim Zola, Bio-Fanatic",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana artifact Villain; creates 2/1 menace token if 2+ creatures in GY. Core graveyard payoff for BG. Villain typing helps UB/BR. Repeatable token generation."
+    },
+    {
+      "name": "The Mighty Thor, Jane Foster",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "S"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WU Second Draw Value"
+      ],
+      "notes": "3-mana flyer that flickers a creature on attack (ETB value) and draws a card whenever Equipment enters. Defines WU's value engine. Equipment draw triggers make her A-tier in WB."
+    },
+    {
+      "name": "S.H.I.E.L.D. Flying Car",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana flash vehicle that flickers a creature you control. Excellent ETB reuse in WU. Artifact typing for UR. Crew 1 is trivial to activate."
+    },
+    {
+      "name": "Mister Fantastic, Reed Richards",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 2/4 reach; draws a card whenever tokens enter. Strong in UG where Ant-Man makes tokens constantly. Token-heavy boards in WU/UR also trigger him."
+    },
+    {
+      "name": "Elektra, Daughter of the Hand",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana Villain with Sneak (return unblocked attacker to cast cheaper); ETB destroys creature with power 3 or less. Pseudo-removal on a body. Villain typing for UB/BR."
+    },
+    {
+      "name": "Bruce Banner // The Incredible Hulk",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana blue creature with XX draw ability. Transform cost 2RRGG is prohibitive in 2-color sealed. Front face is a mediocre 1-drop with expensive upside. Tier reflects uncertainty."
+    },
+    {
+      "name": "HULK SMASH!",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Teamwork instant: fight + artifact destroy. Noncreature spell triggers prowess. Fight mode is pseudo-removal (0.5). Teamwork mode is strong with big creatures in RG."
+    },
+    {
+      "name": "Thor Odinson",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Prowess Spellslinger"
+      ],
+      "notes": "5-mana 4/4 flying vigilance with DOUBLE prowess. Each noncreature spell gives +2/+2. The premier prowess payoff; warps games when cast. Gold RW card that defines the archetype."
+    },
+    {
+      "name": "The Mind Stone",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mana stone; harnesses for repeatable flicker at end step. Excellent engine in WU for ETB reuse. Counter-producing in WG. Artifact for Equipment/artifact synergies."
+    },
+    {
+      "name": "King T'Challa // Black Panther, Hope Enduring",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WU Second Draw Value"
+      ],
+      "notes": "3-mana mythic WU legend; draws a card whenever any player draws their second card each turn. Doubles the second-draw payoff loop. Flash on front face. Back face is a powerful attacker. Defines WU's engine."
+    },
+    {
+      "name": "Baron Strucker, HYDRA Overlord",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "S"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Villain Connive"
+      ],
+      "notes": "3-mana Villain lord: reduces Villain costs by {1} and connives a Villain on ETB (once per turn). Core UB engine. Also strong in BR where cost reduction accelerates Villain aggro."
+    },
+    {
+      "name": "Mockingbird, Ace Agent",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "S"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Prowess Spellslinger"
+      ],
+      "notes": "4-mana 2/2 double strike; gains +1/+1 counter whenever you cast a spell targeting a creature you control. In WR, combat tricks trigger both prowess and her counter ability. Double strike doubles counter value. S-tier prowess payoff."
+    },
+    {
+      "name": "Hero in Training",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2; ETB draws a card, gains 2 life with another Hero. Solid curve filler in W archetypes. ETB draw is good in WU for second-draw enablement. Hero type matters for WG."
+    },
+    {
+      "name": "Bold Biochemist",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/3 with power-up for +1/+1 counter and draw 2 (costs {5U}, reduced by 1U if entered this turn = {4}). Decent card advantage at common. Triggers artifact/counter synergies."
+    },
+    {
+      "name": "Agent 13, Sharon Carter",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Hero; attacks alone → investigate. Creates Clue artifact tokens. In WB, attacks-alone payoff generates artifacts for Equipment synergy. In WU, Clue cracks for second-card-draw."
+    },
+    {
+      "name": "Pet Avengers",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 reach with power-up creating a 3/2 vigilance Hero token. Solid curve filler with reach. Power-up cost effectively {3G} on curve. Token creation triggers Mister Fantastic."
+    },
+    {
+      "name": "The Serpent Society",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "S"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BG Graveyard Midrange"
+      ],
+      "notes": "3-mana 2/4 deathtouch with ward (5 poison). Whenever another deathtouch creature you control dies, opponents sacrifice a nontoken creature. Powerful attrition engine in BG deathtouch-heavy builds. Villain typing for BR."
+    },
+    {
+      "name": "Armor Wars",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "4-mana UR saga: I draws cards equal to artifacts, II reduces artifact costs, III deals damage equal to highest artifact MV. Excellent in artifact-heavy builds. All three chapters reward artifact density."
+    },
+    {
+      "name": "Super-Skrull",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana (1BBB) 3/5 flyer with multi-color activated abilities. Triple black makes him mostly mono-B. Flying body is generically strong. Activated abilities require off-color mana. Villain typing helps UB."
+    },
+    {
+      "name": "Atlantean Cavalry",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 vigilance; gets +1/+1 counter on second card draw each turn. Core second-draw payoff in both WU and UB. Grows steadily with the draw engine. Merfolk type relevant with Namor."
+    },
+    {
+      "name": "Agent Phil Coulson",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "S"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Hero Counters"
+      ],
+      "notes": "2-mana 1/1; taps to put +1/+1 counter on each other Hero. Repeatable counter engine is exactly what WG wants. Enables Knight of Wundagore, Ant-Man token triggers, and Training Regimen trample."
+    },
+    {
+      "name": "We Say Thee Nay!",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Teamwork counterspell. Noncreature spell triggers prowess. Counter unless pay 2 (or 4 with teamwork). Decent tempo play. Arcane subtype is negligible."
+    },
+    {
+      "name": "Patriot, Shield Wielder",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/3; taps for +2/+0 and hexproof to another creature. Activated ability targets creature you control which matters for Mockingbird/Colleen Wing but is NOT a spell cast."
+    },
+    {
+      "name": "Ultron Drone",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2 artifact creature with power-up: +2 counters and creates a 2/2 Robot Villain artifact token (costs 3 on curve). Artifact density for UR. Villain token for BR. Robot typing."
+    },
+    {
+      "name": "Daredevil, Man Without Fear",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana RW 3/3 vigilance haste. Attacks → exile top card; if Hero, +2/+1 and may play. Impulse card advantage on a hasty body. Hero density in WR makes the trigger reliable."
+    },
+    {
+      "name": "Go Nuts!",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana Teamwork sorcery: +1/+1 counter + fight. Counter placement triggers Knight of Wundagore and Ant-Man. Fight is pseudo-removal (0.5). Cheap spell for prowess. Targets creature you control for Mockingbird triggers."
+    },
+    {
+      "name": "Crossbones, Malicious Mercenary",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "S"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BR Villain Aggro"
+      ],
+      "notes": "4-mana 3/3 deathtouch Villain; gains +1/+1 and deals 2 to opponents on each Villain ETB (once per turn). Core BR Villain payoff that provides reach and board growth simultaneously."
+    },
+    {
+      "name": "The Astonishing Ant-Man",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Counters and Tokens"
+      ],
+      "notes": "2-mana GU legend; gains +1/+1 counter on each draw, converts counters to Insect tokens. The archetype's defining payoff: draw → counter → token loop. Every draw spell becomes a counter and future token."
+    },
+    {
+      "name": "The Thing, Ben Grimm",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana 4/4 trample; gains two +1/+1 counters whenever Heroes deal damage to a player. Strong finisher in Hero-heavy WG. High CMC limits aggro applications."
+    },
+    {
+      "name": "The Kingpin of Crime",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana WB 3/6 with extort and toughness-as-damage on attack (pay 2 life). Extort drains incrementally. With Captain America's Shield (+0/+8), he deals 14 toughness-based damage. High toughness survives combat."
+    },
+    {
+      "name": "Doc Samson, Super Psychiatrist",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "S"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Counters and Tokens"
+      ],
+      "notes": "5-mana 4/4; doubles all counters placed on your permanents and taps for mana equal to power. Counter doubling is the engine enhancer in UG (Ant-Man gets double counters). Mana production fuels power-up in RG. Hero type for WG."
+    },
+    {
+      "name": "Moonstone, Harsh Mistress",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 flying Villain; exiles discarded cards and lets you play them next turn. Perfect companion to connive: discard fuels future plays rather than wasting cards. Villain typing helps both UB and BR."
+    },
+    {
+      "name": "Blazing Crescendo",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: +3/+1 and impulse draw top card. Noncreature spell triggers prowess. Targets creature you control for Mockingbird/Iron Fist. Decent combat trick with card advantage."
+    },
+    {
+      "name": "Super Villain Lockup",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flash enchantment that exiles a tapped creature. Premium cheap removal in any W archetype. Flash means it can respond to attacks. 1.0 removal equivalent."
+    },
+    {
+      "name": "Mole Man, Moloid Master",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 1/3 Villain; plays lands from graveyard and creates 1/1 tokens on landfall (tokens mill on attack). Graveyard land recovery feeds BG. Token mill fills GY. Landfall synergy with Black Panther Wakandan King."
+    },
+    {
+      "name": "Super Strength",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana aura: +4/+4, trample, ward {1}. Big pump on a large body is threatening in RG. Expensive but impactful."
+    },
+    {
+      "name": "Cosmic Cube",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana artifact with ward {2}; whenever you attack, look at top 6 and free-cast a spell with MV ≤ greatest attacking power. Generic bomb that rewards high power. Best in RG with big attackers."
+    },
+    {
+      "name": "Ares, God of War",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana BR 3/3 Villain; must attack, returns attacking creatures that die to hand. Excellent aggro value in BR. Pseudo-recursion for aggressive creatures. Suicide attacks become free with Ares out."
+    },
+    {
+      "name": "Wonder Man, Hollywood Hero",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 4/4 flying; each power-up can activate an additional time. With Hulk reducing costs, double power-ups create massive threats. His own power-up adds +2/+2 counters. Key RG enabler."
+    },
+    {
+      "name": "Baron Helmut Zemo",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "BBB 3/3; connives on black spell casts. Boast exiles 15+ black mana symbols worth of cards for free casts. Triple black is restrictive. Connive synergy exists in UB but the triple-B cost limits splashability."
+    },
+    {
+      "name": "Thor, God of Thunder",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "S"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Prowess Spellslinger"
+      ],
+      "notes": "5-mana mythic 4/4 flying; ETB recurs Equipment/instant/sorcery from GY. Whenever you cast noncreature spell, deals its MV as damage. THE pinnacle prowess payoff: each spell is both pump and removal. S in WR, A in UR for spell triggers."
+    },
+    {
+      "name": "Falcon's Wing Harness",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Equipment: auto-attaches on ETB, +1/+1 flying ward {1}. Efficient Equipment for WB. Artifact for UR. Equipment ETB triggers Mighty Thor in WU."
+    },
+    {
+      "name": "Brave Brawler",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 lifelink Hero with power-up for +2 counters. Lifelink enables lifegain triggers (Tigra, Heroic Feast). Counter placement triggers Knight of Wundagore. Solid curve filler."
+    },
+    {
+      "name": "The Ten Rings",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "8-mana legendary artifact: max hand 10, draw to 10 at end step. Uncastable in most games. Artifact typing is its only relevance."
+    },
+    {
+      "name": "Loki, God of Mischief",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/3 U Villain; draws a card whenever a player/permanent becomes target of your ability (once per turn). Pairs with activated abilities that target. Card advantage engine. Villain typing for UB."
+    },
+    {
+      "name": "Construct a Cosmic Cube",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "S"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Plan enchantment; second card draw creates 2/1 Villain menace token + plan counter. 7th counter controls opponent's turn. Core UB second-draw payoff that generates the Villain tokens the deck wants. Not must_include because it's slow to reach the 7-counter payoff."
+    },
+    {
+      "name": "Hex Magic",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery: exile hand, draw that many, play exiled until end of next turn. Hand refresh that triggers prowess. Arcane subtype. Can fix a bad hand."
+    },
+    {
+      "name": "Ant-Man, Colony Commander",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Counters and Tokens"
+      ],
+      "notes": "3-mana GU 2/2; attacks → pay {1} for a +1/+1 counter on target creature, and each counter triggers a 1/1 Insect token (once per turn). The archetype's secondary engine: counter placement → token generation. Pairs with Doc Samson for doubled counters."
+    },
+    {
+      "name": "Vision Quest",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "XUR sorcery: tutor artifact creature from library/GY with X extra counters and haste if X≥4. Powerful tutor in UR. Finds Iron Man, Ultron, or any artifact creature bomb."
+    },
+    {
+      "name": "Captain Mar-Vell, Space-Born",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 4/5 flying vigilance Hero; Cosmic Awareness grants flash to all spells when opponent has cast a spell this turn. Strong evasive body with pseudo-flash. Hero typing for WG."
+    },
+    {
+      "name": "The Vision",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana artifact creature 3/4 flying vigilance; noncreature spell → choose double strike, indestructible, or draw (each once per turn). Excellent prowess-adjacent payoff. Artifact for UR. Colorless so playable in any archetype."
+    },
+    {
+      "name": "Rick Jones, Destined Sidekick",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 0/3; taps to mill 4 and return a Hero or enchantment. Fills graveyard for BG. Finds Heroes/enchantments for WG. Slow but repeatable card selection."
+    },
+    {
+      "name": "Thanos, the Mad Titan",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana RWB 4/4 deathtouch lifelink Villain; power-up is a board wipe (choose odd/even, costs CWUBRG reduced by RWB = CUBG). Three-color casting but the stats/keywords alone are exceptional. Power-up requires 4-color mana which is rarely achievable in sealed."
+    },
+    {
+      "name": "Super Speed",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana flash aura: haste, +1/+0, first strike until end of turn. Cheap noncreature spell for prowess. Targets creature you control for Mockingbird. Flash enables combat tricks."
+    },
+    {
+      "name": "Storm, Windrider",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Hero Counters"
+      ],
+      "notes": "4-mana 3/4 flying; flying creatures can't attack you or block yours. Target-creature spells give flying. In WG with combat tricks, this creates near-unblockable threats while locking down opposing flyers. Warps the game."
+    },
+    {
+      "name": "Abomination, Terrifying Titan",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 4/3 trample Villain with hybrid R/G; power-up fights a creature (costs {R/G}{R/G} on curve). Fight is pseudo-removal. Villain typing for BR. Trample for RG beatdown."
+    },
+    {
+      "name": "Okoye, Dora Milaje Leader",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3; ETB creates two 1/1 Soldier tokens. Token creatures attack with first strike. Go-wide Hero for WG. ETB value in WU flicker. Tokens trigger Mister Fantastic."
+    },
+    {
+      "name": "Leader, Super-Genius",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Villain Connive"
+      ],
+      "notes": "4-mana 2/4; doubles connive (draw extra card then connive). Beginning of combat → target creature connives. Repeatable card selection engine that doubles as counter generation. THE connive engine card."
+    },
+    {
+      "name": "Captain America's Shield",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "S"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Equipment Valor"
+      ],
+      "notes": "2-mana Equipment: +0/+8 vigilance, tap defender on attack. Massive toughness boost enables Kingpin's toughness-as-damage. Indestructible. Equip {2}. Premium Equipment that defines WB."
+    },
+    {
+      "name": "Quicksilver, Brash Blur",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1 haste; can start in play from opening hand. Power-up gives +1/+1 and double strike counter (costs {3R} on curve). Free aggressive start. Power-up has high impact."
+    },
+    {
+      "name": "Shang-Chi, Master of Kung Fu",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "S"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "RG Power-up Beatdown"
+      ],
+      "notes": "2-mana mythic 2/2; gives all your creatures haste for abilities. Taps for 2 mana of any color for creature abilities only. Enables immediate power-up activations and provides mana to fuel them. Defines RG power-up tempo."
+    },
+    {
+      "name": "Invisible Woman, Sue Storm",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 3/5 lifelink Hero; creates 0/4 Wall tokens whenever +1/+1 counters are placed on other Heroes you control. Defensive token generation in counter-heavy WG. Lifelink enables Heroic Feast triggers."
+    },
+    {
+      "name": "Human Torch, Johnny Storm",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 1/3 flying Hero; deals 1 damage to opponent per card drawn if you control another Hero. Power-up gives 3 counters. Ping damage adds up with card draw."
+    },
+    {
+      "name": "Nick Fury, Agent of S.H.I.E.L.D.",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/2 Hero with 5-color power-up that cheats a Hero/Equipment/Vehicle into play. WUBRG power-up cost is near-impossible in 2-color sealed. Front face is a 1/2 for W."
+    },
+    {
+      "name": "Captain America, Wings of Freedom",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 flying first strike ward {1} Hero; attacks → other Heroes get +X/+X where X is his toughness. Equipment that boosts toughness (Captain America's Shield) makes this lethal. Strong in any W Hero deck."
+    },
+    {
+      "name": "Evil's Thrall",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Threaten effect; gains extended control if you have a higher-MV Villain. Good tempo in BR aggro. Sorcery speed limits utility."
+    },
+    {
+      "name": "Night Nurse, Healer of Heroes",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flash lifelink Hero; ETB returns a card that went to GY this turn. Pseudo-recursion for just-killed creatures. Flash + lifelink is solid. Hero typing for WG."
+    },
+    {
+      "name": "The Super Hero Civil War",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana RW saga: I steals two creatures with total MV≤6, II pumps all, III fights. Powerful tempo saga. Not prowess-specific but provides significant board advantage in WR."
+    },
+    {
+      "name": "Monica Rambeau // Photon, Living Light",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WR Prowess Spellslinger"
+      ],
+      "notes": "3-mana 2/3 flying prowess mythic; transforms into a massive flying threat for 2RWW. Prowess on a flyer is the archetype's ideal creature. Transform gives reach. S-tier bomb for WR."
+    },
+    {
+      "name": "Heroic Feast",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana enchantment: creates Food token on ETB. Whenever you gain life, put +1/+1 counters on target creatures. Converts lifegain into counters. Food provides lifegain. Pairs with Brave Brawler lifelink, Tigra."
+    },
+    {
+      "name": "Ultron, Artificial Malevolence",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "3-mana mythic artifact creature Villain; copies each nontoken artifact that enters for {2}. Token copies become 2/2 creatures if not creatures already. Doubles artifact density explosively. Defines UR's ceiling."
+    },
+    {
+      "name": "Captain America, Super-Soldier",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/4 first strike with shield counter. Hexproof for you and Heroes while shield counter exists. Premium defensive mythic in any W deck. Protects your board from removal."
+    },
+    {
+      "name": "Arc Reactor",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana artifact with improvise; enters tapped, taps for CCC. Improvise makes it castable for 2-3 mana. Triple colorless mana accelerates UR's expensive artifacts and power-ups."
+    },
+    {
+      "name": "H.E.R.B.I.E. Scout Unit",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana artifact creature; ETB draw + may put a land into play. Generic card advantage and ramp. Artifact typing for UR. Flicker target for WU."
+    },
+    {
+      "name": "Iron Lad, Diverging Destiny",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 flying vigilance artifact creature; tap to reveal top → draw if artifact. Repeatable card advantage in artifact-heavy UR. Flying body is generically good."
+    },
+    {
+      "name": "Absorbing Man",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana GU 4/4 vigilance; copies an artifact, non-Aura enchantment, or land each main phase as a 4/4 creature. Flexible copying. Can duplicate synergy enchantments or powerful artifacts."
+    },
+    {
+      "name": "U.S.Agent, John Walker",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 (hybrid W/B) Hero; ETB creates Sturdy Shield Equipment (+1/+2, equip 2) and attaches it. Immediate Equipment for WB synergies. Hero body for WG. Solid curve play."
+    },
+    {
+      "name": "Iron Man Armor",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "S"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "3-mana mythic Equipment: auto-attaches, +2/+1 flying. Can become a creature with P/T = artifacts controlled. Defines UR: Equipment + artifact creature in one card. Premium Equipment for WB."
+    },
+    {
+      "name": "S.H.I.E.L.D. Helicarrier",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana artifact vehicle; ETB creates two 1/1 Soldier tokens. Flying 4/4 body. Crew 6 is demanding. Go-wide token generation for WG. Artifact for UR."
+    },
+    {
+      "name": "Worlds Within Worlds",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "7-mana sorcery: exile all creatures, each player may put creatures from hand onto battlefield, return exiled to hand. Very situational. Can reset the board for a hand-heavy player."
+    },
+    {
+      "name": "Depower",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: -4/-0 + draw a card (costs 1 if targeting attacker). Cantrip pseudo-removal (0.5). Draw helps second-card triggers. Cheap with discount."
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Villain Connive"
+      ],
+      "notes": "5-mana mythic 3/4 flying lifelink artifact creature Villain; pay 3 life to connive. Global -1/-1 to opponent creatures. Connive engine with built-in lifegain to offset life payments. Board control + card filtering + evasion. Bomb."
+    },
+    {
+      "name": "Ironheart, Clever Champion",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "5-mana 3/3 flying artifact creature with improvise; gives all noncreature spells improvise. In an artifact-heavy deck, she can cost 2-3 mana and makes all future spells essentially free. Defines UR's mana advantage engine."
+    },
+    {
+      "name": "The Scarlet Witch",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3; instants/sorceries with MV 4+ cost X less where X is her power. Cost reduction fuels spell velocity in WR. Grows with counters from other sources for bigger discounts."
+    },
+    {
+      "name": "Luke Cage, Power Man",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 4/5 Hero; attacks alone → +2/+0 and indestructible. Premium attacks-alone payoff for WB voltron. High base stats."
+    },
+    {
+      "name": "Avengers: Under Siege",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BR Villain Aggro"
+      ],
+      "notes": "4-mana BR saga: I creates two 2/1 menace Villain tokens, II deals 2 to non-Villains and opponents, III creates Treasure per Villain. Complete aggro package: threats, removal, ramp. Defines BR's gameplan."
+    },
+    {
+      "name": "Hawkeye, Young Avenger",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 reach Hero; adds your noncombat damage to his power. Amplifies burn spells and ping effects. Pairs with Thor God of Thunder and Lightning Strike."
+    },
+    {
+      "name": "Mister Hyde, Monster Within",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/3 Villain; upkeep → +1/+1 counter OR remove counter for draw. Counter generation feeds Ant-Man token triggers. Draw option enables second-card-draw. Flexible value engine."
+    },
+    {
+      "name": "Alien Invasion",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana RRG enchantment: each combat creates a haste token with growing +1/+1 counters. Turn 1: 1/1 haste. Turn 2: 2/2 haste. Snowballs rapidly. RRG is color-intensive but payoff is high."
+    },
+    {
+      "name": "The Sentry, Golden Guardian",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 4/4 flying vigilance indestructible Hero — but gives opponent a 5/5 flying indestructible attacker. High risk-reward. The Void is a real liability. Best when you can outrace or lock down the token."
+    },
+    {
+      "name": "Kree Commandos",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2 flying vigilance prowess. Efficient evasive prowess body at common. Core WR creature. Villain typing is minor."
+    },
+    {
+      "name": "Atlantis Attacks",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "7-mana UU sorcery with Teamwork: bounce 1-2 permanents and/or create 6/5 hexproof Leviathan. Expensive but powerful effect. UU is demanding. Late-game finisher."
+    },
+    {
+      "name": "HYDRA Troopers",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/2 Villain; ETB creates 2/1 menace Villain token if 2+ creatures in GY, else mills 2. Core GY payoff: mills to enable itself, or creates tokens when enabled. Villain typing for BR/UB."
+    },
+    {
+      "name": "Panther Pounce",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana instant: investigate + give flying + untap. Creates Clue (artifact for UR/WU second draw). Targets creature you control for Mockingbird/Colleen Wing. Noncreature spell for prowess. Premium 1-mana trick."
+    },
+    {
+      "name": "Moon Girl and Devil Dinosaur",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UG Counters and Tokens"
+      ],
+      "notes": "3-mana GU 2/4 that becomes 6/6 trample on second draw each turn. Artifact ETB draws a card (once per turn). Enables its own second-draw trigger with artifact ETBs. Anchor UG payoff."
+    },
+    {
+      "name": "War Machine, Legacy of Iron",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid R/W 2/2 flying artifact creature Hero; beginning of combat pumps another creature by his power. Efficient flyer with team pump. Artifact typing for UR. Hybrid allows WR or WB."
+    },
+    {
+      "name": "Epic Fight",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery: double power/toughness and/or fight. Pseudo-removal (0.5) via fight. Doubling a big RG creature is devastating. Choose both for maximum impact."
+    },
+    {
+      "name": "Namor the Sub-Mariner",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana UU mythic Villain; power = Merfolk count. Blue noncreature spells create Merfolk tokens. Requires UU and Merfolk synergy. Narrow but powerful with enough blue spells."
+    },
+    {
+      "name": "Reptil, Dinomorpher",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1 Hero; activated abilities transform him into 3/5 vigilance reach ({3}) or 6/6 trample ({6}). Cheap body with scaling threats. Mana-intensive but flexible."
+    },
+    {
+      "name": "The Wondrous Wasp",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flash 1/1 flying; ETB taps and strips abilities from a creature permanently. Premium pseudo-removal (0.5) that shuts down key abilities. Flash for value."
+    },
+    {
+      "name": "Hawkeye's Bow",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana Equipment: +1/+0 reach, deals 1 to opponent when equipped creature taps. Cheap Equipment for WB. Ping damage adds up. Equip {1}."
+    },
+    {
+      "name": "S.H.I.E.L.D. Spy Kit",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana Equipment: +1/+1, attacks alone → untap and scry 1. Equip {1}. Perfect for WB attacks-alone strategy: cheap equip, scry for value, untap after attacking."
+    },
+    {
+      "name": "Dark Deed",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: -4/-4. Premium unconditional removal at uncommon. Kills most creatures in the format. A-tier in every B archetype."
+    },
+    {
+      "name": "Mjölnir, Hammer of Thor",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic Equipment: ETB deals 4 damage (hard removal), doubles equipped creature's damage, equip worthy {1}. Discard mode deals 2 to all. Premium removal + Equipment bomb."
+    },
+    {
+      "name": "Wakandan Drone Flock",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 2/3 flying artifact creature; ETB scry 2. Decent flicker target for WU. Artifact for UR. Average body."
+    },
+    {
+      "name": "Grim Reaper, Lethal Legionnaire",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 4/3 Villain; attacks → pay 3B to reanimate a creature with finality counter tapped and attacking. Graveyard recursion for BR/BG. Expensive activation but powerful effect."
+    },
+    {
+      "name": "Crowd of True Believers",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 0/3 with tap: attacking-alone creature gets +1/+0 and you gain 1 life. Supports WB attacks-alone plan. Life gain enables Heroic Feast triggers."
+    },
+    {
+      "name": "Tony Stark // The Invincible Iron Man",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "2-mana mythic; tap to tutor artifacts from top 4. Transforms for 4UR into Iron Man (flying vigilance 4/4 with artifact synergy presumably from back face). Defines UR artifact search. Card advantage engine."
+    },
+    {
+      "name": "The Ruinous Wrecking Crew",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "XBR Villain; enters with X counters. Choose up to X: loot, drain 2, destroy token, mutual sacrifice. Flexible removal + value at any point on the curve. Modal versatility is excellent."
+    },
+    {
+      "name": "Madame Hydra",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BR Villain Aggro"
+      ],
+      "notes": "4-mana BR 3/3 Villain; creates 2/1 menace token whenever you cast a Villain spell. The token factory that defines BR Villain aggro. Each Villain spell is now a 2-for-1. Gold uncommon engine."
+    },
+    {
+      "name": "Volcanic Villain",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/2 haste Villain with power-up for +2 counters. Aggressive hasty body. Power-up effectively costs {2R} on curve. Villain typing for BR."
+    },
+    {
+      "name": "Vibranium Energy Daggers",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana indestructible Equipment: +2/+2, equip {3}. Efficient stats but expensive equip. Indestructible means it survives removal. Good in any Equipment deck."
+    },
+    {
+      "name": "Killmonger, Scourge of Wakanda",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "BG Graveyard Midrange"
+      ],
+      "notes": "4-mana BG Villain; ETB sac creature → destroy any nonland permanent. Gets +2/+1 with 2+ creatures in GY. Premium removal stapled to a body that grows. Defines BG sacrifice-for-value strategy."
+    },
+    {
+      "name": "Hire a Crew",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: create 2/1 menace Villain token + all creatures +1/+0. Instant-speed token and pump for BR aggro. Noncreature spell for prowess."
+    },
+    {
+      "name": "Cloak and Dagger, Entwined",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana WB 2/3 deathtouch lifelink Hero; ETB reveals opponent hand and exiles a nonland card or creature. Flexible disruption + strong body. Deathtouch/lifelink makes excellent Equipment carrier."
+    },
+    {
+      "name": "World War Hulk",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana GG saga: I casts next R/G creature free, II adds 3 counters, III doubles power/toughness with trample. Exceptional ramp + buff. GG requires heavy green commitment."
+    },
+    {
+      "name": "Take Up the Shield",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: +1/+1 counter, lifelink and indestructible until end of turn. Targets creature you control for Mockingbird/Colleen Wing/Iron Fist. Protection + counter. Solid combat trick."
+    },
+    {
+      "name": "Multiversal Incursion",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "7-mana UU sorcery: copy all nontoken creatures. Expensive finisher that doubles your board. Best in creature-heavy boards. Very high ceiling."
+    },
+    {
+      "name": "Loki Laufeyson",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 Villain; tap to copy next instant/sorcery with MV ≤ power. Power-up adds +2 counters. Spell doubling is strong in spell-heavy decks. Villain typing for BR."
+    },
+    {
+      "name": "Kang the Conqueror",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana UU 3/4 flying Villain; power-up takes extra turn (costs 5UUU reduced to UUUU on curve). Extra turn is game-winning but requires heavy U investment. Strong body. UU cost limits WU."
+    },
+    {
+      "name": "Vision of Love",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: sacrifice artifact or discard to draw 2. Artifact sacrifice feeds UR value. Discard feeds connive/graveyard. Cheap card draw. Noncreature spell for prowess."
+    },
+    {
+      "name": "Savage Land Dinosaur",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana 6/4 trample with basic landcycling {2}. Big body or land fixing. Landcycling ensures it's never dead. Filler finisher for RG."
+    },
+    {
+      "name": "White Widow, Free Agent",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 Hero Villain; ETB chooses +1/+1 counter on two creatures OR return artifact/enchantment from GY. Flexible value. Counter mode feeds WG counters. Recovery mode helps WB Equipment."
+    },
+    {
+      "name": "Project Deathlok Soldier",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1 artifact creature Zombie; returns from GY for 2B. Recursive creature for BG graveyard counts. Artifact typing incidental. Repeatable chump blocker."
+    },
+    {
+      "name": "Kid Loki",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/2; second draw → +1/+1 counter. Gives hexproof to creatures you put counters on this turn. Core second-draw payoff in WU and UG. Counter protection is a bonus."
+    },
+    {
+      "name": "Iron Fist, Living Weapon",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/2 Hero; casting spell targeting creature you control gives him '{T}: deal damage equal to power to any target.' Repeatable removal ability from combat tricks. Pairs perfectly with Mockingbird in WR."
+    },
+    {
+      "name": "Wiccan, Rising Magician",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 3/4 flying; noncreature spell → exile and return another permanent at end step. Flicker engine on a flying body. Each noncreature spell triggers ETBs. Strong in WU value and provides spell velocity."
+    },
+    {
+      "name": "Super-Adaptoid",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana legendary artifact Villain; power = legendary creatures. Copies keywords from target creature. Power depends on legend density. Good in legendary-heavy sealed pools."
+    },
+    {
+      "name": "Thirst for Knowledge",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: draw 3, discard 2 (or 1 artifact). Premium card selection at uncommon. Artifact discard synergy in UR. Enables second-draw triggers. Fills graveyard."
+    },
+    {
+      "name": "Truck Toss",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana instant: 4 damage to any target (costs 2 with Vehicle). Hard removal (1.0). Cheaper with Vehicles which are in the set. Solid unconditional burn."
+    },
+    {
+      "name": "Jennifer Walters // The Sensational She-Hulk",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mythic WU; opponents can't cast during your turn. Transforms for 3GWW into a massive Hero. Front face is strong protection. Transform requires 3 colors in sealed (splashable in WG)."
+    },
+    {
+      "name": "Ant-Man's Army",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/3 Insect; ETB creates Food or Treasure token. Artifact token for UR/UG synergy. Food for lifegain. Treasure for ramp. Solid curve filler."
+    },
+    {
+      "name": "Trickster's Stratagem",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana sorcery: tuck opponent creature into library + target creature connives. Hard removal (1.0) at common in U (unusual). Connive enables UB synergy. Draw from connive helps second-draw."
+    },
+    {
+      "name": "Black Widow, Super Spy",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mythic 1/3 menace Hero; combat damage → exile opponent's top until nonland, choose counter or cast their card. Repeatable card advantage. Strong in any B deck. Menace enables combat damage."
+    },
+    {
+      "name": "Kingpin's Enforcers",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 lifelink Villain; sac artifact/creature to draw. Sacrifice outlet feeds BG graveyard. Lifelink provides sustain. Villain typing for UB/BR."
+    },
+    {
+      "name": "Shuri, Wakandan Inventor",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/3 Hero; artifacts cost {1} less. Tap to copy one artifact as another. Cost reduction and artifact copying are both excellent in UR. Versatile utility creature."
+    },
+    {
+      "name": "Captain America, Living Legend",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana WU 3/4 vigilance Hero; first time each creature taps during your turn, untap it. Pseudo-vigilance for your whole team. Enables tap abilities (Phil Coulson, Rewrite History) while still attacking."
+    },
+    {
+      "name": "Swordsman, Sharp Scoundrel",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 Villain; Villain ETB → attach Equipment. Equipped creature attacks → connive. Equipment auto-attach on Villain entry is premium WB/BR value. Connive draws for UB."
+    },
+    {
+      "name": "The Masters of Evil",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana 4/4 Villain lord: other Villains +2/+1. Discard to search for Plan. Expensive but powerful anthem. Lord effect wins games in wide Villain boards."
+    },
+    {
+      "name": "Roxxon Brutes",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 4/4 menace Villain; second draw → +1/+1 counter on target. Landcycling {2}. Core second-draw payoff in UB. Menace and counters for BR. Landcycling ensures playability."
+    },
+    {
+      "name": "Hulk, Gamma Goliath",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "RG Power-up Beatdown"
+      ],
+      "notes": "5-mana RG 5/5 reach trample; other creatures' power-ups cost {3} less. His own power-up adds 5 counters. THE RG power-up enabler. Makes every power-up creature dramatically better."
+    },
+    {
+      "name": "Ninja of the Hand",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2 deathtouch Villain; power-up makes opponent discard and adds counter. Deathtouch is excellent. Power-up disruption. Villain typing. Fills graveyard via combat."
+    },
+    {
+      "name": "Misty Knight, Hero for Hire",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 Hero; tap + discard → draw per discard this turn. Card filtering that rewards multiple discards. Discard synergy with Moonstone. Limited impact alone."
+    },
+    {
+      "name": "Avengers Assemble!",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana flash enchantment: Heroes +2/+2, draw card on Hero ETB or Hero attack each end step. Mythic bomb anthem for Hero decks. Card draw engine. Flash allows reactive play."
+    },
+    {
+      "name": "Helicarrier Strike",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana instant: 2 damage (4 with Teamwork) to attacking/blocking creature. Cheap noncreature spell triggers prowess. Conditional removal (0.5 pseudo-removal). Teamwork mode kills most creatures."
+    },
+    {
+      "name": "Whiplash, Vengeful Engineer",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 2/2 Villain that enters tapped; drains X life when attacking equipped (X = Equipment count). Cheap body that rewards Equipment. Villain typing for BR. Enters tapped is a tempo loss."
+    },
+    {
+      "name": "Stark Industries Executive",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1; taps to create Treasure token. Repeatable artifact creation for UR. Treasure ramps. Small body is the cost."
+    },
+    {
+      "name": "Speed, Young Avenger",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 haste Hero; noncreature spell → pay {1} to make haste creature unblockable by non-haste. Prowess-adjacent payoff. Enables evasion for hasty attackers."
+    },
+    {
+      "name": "Serpent Specialist",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/2 deathtouch Villain with power-up for +2 counters. Excellent 1-drop: deathtouch trades up. Power-up costs {2G} on curve. Deathtouch synergy with Serpent Society. Counter feeds UG."
+    },
+    {
+      "name": "Avengers Disassembled",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana RR sorcery: 3 damage to each creature and/or destroy a land. Board sweeper for BR to push through. Your menace tokens survive as 2/1s. Hard removal (1.0)."
+    },
+    {
+      "name": "Tigra, Feline Fury",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flash 1/1 trample Hero; gains +1/+1 counter whenever you gain life. Lifegain → counters payoff. Pairs with Heroic Feast, Brave Brawler lifelink. Flash is value. Counter placement triggers Knight of Wundagore."
+    },
+    {
+      "name": "Winter Soldier, Icy Assassin",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Equipment Valor"
+      ],
+      "notes": "2-mana WB 2/2 vigilance menace; +2/+0 per Equipment. Returns from GY for 3WB with finality counter and auto-equips. Recursive Equipment-carrying threat that defines WB. Evasion through menace + stat growth."
+    },
+    {
+      "name": "Fin Fang Foom",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana RR 3/4 flying Villain; copies instants/sorceries targeting artifacts/lands + gains counters. Narrow trigger but flying body is solid. RR limits splashability."
+    },
+    {
+      "name": "Red Hulk",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana 5/5 reach trample Villain; enrage triggers +1/+1 counter and deals counter-damage to any target. Growing threat that punishes opponents for blocking or attacking into. Expensive."
+    },
+    {
+      "name": "Powerful Broker",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2 Villain; taps to double all counters on a permanent (sorcery speed). Counter doubling is the engine amplifier for UG. Also doubles +1/+1 from power-ups. Strong utility creature."
+    },
+    {
+      "name": "Machinesmith Automaton",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2 trample artifact creature Villain; gains +1/+1 counter per artifact ETB. Grows rapidly in artifact-heavy UR. Each Equipment, token, or artifact entering adds power. Villain typing for BR."
+    },
+    {
+      "name": "Captain Marvel, Earth's Protector",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana mythic 4/4 flash flying lifelink Hero; power-up adds +1/+1 and indestructible counter (costs {WW} on curve). Premium finisher in any W deck. Lifelink for Heroic Feast. Flash is huge."
+    },
+    {
+      "name": "Repulsor Blast",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana sorcery: 5 damage to creature (+ 2 to controller with Teamwork). Hard removal (1.0) at common. Kills most threats. Sorcery speed is the only downside."
+    },
+    {
+      "name": "Super-Soldier Serum",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana aura: +2/+2, first strike, vigilance, legendary Soldier, auto-attaches Equipment on attack/block. Premium aura that enables Equipment synergy. Turns any creature into a threat. Targets creature for Mockingbird."
+    },
+    {
+      "name": "Agents of HYDRA",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 Villain; dies → create 2/1 menace Villain token. Two bodies for one card. Death trigger feeds BG graveyard. Villain for BR/UB."
+    },
+    {
+      "name": "Viv Vision, Teen Synthezoid",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 1/4 flying artifact creature Hero; draws on attack if power 4+. Power-up adds 2 counters (costs {4} on curve). Artifact body for UR. Needs counters to draw."
+    },
+    {
+      "name": "Bullseye, Death Dealer",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid B/R 3/3 Villain; ETB sac/discard → 2 damage. Repeatable tap ability: sac/discard → 2 damage. Removal + value. Discard feeds connive/graveyard synergies."
+    },
+    {
+      "name": "Spider-Man, To the Rescue",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid G/W 3/3 flash vigilance reach Hero; ETB taps himself to give another creature indestructible. Flash blocker that protects your board. Hero typing for WG."
+    },
+    {
+      "name": "Lightning Strike",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: 3 damage to any target. Premium common burn. Hard removal (1.0). Noncreature spell for prowess. Versatile in any R deck."
+    },
+    {
+      "name": "Origin of the Avengers",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana saga: I scry 2, II put Hero MV≤3 into play or draw, III +1/+1 on all creatures. Excellent early-game value in Hero decks. Counter placement in chapter III is strong."
+    },
+    {
+      "name": "Colleen Wing, Street Samurai",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 Hero; spell targeting creature you control → +1/+1 counter + scry 1. Grows from combat tricks like Mockingbird. Scry adds card selection. Cheap body that snowballs in WR."
+    },
+    {
+      "name": "Falcon, Winged Wonder",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 3/3 flying; ETB creates Redwing (1/1 flying bird that surveil 1 on attack). Decent evasive body. Redwing provides card selection and graveyard setup."
+    },
+    {
+      "name": "Iron Man, Master of Machines",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "4-mana UR 2/4 flying vigilance artifact creature; +1/+0 per artifact, draws on attack if artifact entered this turn. Core UR payoff: rewards artifact density with power and card advantage. Gold uncommon engine."
+    },
+    {
+      "name": "Hulkling, Burgeoning Bruiser",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/3 vigilance Hero; gets +1/+1 counter when a larger creature enters under your control. Grows from bigger drops. Kree Skrull typing. Steady growth in creature-heavy decks."
+    },
+    {
+      "name": "Undercover Skrull",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/1 Villain; becomes 3/3 all-creature-types with 2+ creatures in GY. Taps for any color mana. Core BG graveyard payoff: efficiently sized body with mana fixing when enabled."
+    },
+    {
+      "name": "Thunderbolts Conspiracy",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana flash enchantment: Villain dies → return with finality counter as Hero. Pseudo-recursion makes Villains resilient. Excellent in BR aggro where Villains trade frequently. Finality counter means only one return."
+    },
+    {
+      "name": "Rewrite History",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Plan enchantment; creatures tapping → draw + discard + plan counter. 4th counter → return 2 instants/sorceries from GY. Card filtering engine. Triggers on any tap (including attacking)."
+    },
+    {
+      "name": "Pym Particles",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana sorcery: target creature gains vigilance and unblockable + draw a card. Cheap cantrip for second-draw triggers. Targets creature for Mockingbird. Sorcery speed limits combat trick use."
+    },
+    {
+      "name": "Quake, Agent of S.H.I.E.L.D.",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 Hero; noncreature spell → tap creature or land. Repeatable tempo control from spell casting. Perfect prowess companion: each spell is pump + removal. Tapping lands disrupts opponent's mana."
+    },
+    {
+      "name": "Hawkeye, Master Marksman",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 first strike reach Hero; when tapped, pay {1} up to 3 times for: can't block, 2 damage, or loot. Modal abilities provide reach, evasion, and card filtering. Triggers on attack or tap."
+    },
+    {
+      "name": "Secret Invasion",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana UU aura: exile creature, your enchanted creature copies it with ward {2}. Hard removal (1.0) that also copies the best creature. UU is demanding."
+    },
+    {
+      "name": "Murdock's Crusade",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana sorcery: Teamwork exile toughness 4+ creature and/or MV 4+ enchantment. Conditional hard removal (0.75). Teamwork mode removes either target. Noncreature spell for prowess."
+    },
+    {
+      "name": "Web Up",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana enchantment: exile nonland permanent until leaves battlefield. Premium common removal (1.0). Hits any nonland permanent. A-tier in every W archetype."
+    },
+    {
+      "name": "Doom Reigns Supreme",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Plan enchantment: Villain ETB → drain 1 + plan counter. 5th counter → cast 2 free spells from opponent's top 5. Incremental drain builds to a game-ending payoff. Core Plan in UB and BR."
+    },
+    {
+      "name": "Wakandan Royal Guard",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 3/3 vigilance Hero; ETB +1/+1 counter on target (+2 if Hero). Counter placement triggers Knight of Wundagore and Ant-Man tokens. Solid curve-topper for WG."
+    },
+    {
+      "name": "I Am Iron Man",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: target artifact/creature becomes 4/4 flying artifact creature + draw. Cantrip that animates artifacts or pumps creatures. Noncreature spell for prowess. Artifact synergy for UR."
+    },
+    {
+      "name": "Ms. Marvel, Kamala Khan",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/4 vigilance reach Hero; spell targeting creature you control → draw card + power = hand size. Card draw engine that grows. No max hand size. Strong in trick-heavy builds. Targets creature payoff."
+    },
+    {
+      "name": "Hour of Defeat",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana instant: destroy creature + surveil 1. Unconditional hard removal (1.0) at common. Surveil feeds graveyard. A-tier in every B archetype."
+    },
+    {
+      "name": "Black Panther, Vanguard",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana GW 3/4 Hero; nontoken Hero ETB → Soldier token OR +1/+1 to all. Go-wide or pump on each Hero played. Excellent curve payoff in Hero-heavy WG."
+    },
+    {
+      "name": "Agent Maria Hill",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1 Hero; tapping for teamwork → +1/+1 counter + draw. Rewards Teamwork spells with growth and cards. Good in Teamwork-heavy builds."
+    },
+    {
+      "name": "Spider-Woman, Secret Agent",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana hybrid W/U 2/4 flash Hero; ETB taps creature and locks it down. Pseudo-removal (0.5) on a flash body. Hero typing. Playable in any W/U deck."
+    },
+    {
+      "name": "Training Regimen",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana enchantment: creatures with +1/+1 counters have trample. Beginning of combat → +1/+1 counter on target. Repeatable counter engine + trample payoff. Core counter-archetype card for WG and UG."
+    },
+    {
+      "name": "Punishing Punch",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: target creature deals double power to opponent's creature (costs {G} with 2+ creatures in GY). Fight-variant pseudo-removal (0.5). Excellent in RG with big creatures. GY discount for BG."
+    },
+    {
+      "name": "Futurist Forge",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana artifact: ETB draw. Sacrifice for 4 mana to draw 2. Card advantage artifact for UR. Cantrip for second-draw. Sacrifice feeds graveyard."
+    },
+    {
+      "name": "Beast, Erudite Aerialist",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana hybrid G/U 4/4 Hero; gains flying when +1/+1 counters placed this turn. Draws on combat damage. Counter synergy gives evasion. Card draw engine on a large body."
+    },
+    {
+      "name": "Frozen in Ice",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana aura: tap creature, can't untap, loses abilities. Permanent pseudo-removal (0.5) at common. Handles any creature including indestructible. Standard freeze effect."
+    },
+    {
+      "name": "Agent of Atlas",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 prowess Hero. Cheap prowess body for WR. Hero typing. Nothing special but efficient."
+    },
+    {
+      "name": "Black Widow, Double Agent",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana WB 2/3 deathtouch Hero Villain; creatures attacking alone gain first strike and menace. Premium attacks-alone payoff. Deathtouch + first strike + menace is near-unblockable and lethal."
+    },
+    {
+      "name": "A.I.M. Scientists",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 Villain; ETB connive + basic landcycling {2}. Connive draws and filters for UB. Landcycling provides land fixing. Villain typing."
+    },
+    {
+      "name": "Guerrilla Gorilla",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 reach Hero; sacrifice to destroy noncreature artifact/enchantment. Maindeckable artifact/enchantment removal at common. Utility creature."
+    },
+    {
+      "name": "Robot Domination",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana Plan enchantment: creature cards entering GY → draw + lose 1 life + plan counter. 3rd counter → 3 Robot tokens. Graveyard-fed card advantage engine. Creates artifact creatures for UB/UR."
+    },
+    {
+      "name": "Earth's Mightiest Heroes",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana GG mythic sorcery: reveal top 8, put 1 creature into play (all creatures with Teamwork). Powerful cheat-into-play effect. Teamwork enables putting multiple creatures. GG limits to heavy green."
+    },
+    {
+      "name": "Jessica Jones, Private Eye",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 Hero; tap + stun counter → exile top X (X = power) and play this turn. Impulse draw on a body. Stun counter means only one activation without untap help. Limited impact."
+    },
+    {
+      "name": "Kree Sentinel",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 3/5 reach artifact creature with basic landcycling {2}. Decent defensive body or land fixing. Artifact + Villain typing is minor. Filler."
+    },
+    {
+      "name": "Borough Backup",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana sorcery: two 3/2 vigilance Hero tokens + landcycling {2}. Go-wide token generation for WG. Hero tokens trigger Black Panther Vanguard. Landcycling as backup."
+    },
+    {
+      "name": "Dependable Quinjet",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana artifact vehicle: flying 3/3, taps for any color mana. Crew 4. Mana fixing + artifact for UR. Flying body when crewed. Common vehicle."
+    },
+    {
+      "name": "Red Guardian, Super-Soldier",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana flash 3/4 Villain; ETB destroys creature that dealt damage this turn. Conditional removal (0.75) on a flash body. Punishes attackers. Solid in any W deck."
+    },
+    {
+      "name": "White Tiger, Ava Ayala",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 Hero; power-up creates 4/4 Cat God token and adds counter (costs {3G} on curve). Good value power-up. Hero typing. Token provides board presence."
+    },
+    {
+      "name": "Wolverine, Fierce Fighter",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "RG Power-up Beatdown"
+      ],
+      "notes": "4-mana RG 4/3 haste; ETB fights another creature. Damage is dealt but previous damage is healed. Built-in fight removal + pseudo-indestructible body. Defines RG's removal-on-a-creature plan."
+    },
+    {
+      "name": "Ghost, Spectral Saboteur",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid U/B 2/2 unblockable flash Villain. Guaranteed damage for Equipment or counter investment. Villain for UB. Evasive threat."
+    },
+    {
+      "name": "Titania, Rugged Rumbler",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid B/G 5/5 Villain; additional cost: discard or pay {2}. Ward discard or {2}. Undercosted beater with discard synergy. Fills graveyard. Hard to remove."
+    },
+    {
+      "name": "HYDRA Infiltration",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana enchantment: ETB opponent discards 2. Attacks alone → drain 1. Hand disruption + attacks-alone payoff for WB. Decent but 4-mana for a non-creature is slow."
+    },
+    {
+      "name": "S.H.I.E.L.D. Deployment Drone",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 1/2 flying artifact creature; ETB creates 1/1 Soldier token. Artifact for UR. Token triggers Mister Fantastic. Flicker target for WU. Common filler."
+    },
+    {
+      "name": "Attuma, Atlantean Warlord",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana UU 4/4 Merfolk Villain; other Merfolk +1/+1, Merfolk attack → draw. Narrow tribal payoff. Requires Merfolk density rarely achieved in sealed. Strong if paired with Namor."
+    },
+    {
+      "name": "Crimson Operative",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 3/3 prowess artifact creature Villain; ETB impulse draws. Card advantage + prowess body. Villain for BR. Artifact for UR. Decent common."
+    },
+    {
+      "name": "Klaw, Sonic Subjugator",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/2 Villain; ETB reveals cards from opponent's hand equal to 1 + creature cards in your GY, you choose discard. Scales with graveyard. Good disruption in BG."
+    },
+    {
+      "name": "Ka-Zar of the Savage Land",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 3/3 Hero; play lands from top of library. Creates Zabu cat token with landfall +1/+1 counter. Card advantage through land access. Landfall synergy with Black Panther Wakandan King."
+    },
+    {
+      "name": "Echo, Perceptive Prodigy",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 vigilance Hero; tap to copy activated/triggered ability from creature source. Doubles key abilities (Phil Coulson counters, Ant-Man tokens). Versatile utility."
+    },
+    {
+      "name": "Unliving Legionnaire",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 2/3 flying Villain; power-up returns creature from GY + adds counters (costs {BB} on curve). Recursion + counters. Flying body. Villain typing."
+    },
+    {
+      "name": "Claim the Kingdom",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana Plan enchantment: landfall → +1/+1 counter + plan counter. 4th → indestructible counter. Consistent counter generation with land drops. Pairs with Black Panther Wakandan King."
+    },
+    {
+      "name": "She-Hulk, Jade Defender",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 4/5 reach trample Hero; power-up destroys artifact/enchantment + counter (costs {GG} on curve). Removal on a body via power-up. Strong stats."
+    },
+    {
+      "name": "Hercules, Prince of Power",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 4/4 Hero; power-up gives +1/+1, vigilance, indestructible, haste until end of turn (costs {1G} on curve). Premium 3-drop with on-curve power-up. Hero typing."
+    },
+    {
+      "name": "Rapid Rescue",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana instant: mill 2, may put permanent card to hand, gain 2 life. Fills graveyard + card recovery for BG. Lifegain triggers Heroic Feast/Tigra. Cheap trick."
+    },
+    {
+      "name": "Hellcat, Undying Vigilante",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana GG 2/1 haste Hero; dies → returns with +1/+1 counter (loses abilities, keeps haste). Recursive threat. GG is demanding but resilience is strong. Feeds graveyard on first death."
+    },
+    {
+      "name": "Decoy Ploy",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: return Villain and/or Hero from GY to hand. Cheap recursion. Two-for-one if both modes chosen. Graveyard recovery for BG."
+    },
+    {
+      "name": "Cruel Alliance",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery: Teamwork exile MV≤3 creature (or any creature with Teamwork + gain 3 life). Hard removal (1.0) at common. Premium B removal. Exile prevents GY recursion by opponent."
+    },
+    {
+      "name": "The Unbeatable Squirrel Girl",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana GGGG 2/2; ETB and attacks create Squirrel tokens. Activated ability creates X Squirrels where X = Squirrel count. GGGG is extremely restrictive. Powerful if castable."
+    },
+    {
+      "name": "Yellowjacket, Heartless Marauder",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/2 flying Villain; Villain ETB gives +1/+0 and lifelink until end of turn. Evasive body that grows with Villain entries. Low impact but cheap flyer."
+    },
+    {
+      "name": "Agents of S.H.I.E.L.D.",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/3 Hero; creature attacking alone gets +1/+1 until end of turn. Attacks-alone support for WB. Hero typing. Simple but effective."
+    },
+    {
+      "name": "Giant-Sized Flying Ant",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana 2/2 flash flying; ETB tap or untap a nonland permanent. Minor tempo play. Flash flyer is decent. Pseudo-removal (0.25) through tap."
+    },
+    {
+      "name": "Team Tactics",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: target creature gains double strike (+ trample with Teamwork). Targets creature you control for Mockingbird/Colleen Wing/Iron Fist. Noncreature spell for prowess. Devastating combat trick."
+    },
+    {
+      "name": "Stolen Stark Tech",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flash Equipment: auto-attaches + indestructible until end of turn. +1/+0 and equip {1}. Protection trick stapled to Equipment. Cheap Equipment for WB. Artifact for UR."
+    },
+    {
+      "name": "Restorative Technique",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana sorcery: gain 2 life, search basic land to battlefield tapped, +1/+1 counter. Ramp + counter + life. Decent utility but slow. Lifegain triggers Heroic Feast."
+    },
+    {
+      "name": "Widow's Bite",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana instant: -2/-2 and/or deathtouch with Teamwork. Pseudo-removal (0.5). With deathtouch mode, -2/-2 kills any creature in combat. Flexible trick."
+    },
+    {
+      "name": "Call Damage Control",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana sorcery: return up to 2 cards of different types from GY. Flexible recursion for BG. Can return artifact + creature, or enchantment + land. Good late-game value."
+    },
+    {
+      "name": "Political Triumph",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana Plan: creature ETB → scry 1 + plan counter. 4th → draw + +1/+1 on all creatures. Excellent in creature-heavy WG. Cheap to deploy. Scry smooths draws. Counter payoff is anthem effect."
+    },
+    {
+      "name": "Speedball, New Warrior",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana hybrid U/R 3/3 Hero; gets +2/+2 when targeted by a spell, and may redirect. Niche defensive ability. Mediocre without being targeted."
+    },
+    {
+      "name": "HYDRA Assault Robot",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 artifact creature Villain; deals 1 to opponent whenever Villain/artifact enters. Ping damage adds up in BR Villain-heavy decks. Artifact for UR."
+    },
+    {
+      "name": "Kang, Temporal Tyrant",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UB Villain Connive"
+      ],
+      "notes": "4-mana UB 3/3 Villain; attacks → connive. Second card draw each turn → opponents lose 1 life, you gain 1. Dual engine: connive generates cards/counters, second-draw generates drain. Defines UB."
+    },
+    {
+      "name": "K'un-Lun Warrior",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 Hero; ETB sacrifice artifact or discard to draw. Cheap body with optional card filtering. Sacrifice feeds artifact/graveyard synergy."
+    },
+    {
+      "name": "Aerial Doombot",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 0/2 flying artifact creature Villain; power-up adds 3 counters (costs {4U} → {4} on curve). Cheap artifact for UR. Flying becomes threatening with counters. Villain for UB."
+    },
+    {
+      "name": "Super Suit",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana flash Equipment: auto-attaches and untaps target creature. +1/+2 and equip {2}. Flash Equipment for tricks. Artifact for UR. Equipment for WB. Targets creature on ETB (Equipment entering)."
+    },
+    {
+      "name": "Justice, Vance Astrovik",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 2/2 flying Hero; ETB bounce nonland permanent. Gets +1/+1 counter when permanents return to hand. Bounce is pseudo-removal. Counter growth from flicker effects."
+    },
+    {
+      "name": "Super Intelligence",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana aura: enchanted creature's controller draws a card at upkeep. On your creature, provides reliable second-card-draw enabler each turn. Cheap and effective."
+    },
+    {
+      "name": "A.I.M. Synthoids",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 artifact creature Villain; ETB surveil 2. Artifact for UR. Surveil fills graveyard for BG. Villain for UB. Cheap colorless filler."
+    },
+    {
+      "name": "Death to Our Enemies",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Plan enchantment: noncreature spell → Treasure + plan counter. 4th → 7 damage divided. Perfect prowess companion: spells generate Treasure and build to removal. Plan payoff is strong."
+    },
+    {
+      "name": "Knight of Wundagore",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/2 trample Villain; gains +1/+1 counter when you put counter on another creature (once per turn). Free growth from counter placement. Core counter-payoff creature in UG."
+    },
+    {
+      "name": "Too Evil to Stay Dead",
+      "archetype_affinities": [
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana Teamwork sorcery: reanimate MV≤4 creature (or any creature with Teamwork). Premium reanimation for BG/BR. Teamwork mode removes MV restriction. Excellent value."
+    },
+    {
+      "name": "Red Room Recruit",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 2/1 Villain; ETB connive. Cheap connive enabler for UB. Villain typing. Fills graveyard. Common filler."
+    },
+    {
+      "name": "Madame Masque",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana 4/3 Villain; ETB connive. Second draw → 2/1 menace Villain token. Dual payoff: connive + second-draw token generation. Strong in UB as a top-end payoff."
+    },
+    {
+      "name": "Ronin, Shadow Stalker",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana 3/3 Hero; pay 2 life for Equipment/equip mana (once per turn). Sacrifice equipped Equipment for -4/-4 removal. Equipment mana engine + removal ability. Solid in WB."
+    },
+    {
+      "name": "Photon Blast Barrage",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "XRR sorcery: deal 1 damage to target creature, copy X times. Scalable removal (1.0). X=2 kills a 3-toughness creature. Works with Hawkeye Young Avenger's damage boost."
+    },
+    {
+      "name": "Visions of Villainy",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana instant: draw 2, lose 2 life (costs {1B} with Villain). Premium card draw at common. Enables second-draw triggers in UB. Villain discount is easy to enable."
+    },
+    {
+      "name": "Raft Security Officer",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana 1/3; tap to tap creature (costs {2} or {1} for power≤3). Pseudo-removal (0.5) repeatable. Slow but provides board control. Filler."
+    },
+    {
+      "name": "Giant Growth",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana instant: +3/+3. Classic combat trick. Targets creature you control for Mockingbird/Colleen Wing/Storm. Cheap noncreature spell."
+    },
+    {
+      "name": "Stature, Size Shifter",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana 1/1 Hero; unblockable at power 1 or less. Power-up adds X counters (costs {UU} + X on curve reduced). Cheap evasive threat that scales. Counter synergy for UG."
+    },
+    {
+      "name": "Narset's Reversal",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "UU instant: copy target instant/sorcery, return original to hand. Noncreature spell for prowess. Counterspell-adjacent. UU is demanding."
+    },
+    {
+      "name": "Privileged Position",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana hybrid G/W enchantment: other permanents have hexproof. Protects your board from targeted removal. Strong in go-wide WG. GW hybrid makes it WG-specific."
+    },
+    {
+      "name": "Captain America, First Avenger",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana RWU 3/4 mythic Hero; throw Equipment for divided damage, auto-equips at combat. Equipment-removal conversion. Three-color is restrictive but powerful in Equipment builds."
+    },
+    {
+      "name": "Storm, Force of Nature",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana GUR 4/4 flying vigilance mythic; combat damage → next instant/sorcery has storm. Powerful but 3-color is very difficult in sealed. Storm payoff is game-ending."
+    },
+    {
+      "name": "Heroic Intervention",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mythic instant: permanents gain hexproof and indestructible. Premium protection spell in any G deck. Prevents board wipes and targeted removal."
+    },
+    {
+      "name": "Iron Man, Titan of Innovation",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "UR Artifacts Matter"
+      ],
+      "notes": "5-mana UR 4/4 flying haste mythic; attacks → create Treasure, may sacrifice noncreature artifact to tutor artifact with MV+1. Artifact chain that upgrades artifacts each turn. Defines UR's ceiling."
+    },
+    {
+      "name": "Mechanized Production",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana UU aura: creates copy of enchanted artifact each upkeep. Win if 8+ artifacts with same name. Slow but powerful in UR. Doubling key artifacts. UU is demanding."
+    },
+    {
+      "name": "Chaos Warp",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic instant: shuffle permanent into library (opponent may flip top card). Universal permanent removal (1.0). Premium in any R deck. Noncreature spell for prowess."
+    },
+    {
+      "name": "Sundering Growth",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana hybrid G/W instant: destroy artifact/enchantment + populate. Sideboard-quality removal that creates token copies. Strong with token generation."
+    },
+    {
+      "name": "Lord of Atlantis",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "UU mythic 2/2 Merfolk lord: other Merfolk +1/+1 and islandwalk. Narrow tribal card. Only relevant with significant Merfolk density (Namor, Atlantean Cavalry)."
+    },
+    {
+      "name": "Fiery Emancipation",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana RRR enchantment: triple all damage. Extremely powerful but very expensive and RRR is prohibitive. Game-ending if cast."
+    },
+    {
+      "name": "Rancor",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana mythic aura: +2/+0 trample, returns to hand on creature death. Recurring threat enhancement. Targets creature for Mockingbird/Storm. Premium aura in any G deck."
+    },
+    {
+      "name": "Counterspell",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "UU mythic instant: counter target spell. Premium unconditional counter. UU is demanding. Pseudo-removal (0.5). Noncreature spell for prowess/triggers."
+    },
+    {
+      "name": "Primal Vigor",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana mythic enchantment: double tokens and double +1/+1 counters. Perfect for UG counter-to-token engine (doubles both halves). ALSO helps opponents, which is a risk."
+    },
+    {
+      "name": "Steelshaper's Gift",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana mythic sorcery: search library for Equipment. Premium tutor for Captain America's Shield or any key Equipment. Defines WB consistency."
+    },
+    {
+      "name": "Archangel of Thune",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana mythic 3/4 flying lifelink; lifegain → +1/+1 counter on EACH creature. Bomb in lifegain-adjacent builds. Counter placement triggers Knight of Wundagore. Premium finisher."
+    },
+    {
+      "name": "Fury of the Horde",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "7-mana sorcery (or exile 2 red cards): extra combat. Very expensive. Alternate cost is card-disadvantage. Niche finisher."
+    },
+    {
+      "name": "Ephemerate",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana mythic instant: exile and return creature + rebound. TWO flicker triggers for 1 mana. Premium WU flicker enabler. Triggers ETBs twice across two turns. Targets creature for Mockingbird."
+    },
+    {
+      "name": "Defense of the Heart",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic enchantment: if opponent has 3+ creatures, sacrifice to tutor 2 creatures to battlefield. Conditional but extremely powerful cheat effect. Opponent may not always have 3 creatures."
+    },
+    {
+      "name": "Unnatural Growth",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana GGGG enchantment: double all creatures' P/T each combat. Extremely powerful but GGGG is nearly impossible outside mono-G."
+    },
+    {
+      "name": "Concerted Effort",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana WW enchantment: shares flying, first strike, double strike, etc. across creatures. Strong in keyword-diverse boards (deathtouch + flying = devastating spread)."
+    },
+    {
+      "name": "Roaming Throne",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic artifact creature; choose creature type, doubles triggered abilities of that type. Choose Villain in BR to double Crossbones/Madame Hydra triggers. Choose Hero in WG for ETB doubles."
+    },
+    {
+      "name": "Massacre Girl",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana mythic 4/4 menace; ETB cascading -1/-1 board wipe. Premium sweeper that leaves Massacre Girl standing. Fills graveyard for BG. Clears board for UB to rebuild."
+    },
+    {
+      "name": "Anthem of Champions",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana GW mythic enchantment: creatures +1/+1. Efficient lord effect. Always relevant in go-wide WG. GW makes it archetype-specific."
+    },
+    {
+      "name": "Escape to the Wilds",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana RG mythic sorcery: exile top 5, play until next turn + extra land. Massive card advantage. Extra land helps cast expensive power-ups. RG-specific bomb."
+    },
+    {
+      "name": "Reconnaissance Mission",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana UU mythic enchantment: creatures dealing combat damage → draw. Premium draw engine in creature-heavy decks. Cycling {2} as backup. Enables second-card-draw payoffs."
+    },
+    {
+      "name": "Dig Through Time",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "8-mana UU instant with delve: look at top 7, take 2. Delve uses graveyard filled by connive. Premium card selection. Enables second-draw."
+    },
+    {
+      "name": "No Mercy",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana BB mythic enchantment: destroy anything that damages you. Pseudo-removal (0.5) that deters attacks. Strong defensive tool. BB is restrictive."
+    },
+    {
+      "name": "Sword of Fire and Ice",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "S"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WB Equipment Valor"
+      ],
+      "notes": "3-mana mythic Equipment: +2/+2, pro red/blue, combat damage → 2 damage + draw card. Premium Equipment bomb. Defines WB Equipment power. Artifact for UR."
+    },
+    {
+      "name": "Cyberdrive Awakener",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana mythic 4/4 flying artifact creature; ETB animates all noncreature artifacts as 4/4 flyers until end of turn. Other artifact creatures gain flying. Game-ending in artifact-heavy UR."
+    },
+    {
+      "name": "Wolverine, Best There Is",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana RG 2/2 mythic; doubles all damage dealt. Gains +1/+1 counter at end step after dealing damage to creature. Regenerate for {1G}. Damage doubling on any source is devastating. Resilient threat."
+    },
+    {
+      "name": "Monstrous Rage",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana mythic instant: +2/+0 + Monster Role (+1/+1 trample). Cheap pump for prowess. Targets creature. Aggressive trick."
+    },
+    {
+      "name": "Black Panther, Wakandan King",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "S"
+        }
+      ],
+      "is_must_include_candidate_for": [
+        "WG Hero Counters"
+      ],
+      "notes": "2-mana GW mythic 2/2 first strike Hero; creature ETB → +1/+1 counter on land (landfall-style). Pay {3} to move land counters to creature + lifegain + draw. Self-contained engine: builds counters, generates cards, gains life. Defines WG."
+    },
+    {
+      "name": "Final Showdown",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "W mythic spree instant: {1} removes abilities, {1} grants indestructible, {3WW} destroys all creatures. Flexible sweeper or protection. Hard removal (1.0) at max mode."
+    },
+    {
+      "name": "Show and Tell",
+      "archetype_affinities": [
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "C"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic sorcery: each player puts artifact/creature/enchantment/land from hand into play. Symmetric cheat effect. Risky in sealed where opponent may have bombs too."
+    },
+    {
+      "name": "Beast Within",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        },
+        {
+          "archetype": "UG Counters and Tokens",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic instant: destroy any permanent, controller gets 3/3. Premium universal removal (1.0). A-tier in every G archetype. Only downside is the 3/3 token."
+    },
+    {
+      "name": "Warleader's Call",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana RW mythic enchantment: creatures +1/+1, creature ETB → 1 damage. Go-wide anthem with ping damage. Strong in token-heavy WG. RW color requirement."
+    },
+    {
+      "name": "Return to the Ranks",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "XWW mythic sorcery with convoke: return X creatures with MV≤2 from GY. Mass reanimation for low-curve decks. Powerful in go-wide strategies. WW + convoke = affordable."
+    },
+    {
+      "name": "Simulacrum Synthesizer",
+      "archetype_affinities": [
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic artifact: ETB scry 2. Artifact with MV≥3 entering → create Construct token (P/T = artifacts controlled). Token factory in artifact-heavy UR. Powerful scaling."
+    },
+    {
+      "name": "Three Steps Ahead",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "U mythic spree instant: counter spell ({1U}), copy artifact/creature ({3}), draw 2 discard 1 ({2}). Extremely flexible. Premium noncreature spell in any U archetype. A-tier universally."
+    },
+    {
+      "name": "Final Act",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana BB mythic sorcery: destroy all creatures/planeswalkers/battles + exile GYs + remove counters. Premium sweeper. Hard removal (1.0). Expensive but comprehensive."
+    },
+    {
+      "name": "Steely Resolve",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mythic enchantment: chosen type has shroud. Protects Villain or Hero army from removal. Prevents YOUR targeting too (limits combat tricks)."
+    },
+    {
+      "name": "Teferi's Protection",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic instant: phase out all permanents, protect life total until next turn. Premium protection. Saves from sweepers. Noncreature spell for prowess."
+    },
+    {
+      "name": "Don't Move",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "5-mana WW mythic sorcery: destroy all tapped creatures + destroy tapped creatures until next turn. Devastating one-sided sweeper if you have vigilance creatures (Captain America's Shield). Hard removal (1.0)."
+    },
+    {
+      "name": "Harbinger of the Seas",
+      "archetype_affinities": [
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana UU mythic 2/2 Merfolk Wizard: nonbasic lands are Islands. Narrow hate card. Disrupts multicolor opponents but also affects you. Limited sealed impact."
+    },
+    {
+      "name": "Ravenous Tyrannosaurus",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana RG mythic Dinosaur: devour 3 (sacrifice creatures for 3x counters). Attacks → deals power damage to creature with excess to controller. Massive finisher that converts tokens into power."
+    },
+    {
+      "name": "Deadly Dispute",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "UR Artifacts Matter",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "2-mana mythic instant: sacrifice artifact/creature → draw 2 + Treasure. Premium card advantage. Sacrifice feeds BG graveyard. Creates artifact for UR. Card draw for UB second-draw."
+    },
+    {
+      "name": "Bedlam",
+      "archetype_affinities": [
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana RR mythic enchantment: creatures can't block. Symmetric aggro finisher. Strong when ahead, terrible when behind. Best in BR aggro."
+    },
+    {
+      "name": "Seize the Day",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        },
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic sorcery with flashback {2R}: untap creature + extra combat. Two activations = two extra combats. Noncreature spell for prowess. Finisher."
+    },
+    {
+      "name": "Path to Exile",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "A"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "A"
+        },
+        {
+          "archetype": "WU Second Draw Value",
+          "tier": "A"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "A"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "1-mana mythic instant: exile creature (controller gets basic land). Premium unconditional removal (1.0). A-tier in every W archetype. Best removal in the set."
+    },
+    {
+      "name": "Horn of Greed",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "C"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic artifact: play a land → draw. Symmetric so helps opponents too. Landfall synergy. Risky but provides card advantage."
+    },
+    {
+      "name": "Force of Vigor",
+      "archetype_affinities": [
+        {
+          "archetype": "RG Power-up Beatdown",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic instant (free if not your turn with green card exile): destroy 2 artifacts/enchantments. Powerful hate card. Often relevant with Equipment-heavy opponents."
+    },
+    {
+      "name": "Righteous Fury",
+      "archetype_affinities": [
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        },
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana WW mythic sorcery: destroy all tapped creatures + gain 2 life per kill. One-sided sweeper with vigilance creatures. Expensive but devastating."
+    },
+    {
+      "name": "Dauthi Voidwalker",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "B"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "BB mythic 3/2 shadow; exiles opponent GY cards with void counters. Sacrifice to cast one. Shadow provides evasion. GY hate + card theft. BB is restrictive."
+    },
+    {
+      "name": "Fight to the Death",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "C"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "RW mythic instant: destroy all blocked and blocking creatures. Narrow combat trick. Can be devastating or useless depending on board state."
+    },
+    {
+      "name": "Aurelia, the Warleader",
+      "archetype_affinities": [
+        {
+          "archetype": "WR Prowess Spellslinger",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "6-mana RRWW mythic 3/4 flying vigilance haste; extra combat phase. Bomb finisher but 4-color-intensive mana cost (2RRWW). Hard to cast reliably."
+    },
+    {
+      "name": "Extinction Event",
+      "archetype_affinities": [
+        {
+          "archetype": "UB Villain Connive",
+          "tier": "A"
+        },
+        {
+          "archetype": "BG Graveyard Midrange",
+          "tier": "A"
+        },
+        {
+          "archetype": "BR Villain Aggro",
+          "tier": "B"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "4-mana mythic sorcery: exile all creatures of chosen odd/even MV. Premium one-sided sweeper if your curve doesn't match. Hard removal (1.0). Exile prevents recursion."
+    },
+    {
+      "name": "Light of Promise",
+      "archetype_affinities": [
+        {
+          "archetype": "WG Hero Counters",
+          "tier": "B"
+        },
+        {
+          "archetype": "WB Equipment Valor",
+          "tier": "C"
+        }
+      ],
+      "is_must_include_candidate_for": [],
+      "notes": "3-mana mythic aura: lifegain → that many +1/+1 counters on enchanted creature. Explosive with lifelink creatures. Requires lifegain density to be effective. Targets creature."
+    }
+  ],
+  "low_confidence_flags": [
+    "Card Bruce Banner // The Incredible Hulk — transform cost 2RRGG is prohibitive in 2-color sealed; tier depends entirely on whether front-face 1-mana draw ability is worth a card",
+    "Card The Sentry, Golden Guardian — giving opponent a 5/5 flying indestructible creature is a severe drawback; tier is highly board-state dependent",
+    "Card Super-Skrull — 1BBB makes him difficult to cast outside near-mono-B; multi-color activated abilities are rarely relevant",
+    "Archetype WU Second Draw Value — identity is split between second-card-draw payoffs (only 2-3 dedicated payoffs in WU colors) and flicker/ETB value; less coherent than other archetypes",
+    "Archetype UG Counters and Tokens — archetype is narrow; Ant-Man variants are the primary payoffs; without opening specific Ant-Man cards the deck falls back to generic UG midrange",
+    "Pseudo-removal: Depower in WU/UB/UR/UG — -4/-0 is pseudo-removal that neutralizes attackers but not blockers; counted as 0.5 since the creature persists on board",
+    "Pseudo-removal: The Wondrous Wasp in WU — tap plus permanent ability stripping is a soft-lock pseudo-removal if Wasp survives; non-obvious because ability stripping is conditional on Wasp presence",
+    "Pseudo-removal: Widow's Bite in UB/BR/BG/WB — -2/-2 alone rarely kills; with teamwork deathtouch mode it functions as a kill spell in combat; counted as 0.5 for the base case",
+    "Archetype WU Second Draw Value: observed removal_density 2.5 vs prior 4.0 (signal-adjusted for Trickster's Stratagem at common in U) → synergy-payoff type ceiling constrains below adjusted color prior",
+    "Archetype UB Villain Connive: observed removal_density 2.0 vs prior 6.0 (signal-adjusted) → synergy-payoff type ceiling constrains dramatically below UB's normally high removal density to prioritize connive and second-draw enablers",
+    "Archetype WR Prowess Spellslinger: observed removal_density 3.0 vs prior 4.5 → spell-velocity type ceiling constrains below WR color prior; removal IS noncreature spell fuel but build prioritizes prowess creatures and tricks",
+    "Cross-archetype S/A: Baron Strucker — UB Villain Connive S, BR Villain Aggro A — Villain cost reduction + ETB connive is UB's core engine and also significantly accelerates BR's Villain gameplan",
+    "Cross-archetype S/A: Doc Samson — UG Counters and Tokens S, WG Hero Counters A — counter doubling is UG's engine enhancer and also strong in WG's +1/+1 counter theme",
+    "Cross-archetype S/A: Thor, God of Thunder — WR Prowess Spellslinger S, UR Artifacts Matter A — noncreature spell → damage is the pinnacle prowess payoff and also provides spell-triggered value in UR",
+    "Cross-archetype S/A: Shang-Chi — RG Power-up Beatdown S, UG Counters and Tokens A — haste enabler + ability mana defines RG power-up tempo and also accelerates UG ability activations",
+    "Cross-archetype S/A: Mockingbird — WR Prowess Spellslinger S, WG Hero Counters A — double strike + targeting payoff makes her the ideal WR prowess creature and a strong counter-grower in WG",
+    "Cross-archetype S/A: The Mighty Thor, Jane Foster — WU Second Draw Value S, WB Equipment Valor A — flicker + Equipment-draw engine defines WU value and provides Equipment payoff in WB",
+    "Cross-archetype S/A: Sword of Fire and Ice — WB Equipment Valor S, UR Artifacts Matter A — premium Equipment bomb defines WB power ceiling and is a strong artifact in UR",
+    "Archetype WU Second Draw Value: color-prior estimate 4.0, archetype type synergy-payoff, build-priority ceiling 2.5 → final removal_density 2.5",
+    "Archetype UB Villain Connive: color-prior estimate 6.0, archetype type synergy-payoff, build-priority ceiling 2.5 → final removal_density 2.0",
+    "Archetype WR Prowess Spellslinger: color-prior estimate 4.5, archetype type spell-velocity, build-priority ceiling 3.0 → final removal_density 3.0",
+    "No archetype-type uncertainty flags for this set — all archetypes classified at high or medium confidence matching recognized type anchors; RG Power-up Beatdown classified as midrange at medium confidence is the closest to uncertain but fits the balanced threats-and-answers midrange pattern"
+  ]
+}
