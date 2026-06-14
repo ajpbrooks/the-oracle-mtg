@@ -8,11 +8,13 @@ Usage:
     python refresh_data.py                    # full refresh (download + sweep + graphs)
     python refresh_data.py --check            # check if Scryfall has newer data, then exit
     python refresh_data.py --skip-download    # re-sweep + rebuild without new download
-    python refresh_data.py --download-only    # just fetch fresh data, skip sweep/graphs
+    python refresh_data.py --download-only    # fetch fresh oracle + default bulks, skip sweep/graphs
     python refresh_data.py --engine Landfall  # full refresh for one engine only
     python refresh_data.py --engine Landfall --engine "+1/+1 Counters"  # multiple engines
 
-Scryfall's oracle_cards bulk file (~170 MB) is regenerated daily.
+Scryfall's oracle_cards (~176 MB) and default_cards (~547 MB) bulk files are
+regenerated daily; a download fetches BOTH to the repo root (oracle_cards.json
+and default-cards.json).
 The --check flag is useful in scheduled tasks: exit code 0 = up to date,
 exit code 2 = update available (pipe into a conditional refresh).
 """
@@ -111,7 +113,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--download-only", action="store_true",
-        help="Download only; do not sweep or rebuild graphs",
+        help="Download oracle + default bulks only; do not sweep or rebuild graphs",
     )
     parser.add_argument(
         "--engine", action="append", dest="engines", default=None,
