@@ -36,10 +36,20 @@ from pathlib import Path
 # Paths & constants
 # ---------------------------------------------------------------------------
 
-ORACLE_PATH = Path("oracle_cards.json")
-META_FILE   = Path("oracle_meta.json")
-BACKUP_DIR  = Path("backups")
-BULK_TYPE   = "oracle_cards"
+ORACLE_PATH  = Path("oracle_cards.json")
+DEFAULT_PATH = Path("default-cards.json")
+META_FILE    = Path("oracle_meta.json")
+BACKUP_DIR   = Path("backups")
+BULK_TYPE         = "oracle_cards"    # Scryfall dedup bulk (one entry per oracle_id)
+DEFAULT_BULK_TYPE = "default_cards"   # Scryfall all-prints bulk (one entry per print)
+
+# Scryfall now rejects requests that send a default HTTP-library User-Agent with
+# HTTP 400, so every Scryfall call must identify the app. See their API docs:
+# https://scryfall.com/docs/api
+SCRYFALL_HEADERS = {
+    "User-Agent": "the-oracle-mtg/1.0 (https://github.com/ajpbrooks/the-oracle-mtg)",
+    "Accept": "application/json",
+}
 
 # Days without a refresh before the UI flags data as stale
 STALE_DAYS  = 7
@@ -81,12 +91,15 @@ def get_local_meta() -> dict:
         except (json.JSONDecodeError, OSError):
             pass
     return {
-        "scryfall_updated_at": None,   # timestamp from Scryfall at last download
-        "last_refresh_utc":    None,   # when we last ran a full refresh
-        "card_count":          None,
-        "oracle_cards_mb":     None,
-        "engines_swept":       [],
-        "graphs_built":        [],
+        "scryfall_updated_at":      None,  # timestamp from Scryfall at last download
+        "last_refresh_utc":         None,  # when we last ran a full refresh
+        "card_count":               None,
+        "oracle_cards_mb":          None,
+        "default_cards_mb":         None,
+        "default_cards_count":      None,
+        "default_cards_updated_at": None,
+        "engines_swept":            [],
+        "graphs_built":             [],
     }
 
 
@@ -123,7 +136,9 @@ def get_scryfall_bulk_info() -> dict:
     oracle_cards bulk file.  Raises on network or HTTP error.
     """
     import requests
-    resp = requests.get("https://api.scryfall.com/bulk-data", timeout=15)
+    resp = requests.get(
+        "https://api.scryfall.com/bulk-data", timeout=15, headers=SCRYFALL_HEADERS
+    )
     resp.raise_for_status()
     entry = next(
         e for e in resp.json()["data"] if e["type"] == BULK_TYPE
@@ -192,34 +207,47 @@ def check_freshness() -> dict:
 # Download
 # ---------------------------------------------------------------------------
 
-def download_bulk(log=print) -> None:
+def _fetch_bulk_index(log=print) -> list[dict]:
+    """Fetch Scryfall's bulk-data index (the 'data' list), with a proper UA."""
+    import requests
+    log("Fetching Scryfall bulk-data index...")
+    resp = requests.get(
+        "https://api.scryfall.com/bulk-data", timeout=30, headers=SCRYFALL_HEADERS
+    )
+    resp.raise_for_status()
+    return resp.json()["data"]
+
+
+def _download_one_bulk(index: list[dict], bulk_type: str, dest: Path, log=print) -> dict:
     """
-    Download oracle_cards.json from Scryfall.
-    Backs up the existing file, streams the download, validates card count,
-    and updates oracle_meta.json with the Scryfall timestamp.
+    Download a single Scryfall bulk file (selected by type) to dest.
+
+    Backs up any existing dest, streams the download with a proper User-Agent,
+    and validates the card count. Returns {updated_at, size_mb, count}.
     """
-    if ORACLE_PATH.exists():
+    import requests
+    entry = next(e for e in index if e["type"] == bulk_type)
+
+    if dest.exists():
         BACKUP_DIR.mkdir(exist_ok=True)
         ts     = datetime.now().strftime("%Y%m%d_%H%M%S")
-        backup = BACKUP_DIR / f"oracle_cards_{ts}.json"
-        shutil.copy2(ORACLE_PATH, backup)
-        log(f"Backed up existing data → backups/{backup.name}")
+        backup = BACKUP_DIR / f"{dest.stem}_{ts}.json"
+        shutil.copy2(dest, backup)
+        log(f"Backed up existing {dest.name} → backups/{backup.name}")
 
-    log("Fetching Scryfall bulk-data index...")
-    import requests
-    meta_resp = requests.get("https://api.scryfall.com/bulk-data", timeout=30).json()
-    entry     = next(e for e in meta_resp["data"] if e["type"] == BULK_TYPE)
-
-    scryfall_updated_at = entry["updated_at"]
-    size_mb             = entry.get("size", 0) / 1e6
-    log(f"Downloading {size_mb:.0f} MB  (Scryfall updated {scryfall_updated_at[:10]})...")
+    updated_at = entry["updated_at"]
+    size_mb    = entry.get("size", 0) / 1e6
+    log(f"Downloading {bulk_type}: {size_mb:.0f} MB  "
+        f"(Scryfall updated {updated_at[:10]})...")
 
     t0 = time.time()
-    r  = requests.get(entry["download_uri"], stream=True, timeout=300)
+    r  = requests.get(
+        entry["download_uri"], stream=True, timeout=300, headers=SCRYFALL_HEADERS
+    )
     r.raise_for_status()
 
     downloaded = 0
-    with open(ORACLE_PATH, "wb") as f:
+    with open(dest, "wb") as f:
         for chunk in r.iter_content(chunk_size=65_536):
             f.write(chunk)
             downloaded += len(chunk)
@@ -228,21 +256,46 @@ def download_bulk(log=print) -> None:
                 log(f"  {downloaded / 1e6:.0f} / {size_mb:.0f} MB...")
 
     elapsed  = time.time() - t0
-    final_mb = ORACLE_PATH.stat().st_size / 1e6
-    log(f"Download complete: {final_mb:.0f} MB in {elapsed:.1f}s")
+    final_mb = dest.stat().st_size / 1e6
+    log(f"Download complete: {dest.name} {final_mb:.0f} MB in {elapsed:.1f}s")
 
-    # Validate
-    with open(ORACLE_PATH, encoding="utf-8") as f:
-        data       = json.load(f)
-    card_count = len(data)
-    log(f"Validated: {card_count:,} cards in oracle_cards.json")
+    # Validate the file parses and count its entries
+    with open(dest, encoding="utf-8") as f:
+        data = json.load(f)
+    count = len(data)
+    log(f"Validated: {count:,} cards in {dest.name}")
 
-    # Persist metadata
+    return {"updated_at": updated_at, "size_mb": round(final_mb, 1), "count": count}
+
+
+def download_bulk(log=print) -> None:
+    """
+    Download Scryfall bulk data to the repo root.
+
+    Fetches BOTH bulks in one pass:
+      - oracle_cards  → oracle_cards.json   (dedup bulk; the Stage 1 / profiler
+                        loaders read this — one entry per oracle_id)
+      - default_cards → default-cards.json  (all-prints bulk; the Marvel
+                        multi-code pool loader reads this — one entry per print)
+
+    Backs up existing files, streams each download, validates card counts, and
+    updates oracle_meta.json. oracle_cards stays the freshness anchor;
+    default_cards size/count/timestamp are recorded alongside it.
+    """
+    index = _fetch_bulk_index(log=log)
+
+    oracle  = _download_one_bulk(index, BULK_TYPE,         ORACLE_PATH,  log=log)
+    default = _download_one_bulk(index, DEFAULT_BULK_TYPE, DEFAULT_PATH, log=log)
+
+    # Persist metadata (oracle_cards remains the freshness anchor)
     local_meta = get_local_meta()
-    local_meta["scryfall_updated_at"] = scryfall_updated_at
-    local_meta["last_refresh_utc"]    = _now_utc()
-    local_meta["card_count"]          = card_count
-    local_meta["oracle_cards_mb"]     = round(final_mb, 1)
+    local_meta["scryfall_updated_at"]      = oracle["updated_at"]
+    local_meta["last_refresh_utc"]         = _now_utc()
+    local_meta["card_count"]               = oracle["count"]
+    local_meta["oracle_cards_mb"]          = oracle["size_mb"]
+    local_meta["default_cards_mb"]         = default["size_mb"]
+    local_meta["default_cards_count"]      = default["count"]
+    local_meta["default_cards_updated_at"] = default["updated_at"]
     save_local_meta(local_meta)
     log(f"Metadata saved → {META_FILE}")
 
