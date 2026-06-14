@@ -1,6 +1,6 @@
 # Marvel Multi-Code Pool — Loader Extension (Investigation + Implementation): Code Brief
 
-**Cowork → Code handoff (2026-06-13).** A second pre-Marvel Code item alongside §5.3. Decided by Anthony (D10c-7): the Marvel sealed Limited pool spans **two Scryfall codes**, the current loader only does single-code pulls, and we're doing the **proper loader fix** (not a manual merge). **Model:** Sonnet 4.6; no API run except a dry-run count. **Investigation-first** per project discipline — §3 observation is mandatory and reports back *before* any §4 code.
+**Cowork → Code handoff (2026-06-13).** A second pre-Marvel Code item alongside §5.3. Decided by Anthony (D10c-7): the Marvel sealed Limited pool spans **two Scryfall codes**, the current loader only does single-code pulls, and we're doing the **proper loader fix** (not a manual merge). **Model:** Opus 4.8 (Code tasks default to Opus 4.8 going forward — spare Code usage). No profiler/API call here beyond a dry-run count, so no per-use billing. **Investigation-first** per project discipline — §3 observation is mandatory and reports back *before* any §4 code.
 
 **Authoritative context:** `phase_10c_decisions.md` D10c-7 (the pool definition + this decision), `NEW_SET_ONBOARDING_RUNBOOK.md` (to be corrected after this lands), `profiler/prompt_builder.py::load_set_cards` (the extension point).
 

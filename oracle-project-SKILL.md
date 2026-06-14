@@ -266,7 +266,7 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 
 ### Validator subagent gate
 - `oracle-validator` at `.claude/agents/oracle-validator.md` + user-level fallback at `C:\Users\ajpbr\.claude\agents\oracle-validator.md`.
-- Read-only (Bash, Read, Grep, Glob). Opus 4.6. Structured CLAIM / EVIDENCE / VERDICT / CONFIDENCE / NOTES output.
+- Read-only (Bash, Read, Grep, Glob). Opus 4.8 (per the model convention; set in the agent config). Structured CLAIM / EVIDENCE / VERDICT / CONFIDENCE / NOTES output.
 - **Required for every implementation phase ending in a "passed" or "working" claim.**
 - May return INCONCLUSIVE on metric-definition ambiguity; resolve via decision-log entry, not autonomous validator ruling.
 - Validator may PASS pending-Anthony fields under OR-clauses where required actor is named (Phase 9 pattern). Watch for placeholders that should be substantive content.
@@ -276,10 +276,13 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 - **Never run `git` from inside Cowork.** Two corruption incidents trace to this.
 - Cowork edits files; Claude Code or PowerShell handles git.
 
-### Model selection
-- **Sonnet 4.6 (extended thinking)** for implementation work where Sonnet's context is sufficient.
-- **Opus 4.6** for reasoning-about-correctness work, the validator subagent, and any LLM-as-component work where Sonnet's effective output capacity might be a problem (Phase 9 D9: Sonnet timed out on 220-card profiling).
-- Every brief declares recommended model in header.
+### Model selection (convention updated 2026-06-13)
+- **Code tasks → Opus 4.8 by default.** Implementation, multi-file refactors, instrumentation, and the oracle-validator subagent all run on **Opus 4.8** (ample Code-plan usage; Opus's reasoning is worth it and carries no per-use cost). **Supersedes** the prior "Sonnet 4.6 for implementation" default.
+- **Per-use API calls (LLM-as-component) → cost-tiered, NOT Opus-by-default.** These bill per use, so pick the cheapest model *validated* for the job:
+  - **Profiler (`run_profiler --model`) → `claude-opus-4-6`.** Opus is *necessary* here, not a luxury: Sonnet 4.6 timed out on full-set profiling (D9, 220 cards) and `opus-4-6` is the validated cost/latency baseline (~$5–6/run). Do **not** bump to a newer Opus without re-validation — the profiler model is a calibration variable, not a free swap.
+  - **Base-quality screen / Stage 1 overrides → `claude-haiku-4-5`** (cheap; already the floor).
+- Every brief declares its recommended model in the header.
+- **Config note:** set the oracle-validator agent config (`.claude/agents/oracle-validator.md`) to Opus 4.8 to match (a one-line bump; fine to defer if mid-verification).
 
 ### Decision log
 - Anthony-via-chat decisions during a phase get a `phase_N_decisions.md` entry with timestamp. Validator-readable audit trail.
@@ -311,7 +314,7 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 ## Cowork + Claude Code + Grok Collaboration Model
 - **Cowork:** project management, briefs, calibration anchors, diagnostic reasoning, light editing, brief QA, independent verification of reported results. Never runs git.
 - **Claude Code:** heavy implementation, multi-file refactors, instrumentation, running validators. Native Windows; runs git freely.
-- **oracle-validator subagent (Claude Code):** independent verification of "passed" claims. Read-only. Opus 4.6.
+- **oracle-validator subagent (Claude Code):** independent verification of "passed" claims. Read-only. Opus 4.8 (per the 2026-06-13 model convention).
 - **Grok (external):** triangulation on framework-level structural decisions per consultation discipline above.
 - Anthony decides which surface(s) to engage; lived MTG experience is the heaviest vote when AIs disagree or converge on something his gut flags.
 
