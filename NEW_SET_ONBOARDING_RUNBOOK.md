@@ -2,9 +2,9 @@
 
 **Owner:** Anthony (operator) · Claude Code (runs git + commands) · oracle-validator (verifies) · Cowork (state/docs)
 **Frequency:** As needed — once per new sealed-relevant set release
-**Last updated:** 2026-06-12 · **Last run:** TMNT, 2026-06-05 (inside the Phase 10a §5 investigation — first *routine* run will be Marvel)
+**Last updated:** 2026-06-14 · **Last run:** TMNT, 2026-06-05 (inside the Phase 10a §5 investigation — first *routine* run will be Marvel)
 
-> **Next set — Marvel Super Heroes (pre-flight confirmed 2026-06-12).** Scryfall main-set code **`msh`** (~384 cards), official release **2026-06-26**, but the **prerelease is ~June 19** and WOTC publishes the full setlist on/before prerelease — so the **complete pool should be on Scryfall by ~the 19th**, and onboarding can start then (no need to wait for the 26th). The only completeness risk is jumping the gun mid-spoiler-season *before* the full list is up — so as a cheap confirm, **sanity-check the downloaded count is ~384 before the calibration run** (Step 1 dry-run); if it's well short, the full list isn't up yet — wait, or use the partial pull for a runbook *dry-run* only. It's Universes Beyond → **post-cutoff** (a real novel-type test for the 10c classifier) and **larger than SOS/TMNT** (~384 vs ~200–250) → higher profiler cost/time; **use `--model claude-opus-4-6`** (Sonnet timed out at 220 cards, D9). Run command: `python -m profiler.run_profiler --set msh --model claude-opus-4-6 --force-refresh`. Confirm `msh` has a sealed/draftable product before treating it as a sealed set (some UB sets are Commander-only).
+> **Next set — Marvel Super Heroes (verified data-ready 2026-06-14).** The draftable Limited pool spans **two Scryfall codes**: main set **`msh`** (256 nonland) **+** the **60-card Marvel Super Heroes Source Material** bonus sheet, which Scryfall files under the **`mar`** umbrella (filtered to `released_at == "2026-06-26"`; the 40 Spider-Man Source Material at `2025-09-26` are excluded — they're a different set's bonus sheet). The loader's `POOL_SPECS` registry **auto-expands `--set msh`** to the composite pool → **~314 unique nonland** (256 main + 58 bonus after oracle_id dedup), bonus cards tagged `source="bonus_sheet"`. **Run command unchanged:** `python -m profiler.run_profiler --set msh --model claude-opus-4-6 --force-refresh`. The full pool is **already on Scryfall** (confirmed in the 2026-06-14 bulk; official release 2026-06-26 / prerelease ~June 19, but the complete setlist is up now — no need to wait). UB → **post-cutoff** (a real novel-type test for the 10c classifier) and **larger than SOS/TMNT** (~314 vs ~200–250) → higher profiler cost/time; **Opus required** (`--model claude-opus-4-6`; Sonnet timed out at 220 cards, D9). **One run-time step:** repoint the §5.3 gate's `C10c-3` `output_glob` from `tmt_*172620Z.json` to `msh_*Z.json` **in the onboarding commit** — not before (it FAILs if no msh output exists yet). Pool rationale + dual-sheet detail: **D10c-7 / D10c-8**.
 
 > **Why this exists.** Until now the per-set workflow lived across the profiler code, phase briefs, and decision logs — never one procedure. TMNT was onboarded with Code + Cowork hand-holding each step. This runbook makes the next onboarding (Marvel, ~2026-06-19) repeatable and auditable from step one. Run it end-to-end on Marvel as the low-stakes shake-out; fix any step that snags.
 
@@ -13,10 +13,10 @@
 ---
 
 ## Prerequisites
-- [ ] `ANTHROPIC_API_KEY` available as a **shell / Windows user env var** — the reliable method, and cwd/worktree-independent (`setx ANTHROPIC_API_KEY "..."`, then open a new shell). **NOTE:** `.env`-at-project-root is *not* currently read by the profiler — `run_profiler` reads `os.environ` directly, bypassing `config.py`'s `.env` loader (**D10c-5** fix pending). Until that lands, use an env var, not `.env`.
-- [ ] `oracle_cards.json` present at the repo root (Scryfall bulk, ~170 MB, gitignored). Step 1 refreshes it.
+- [ ] `ANTHROPIC_API_KEY` available — **either** a shell / Windows user env var (`setx ANTHROPIC_API_KEY "..."`, then a new shell — most robust, cwd/worktree-independent) **or** a gitignored `.env` at the repo root. (**D10c-5 landed `6fdce1e`:** `run_profiler` now resolves via `config.get_api_key()`, which loads `.env`, so `.env` works again. The env var is still preferred — it dodges the worktree-doesn't-share-`.env` gotcha.)
+- [ ] `oracle_cards.json` (~176 MB) **and** `default-cards.json` (~547 MB) present at the repo root (Scryfall bulks, gitignored). Step 1 fetches **both** — the multi-code pool loader (e.g. Marvel) reads `default-cards.json`.
 - [ ] Python deps: `pip install anthropic jsonschema` (`--break-system-packages` if needed).
-- [ ] The set's **Scryfall set code** in **lowercase** (e.g. `sos`, `tmt`). Confirm it on Scryfall before running — the loader filters `oracle_cards.json` by exact lowercase code.
+- [ ] The set's **Scryfall set code** in **lowercase** (e.g. `sos`, `tmt`, `msh`). Confirm it on Scryfall before running. Single-code sets load directly from the bulk; **composite pools** (e.g. Marvel = `msh` + `mar`-slice) are registered in the loader's `POOL_SPECS` and auto-expand from the primary code.
 - [ ] Working on a fresh worktree/branch if the run pairs with a prompt change; a plain run can be done on master.
 - [ ] **Cowork never runs git or the profiler** — Code (or PowerShell) executes; Cowork edits docs and provides exact commands.
 
@@ -28,18 +28,18 @@
 A newly released set won't be in an older `oracle_cards.json`. Check, then download.
 ```
 python refresh_data.py --check          # exit 0 = up to date, exit 2 = newer data available
-python refresh_data.py --download-only   # fetch fresh oracle_cards.json (skip sweep/graphs)
+python refresh_data.py --download-only   # fetch fresh oracle_cards.json + default-cards.json (skip sweep/graphs)
 ```
-**Expected result:** `oracle_cards.json` updated with the new set's cards.
-**Verify completeness before profiling (esp. during spoiler season):** run the dry-run and check the logged card count against the set's known size — `python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --dry-run` (logs "Set 'X': N cards loaded …"). If N is well short of expected (e.g. ≪384 for `msh`), the set is **still spoiling** — wait for the full list before the calibration run; a partial pool yields a wrong profile.
-**If it fails:** Scryfall regenerates the bulk file daily — if the set just released, the bulk file may lag a day. Retry the next day. Do NOT hand-edit `oracle_cards.json`.
+**Expected result:** **both** bulks (`oracle_cards.json` + `default-cards.json`) updated with the new set's cards. (The refresh sends a Scryfall User-Agent — the no-UA → HTTP 400 blocker was fixed alongside the `default_cards` fetch.)
+**Verify completeness before profiling:** run the dry-run and check the logged count — `python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --dry-run`. Single-code sets log `Set 'X': N cards loaded`; composite pools log `Pool 'msh': N unique nonland (… main + … tagged)`. For **Marvel expect ~314** (256 main + 58 bonus). If well short, the set is still spoiling or the bulk lagged a day — wait/retry; a partial pool yields a wrong profile.
+**If it fails:** Scryfall regenerates the bulk files daily — if the set just released, they may lag a day. Retry the next day. Do NOT hand-edit the bulk files.
 
 ### Step 2 — Run the profiler on the set
 ```
 python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --force-refresh
 ```
-- Use the **lowercase** set code (e.g. `--set mom`).
-- `--model claude-opus-4-6` — Opus is the validated baseline. **Do NOT use Sonnet for full-set profiling** (it timed out on 220 cards, D9).
+- Use the **lowercase** set code (e.g. `--set mom`). For a **composite pool** (Marvel), `--set msh` auto-expands to the registered ~314-card pool — no extra flag.
+- `--model claude-opus-4-6` — Opus is the validated baseline. **Do NOT use Sonnet for full-set profiling** (it timed out on 220 cards, D9). (This is the per-use profiler API call — Opus is *necessary* here per the model convention, not the Code-task default.)
 - `--force-refresh` is **mandatory whenever the prompt was edited in place** (D10c-4 cache trap: the cache keys on `prompt_version` string, not prompt text — an in-place v4 edit returns stale cached output without it). When in doubt, include it.
 - Optional dry run first: add `--dry-run` to validate inputs/prompt assembly without an API call.
 
