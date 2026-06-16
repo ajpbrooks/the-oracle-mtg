@@ -14,7 +14,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 ---
 
-**Near-term operational doc — `NEW_SET_ONBOARDING_RUNBOOK.md` (NEW 2026-06-12, active).** Consolidated step-by-step runbook for onboarding a new set (data refresh → profiler → screen → edit pass → type-label lock → validate → force-add/commit), grounded in the actual commands. Closes a real gap: the per-set workflow lived scattered across code/briefs/decision logs; TMNT was onboarded with hand-holding. **Run it end-to-end on Marvel (~2026-06-19) as the low-stakes shake-out.** Honest scope note baked in: the workflow terminates at a validated profile artifact — there is no live consumer yet (that's the orchestrator workstream). Also flags: `README.md` is stale (dated 2026-05-07, pre-profiler era) and should be rewritten/retired so it stops misrepresenting project state.
+**Near-term operational doc — `NEW_SET_ONBOARDING_RUNBOOK.md` (NEW 2026-06-12, active).** Consolidated step-by-step runbook for onboarding a new set (data refresh → profiler → screen → edit pass → type-label lock → validate → force-add/commit), grounded in the actual commands. Closes a real gap: the per-set workflow lived scattered across code/briefs/decision logs; TMNT was onboarded with hand-holding. **Run it end-to-end on Marvel (~2026-06-19) as the low-stakes shake-out.** Honest scope note baked in: the workflow terminates at a validated profile artifact — there is no live consumer yet (that's the orchestrator workstream). **README rewrite — DONE (2026-06-16 sweep):** `README.md` was already rewritten to a stable, undated orientation doc that defers all per-stage status to `PROJECT_STATE.md` (no longer the pre-profiler 2026-05-07 version); flag cleared.
 
 ---
 
@@ -117,7 +117,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 
 **Still pending:**
 
-- **Archive `sealed_optimizer_v4.py` and `sealed_optimizer_v4_fixed.py`.** Patch chain (dedup fix); retain `v4_2.py` as terminal only. Not in scope of the 2026-05-23 cleanup; carry forward as a candidate item for future hygiene work.
+- ~~**Archive `sealed_optimizer_v4.py` and `sealed_optimizer_v4_fixed.py`.**~~ **DONE (verified 2026-06-16 sweep):** the full patch chain (`sealed_optimizer.py`, `v1`–`v4`, `v4_2`, `v4_fixed`) already lives in `backups/legacy/`; repo root carries only `sealed_optimizer_lp.py`. No action needed.
 
 ### Calibration / architecture parking
 
@@ -135,7 +135,7 @@ This is the thin living document referenced by `ai_tool_governance.md` Rule 3. W
 - **Splash key/no-key environment divergence.** Phase 4 finding; separate triage.
 - **Streamlit deprecation** (`use_container_width` past 2025-12-31 cutoff per Session 2; `st.components.v1.html` removal). Only blocks if/when Streamlit is upgraded.
 - **Legacy `_diag_pool*.py` and `_build_anchor_pools.py`** — archived to `legacy/diag_2026-05-pre-rebuild/`.
-- **Worktree cleanup**: `C:\dev\the-oracle-mtg-phase-8`, `C:\dev\the-oracle-mtg-phase-9`, `C:\dev\the-oracle-mtg-legacy-archaeology` (all merged; safe to remove). Optional `git worktree remove` whenever convenient.
+- **Worktree cleanup (refreshed 2026-06-16 sweep):** the phase-8/9/legacy-archaeology siblings are already gone. Remaining cruft: one stale sibling `C:\dev\the-oracle-mtg-marvel-pool-loader` (merged via `a703342`) + **~11 internal `.claude/worktrees/claude/*`** agent worktrees accumulated across sessions. All merged/ephemeral; safe to remove after a `git worktree list` review. Command bundle handed to Anthony in the 2026-06-16 sweep (git-touching → Code/Anthony). Optional, non-blocking.
 
 ## Open strategic questions
 
