@@ -46,7 +46,7 @@ Surfaces:
 - **Cowork** — Claude desktop app with file access to the workspace folder. Primary day-to-day surface. Default role: Cowork. Also wears Chat-role hat for brief drafting and architecture work in the same session.
 - **Claude Chat** — Claude.ai web chat. Separate context window. For independent review or fresh perspective on contested decisions.
 - **Claude Code** — CLI on Windows with repo + git access. Implementation only.
-- **Grok** — x.com chat. External AI. Narrow consultation only.
+- **Grok** — external AI, narrow consultation only. Surfaces: x.com chat + **Grok Build** (reads the GitHub repo via connector + terminal/code-execution).
 
 ### The Four Roles
 
@@ -56,7 +56,7 @@ Surfaces:
 
 **Claude Chat — Idea Development & Architecture.** Pre-brief filter. Vets ideas, stress-tests reasoning, drafts briefs that Cowork then owns. Stress-tests external ideas before they reach the plan. Does NOT write production code or hold canonical state.
 
-**Grok — Outside Perspective & Domain Spot-Check.** Narrow bounded consultation: MTG domain validation, architecture sanity check on isolated questions, community-data domain knowledge (17lands, MTGGoldfish, player behavior norms). Does NOT generate planning content, get fed full project context, or land output directly in the plan.
+**Grok — Outside Perspective & Domain Spot-Check.** Narrow bounded consultation: MTG domain validation, architecture sanity check on isolated questions, community-data domain knowledge (17lands, MTGGoldfish, player behavior norms). Does NOT generate planning content, get pointed at the full plan / crawl the repo, or land output directly in the plan. **(2026-06-17: Grok Build can now read the whole repo via GitHub connector + run terminal — leverage it for direct file reads + scoped checks, but "narrow / no-crawl" is now instruction-enforced, not access-enforced: name the committed files in scope, say "do not crawl the repo," state the non-planning role inline, and pin freshness to a pushed commit. See `ai_tool_governance.md` → Information Access → Grok.)**
 
 ### The Four Discipline Rules
 

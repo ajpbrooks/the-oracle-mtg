@@ -23,7 +23,7 @@ Surfaces this project uses:
 - **Cowork** — Claude desktop app with file access to `C:\dev\the-oracle-mtg`. Primary day-to-day surface. Default role: Cowork (project management, state tracking). Frequently also wears Chat-role hat for brief drafting and architecture work in the same session.
 - **Claude Chat** — Claude.ai web chat. Separate context window from Cowork. Used when independent review is needed (e.g., independent reading of a Cowork-authored brief) or when a fresh perspective on a contested decision is wanted.
 - **Claude Code** — CLI on Windows with repo + git access. Implementation surface only.
-- **Grok** — x.com chat with Grok. External AI. Narrow consultation only.
+- **Grok** — external AI, narrow consultation only. Two surfaces: **x.com chat** (paste-context) and **Grok Build** (reads the GitHub repo via connector + has terminal / code-execution). The connector + terminal make collaboration easier — Grok reads committed files directly and can run scoped checks — but they remove the access-based guardrail that used to keep Grok out of planning context, so scope is now **instruction-enforced**, not access-enforced (see Information Access → Grok).
 
 **Multi-hat discipline.** When Cowork drafts a brief (Chat-role work), the brief must still be produced as a formal artifact — committed to the repo as `phase_N_*.md` — not buried in chat-thread reasoning. When Cowork tracks state (Cowork-role work), updates still get committed to `PROJECT_STATE.md` and/or `SKILL.md`. The discipline is enforced by ARTIFACTS, not by separate instances. If you can't point to the artifact, the discipline slipped.
 
@@ -93,7 +93,9 @@ Surfaces this project uses:
 - Generate project planning content
 - Produce "what should I build next" recommendations
 - Write summaries intended to land in the project plan
-- Get fed full project context (this invites scope drift)
+- Get pointed at the full project plan / crawl the repo (invites scope drift + stale-doc reasoning)
+
+**Access note (2026-06-17):** Grok Build's GitHub connector means Grok *can* now read the whole repo, including superseded docs. The "narrow, starved-of-context" rule is therefore enforced by **instruction**, not by lack of access — every consult names the committed files in scope, says "do not crawl the repo," and states the domain/architecture (non-planning) role inline. See Information Access → Grok.
 
 ---
 
@@ -128,10 +130,12 @@ Claude Chat does NOT need full code files except when an idea specifically requi
 
 ### Grok
 - The specific narrow question being asked
-- The minimum context to answer it
-- Vision only if the question genuinely needs strategic framing
+- The minimum context to answer it — **named committed files only**
+- Vision/state only if the question genuinely needs strategic framing
 
-Grok is deliberately starved of planning context. This is a feature, not a limitation. The current Grok session does not need to know what's in the project plan; if it did, it would start producing planning recommendations, which is not its role.
+**Capabilities (2026-06-17): Grok Build reads the GitHub repo via connector and has terminal / code-execution.** Leverage this — name committed file paths (including pool dumps like `marvel_msh_card_data.json`) and let Grok read them directly instead of pasting; ask it to run scoped checks against named files when that sharpens a domain answer. This is a real collaboration win for transport and verification.
+
+Grok remains **deliberately scoped away from planning context** — but because the connector removes the old access-based guardrail, the rule is now **instruction-enforced**, not access-enforced. Every consult must: (1) name the committed files in scope and say **"do not crawl the repo"** (it is full of superseded docs → stale-state risk); (2) state the **domain/architecture spot-check, not planning** role inline; (3) pin **freshness** — read at a named commit, or only after Anthony has pushed, since GitHub shows committed state only and uncommitted Cowork edits are invisible to Grok (the D10c-6 "verify the committed artifact" discipline, applied to Grok). The principle is unchanged from the access-starved era; only the enforcement mechanism moved from "can't reach it" to "instructed not to."
 
 ---
 
