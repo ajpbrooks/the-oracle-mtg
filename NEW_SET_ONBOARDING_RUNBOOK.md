@@ -34,6 +34,14 @@ python refresh_data.py --download-only   # fetch fresh oracle_cards.json + defau
 **Verify completeness before profiling:** run the dry-run and check the logged count — `python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --dry-run`. Single-code sets log `Set 'X': N cards loaded`; composite pools log `Pool 'msh': N unique nonland (… main + … tagged)`. For **Marvel expect ~314** (256 main + 58 bonus). If well short, the set is still spoiling or the bulk lagged a day — wait/retry; a partial pool yields a wrong profile.
 **If it fails:** Scryfall regenerates the bulk files daily — if the set just released, they may lag a day. Retry the next day. Do NOT hand-edit the bulk files.
 
+### Step 1b — Determine the set's archetype axis (from the official set overview)
+Before profiling, read the official WotC set overview and classify the set's **archetype axis** — this sets what the profiler should identify. (Convention: `archetype_unit_convention_brief_2026-06-17.md`, Grok-reviewed 2026-06-17.)
+
+`archetype_axis ∈ { 2-color-guild | 3-color | 4-color-domain | artifact-colorless | other }`
+
+- **`2-color-guild` (default — the only path currently supported):** proceed as-is. The profiler emits **all 10 two-color pairs** (full sealed coverage — the optimizer must be able to build any pair the pool forces, not just designed ones). From the overview, note which pairs are the set's **designed** archetypes; the rest are **coverage**. The `designed` tag is a **soft prior only** — it routes engine-authoring effort (Fork A) and calibrates synergy/removal-density expectations; it is **never** a filter, and coverage pairs are always legal if the pool supports them.
+- **`3-color` / `4-color-domain` / `artifact-colorless` / `other` — STOP.** The pipeline currently **hardcodes the 2-color atom** (profiler prompt "2-color guild" + `color_pair` schema + per-pair ceilings). A non-2-color set needs the axis-parameter + unit-agnostic work first (Grok-endorsed, **not yet built**). Do not force-fit a wedge/shard set into 10 pairs — it would miss the real archetypes. Escalate to a design/Code phase per the convention brief.
+
 ### Step 2 — Run the profiler on the set
 ```
 python -m profiler.run_profiler --set <code> --model claude-opus-4-6 --force-refresh
