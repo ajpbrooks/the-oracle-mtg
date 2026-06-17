@@ -94,6 +94,9 @@ git commit -m "Onboard <SET>: profiler run + screen + edit pass + type labels"
 - [ ] `validate_acceptance --committed <ref>` → OVERALL: PASS, confirmed by oracle-validator (Step 6).
 - [ ] All three run artifacts force-added + committed; tree clean (Step 7).
 
+## After the profile artifact — feature-refresh go/no-go
+This runbook ends at a **validated profile artifact** (the sealed-optimizer half). The downstream Oracle features (archetype engines, Synergy Finder, Bridge Cards, PPR Scanner, Card Database, Cross-Engine) are **not** automatically refreshed by the steps above and are **not** in default scope. Before considering any of them done for a set, run the per-set go/no-go in **`new_set_feature_refresh_dependency_map.md` §6** — it's two root decisions (author engines? build/skip the PPR adapter?) with default = defer under sealed-optimizer-first scoping. Record the decision so the next set inherits the rationale.
+
 ## Troubleshooting
 | Symptom | Likely cause | Fix |
 |---|---|---|
