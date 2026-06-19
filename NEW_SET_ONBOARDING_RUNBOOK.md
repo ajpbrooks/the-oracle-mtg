@@ -61,6 +61,14 @@ python -m profiler.screen phase_*_profiler_outputs/<output>.json
 **Expected result:** a parallel `<output>_screened.json` with per-card `passes_base_quality_screen` + `base_quality_score`. The screen does **not** mutate the profiler output.
 **If it fails / note:** the default `--threshold 0.60` is a placeholder — at that level almost everything passes (intentional while the screen is being introduced). Do not treat the screen as a hard gate until the threshold is calibrated. Override happens at the human edit pass (Step 4), not here.
 
+### Step 3b — Mechanic-coverage check (does the rules layer cover this set?)
+```
+python mechanic_coverage_check.py phase_*_profiler_outputs/<output>_screened.json
+```
+**Why:** Stage 1 `card_quality_scorer` (base_quality) and Stage 3 generic `_detect_roles` are rules-based and **set-sensitive** — the profiler→engine adapter does NOT fix them. A genuinely novel mechanic can get the set's best cards mis-scored, and a perfect profile can't rescue a card Stage 1 scored as noise. This check reads the `*_screened.json` you just produced and flags the profiler's **central** cards (anchor/must-include/S-tier) that Stage 1 scores in the low tail.
+**Expected result:** the PRIMARY "central-tail" rate near the **~12% SOS calibration baseline** (SOS 12% / TMNT 11% / Marvel 8% as of 2026-06-19). That baseline is mostly by-design-low synergy cards the archetype premium lifts — not bugs. This is a **tripwire, not a gate**.
+**If it fails / spikes:** a rate **materially above ~20%** means the set likely introduced a mechanic the rules layer can't parse → eyeball the listed central-tail cards for a shared mechanic, and decide: update `role_taxonomy` / `card_quality_scorer`, or accept with rationale (log the decision). A handful of tail cards near baseline is normal — review them but don't over-react.
+
 ### Step 4 — Human edit pass (~30 min)
 Review the profiler nominations + screen annotations; intervene only on genuine edge cases that survive both filters. This is the subjective, light layer (per the three-filter architecture). Log decisions as you go (model: `phase_10a_section_5_a1_edit_pass_log.md`).
 **Expected result:** a short edit-pass log noting any overrides; target ≤30 min (TMNT §5 baseline).
