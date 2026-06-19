@@ -1,0 +1,36 @@
+# requirements.txt — The Oracle (MTG) runtime dependencies
+# =========================================================
+# Scope: third-party packages the live tree actually imports (backups/, legacy/,
+# archive/ excluded). Tiered by how central each is to running the pipeline
+# end-to-end: data refresh -> profiler -> Stage 1-3 -> orchestrator.
+#
+# Version policy:
+#   * "==" pins reflect versions verified working in the dev environment.
+#   * "(verify)" entries were NOT resolvable in that environment, so they are
+#     intentionally left unpinned rather than guessed. Lock them against your
+#     canonical env, e.g.:  pip freeze | grep -iE 'anthropic|networkx|pydantic'
+#   * Stdlib-only modules and transitive deps (e.g. numpy via pandas) are not
+#     listed.
+# Install:  pip install -r requirements.txt
+
+
+# --- Core pipeline runtime (required to run the pipeline) ----------------------
+anthropic            # LLM card scoring + set profiler (config.py, profiler/)   (verify)
+jsonschema==3.2.0    # profiler output schema validation (profiler/validate.py)
+networkx             # synergy-graph layer (data_manager.py, synergy_graph.py)  (verify)
+pulp==3.3.2          # Stage 3 ILP deck build (stage3_lp.py) — required by orchestrator
+requests==2.34.2     # Scryfall bulk/data downloads (data_manager.py)
+
+
+# --- Secondary tooling (audit / calibration / validation reports) --------------
+# Not needed to run the core Stage 2->3 spine; required by auxiliary scripts.
+pandas==2.3.3        # validation reports + data loaders (generate_validation_report.py, load_full_mtg.py)
+pydantic             # classifier models (llm_classifier.py via audit/calibration tooling)  (verify)
+
+
+# --- Legacy / optional (deprecated UI + dated one-off scripts) -----------------
+# Uncomment only if you need these paths. The active Stage 3 is stage3_lp.py
+# (uses pulp's default CBC solver), NOT the legacy sealed_optimizer_lp.py.
+# streamlit          # legacy Streamlit UI (oracle_app.py) — deprecated          (verify)
+# highspy            # HiGHS backend for legacy sealed_optimizer_lp.py           (verify)
+# openpyxl==3.1.5    # one-off anchor-rebuild dev script (_rebuild_anchors_2026_05_08.py)
