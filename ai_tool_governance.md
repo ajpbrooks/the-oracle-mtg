@@ -64,6 +64,11 @@ Surfaces this project uses:
 - Patch around problems the brief didn't anticipate (must stop and flag)
 - Decide what to build next
 
+**Git discipline (handoff integrity) — added 2026-06-19 after a stranded-worktree incident:**
+- **Commit where the main repo can see it.** Create any worktree with `git worktree add` *from* the main checkout (`C:\dev\the-oracle-mtg`), or commit on a branch in the main checkout itself. Do NOT work in a sibling directory the main repo doesn't track: its commits may reach the shared object store, but the branch/worktree stay invisible to `master`, so `git merge <branch>` fails with "branch not found" and the work appears lost.
+- **Report the commit SHA + the `git log --oneline` line(s)** for the handoff. Verification starts from `git log` (ground truth) — never infer a file's presence from `git status`, because a tracked-and-unmodified file and an absent file both read as "clean."
+- **After merge,** confirm `git worktree list` is clean and the handoff branch is integrated (`git log --oneline` shows it on `master`).
+
 ### Claude Chat — Idea Development & Architecture
 
 **Role:** The pre-brief filter. Vets ideas, stress-tests reasoning, drafts briefs that Cowork then owns.
