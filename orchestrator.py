@@ -40,8 +40,10 @@ Deliberate scope boundaries (read before extending)
 Known v1 gaps (candidates for the integration-design decision, not bugs)
 ------------------------------------------------------------------------
 - LEAN. Stage 2 does not emit a `lean` (aggro/midrange/defensive); Stage 3
-  requires one. v1 defaults to "midrange" (override via `lean=`). Lean
-  selection is an open seam — likely a Stage 2.5 / Stage 4 concern.
+  requires one. v2 derives it per config from the color-eligible curve
+  (`select_lean`; lean default "auto"). An explicit `lean=` still forces a lean.
+  This is a structural curve-match heuristic, not calibrated precision; it
+  affects Stage 3 deck contents only, never the Stage 2 archetype pick.
 - MUST_INCLUDE. Set/pool-specific must-include lists are not auto-sourced here
   (for SOS they live in `must_include_confirmations_2026-05-15.json`). Pass
   them explicitly via `must_include=`. Auto-sourcing is part of the deferred
@@ -68,10 +70,28 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from stage2_archetype_selector import select_archetypes, load_pool
-from stage3_lp import build_deck
+from stage2_archetype_selector import (
+    select_archetypes,
+    load_pool,
+    _eligible_cards,   # reused (do not reinvent) — color-eligibility + land exclusion
+    _top_n_cards,      # reused — top-N by base_quality
+)
+from stage3_lp import build_deck, CURVE_TARGETS, _curve_bucket
 
-DEFAULT_LEAN = "midrange"
+# Lean default is now "auto": derive the Stage 3 lean per config from that config's
+# color-eligible curve (see select_lean). An explicit lean ("aggro"|"midrange"|
+# "defensive") still FORCES that lean — the override is preserved (testing + the
+# future Mode-A entry point). build_deck() already falls back unknown leans to its
+# own midrange, so an unresolved "auto" sentinel reaching Stage 3 is curve-safe.
+DEFAULT_LEAN = "auto"
+
+# Curve-match near-tie band, in cards of total bucket movement. If the nearest lean
+# beats the runner-up by no more than this, the match is ambiguous and select_lean
+# returns "midrange" (the safe default). One card is the bucket-count resolution;
+# below it "nearest" is not a meaningful distinction. (Inter-target L1 gaps are 6-12,
+# so this only catches genuine ties, it does not force midrange.)
+LEAN_NEAR_TIE = 1.0
+
 ANCHOR_POOLS_PATH = Path("stage2_anchor_pools.json")
 
 
@@ -104,6 +124,58 @@ def _s2_to_s3_config(s2_config: dict, lean: str = DEFAULT_LEAN) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Lean seam (spine v2) — curve-derived lean selection
+# ---------------------------------------------------------------------------
+
+def _curve_distribution(cards: list) -> dict:
+    """CMC-bucket histogram (buckets 1-7) for a card list, reusing Stage 3's
+    _curve_bucket so the shape is comparable to CURVE_TARGETS apples-to-apples."""
+    dist = {b: 0 for b in range(1, 8)}
+    for c in cards:
+        dist[_curve_bucket(c)] += 1
+    return dist
+
+
+def _bucket_distance(dist: dict, target: dict) -> float:
+    """Simple bucket-distance: sum of absolute per-bucket differences (L1)."""
+    return float(sum(abs(dist.get(b, 0) - target.get(b, 0)) for b in range(1, 8)))
+
+
+def select_lean(config: dict, scored_pool: list) -> str:
+    """
+    Derive the Stage 3 lean for a Stage 2 config from its color-eligible curve.
+
+    Signal: the CMC-bucket distribution of the top ~23 color-eligible cards by
+    base_quality. This is chosen BEFORE any lean is applied, so it is
+    lean-INDEPENDENT and avoids the circularity of lean -> selection -> lean.
+    That distribution is matched to the nearest lean in stage3_lp.CURVE_TARGETS by
+    simple bucket-distance; the nearest wins. On a tie or near-tie (runner-up within
+    LEAN_NEAR_TIE), return "midrange" — the safe default.
+
+    Eligibility reuses the Stage 2 helpers (_eligible_cards / _top_n_cards); nothing
+    is reinvented. This is a structural heuristic (which curve SHAPE the pool can
+    best support), NOT a judgment of which lean a pool "really wants" in lived play.
+
+    Read-only over scored_pool; never influences the Stage 2 archetype pick.
+    """
+    main = frozenset(config.get("main_colors", []))
+    splash = frozenset(config.get("splash_colors") or [])
+    eligible = _eligible_cards(scored_pool, main, splash)
+    top = _top_n_cards(eligible)                 # top ~23 by base_quality
+    dist = _curve_distribution(top)
+
+    ranked = sorted(
+        ((lean, _bucket_distance(dist, target)) for lean, target in CURVE_TARGETS.items()),
+        key=lambda kv: kv[1],
+    )
+    best_lean, best_d = ranked[0]
+    second_d = ranked[1][1] if len(ranked) > 1 else best_d
+    if (second_d - best_d) <= LEAN_NEAR_TIE:      # ambiguous -> safe default
+        return "midrange"
+    return best_lean
+
+
+# ---------------------------------------------------------------------------
 # Core spine
 # ---------------------------------------------------------------------------
 
@@ -121,7 +193,8 @@ def run_spine(
         pool_raw:     list of raw Scryfall card dicts (the sealed pool).
         top_n:        how many Stage 2 configs to rank.
         build:        "top" → build only config #1; "all" → build every config.
-        lean:         Stage 3 curve lean (aggro|midrange|defensive).
+        lean:         Stage 3 curve lean; "auto" (default) derives it per config via
+                      select_lean. "aggro"|"midrange"|"defensive" forces that lean.
         must_include: optional list of card names to hard-constrain into the deck.
 
     Returns a structured dict:
@@ -167,7 +240,12 @@ def run_spine(
     to_build = configs if build == "all" else configs[:1]
 
     for s2_cfg in to_build:
-        s3_cfg = _s2_to_s3_config(s2_cfg, lean=lean)
+        # "auto" -> derive the lean per config from its color-eligible curve; an
+        # explicit lean forces that lean (override preserved). Lean affects only the
+        # Stage 3 curve nudge — never the Stage 2 pick (no upstream feedback here).
+        resolved_lean = select_lean(s2_cfg, scored_pool) if lean == "auto" else lean
+        s3_cfg = _s2_to_s3_config(s2_cfg, lean=resolved_lean)
+        s3_cfg["_lean_source"] = "auto-derived" if lean == "auto" else "override"
         try:
             deck = build_deck(scored_pool, s3_cfg, must_include=must_include)
         except Exception as e:  # noqa: BLE001
@@ -267,7 +345,8 @@ def main(argv=None):
     ap.add_argument("--all-configs", action="store_true",
                     help="build every top-N config, not just #1")
     ap.add_argument("--top-n", type=int, default=3, help="Stage 2 configs to rank")
-    ap.add_argument("--lean", default=DEFAULT_LEAN, help="Stage 3 lean")
+    ap.add_argument("--lean", default=DEFAULT_LEAN,
+                    help="Stage 3 lean: auto (default; per-config) | aggro | midrange | defensive")
     ap.add_argument("--json", dest="json_out", help="dump structured results to this path")
     args = ap.parse_args(argv)
 
