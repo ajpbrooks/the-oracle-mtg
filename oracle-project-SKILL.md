@@ -263,6 +263,7 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 - Isolated phase work uses git worktrees; merged via `--no-ff`.
 - **Phase 8 lesson:** Direct Claude Code to the explicit Phase worktree in the kickoff prompt, otherwise it spawns its own internal `.claude/worktrees/`.
 - **Phase 9 lesson:** Work may commit directly to the phase branch (e.g., `phase-9-llm-profiler-viability`) rather than a `claude/<adjective>-<name>` sub-branch. Either pattern works; just be consistent within a phase.
+- **2026-06-19 lesson (stranded worktree):** Code must commit where the MAIN repo can see it — a worktree created via `git worktree add` *from* `C:\dev\the-oracle-mtg`, or a branch in the main checkout. A sibling dir the main repo doesn't track strands the work: commits reach the shared object store but `master` can't see the branch, so `git merge <branch>` fails "branch not found" and it looks lost. Kickoffs should require Code to report the commit SHA + `git log --oneline` line. Verify handoffs from `git log` (ground truth), never `git status` — a tracked-unmodified file and an absent file both read "clean." Full rule: `ai_tool_governance.md` → Claude Code → Git discipline.
 
 ### Validator subagent gate
 - `oracle-validator` at `.claude/agents/oracle-validator.md` + user-level fallback at `C:\Users\ajpbr\.claude\agents\oracle-validator.md`.
