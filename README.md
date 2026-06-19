@@ -33,7 +33,7 @@ New sets are calibrated via a three-filter workflow rather than hand-tuning:
 ## Quick start
 
 ```bash
-pip install anthropic jsonschema          # add --break-system-packages if needed
+pip install -r requirements.txt           # add --break-system-packages if needed
 python refresh_data.py --download-only     # fetch oracle_cards.json (Scryfall bulk ~170MB, gitignored)
 export ANTHROPIC_API_KEY=...               # or put it in .env at the repo root
 
