@@ -289,7 +289,12 @@
   - **Constructed deck-builder.** Archetype + budget constraints for Pioneer / Modern. Conditional on Anthony starting paper play.
   - **Commander card-swap finder.** Cost-effective swap recommendations for Commander decks. Conditional on Anthony playing Commander.
   - **Draft pick advisor.** Pick-by-pick advisor during draft (vs. Oracle's current post-draft pool optimization). Gap is implicit in the sealed/draft event framing but never explicitly raised.
-- Adjacent: Daily strategist entry (similar scope-expansion territory); Bloomberg-terminal aesthetic (the UI vehicle for any of these); SKILL.md Creator Context (Anthony's MTG engagement is current sealed-focused; paper play and Commander are conditional)
+- **2026-06-18 Chat-role format-expansion verdicts** (Chat-role idea-dev session; vetted candidates, not plan changes — sequencing is Anthony/Cowork's call):
+  - **A3 — Paper prerelease sealed (VETTED).** Largest sealed-native TAM expansion: recurring, in-person, time-pressured, pure sealed, directly served by the existing engine. This is a *venue* expansion (paper, in-person) of the format the Oracle already does best, not a new format. Hurdle: pool input — solved by camera / image-recognition; validated as tractable by existing tools (Quiet Speculation's ION scanner, Delver Lens). Recommended as the strongest format-axis expansion.
+  - **A4 — Draft expansion (VETTED, with positioning correction).** Build on the sealed model; reuses the engine; relevant even at top events (PTs include draft rounds). Positioning correction recorded: NOT "more empirical than 17Lands" (can't out-data the data king) but structural + pool-conditional + day-one, where 17Lands is aggregate + unconditional + lagging. Strategy: blend the structural signal with 17Lands data rather than oppose it; own the early and conditional slices.
+  - **A7 — Standard constructed (CONSIDERED → recommend DE-PRIORITIZE; reasoning recorded to avoid relitigation).** Most crowded / most-solved space (Untapped, MTGGoldfish, 17Lands, creator meta — all free/fast), worst fit for the fixed-pool LP engine (open-pool → future LLM per the vision doc), and the qualifier-stakes sliver is tiny and already over-served by aggregated ladder data. The qualifier-stakes instinct is sound but better aimed at Limited (top events include draft). Supersedes/sharpens the "Constructed deck-builder" sub-item above for the *Standard* case specifically.
+  - **A8 — Commander (PARKED — furthest future).** Biggest prize (largest, highest-spend, real deckbuilding pain) but hardest. Deeper blocker recorded beyond the existing "Commander card-swap finder" framing: the success criterion is subjective (table-appropriate power level / rule zero), NOT a computable maximum — a fuzzy objective layered on top of open-pool combinatorics.
+- Adjacent: Daily strategist entry (similar scope-expansion territory); Bloomberg-terminal aesthetic (the UI vehicle for any of these); Coaching / trainer mode entry below (the non-format mode that came out of the same 2026-06-18 session); Commercial — revenue sizing + money-axis-before-format principle entry below (the Chat verdict that money-axis expansion should precede format-axis expansion directly bears on sequencing these); SKILL.md Creator Context (Anthony's MTG engagement is current sealed-focused; paper play and Commander are conditional)
 - Open questions: Anchor cards — what does this concretely mean (a card the deck is built around? a starting point for discovery exploration?); draft pick advisor's pick-by-pick logic vs. Oracle's pool-aware reasoning; whether to think of these as separate products or modes of the same Oracle backbone
 - Cowork note: All conditional on Anthony's engagement evolving. Capture but don't actively design. Closer to "scope expansion candidates" than "near-term features." `user_oracle_use_case.md` was referenced as containing some of this content; that file doesn't exist in the repo, so the content is captured here as the canonical home.
 
@@ -585,6 +590,120 @@
 
 ---
 
+### Product — Finance / speculation layer as first-class paid product + Bloomberg-terminal feature port
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: A1 (paid finance product) vetted — flagged as strongest willingness-to-pay candidate; A2 (Bloomberg feature port) vetted-but-PARKED on data dependency per Anthony 2026-06-18
+- Description: Productize the finance/spec layer (generalized PPR + old-card revival detection) as a paid speculation-signals service — the one direction where the EV-ceiling on pricing inverts (real secondary-market dollars vs. light gem stakes). Rationale: aligns with Anthony's finance background and the terminal aesthetic; comp is Quiet Speculation, which has run a paid MTG-finance sub since 2009 (~$12/mo) on a "a single good spec pays for the subscription" value frame. Precondition to charging: the ≥70%-genuinely-interesting PPR validation gate (discerning audience). The full **Bloomberg-terminal feature port** (A2, parked on data dependency) is the feature set to hold: per-card "fundamentals" page; price chart with event overlays (reprint / ban / rotation / PT-win markers); card screener (PPR generalized); comparable / relative-value analysis (revival logic as comps); signal alerts (spoiler-enables-a-card-you-hold); portfolio analytics (P&L + reprint-risk / rotation exposure); liquidity / buylist-vs-retail spread (bid-ask); backtesting the spec signal (flagged as the credibility-killer feature — turns the validation gate into a public track record); market indices (macro / marketing). Key caveat: the **data pipeline is the moat and the real work; the terminal UI is the easy part** — and the pipeline plays to Anthony's ETL/SQL/Power BI strengths, not his emerging-Python one. Unresolved: sourcing reliable granular historical price + buylist + volume data (the parking reason).
+- Adjacent: existing "Feature — Per-card valuation / market-aware pricing layer" entry (the Mode B ticker pane — this entry is the productized, paid, much larger superset; don't blend valuation into `base_quality`); "UI direction — Bloomberg-terminal aesthetic for Mode B" entry (the UI shell A2 assumes — already captured, so this entry focuses on the data/feature layer, not re-deriving the aesthetic); `ppr_scanner.py` + `ppr_validation_report.py` (legacy PPR modules); `synergy_bridge_revival_*` briefs (revival logic); "Scope expansion — Approach E fallback product scopes" entry (collection valuation + card-valuations-impact overlap); "Commercial — revenue sizing" entry below (finance is the "standout move" doing triple duty per B2)
+- Open questions: where does reliable granular historical price + buylist + volume data come from (the parking blocker)? Does the PPR ≥70%-interesting gate pass before any charging? Is backtesting worth shipping given it publicly exposes the track record? Is this The Oracle or a sibling product sharing the backend?
+- Cowork note: Per the 2026-06-18 cross-cutting principle (B2), this is the highest-WTP direction and the recommended "widen the money axis before the format axis" move — triple duty (higher WTP + distinct higher-spend audience + reuses already-scoped PPR/revival work). Strongest single candidate for eventual PROJECT_STATE Parked promotion, but A2's feature build stays parked until the data-sourcing question is answered. Flag for Anthony: this is the one item here worth considering for promotion now.
+
+---
+
+### Feature / Mode — Coaching / trainer mode (pick/cut quizzing graded against the engine)
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: vetted
+- Description: A trainer mode that quizzes the user on pick/cut decisions and grades their choices against the engine. Directly attacks the value-decay / churn structural problem: skill-improvement value does not decay between sets (unlike per-set analysis, which spikes at release and drops after week 3). Reuses the existing signals layer + play-gameplan output. Distinct from the format-expansion items — this is a new *mode* over the same engine, not a new format.
+- Adjacent: "Beyond-sealed format support" entry (came out of the same 2026-06-18 session); "Product concept — Evolving Oracle" entry (the churn/decay problem this mode addresses); SKILL.md Mode A/B framing (a third interaction mode over the same pipeline); "Evaluation methodology — three-build comparison" entry (grading-against-engine reuses the same disagreement-surfacing machinery)
+- Open questions: Does grading use Stage 3 LP output as ground truth, or a lighter pick-EV heuristic for speed? Single-card pick quizzes, full-pool cut exercises, or both? How does it handle the cases where the engine itself is uncertain (cross-expert disagreement → "honest uncertainty" rather than a graded right/wrong)? Sealed-only first, or draft pick-order too (ties to A4)?
+- Cowork note: The churn-resistance argument is the strongest point in its favor — it's the one feature whose value persists across the release-cadence trough. Worth weighting that when sequencing against the format-axis items.
+
+---
+
+### Distribution — Shareable terminal-style reports + contributory results-data loop + creator-tier inversion
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: vetted — flagged as attacking the actual bottleneck (distribution, not engine quality)
+- Description: Three distribution mechanics that target the real constraint (per B1, ~90% of revenue variance is distribution + market norms, not engine quality):
+  - **Shareable terminal-style build reports.** Each use becomes marketing; aesthetic-aligned with the Bloomberg/terminal direction. Low marginal cost, compounding reach.
+  - **Contributory results-data loop.** A loop where users contribute play results back — the moat free incumbents lack, and the mechanism by which 17Lands won its category. Turns the user base into the data asset.
+  - **Creator-tier inversion.** Sell the 24h speed-edge (day-1 calibration before competitors) to content creators — turns potential competitors into a distribution channel AND a B2B revenue line.
+- Adjacent: "Product positioning" entry (per-set automation as competitive moat; audience segmentation — competitive grinder + creator both want day-1 data); "Product concept — Evolving Oracle" entry (the speed-edge is the evolving-Oracle day-1 value); "Commercial — revenue sizing" entry below (the bull scenario explicitly requires creator distribution); "Calibration — Tournament-outcome ground truth" entry (the contributory data loop is the depersonalized, scaled version of real-play anchor collection)
+- Open questions: What's the minimum lovable shareable-report format? What incentive makes users contribute results (the 17Lands model bundled contribution with a tool they already wanted)? Does the creator speed-edge survive if creators can just wait a few days for free aggregate data? B2B creator-tier pricing model?
+- Cowork note: Per B1, distribution is where revenue actually lives — these three are the highest-leverage non-engine work in the whole summary. The contributory data loop also feeds calibration (closes the "decks Anthony actually plays" gap in the tournament-outcome entry), so it does double duty.
+
+---
+
+### Commercial — Revenue sizing + "money axis before format axis" principle + dilution traps
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: B1 reference (not committed); B2 design-philosophy principle (vetted)
+- Description:
+  - **B1 — First honest revenue sizing (reference, not committed).** Funnel: ~5M engaged Arena MAU → ~100–150k serious Arena-sealed core. Two swing multipliers: willingness-to-pay% and capture%. Scenarios at ~$6/mo: bear ~600 subs (~$45k/yr), base ~2,400 (~$170k/yr), bull ~8,000 (~$575k/yr, requires creator distribution + collector expansion). Verdict: realistically a solo/lifestyle business (~$50–200k/yr), not venture-scale; ~90% of variance is distribution + market norms, not engine quality. Margins excellent (maintainer-cost profiler model). Pricing-model note: freemium (free ratings for awareness vs. free 17Lands; paid optimizer + finance layer), with possible per-set passes to align price with the value spike and fight churn. Recommended framing: treat revenue as a bonus that funds the hobby, consistent with the labor-of-love posture.
+  - **B2 — Cross-cutting principle (design-philosophy note).** WTP and base are gated by audience, value-frame, and distribution — NOT analytical depth. Corollary: **widen along the money axis (finance) before the format axis (more formats)**, because that's where willingness-to-pay actually exists. The finance/Bloomberg move does triple duty (higher WTP + distinct higher-spend audience + reuses already-scoped PPR/revival work).
+  - **Dilution traps to consciously avoid (recorded).** (1) Building a worse MTGGoldfish (constructed meta-site). (2) Live in-game assistance (WotC ToS risk). (3) Answering "boost WTP" with "more sealed analysis" (wrong lever — past diminishing returns).
+- Adjacent: "Product positioning — value-prop framings" entry (the natural eventual merge target / Vision-doc home; kept separate here to avoid further inflating that already-11-sub-item entry); "Product — Finance / speculation layer" entry above (the concrete expression of the money-axis principle); "Distribution" entry above (the bull scenario depends on it); "Beyond-sealed format support" entry (B2 says money-axis precedes these format items in sequencing)
+- Open questions: Does the project commit to any commercial intent at all, or stay personal-tool-first with this as latent positioning? If freemium, exactly which features are free (awareness) vs. paid (optimizer + finance)? Per-set passes vs. subscription vs. both?
+- Cowork note: B1 is a reference sizing, explicitly not a commitment — capture so it isn't re-derived. B2 is the load-bearing strategic conclusion of the whole 2026-06-18 session and should govern sequencing: finance before formats. Worth a one-line Vision-doc / PROJECT_STATE pointer when either is touched (flagged, not executed).
+
+---
+
+### Calibration methodology — validate-before-calibrate + expert panel + universal/set-specific split
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: vetted — actionable methodology
+- Description: Addresses the concern that reference decks may calibrate the engine to a mediocre target. Findings recorded: (1) **set-specific vs. universal split** — `must_include` / `quality_sum` / per-pool numbers are set-specific; Stage 1 alphas, LP coefficients, and structural shapes are universal; (2) the universal layer leans on card-level judgments, which are less skill-exposed than full deckbuilding; (3) `quality_sum` is a *floor* that under-validates — it doesn't drag toward mediocrity; (4) the real skill-exposure is in coefficients fit to reproduce Anthony's decks + anchor scores; (5) D10a-11 was already a self-correction in exactly this direction. Plan: gather expert data, split by job — **validation** (final lists; cheap; do first) vs. **calibration** (needs the full triple incl. rationale → the parked Lolaman experiment). Discipline: **validate-before-calibrate** — measure the tool-vs-expert gap on 1–2 recoverable pools before touching any coefficients. Use an **expert panel** (a distribution, not a new single baseline); cross-expert disagreement becomes an honest-uncertainty signal for the signals layer.
+- Adjacent: "Calibration — Tournament-outcome ground truth + contested-card play-record analysis" entry (the play-data sibling of this expert-judgment approach; cross-expert disagreement parallels contested-card inter-rater calibration); "Evaluation methodology — three-build comparison + iterative friend-review" entry (friend-group review is the lightweight front of the expert-panel idea); "Calibration data assets — Arena CSV / SOS Sealed Pools.xlsx" entry (the recoverable pools to run validation on first); "Architecture — Confidence-weighting as generalizable detection pattern" entry (cross-expert disagreement → confidence weight)
+- Open questions: Which 1–2 recoverable pools to run the validate-before-calibrate gap test on? Panel composition + how to weight disagreeing experts? Does the Lolaman experiment (full triple incl. rationale) get prioritized, and at what cost? How does the universal-vs-set-specific split change the friend-review ask (validate set-specific numbers vs. stress universal coefficients)?
+- Cowork note: The "validate before calibrate" discipline is the actionable headline — cheap, do-first, and it directly de-risks the mediocre-target concern before any coefficient is touched. Strong candidate to thread into the next friend-review cadence rather than waiting on the full Lolaman calibration experiment.
+
+---
+
+### Operational — Claude Code hooks assessment (narrow, belt-and-suspenders only)
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: vetted — narrow value; recommend 1–2 hooks max, no hook-creep
+- Description: Assessment of where Claude Code hooks add value. Conclusion: most benefit is already realized by existing gates. Two genuinely useful spots, both belt-and-suspenders on the 10b-A acceptance manifest: a Stop / pre-commit hook that (a) force-adds the gitignored-but-required artifacts (`run_audit.log`, `*_screened.json`) and (b) auto-runs `validate_acceptance`. Caveats recorded: the §5.3 presence→freshness fix is a *logic* fix, not a triggering fix (a hook delivers it but doesn't fix it); the highest-severity failure (Cowork git corruption) is on a surface hooks don't cover.
+- Adjacent: `phase_10b_A_acceptance_manifest.md` + `phase_10b_A_validator_gate_integrity_brief.md` (the gates a hook would back up); `ai_tool_governance.md` (the governance home for tooling decisions); NEW_SET_ONBOARDING_RUNBOOK.md (where a validate_acceptance hook would reduce manual steps)
+- Open questions: Is the marginal value worth the maintenance surface even at 1–2 hooks? Does the force-add hook risk committing stale artifacts (the presence-vs-freshness caveat)? Which event (Stop vs. pre-commit) is the right trigger given Cowork never runs git?
+- Cowork note: Explicitly bounded — "no hook-creep." Low priority; capture so the assessment isn't re-run. Note the sharp caveat: a hook can deliver the §5.3 fix but cannot *be* the fix, and the worst failure mode (git corruption) is out of hooks' reach.
+
+---
+
+### Architecture / methodology — Human-in-loop vs. game-simulation assessment (closes a recurring question)
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: vetted — closes a recurring question
+- Description: Assessment of whether full automation via game simulation could remove the human pass. Conclusion: **not viable** — no new-set-current rules engine, weak/brittle agents, a chicken-and-egg metagame problem, and the human is the validation oracle (removing them is circular). It would also break the speed moat and re-litigate the settled "bands over false-precision win%" decision. Path forward: **decomposition, not removal** — extract the math-reducible slices of "play understanding" (mana-fixing probability, goldfish speed, threat/answer ratios, combat math) to shrink the human pass. Principle to record: **"lighter human pass, never zero."** Sharp insight: the one thing that would necessitate simulation (card-in-context quality) is exactly what simulation can least deliver.
+- Adjacent: SKILL.md design philosophy (bands over false precision; human-as-validation-oracle); "Calibration methodology — validate-before-calibrate" entry (the human pass this assessment scopes); "Calibration — Tournament-outcome ground truth" entry (real-play data is the empirical complement to math-reducible decomposition); "Architecture — Confidence-weighting" entry (math-reducible slices are natural confidence-weighted inputs)
+- Open questions: Which math-reducible slices are worth building first (mana-fixing probability and goldfish-speed look most tractable)? Do any of these slices already exist partially in the pipeline? How much does each slice actually shrink the human pass vs. add maintenance?
+- Cowork note: Closes the recurring "can we just simulate it?" question with a recorded NO + a constructive reframe. The decomposition list (mana-fixing prob, goldfish speed, threat/answer ratios, combat math) is the reusable takeaway — candidate instrumentation that shrinks the human pass without pretending to replace it.
+
+---
+
+### Branding — public-brand collision constraints + shortlist (parked decision)
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: parked decision — constraints captured to prevent relitigation; action gated on USPTO/trademark check before any commercial commit
+- Description: "OracleMTG.AI" stacks three trademark/collision problems: (1) Oracle Corp (litigious, in the tech/AI space; the `.AI` TLD worsens it), (2) "Oracle" as the WotC card-text term, and (3) "MTG"/Magic trademark. Recommendation: keep **"The Oracle" internal**; pick a distinctive, collision-free public brand. Shortlist (prophecy/foresight + knowledge/artifact themes): **Astrolabe** (best logo/emblem + aesthetic fit; minor pronunciation note), **Portent** (cleanest spoken), **Augur** (homophone with "auger" caveat), **Foretell** (clearest meaning); plus Reliquary, Mirari, Index (the last has a dual MTG/finance meaning). The "Tutor" concept is apt but edtech-collision-heavy and partly taken (Draftsim's "Arena Tutor") — candidate for a *feature/mode* name, not the brand.
+- Adjacent: "UI direction — Classic MTG card naming convention for features" entry (where "Tutor" belongs — as a feature-name family, not the brand); SKILL.md project identity ("The Oracle" as the internal name)
+- Open questions: Which shortlist name wins on the combined logo/spoken/meaning/collision axes? Does "Index" 's dual MTG/finance meaning make it the right fit *if* the finance layer becomes the lead product? When does the USPTO/trademark check actually run (gated on commercial intent)?
+- Cowork note: Parked decision — the value here is the recorded constraint set so the `.AI` naming doesn't get relitigated. No action until there's commercial intent; the trademark check is the hard gate before any public brand is committed.
+
+---
+
+### Roadmap — Chat-role critical-path synthesis (reference; Cowork owns sequencing)
+
+- Captured: 2026-06-18
+- Source: Chat-role idea-development session (2026-06-18)
+- Status: reference synthesis — NOT a plan change; Cowork owns actual sequencing
+- Description: Chat-role synthesis of the critical-path spine to a usable product: finish per-set onboarding workflow → integration-design decision (Mode A vs. B, UI↔backend data contract, Stage 4-5 output shape) → build Stage 4-5 → orchestrator + live profiler consumption → API → UI / first friend-playable demo. Parallel tracks (discovery features, onboarding scale-hardening, calibration trust, product/business layer) fill in *around* the spine, not ahead of it. Future tail: format-overlay refactor → Standard → open-pool/conversational. **Headline risk recorded: indefinite subsystem polishing while the integration spine stays parked — anchor on reaching the first end-to-end demo.**
+- Adjacent: `ROADMAP.md` + `PROJECT_STATE.md` (the canonical sequencing homes — this entry is a reference synthesis, not a replacement); "Mode B design" entry (the integration-design decision the spine waits on); "Frontend platform — Streamlit replacement" entry (the UI vehicle for the demo milestone); "Architecture — Format-overlay architecture for Stage 1" entry (the future-tail refactor); §7 of the parked-threads list in PROJECT_STATE (Mode A orchestrator / live profiler consumer — the spine's parked middle)
+- Open questions: Does the integration-design decision (Mode A vs. B data contract) block on Mode B design, or can the spine proceed Mode-A-first? Is the "first friend-playable demo" the right anchor milestone to defend against subsystem-polishing drift?
+- Cowork note: Reference only — sequencing stays with Cowork/PROJECT_STATE. The one genuinely actionable line is the **headline risk**: the project's failure mode is indefinite polishing while the integration spine stays parked. Flag for Anthony: worth a one-line note in PROJECT_STATE's risk framing (flagged, not executed — PROJECT_STATE edits are Anthony's call).
+
+---
+
 ## Items from source summaries that were NOT captured (already documented or superseded)
 
 For audit trail, the following items from source summaries are NOT separate backlog entries because they are already in the repo or superseded by current decisions.
@@ -670,6 +789,13 @@ For audit trail, the following items from source summaries are NOT separate back
 - "Grok skill varies by sub-domain" consultation routing principle — workflow / consultation discipline, leave out per Anthony's Session 2 confirmation
 - Phantom Vision v3 reference / phase_8 brief silently modified file-state ambiguity — operational unresolved-data / linter questions, not ideas
 - Validator subagent extensions to other validation tasks — partial overlap with Narrow validator subagents entry (Session 4); captured under that entry instead
+
+**From Chat-role summary (2026-06-18):**
+
+- Bloomberg-terminal UI aesthetic (the *shell* for the A2 finance feature port) — already captured in "UI direction — Bloomberg-terminal aesthetic for Mode B"; the new "Product — Finance / speculation layer" entry captures only the data/feature layer and cross-references the aesthetic rather than re-deriving it
+- Mode B "ticker"-style valuation pane — already captured in "Feature — Per-card valuation / market-aware pricing layer"; the finance product entry is its productized paid superset and cross-references it
+- General value-prop / positioning framings — the durable home is "Product positioning — value-prop framings"; only the 2026-06-18 *new* content (B1 sizing, B2 money-axis principle, dilution traps) was given its own "Commercial — revenue sizing" entry to avoid further inflating the already-11-sub-item positioning entry
+- A3/A4/A7/A8 format/venue verdicts — not separate entries; folded as a dated 2026-06-18 update block into the existing "Beyond-sealed format support" entry
 
 ---
 
