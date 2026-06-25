@@ -41,3 +41,21 @@ So the recorded "5/6" is the **cold/rules-only** regime; deployment runs **warm/
 The Mode-A demo (b) runs **warm** on the main checkout = deployment standard. A *fresh-clone* demo would be cold (rules-only) until the cache regenerates — a known caveat to document, not a blocker; the same fixture could later seed a demo "offline mode" if wanted.
 
 **Definition of done:** §1 committed (mechanism pinned, margins reported, contradiction reconciled, regime ratified by Anthony); fixture captured + committed; snapshot reads the fixture and is reproducible from a fresh clone (no cache/API) across hash seeds/Python versions; re-baselined to 4/6 with Pool_3/Pool_5 as documented near-ties; gate PASS.
+
+---
+
+## DECISION (Anthony, 2026-06-25) + revised §2 — tolerant assertion (NOT the fixture)
+
+Code's §1 (committed `stage2_snapshot_reproducibility_s1_findings_2026-06-25.md`) pinned it: the flip is driven by **`llm_cache_stage1.sqlite` / a live key alone** (the 201 MB `llm_cache.sqlite` is irrelevant to the Stage-2 pick); **only Pool_5 flips**, a genuine **0.08 coin-flip** (Lorehold 8.86 vs Prismari 8.78); the other 5 picks are regime-stable; **Pool_3 is NOT a near-tie** (Lorehold wins both regimes, 0.22/0.36 → label-review, not this fix). Anthony's earlier cache-aside anomaly is explained: main's `.env` carries a live key that `config.py` loads at import, so a blanked shell var didn't make the run cold — it made live Haiku calls → Lorehold.
+
+**Anthony §5 decisions:**
+1. **Canonical regime = warm/LLM-override** (deployment-representative). The product + demo run warm → Pool_5 = Lorehold → **4/6** is what the tool produces.
+2. **Fix approach = tolerant assertion (NOT the frozen fixture).** The entire problem is one 0.08 coin-flip pool, so the fixture is overkill (and would pin an arbitrary side); pure re-baseline would lock a partial-cache result. Tolerance is proportionate.
+
+**Revised §2 (Code — small, test-only):**
+- In `tests/test_orchestrator.py` [7] snapshot: assert **Pool_5 ∈ {SOS Prismari Opus, SOS Lorehold Flashback}** (tolerated coin-flip — either passes); keep the other 5 as **deterministic** expected #1 picks (Pool_1/2 Silverquill, Pool_4/6 Lorehold = HIT; Pool_3 = Lorehold, a **documented miss** vs the Witherbloom label → label-review).
+- Retire the "5/6 / DRIFT" framing. New snapshot reads: **4 deterministic HITs (1,2,4,6) / 1 documented miss (Pool_3, label-review) / 1 tolerated coin-flip (Pool_5, 0.08 margin; warm→Lorehold, cold→Prismari, both accepted).**
+- **NO scoring change, no fixture, no API, no engine/ceiling/LP/demo changes.** Test assertion + comments only.
+- **Gate:** the snapshot PASSes in BOTH warm (key/cache present) and cold (keyless) regimes; the 5 non-Pool_5 picks assert deterministically; full orchestrator gate PASS. oracle-validator light.
+
+The frozen-fixture §2 above is **WITHDRAWN** (retained as the considered-and-rejected alternative — overkill for a single coin-flip pool).
