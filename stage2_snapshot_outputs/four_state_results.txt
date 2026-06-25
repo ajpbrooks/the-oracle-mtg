@@ -1,0 +1,45 @@
+================ STATE a_both : both caches present (= deployment main checkout) ================
+[before] stage1=74 rows | llm_cache.sqlite=present
+### STATE a_both | hashseed=0 | caches_at_start: llm_cache.sqlite=present, llm_cache_stage1.sqlite=present | pick_digest=5d59a5f72a94241c
+  Pool_1: #1 BW+G  SOS Silverquill Repartee   v=9.33  | #2 RW+B  SOS Lorehold Flashback     v=8.81  | margin=0.52
+  Pool_2: #1 BW+R  SOS Silverquill Repartee   v=8.24  | #2 RW+U  SOS Lorehold Flashback     v=7.92  | margin=0.32
+  Pool_3: #1 RW+U  SOS Lorehold Flashback     v=8.56  | #2 BG+W  SOS Witherbloom Lifegain   v=8.34  | margin=0.22  <<< near-tie watch
+  Pool_4: #1 RW+U  SOS Lorehold Flashback     v=9.26  | #2 BW+R  SOS Silverquill Repartee   v=9.09  | margin=0.17
+  Pool_5: #1 RW+B  SOS Lorehold Flashback     v=8.86  | #2 RU+W  SOS Prismari Opus          v=8.78  | margin=0.08  <<< near-tie watch
+  Pool_6: #1 RW+B  SOS Lorehold Flashback     v=9.09  | #2 BW+R  SOS Lorehold Flashback     v=8.24  | margin=0.85
+[after ] stage1 file: present | stage1 rows=74
+
+================ STATE b_only_big : only llm_cache.sqlite (synergy/hybrid_classifier) ================
+[before] stage1=absent rows | llm_cache.sqlite=present
+### STATE b_only_big | hashseed=0 | caches_at_start: llm_cache.sqlite=present, llm_cache_stage1.sqlite=absent | pick_digest=a0ac19bedf412a92
+  Pool_1: #1 BW+G  SOS Silverquill Repartee   v=9.86  | #2 RW+B  SOS Lorehold Flashback     v=8.79  | margin=1.07
+  Pool_2: #1 BW+R  SOS Silverquill Repartee   v=8.21  | #2 RU    SOS Prismari Opus          v=8.1   | margin=0.11
+  Pool_3: #1 RW+U  SOS Lorehold Flashback     v=8.63  | #2 BG+W  SOS Witherbloom Lifegain   v=8.27  | margin=0.36  <<< near-tie watch
+  Pool_4: #1 RW+U  SOS Lorehold Flashback     v=9.26  | #2 BW+R  SOS Silverquill Repartee   v=9.06  | margin=0.2
+  Pool_5: #1 RU+W  SOS Prismari Opus          v=9.5   | #2 RW+B  SOS Lorehold Flashback     v=9.14  | margin=0.36  <<< near-tie watch
+  Pool_6: #1 RW+B  SOS Lorehold Flashback     v=9.11  | #2 BW+R  SOS Lorehold Flashback     v=8.24  | margin=0.87
+[after ] stage1 file: present | stage1 rows=0
+
+================ STATE c_only_stage1 : only llm_cache_stage1.sqlite (Stage-1 override) ================
+[before] stage1=74 rows | llm_cache.sqlite=absent
+### STATE c_only_stage1 | hashseed=0 | caches_at_start: llm_cache.sqlite=absent, llm_cache_stage1.sqlite=present | pick_digest=5d59a5f72a94241c
+  Pool_1: #1 BW+G  SOS Silverquill Repartee   v=9.33  | #2 RW+B  SOS Lorehold Flashback     v=8.81  | margin=0.52
+  Pool_2: #1 BW+R  SOS Silverquill Repartee   v=8.24  | #2 RW+U  SOS Lorehold Flashback     v=7.92  | margin=0.32
+  Pool_3: #1 RW+U  SOS Lorehold Flashback     v=8.56  | #2 BG+W  SOS Witherbloom Lifegain   v=8.34  | margin=0.22  <<< near-tie watch
+  Pool_4: #1 RW+U  SOS Lorehold Flashback     v=9.26  | #2 BW+R  SOS Silverquill Repartee   v=9.09  | margin=0.17
+  Pool_5: #1 RW+B  SOS Lorehold Flashback     v=8.86  | #2 RU+W  SOS Prismari Opus          v=8.78  | margin=0.08  <<< near-tie watch
+  Pool_6: #1 RW+B  SOS Lorehold Flashback     v=9.09  | #2 BW+R  SOS Lorehold Flashback     v=8.24  | margin=0.85
+[after ] stage1 file: present | stage1 rows=74
+
+================ STATE d_neither : neither cache (cold rules-only = fresh clone) ================
+[before] stage1=absent rows | llm_cache.sqlite=absent
+### STATE d_neither | hashseed=0 | caches_at_start: llm_cache.sqlite=absent, llm_cache_stage1.sqlite=absent | pick_digest=a0ac19bedf412a92
+  Pool_1: #1 BW+G  SOS Silverquill Repartee   v=9.86  | #2 RW+B  SOS Lorehold Flashback     v=8.79  | margin=1.07
+  Pool_2: #1 BW+R  SOS Silverquill Repartee   v=8.21  | #2 RU    SOS Prismari Opus          v=8.1   | margin=0.11
+  Pool_3: #1 RW+U  SOS Lorehold Flashback     v=8.63  | #2 BG+W  SOS Witherbloom Lifegain   v=8.27  | margin=0.36  <<< near-tie watch
+  Pool_4: #1 RW+U  SOS Lorehold Flashback     v=9.26  | #2 BW+R  SOS Silverquill Repartee   v=9.06  | margin=0.2
+  Pool_5: #1 RU+W  SOS Prismari Opus          v=9.5   | #2 RW+B  SOS Lorehold Flashback     v=9.14  | margin=0.36  <<< near-tie watch
+  Pool_6: #1 RW+B  SOS Lorehold Flashback     v=9.11  | #2 BW+R  SOS Lorehold Flashback     v=8.24  | margin=0.87
+[after ] stage1 file: present | stage1 rows=0
+
+cleanup: caches removed from worktree (kept gitignored regardless)
