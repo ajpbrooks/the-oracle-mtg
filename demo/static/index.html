@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Oracle — Mode A demo</title>
+<style>
+  :root {
+    --bg: #14171c; --panel: #1d2128; --panel2: #242a33; --ink: #e6e9ef;
+    --muted: #9aa3b2; --line: #333b47; --accent: #6ea8fe; --warn: #f0b86e;
+    --err: #f08a8a; --ok: #7fd49a;
+    --W:#e9e2c8; --U:#9fc3 ; --U2:#6ea8fe; --B:#7b7280; --R:#e08a72; --G:#74b58a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 60px; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 13px; }
+  .panel { background: var(--panel); border:1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  textarea { width:100%; min-height:120px; background:var(--panel2); color:var(--ink);
+    border:1px solid var(--line); border-radius:8px; padding:10px; font-family:
+    ui-monospace,Consolas,monospace; font-size:13px; resize:vertical; }
+  select, button { font-size:14px; border-radius:8px; border:1px solid var(--line);
+    padding:8px 12px; background:var(--panel2); color:var(--ink); }
+  button { background:var(--accent); color:#0b1220; border:none; font-weight:600;
+    cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+  .grow { flex:1 1 auto; }
+  .muted { color:var(--muted); }
+  .chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px;
+    border:1px solid var(--line); margin:0 6px 6px 0; background:var(--panel2); }
+  .chip.ok { color:var(--ok); border-color:#2f5a40; }
+  .chip.warn { color:var(--warn); border-color:#5a4a2f; }
+  .chip.err { color:var(--err); border-color:#5a2f2f; }
+  .pip { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%;
+    font-weight:700; font-size:12px; margin-right:3px; color:#10131a; }
+  .pip.W{background:var(--W)} .pip.U{background:var(--U2)} .pip.B{background:#b7adba}
+  .pip.R{background:var(--R)} .pip.G{background:var(--G)}
+  .big { font-size:22px; font-weight:700; }
+  .viab { font-size:15px; color:var(--accent); font-weight:700; }
+  .group { margin-bottom:10px; }
+  .group h3 { font-size:13px; margin:8px 0 4px; color:var(--ink); }
+  .card { display:flex; justify-content:space-between; padding:3px 8px; border-radius:6px; }
+  .card:nth-child(odd){ background:var(--panel2); }
+  .card .cmc { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qty { color:var(--accent); font-weight:700; }
+  .cols2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:720px){ .cols2{ grid-template-columns:1fr; } }
+  .why { white-space:pre-wrap; background:var(--panel2); border:1px solid var(--line);
+    border-radius:8px; padding:10px 12px; font-size:14px; }
+  .alt { padding:6px 0; border-top:1px solid var(--line); }
+  .alt:first-child{ border-top:none; }
+  ul.caveats { margin:6px 0 0; padding-left:18px; }
+  ul.caveats li { color:var(--muted); font-size:13px; margin:3px 0; }
+  .err-box { color:var(--err); }
+  .hidden { display:none; }
+  .stub-land { display:inline-block; margin-right:10px; }
+  footer { margin-top:30px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Oracle — Mode A: <span class="muted">build for me</span></h1>
+  <p class="sub">Paste a sealed pool (or pick an SOS preset) → recommended 23-card build + why.
+    Local thin-slice demo (v1) on the new pipeline. Manabase / confidence / why are honest stubs — see caveats.</p>
+
+  <div class="panel">
+    <div class="row">
+      <select id="preset"><option value="">— choose an SOS preset pool —</option></select>
+      <button id="buildPreset">Build preset</button>
+    </div>
+    <textarea id="names" placeholder="…or paste a card list, one per line. Optional quantity prefix:
+2x Spirited Companion
+Glorious Decay
+Massacre Girl
+(Arena '(SET) num' tails are tolerated.)"></textarea>
+    <div class="row" style="margin-top:10px;">
+      <button id="buildPaste">Build from paste</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </div>
+
+  <div id="result" class="hidden"></div>
+
+  <footer>Mode A · v1 thin slice · runs <code>run_spine(build="top")</code> read-only · no pipeline file modified.</footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const PIP_ORDER = ["W","U","B","R","G"];
+const TYPE_ORDER = ["Creature","Planeswalker","Instant","Sorcery","Artifact","Enchantment","Battle","Land","Other"];
+
+function pips(colors){
+  return (colors||[]).map(c => `<span class="pip ${c}">${c}</span>`).join("");
+}
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[m])); }
+
+async function loadPresets(){
+  try {
+    const r = await fetch("/presets");
+    const items = await r.json();
+    if (Array.isArray(items)) {
+      for (const it of items) {
+        const o = document.createElement("option");
+        o.value = it.id; o.textContent = it.label;
+        $("#preset").appendChild(o);
+      }
+    }
+  } catch(e){ /* presets optional */ }
+}
+
+function setBusy(b, msg){
+  $("#buildPreset").disabled = b; $("#buildPaste").disabled = b;
+  $("#status").textContent = msg || "";
+}
+
+async function build(body){
+  setBusy(true, "Building… (first paste warms a ~176MB index)");
+  $("#result").classList.add("hidden");
+  try {
+    const r = await fetch("/build", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)
+    });
+    const vm = await r.json();
+    if (vm.error) { renderError(vm.error); }
+    else { render(vm); }
+  } catch(e){
+    renderError(String(e));
+  } finally { setBusy(false, ""); }
+}
+
+function renderError(msg){
+  $("#result").classList.remove("hidden");
+  $("#result").innerHTML = `<div class="panel err-box"><b>Build failed.</b><br>${esc(msg)}</div>`;
+}
+
+function deckGroups(deck){
+  const by = {};
+  for (const c of deck){ (by[c.type] ||= []).push(c); }
+  const order = TYPE_ORDER.filter(t => by[t]).concat(Object.keys(by).filter(t => !TYPE_ORDER.includes(t)));
+  return order.map(t => {
+    const cards = by[t].slice().sort((a,b) => (a.cmc-b.cmc) || a.name.localeCompare(b.name));
+    const n = cards.reduce((s,c)=>s+c.qty,0);
+    const rows = cards.map(c =>
+      `<div class="card"><span><span class="qty">${c.qty>1?c.qty+"× ":""}</span>${esc(c.name)}</span>`
+      + `<span class="cmc">${c.cmc}</span></div>`).join("");
+    return `<div class="group"><h3>${esc(t)} (${n})</h3>${rows}</div>`;
+  }).join("");
+}
+
+function render(vm){
+  const el = $("#result");
+  el.classList.remove("hidden");
+  const rec = vm.recommendation;
+  const parts = [];
+
+  // honesty banner (errors / unresolved) first
+  if (vm.errors && vm.errors.length){
+    parts.push(`<div class="panel err-box"><b>run_spine errors</b><ul class="caveats">`
+      + vm.errors.map(e=>`<li class="err-box">${esc(e)}</li>`).join("") + `</ul></div>`);
+  }
+  if (vm.unresolved && vm.unresolved.length){
+    parts.push(`<div class="panel"><b class="chip warn">unresolved names (${vm.unresolved.length})</b> `
+      + vm.unresolved.map(u=>`<span class="chip warn">${esc(u)}</span>`).join("") + `</div>`);
+  }
+
+  if (rec){
+    const conf = rec.confidence || {};
+    const ss = vm.stage_status || {};
+    const stageChip = (k,v) => `<span class="chip ${v==='Optimal'||v==='done'?'ok':(v==='error'?'err':'')}">${k}: ${esc(v)}</span>`;
+    parts.push(`<div class="panel">
+      <div class="row">
+        <div class="grow">
+          <div class="big">${pips(rec.colors)} ${rec.splash&&rec.splash.length?'<span class="muted">+ splash</span> '+pips(rec.splash):''}</div>
+          <div style="margin-top:4px;">${esc(rec.archetype)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="viab">viability ${esc(rec.viability)}</div>
+          <div class="chip ${conf.level==='high'?'ok':(conf.level==='low'?'warn':'')}">confidence: ${esc(conf.level)}</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        ${stageChip('stage1', ss.stage1)} ${stageChip('stage2', ss.stage2)} ${stageChip('stage3', ss.stage3)}
+        <span class="chip">pool ${esc(vm.pool_size)} · resolved ${esc(vm.resolved)}</span>
+      </div>
+      <div class="muted" style="margin-top:4px; font-size:13px;">${esc(conf.note||"")}</div>
+    </div>`);
+
+    const deckN = rec.deck.reduce((s,c)=>s+c.qty,0);
+    const stub = (rec.manabase_stub||[]).map(l =>
+      `<span class="stub-land">${pips([basicColor(l.land)])}${esc(l.land)} ×${l.qty}</span>`).join("");
+    const stubN = (rec.manabase_stub||[]).reduce((s,l)=>s+l.qty,0);
+    parts.push(`<div class="cols2">
+      <div class="panel">
+        <h2 style="margin-top:0;">Deck — ${deckN} spells</h2>
+        ${deckGroups(rec.deck)}
+        ${rec.splash_flags&&rec.splash_flags.length ? `<div style="margin-top:8px;"><b class="chip warn">splash — verify mana</b> ${rec.splash_flags.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>`:''}
+      </div>
+      <div>
+        <div class="panel">
+          <h2 style="margin-top:0;">Manabase stub — ${stubN} lands <span class="muted" style="text-transform:none;font-weight:400;">(suggestion)</span></h2>
+          <div>${stub||'<span class="muted">no colored pips</span>'}</div>
+          <div class="muted" style="margin-top:6px; font-size:13px;">${stubN} lands + ${deckN} spells = ${stubN+deckN}. Naive pip-split — Stage 4 refines this.</div>
+        </div>
+        <div class="panel">
+          <h2 style="margin-top:0;">Alternatives considered</h2>
+          ${(vm.alternatives||[]).map((a,i)=>`<div class="alt">${pips(a.colors)}${a.splash&&a.splash.length?' '+pips(a.splash):''}
+            <b>${esc(a.archetype)}</b> <span class="muted">viability ${esc(a.viability)}</span> ${i===0?'<span class="chip ok">chosen</span>':''}</div>`).join("")}
+        </div>
+      </div>
+    </div>`);
+
+    parts.push(`<div class="panel"><h2 style="margin-top:0;">Why</h2><div class="why">${esc(rec.why)}</div></div>`);
+  } else {
+    parts.push(`<div class="panel"><b>No build produced.</b> See errors / unresolved above.</div>`);
+  }
+
+  if (vm.caveats && vm.caveats.length){
+    parts.push(`<div class="panel"><h2 style="margin-top:0;">Honest caveats (v1 stubs)</h2>`
+      + `<ul class="caveats">` + vm.caveats.map(c=>`<li>${esc(c)}</li>`).join("") + `</ul></div>`);
+  }
+  el.innerHTML = parts.join("");
+}
+
+function basicColor(land){
+  return {Plains:"W",Island:"U",Swamp:"B",Mountain:"R",Forest:"G"}[land] || "";
+}
+
+$("#buildPreset").addEventListener("click", () => {
+  const p = $("#preset").value;
+  if (!p){ $("#status").textContent = "pick a preset first"; return; }
+  build({preset: p});
+});
+$("#buildPaste").addEventListener("click", () => {
+  const t = $("#names").value;
+  if (!t.trim()){ $("#status").textContent = "paste a list first"; return; }
+  build({text: t});
+});
+
+loadPresets();
+</script>
+</body>
+</html>
