@@ -90,3 +90,16 @@ So the over-tag is **Role 2 counting generic interaction as archetype membership
 
 ### Open follow-up — Pool_3 expected-label review (NEW, low-cost, Anthony-judgment)
 Re-examine whether Pool_3's **expected label should be RW Lorehold, not BG Witherbloom.** Evidence it should flip: lived BG Witherbloom went 0-2 (weakest anchor); the optimizer (post-fix) and the stage2 holdout both read it as Lorehold; multi-modality (D10c-11) says a pool can have >1 valid build. If it flips, Pool_3 becomes a 6th HIT **by correcting the ground truth, not the engines** — the principled path. NOT an engine-recalibration. Decide with the Pool_3 pool list + lived context in hand.
+
+---
+
+## CORRECTION (2026-06-25, post-restore) — result is 4/6 not 5/6; Pool_5 is a borderline near-tie; cache theory refuted
+
+Two corrections to the RESOLUTION above, surfaced when Anthony ran the merged code on his deployment machine (Python 3.14):
+
+1. **The honest, reproducible number is 4/6, not 5/6.** On Anthony's machine Pool_5 picks RW Lorehold (a miss vs expected Prismari), **deterministically** — confirmed across both warm-cache AND cache-aside rules-only runs. The "5/6 / Pool_5 Prismari" appeared ONLY in Cowork's sandbox verification, which ran **Python 3.10** vs the deployment **3.14**. The original Cowork "5/6 verified" was an environment artifact, not the deployment truth.
+2. **Pool_5 is a borderline Prismari↔Lorehold near-tie** — same shape as Pool_3 (Lorehold↔Witherbloom). The two are close enough that the pick flips between Python versions (almost certainly order-sensitive `set`/`dict` iteration at the margin). Cowork's interim "LLM-cache scoring-regime" hypothesis was **refuted**: a cache-aside rules-only run on Anthony's machine still gave Pool_5 → Lorehold. The cache is NOT the driver.
+
+**What still holds (unchanged):** Silverquill is de-degenerated and Pool_6 Lorehold is genuinely fixed — neither is a close call. Honest deployment scorecard: **4/6 solid** (Pool_1, 2, 4, 6) + **Pool_3 and Pool_5 as borderline near-ties** + **Pool_2 a fragile hold** (8.21 vs 8.10).
+
+**Two follow-ups:** (a) **Determinism fix** (`stage2_pick_determinism_fix_code_kickoff.md`) — pin the order-sensitive iteration so picks don't flip across Python versions (reproducible snapshot + deterministic demo); (b) **Pool_5 folded into the Pool_3 label-review** — both borderline near-ties; re-examine the expected labels rather than force the engines. The recorded test snapshot should be re-baselined to **4/6** under the deployment environment.
