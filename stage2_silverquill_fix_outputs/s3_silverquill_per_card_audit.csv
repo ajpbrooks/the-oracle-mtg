@@ -1,0 +1,458 @@
+pool,name,type_line,base_quality,tier,score,tagged,R1_payoff,R2_fuel,R3_prepare,R4_inkling,R5_protection,implicit,roles_fired
+Pool_1,Essence Scatter,Instant,5.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Burst Lightning,Instant,5.35,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Seize the Spoils,Sorcery,5.77,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Ancestral Anger,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Pick Your Poison,Sorcery,4.3,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Return the Favor,Instant,5.3,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Shared Roots,Sorcery — Lesson,5.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Together as One,Sorcery,4.0,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Group Project,Sorcery,5.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Rapier Wit,Instant,5.71,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Rapier Wit,Instant,5.71,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Chase Inspiration,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Divergent Equation,Instant,4.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Fractal Anomaly,Instant,5.35,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Harmonized Trio,Creature — Merfolk Bard Wizard,3.51,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_1,Homesickness,Instant,4.2,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Matterbending Mage,Creature — Human Wizard,3.62,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Matterbending Mage,Creature — Human Wizard,3.62,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Textbook Tabulator,Creature — Frog Wizard,6.99,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Textbook Tabulator,Creature — Frog Wizard,6.99,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Arcane Omens,Sorcery,4.05,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Arcane Omens,Sorcery,4.05,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Postmortem Professor,Creature — Zombie Warlock,5.77,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Archaic's Agony,Sorcery,2.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Blazing Firesinger,Creature — Dwarf Bard,5.5,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_1,Charging Strifeknight,Creature — Spirit Knight,6.51,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Charging Strifeknight,Creature — Spirit Knight,6.51,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Garrison Excavator,Creature — Orc Sorcerer,6.13,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Heated Argument,Instant,3.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Magmablood Archaic,Creature — Avatar,4.59,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Tome Blast,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Tome Blast,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Unsubtle Mockery,Instant,7.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Efflorescence,Instant,4.95,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Glorious Decay,Instant,10.71,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Mindful Biomancer,Creature — Dryad Druid,5.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Noxious Newt,Creature — Salamander,5.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Noxious Newt,Creature — Salamander,5.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Thornfist Striker,Creature — Elf Druid,6.83,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Thornfist Striker,Creature — Elf Druid,6.83,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Wild Hypothesis,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Bogwater Lumaret,Creature — Spirit Frog,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Essenceknit Scholar,Creature — Dryad Warlock,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Pursue the Past,Sorcery,6.38,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Quandrix Charm,Instant,5.3,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,"Sanar, Unfinished Genius",Legendary Creature — Goblin Sorcerer,4.95,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_1,Stirring Honormancer,Creature — Rhino Bard,5.34,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,"Page, Loose Leaf",Legendary Artifact Creature — Construct,3.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Last Gasp,Instant,6.65,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Requisition Raid,Sorcery,5.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Locust Spray,Instant,5.91,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Ascendant Dustspeaker,Creature — Orc Cleric,6.34,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Elite Interceptor,Creature — Human Wizard,7.35,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_1,Erode,Instant,8.35,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Informed Inkwright,Creature — Human Wizard,7.32,A,3.412,True,True,False,False,True,False,False,inkling_tokens|repartee_payoff
+Pool_1,Rapier Wit,Instant,5.71,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Shattered Acolyte,Creature — Dwarf Warlock,6.23,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Shattered Acolyte,Creature — Dwarf Warlock,6.23,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Stand Up for Yourself,Instant,7.55,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,End of the Hunt,Sorcery,7.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Eternal Student,Creature — Zombie Warlock,6.48,C,0.42,True,False,False,False,True,False,False,inkling_tokens
+Pool_1,Grave Researcher,Creature — Troll Warlock,5.51,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_1,Lecturing Scornmage,Creature — Human Warlock,3.51,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_1,Melancholic Poet,Creature — Elf Bard,5.01,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_1,Sneering Shadewriter,Creature — Vampire Warlock,5.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Wander Off,Instant,7.45,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Wander Off,Instant,7.45,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_1,Inkling Mascot,Creature — Inkling Cat,6.51,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_1,Biblioplex Tomekeeper,Artifact Creature — Construct,5.62,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_1,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_1,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Bitter Triumph,Instant,7.55,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Rancorous Archaic,Creature — Avatar,5.32,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Ajani's Response,Instant,4.35,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Dig Site Inventory,Sorcery,5.73,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Dig Site Inventory,Sorcery,5.73,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Group Project,Sorcery,5.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Honorbound Page,Creature — Cat Cleric,5.26,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Owlin Historian,Creature — Bird Cleric,6.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Rapier Wit,Instant,5.71,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Spiritcall Enthusiast,Creature — Cat Cleric,5.51,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Summoned Dromedary,Creature — Spirit Camel,6.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Cheerful Osteomancer,Creature — Orc Warlock,5.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Cheerful Osteomancer,Creature — Orc Warlock,5.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Melancholic Poet,Creature — Elf Bard,5.01,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_2,Sneering Shadewriter,Creature — Vampire Warlock,5.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Molten-Core Maestro,Creature — Goblin Bard,7.17,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,"Abigale, Poet Laureate",Legendary Creature — Bird Bard,6.76,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Fix What's Broken,Sorcery,3.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Moment of Reckoning,Sorcery,3.04,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Render Speechless,Sorcery,4.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Scolding Administrator,Creature — Dwarf Cleric,5.52,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_2,Mage Tower Referee,Artifact Creature — Construct,3.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Culling Ritual,Sorcery,6.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Royal Treatment,Instant,5.75,B,1.573,True,False,True,False,False,True,False,creature_protection|creature_targeting_spell
+Pool_2,Royal Treatment,Instant,5.75,B,1.573,True,False,True,False,False,True,False,creature_protection|creature_targeting_spell
+Pool_2,Deduce,Instant,6.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Stock Up,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Shared Roots,Sorcery — Lesson,5.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Shared Roots,Sorcery — Lesson,5.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Campus Composer,Creature — Merfolk Bard,6.31,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Emeritus of Ideation,Creature — Human Wizard,7.85,B,1.944,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Landscape Painter,Creature — Merfolk Wizard,4.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Muse's Encouragement,Instant,4.55,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Muse's Encouragement,Instant,4.55,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Run Behind,Instant,4.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Textbook Tabulator,Creature — Frog Wizard,6.99,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Cheerful Osteomancer,Creature — Orc Warlock,5.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,"Moseo, Vein's New Dean",Legendary Creature — Bird Skeleton Warlock,4.24,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Archaic's Agony,Sorcery,2.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Artistic Process,Sorcery,3.0,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Goblin Glasswright,Creature — Goblin Sorcerer,5.25,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Heated Argument,Instant,3.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Maelstrom Artisan,Creature — Minotaur Sorcerer,5.51,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Rearing Embermare,Creature — Horse Beast,6.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Strife Scholar,Creature — Orc Sorcerer,6.1,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Strife Scholar,Creature — Orc Sorcerer,6.1,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Tablet of Discovery,Artifact,5.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Tablet of Discovery,Artifact,5.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Thunderdrum Soloist,Creature — Dwarf Bard,7.47,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Zealous Lorecaster,Creature — Giant Sorcerer,4.76,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Burrog Barrage,Instant,5.15,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Burrog Barrage,Instant,5.15,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Chelonian Tackle,Sorcery,2.55,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Chelonian Tackle,Sorcery,2.55,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_2,Follow the Lumarets,Sorcery,4.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Hungry Graffalon,Creature — Giraffe,8.19,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Tenured Concocter,Creature — Troll Druid,6.82,C,0.315,True,False,False,False,False,False,True,(none)
+Pool_2,Vastlands Scavenger,Creature — Bear Druid,8.8,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_2,Bogwater Lumaret,Creature — Spirit Frog,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Embrace the Paradox,Instant,7.58,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Essenceknit Scholar,Creature — Dryad Warlock,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Essenceknit Scholar,Creature — Dryad Warlock,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Grapple with Death,Sorcery,3.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Lorehold Charm,Instant,5.3,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Pest Mascot,Creature — Pest Ape,5.69,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Root Manipulation,Sorcery,3.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Social Snub,Sorcery,4.3,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Spectacular Skywhale,Creature — Elemental Whale,7.59,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Spectacular Skywhale,Creature — Elemental Whale,7.59,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Spirit Mascot,Creature — Spirit Ox,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Stress Dream,Instant,4.4,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Visionary's Dance,Sorcery,4.54,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,Witherbloom Charm,Instant,9.42,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,"Page, Loose Leaf",Legendary Artifact Creature — Construct,3.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_2,"Page, Loose Leaf",Legendary Artifact Creature — Construct,3.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Giant Growth,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Zombify,Sorcery,4.89,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Knockout Maneuver,Sorcery,2.55,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Sundering Archaic,Creature — Avatar,4.51,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Burrog Banemaker,Creature — Frog Warlock,6.28,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Cheerful Osteomancer,Creature — Orc Warlock,5.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Dissection Practice,Instant,5.35,B,1.36,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,End of the Hunt,Sorcery,7.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Leech Collector,Creature — Human Warlock,5.01,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Send in the Pest,Sorcery,4.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Hungry Graffalon,Creature — Giraffe,8.19,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Lumaret's Favor,Instant,5.15,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Noxious Newt,Creature — Salamander,5.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Noxious Newt,Creature — Salamander,5.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Pestbrood Sloth,Creature — Plant Sloth,5.95,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Studious First-Year,Creature — Bear Wizard,4.75,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Vastlands Scavenger,Creature — Bear Druid,8.8,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Old-Growth Educator,Creature — Treefolk Druid,6.46,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Pest Mascot,Creature — Pest Ape,5.69,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Pest Mascot,Creature — Pest Ape,5.69,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,"Witherbloom, the Balancer",Legendary Creature — Elder Dragon,7.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Abrade,Instant,8.45,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Ancestral Anger,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Quick Study,Instant,6.07,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Helping Hand,Sorcery,4.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Repel Calamity,Instant,9.15,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Ajani's Response,Instant,4.35,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,"Ennis, Debate Moderator",Legendary Creature — Human Cleric,1.43,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Inkshape Demonstrator,Creature — Elephant Cleric,7.01,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_3,Interjection,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Owlin Historian,Creature — Bird Cleric,6.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Owlin Historian,Creature — Bird Cleric,6.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Rapier Wit,Instant,5.71,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Rapier Wit,Instant,5.71,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Restoration Seminar,Sorcery — Lesson,7.74,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Soaring Stoneglider,Creature — Elephant Cleric,7.42,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Landscape Painter,Creature — Merfolk Wizard,4.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Pensive Professor,Creature — Human Wizard,6.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Procrastinate,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Spellbook Seeker,Creature — Bird Wizard,6.52,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Textbook Tabulator,Creature — Frog Wizard,6.99,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Duel Tactics,Sorcery,7.41,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Expressive Firedancer,Creature — Human Sorcerer,8.16,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Goblin Glasswright,Creature — Goblin Sorcerer,5.25,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Goblin Glasswright,Creature — Goblin Sorcerer,5.25,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Heated Argument,Instant,3.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Living History,Enchantment,3.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Magmablood Archaic,Creature — Avatar,4.59,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Pigment Wrangler,Creature — Orc Sorcerer,6.57,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Rearing Embermare,Creature — Horse Beast,6.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Tome Blast,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Oracle's Restoration,Sorcery,5.41,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Oracle's Restoration,Sorcery,5.41,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_3,Wild Hypothesis,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Colossus of the Blood Age,Artifact Creature — Construct,5.36,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Embrace the Paradox,Instant,7.58,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Moment of Reckoning,Sorcery,3.04,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Paradox Surveyor,Creature — Elf Druid,5.7,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Proctor's Gaze,Instant,5.6,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Render Speechless,Sorcery,4.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Render Speechless,Sorcery,4.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Spectacular Skywhale,Creature — Elemental Whale,7.59,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Stadium Tidalmage,Creature — Djinn Sorcerer,5.92,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Stirring Honormancer,Creature — Rhino Bard,5.34,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Stress Dream,Instant,4.4,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Vibrant Outburst,Instant,5.0,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Zaffai and the Tempests,Legendary Creature — Human Bard Sorcerer,5.43,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_3,Biblioplex Tomekeeper,Artifact Creature — Construct,5.62,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_3,Diary of Dreams,Artifact — Book,7.4,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Disdainful Stroke,Instant,6.35,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Pongify,Instant,8.35,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Seize the Spoils,Sorcery,5.77,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Ancestral Anger,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Royal Treatment,Instant,5.75,B,1.573,True,False,True,False,False,True,False,creature_protection|creature_targeting_spell
+Pool_4,Deduce,Instant,6.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Transcendent Archaic,Creature — Avatar,6.32,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Primary Research,Enchantment,4.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Campus Composer,Creature — Merfolk Bard,6.31,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Chase Inspiration,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Divergent Equation,Instant,4.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Harmonized Trio,Creature — Merfolk Bard Wizard,3.51,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Muse's Encouragement,Instant,4.55,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Procrastinate,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Procrastinate,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Run Behind,Instant,4.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Spellbook Seeker,Creature — Bird Wizard,6.52,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Tester of the Tangential,Creature — Djinn Wizard,3.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Cheerful Osteomancer,Creature — Orc Warlock,5.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Dissection Practice,Instant,5.35,B,1.36,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Foolish Fate,Instant,8.35,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Masterful Flourish,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Masterful Flourish,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Masterful Flourish,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Melancholic Poet,Creature — Elf Bard,5.01,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,Pull from the Grave,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Scathing Shadelock,Creature — Snake Warlock,6.2,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Sneering Shadewriter,Creature — Vampire Warlock,5.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Sneering Shadewriter,Creature — Vampire Warlock,5.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Zealous Lorecaster,Creature — Giant Sorcerer,4.76,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Aberrant Manawurm,Creature — Wurm,6.31,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Additive Evolution,Enchantment,3.7,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Germination Practicum,Sorcery — Lesson,7.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Shopkeeper's Bane,Creature — Badger Pest,7.01,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Tenured Concocter,Creature — Troll Druid,6.82,C,0.315,True,False,False,False,False,False,True,(none)
+Pool_4,Topiary Lecturer,Creature — Elf Druid,6.78,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Wild Hypothesis,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Colossus of the Blood Age,Artifact Creature — Construct,5.36,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Fractal Mascot,Creature — Fractal Elk,7.12,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Inkling Mascot,Creature — Inkling Cat,6.51,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,Inkling Mascot,Creature — Inkling Cat,6.51,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,"Nita, Forum Conciliator",Legendary Creature — Human Advisor,5.35,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Prismari Charm,Instant,5.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Quandrix Charm,Instant,5.3,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Rapturous Moment,Sorcery,6.88,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Snooping Page,Creature — Human Cleric,5.67,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,Startled Relic Sloth,Creature — Sloth Beast,7.64,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Stress Dream,Instant,4.4,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Visionary's Dance,Sorcery,4.54,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Witherbloom Charm,Instant,9.42,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Burst Lightning,Instant,5.35,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Repel Calamity,Instant,9.15,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Bulk Up,Instant,5.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Duty Beyond Death,Instant,4.95,C,0.675,True,False,False,False,False,True,False,creature_protection
+Pool_4,Ascendant Dustspeaker,Creature — Orc Cleric,6.34,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Elite Interceptor,Creature — Human Wizard,7.35,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Elite Interceptor,Creature — Human Wizard,7.35,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Emeritus of Truce,Creature — Cat Cleric,7.01,A,2.398,True,False,False,True,True,False,False,inkling_tokens|prepare_spell
+Pool_4,Harsh Annotation,Instant,7.65,B,1.859,True,False,True,False,True,False,False,creature_targeting_spell|inkling_tokens
+Pool_4,Owlin Historian,Creature — Bird Cleric,6.91,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Rehearsed Debater,Creature — Djinn Bard,6.17,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,Rehearsed Debater,Creature — Djinn Bard,6.17,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,Stirring Hopesinger,Creature — Bird Bard,6.85,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_4,Stone Docent,Creature — Spirit Chimera,5.49,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Improvisation Capstone,Sorcery — Lesson,7.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Pigment Wrangler,Creature — Orc Sorcerer,6.57,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Strife Scholar,Creature — Orc Sorcerer,6.1,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_4,Unsubtle Mockery,Instant,7.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_4,Molten Note,Sorcery,4.66,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Pursue the Past,Sorcery,6.38,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Spirit Mascot,Creature — Spirit Ox,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,"Page, Loose Leaf",Legendary Artifact Creature — Construct,3.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_4,Flashback,Instant,5.95,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Seize the Spoils,Sorcery,5.77,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Ancestral Anger,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Quick Study,Instant,6.07,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Rancorous Archaic,Creature — Avatar,5.32,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Banishing Betrayal,Instant,5.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Brush Off,Instant,6.2,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Exhibition Tidecaller,Creature — Djinn Wizard,3.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Hydro-Channeler,Creature — Merfolk Wizard,4.22,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Muse Seeker,Creature — Elf Wizard,3.89,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Muse Seeker,Creature — Elf Wizard,3.89,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Expressive Firedancer,Creature — Human Sorcerer,8.16,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,"Mica, Reader of Ruins",Legendary Creature — Human Artificer,6.61,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Rearing Embermare,Creature — Horse Beast,6.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Tackle Artist,Creature — Orc Sorcerer,7.79,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Thunderdrum Soloist,Creature — Dwarf Bard,7.47,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Thunderdrum Soloist,Creature — Dwarf Bard,7.47,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Tome Blast,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Unsubtle Mockery,Instant,7.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Abstract Paintmage,Creature — Djinn Sorcerer,3.37,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Abstract Paintmage,Creature — Djinn Sorcerer,3.37,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Elemental Mascot,Creature — Elemental Bird,9.13,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Stadium Tidalmage,Creature — Djinn Sorcerer,5.92,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Potioner's Trove,Artifact,4.9,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Zombify,Sorcery,4.89,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Ancestral Anger,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Helping Hand,Sorcery,4.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Helping Hand,Sorcery,4.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Hop to It,Sorcery,5.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Repel Calamity,Instant,9.15,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Duty Beyond Death,Instant,4.95,C,0.675,True,False,False,False,False,True,False,creature_protection
+Pool_5,Shared Roots,Sorcery — Lesson,5.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Antiquities on the Loose,Sorcery,5.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Ascendant Dustspeaker,Creature — Orc Cleric,6.34,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Daydream,Sorcery,5.61,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Dig Site Inventory,Sorcery,5.73,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Eager Glyphmage,Creature — Cat Cleric,6.12,C,0.63,True,False,False,False,True,False,False,inkling_tokens
+Pool_5,Group Project,Sorcery,5.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Honorbound Page,Creature — Cat Cleric,5.26,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Shattered Acolyte,Creature — Dwarf Warlock,6.23,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Chase Inspiration,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Harmonized Trio,Creature — Merfolk Bard Wizard,3.51,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Textbook Tabulator,Creature — Frog Wizard,6.99,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Burrog Banemaker,Creature — Frog Warlock,6.28,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,End of the Hunt,Sorcery,7.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Lecturing Scornmage,Creature — Human Warlock,3.51,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_5,Leech Collector,Creature — Human Warlock,5.01,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Melancholic Poet,Creature — Elf Bard,5.01,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_5,Sneering Shadewriter,Creature — Vampire Warlock,5.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Wander Off,Instant,7.45,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Strife Scholar,Creature — Orc Sorcerer,6.1,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Aberrant Manawurm,Creature — Wurm,6.31,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Efflorescence,Instant,4.95,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Efflorescence,Instant,4.95,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Hungry Graffalon,Creature — Giraffe,8.19,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Infirmary Healer,Creature — Cat Cleric,7.35,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Lumaret's Favor,Instant,5.15,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Lumaret's Favor,Instant,5.15,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Noxious Newt,Creature — Salamander,5.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Noxious Newt,Creature — Salamander,5.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Tenured Concocter,Creature — Troll Druid,6.82,C,0.315,True,False,False,False,False,False,True,(none)
+Pool_5,Thornfist Striker,Creature — Elf Druid,6.83,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Topiary Lecturer,Creature — Elf Druid,6.78,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Wild Hypothesis,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,"Abigale, Poet Laureate",Legendary Creature — Bird Bard,6.76,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Applied Geometry,Sorcery,4.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Embrace the Paradox,Instant,7.58,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Fractal Mascot,Creature — Fractal Elk,7.12,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Molten Note,Sorcery,4.66,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Professor Dellian Fel,Legendary Planeswalker — Dellian,9.31,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Pursue the Past,Sorcery,6.38,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Silverquill Charm,Instant,10.0,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_5,Spirit Mascot,Creature — Spirit Ox,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Splatter Technique,Sorcery,7.4,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,"Tam, Observant Sequencer",Legendary Creature — Gorgon Wizard,4.96,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_5,Visionary's Dance,Sorcery,4.54,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_5,Wilt in the Heat,Instant,4.8,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Antiquities on the Loose,Sorcery,5.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Daydream,Sorcery,5.61,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Elite Interceptor,Creature — Human Wizard,7.35,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Elite Interceptor,Creature — Human Wizard,7.35,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Group Project,Sorcery,5.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Shattered Acolyte,Creature — Dwarf Warlock,6.23,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Stand Up for Yourself,Instant,7.55,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Stand Up for Yourself,Instant,7.55,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Stone Docent,Creature — Spirit Chimera,5.49,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Charging Strifeknight,Creature — Spirit Knight,6.51,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Choreographed Sparks,Instant,6.0,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Duel Tactics,Sorcery,7.41,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Heated Argument,Instant,3.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Living History,Enchantment,3.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Pigment Wrangler,Creature — Orc Sorcerer,6.57,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Pigment Wrangler,Creature — Orc Sorcerer,6.57,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Strife Scholar,Creature — Orc Sorcerer,6.1,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,"Aziza, Mage Tower Captain",Legendary Creature — Djinn Sorcerer,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,"Lorehold, the Historian",Legendary Creature — Elder Dragon,8.01,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Spirit Mascot,Creature — Spirit Ox,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Spirit Mascot,Creature — Spirit Ox,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Biblioplex Tomekeeper,Artifact Creature — Construct,5.62,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Mage Tower Referee,Artifact Creature — Construct,3.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Disdainful Stroke,Instant,6.35,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Last Gasp,Instant,6.65,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Giant Growth,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Culling the Weak,Instant,5.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Ancestral Anger,Sorcery,5.41,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Royal Treatment,Instant,5.75,B,1.573,True,False,True,False,False,True,False,creature_protection|creature_targeting_spell
+Pool_6,Bitter Triumph,Instant,7.55,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Duty Beyond Death,Instant,4.95,C,0.675,True,False,False,False,False,True,False,creature_protection
+Pool_6,Together as One,Sorcery,4.0,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Shattered Acolyte,Creature — Dwarf Warlock,6.23,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Deluge Virtuoso,Creature — Human Wizard,5.12,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Encouraging Aviator,Creature — Bird Wizard,6.91,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Flow State,Sorcery,4.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Procrastinate,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Procrastinate,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Procrastinate,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Run Behind,Instant,4.75,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Spellbook Seeker,Creature — Bird Wizard,6.52,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Tester of the Tangential,Creature — Djinn Wizard,3.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Tester of the Tangential,Creature — Djinn Wizard,3.53,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Cheerful Osteomancer,Creature — Orc Warlock,5.11,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Cost of Brilliance,Sorcery,4.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Decorum Dissertation,Sorcery — Lesson,7.5,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Dissection Practice,Instant,5.35,B,1.36,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,End of the Hunt,Sorcery,7.15,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Masterful Flourish,Instant,5.35,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Pox Plague,Sorcery,3.45,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Send in the Pest,Sorcery,4.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Ulna Alley Shopkeep,Creature — Goblin Warlock,5.92,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Wander Off,Instant,7.45,C,0.8,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Rearing Embermare,Creature — Horse Beast,6.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Rearing Embermare,Creature — Horse Beast,6.48,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Burrog Barrage,Instant,5.15,C,0.85,True,False,True,False,False,False,False,creature_targeting_spell
+Pool_6,Efflorescence,Instant,4.95,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Hungry Graffalon,Creature — Giraffe,8.19,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Mindful Biomancer,Creature — Dryad Druid,5.85,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Snarl Song,Sorcery,4.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Snarl Song,Sorcery,4.65,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Studious First-Year,Creature — Bear Wizard,4.75,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Topiary Lecturer,Creature — Elf Druid,6.78,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Vastlands Scavenger,Creature — Bear Druid,8.8,B,1.215,True,False,False,True,False,False,False,prepare_spell
+Pool_6,Wild Hypothesis,Sorcery,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Bogwater Lumaret,Creature — Spirit Frog,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Bogwater Lumaret,Creature — Spirit Frog,4.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Essenceknit Scholar,Creature — Dryad Warlock,4.25,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Imperious Inkmage,Creature — Orc Warlock,6.02,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Old-Growth Educator,Creature — Treefolk Druid,6.46,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Prismari Charm,Instant,5.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Pterafractyl,Creature — Dinosaur Fractal,2.96,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Render Speechless,Sorcery,4.1,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Scolding Administrator,Creature — Dwarf Cleric,5.52,B,1.995,True,True,False,False,False,False,False,repartee_payoff
+Pool_6,Stadium Tidalmage,Creature — Djinn Sorcerer,5.92,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,Mage Tower Referee,Artifact Creature — Construct,3.86,noise,0.0,False,False,False,False,False,False,False,(none)
+Pool_6,"Page, Loose Leaf",Legendary Artifact Creature — Construct,3.45,noise,0.0,False,False,False,False,False,False,False,(none)
