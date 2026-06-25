@@ -1,0 +1,206 @@
+{
+  "label": "Pool_4 (RW SOS Lorehold Flashback)",
+  "pool": "stage2_anchor_pools.json::Pool_4",
+  "cards": "(inline)",
+  "screen_applied": false,
+  "n_cards": 73,
+  "pair_depth": {
+    "WU": {
+      "hard": 3.0,
+      "pseudo": 0,
+      "strict": 3.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "WB": {
+      "hard": 3.0,
+      "pseudo": 0,
+      "strict": 3.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "WR": {
+      "hard": 4.0,
+      "pseudo": 0,
+      "strict": 3.0,
+      "liberal": 4.0,
+      "mar": 0
+    },
+    "WG": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 2.0,
+      "mar": 0
+    },
+    "UB": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 2.0,
+      "mar": 0
+    },
+    "UR": {
+      "hard": 3.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "UG": {
+      "hard": 1.0,
+      "pseudo": 0,
+      "strict": 1.0,
+      "liberal": 1.0,
+      "mar": 0
+    },
+    "BR": {
+      "hard": 3.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "BG": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 2.0,
+      "mar": 0
+    },
+    "RG": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 1.0,
+      "liberal": 2.0,
+      "mar": 0
+    }
+  },
+  "rows": [
+    {
+      "name": "Pongify",
+      "set": "tdc",
+      "ci_str": "U",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "UB",
+        "UR",
+        "UG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Foolish Fate",
+      "set": "sos",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Witherbloom Charm",
+      "set": "sos",
+      "ci_str": "BG",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Burst Lightning",
+      "set": "fdn",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Repel Calamity",
+      "set": "blb",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Harsh Annotation",
+      "set": "sos",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Unsubtle Mockery",
+      "set": "sos",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    }
+  ],
+  "missing": [],
+  "skipped_count": 5
+}

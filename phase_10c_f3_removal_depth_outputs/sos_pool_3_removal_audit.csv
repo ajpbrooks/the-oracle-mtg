@@ -1,0 +1,12 @@
+name,set,color_identity,pairs,bucket,weight,tier,matched_rule,note,narrow_is_removal
+Tome Blast,sos,R,WR UR BR RG,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+Vibrant Outburst,sos,RU,UR,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+End of the Hunt,sos,B,WB UB BR BG,hard,1.0,strict,target (?:\w+ )?opponent exiles? (?:a |an )?(?:\w+ )*(?:creature|planeswalker),,True
+Moment of Reckoning,sos,BW,WB,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Sundering Archaic,sos,C,WU WB WR WG UB UR UG BR BG RG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,False
+Knockout Maneuver,tdm,G,WG UG BG RG,pseudo,0.5,strict,bite_its_power,,False
+Abrade,soc,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Duel Tactics,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Heated Argument,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Ajani's Response,sos,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Repel Calamity,blb,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True

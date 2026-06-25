@@ -1,0 +1,35 @@
+name,set,color_identity,pairs,bucket,weight,tier,matched_rule,note,narrow_is_removal
+Extinction Event,mar,B,WB UB BR BG,hard,1.0,liberal,mass_destroy_exile_each,mass/partial wipe (mana-value/odd-even); conditional,False
+No Mercy,mar,B,WB UB BR BG,hard,1.0,liberal,trigger_destroy_it,reactive / repeatable,False
+M.O.D.O.K.,msh,B,WB UB BR BG,pseudo,0.5,liberal,static_opp_anthem,anthem-on-a-body (§7.2: count or exclude),False
+Massacre Girl,mar,B,WB UB BR BG,pseudo,0.5,liberal,mass_each_creature_debuff,mass shrink; small base (e.g. -1/-1),False
+The Coming of Galactus,msh,BG,BG,hard,1.0,liberal,up_to_one_destroy,may hit nothing; often saga-gated,False
+"Thanos, the Mad Titan",msh,BGRUW,,hard,1.0,liberal,mass_destroy_exile_each,mass/partial wipe (mana-value/odd-even); conditional,False
+"Bullseye, Death Dealer",msh,BR,BR,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+The Ruinous Wrecking Crew,msh,BR,BR,hard,1.0,liberal,edict_sacrifice,opponent chooses the body; anchored to edict phrasing (not sac-cost),False
+Punishing Punch,msh,G,WG UG BG RG,hard,1.0,liberal,bite_twice_power,one-sided fight; immediate fight/bite = hard per kickoff §3.3 + F7 (§7.4),False
+Lightning Strike,msh,R,WR UR BR RG,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+Truck Toss,msh,R,WR UR BR RG,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+Cruel Alliance,msh,B,WB UB BR BG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,True
+"Elektra, Daughter of the Hand",msh,B,WB UB BR BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,False
+Final Act,mar,B,WB UB BR BG,hard,1.0,strict,destroy all creatures,,True
+Hour of Defeat,msh,B,WB UB BR BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Dark Deed,msh,B,WB UB BR BG,pseudo,0.5,strict,temp_-X/-Y_until_eot,,False
+"Ronin, Shadow Stalker",msh,B,WB UB BR BG,pseudo,0.5,strict,temp_-X/-Y_until_eot,,False
+"Killmonger, Scourge of Wakanda",msh,BG,BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,False
+Super-Skrull,msh,BGRUW,,hard,1.0,strict,deals \d+ damage to target creature,,False
+Beast Within,mar,G,WG UG BG RG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Epic Fight,msh,G,WG UG BG RG,pseudo,0.5,strict,fight,,False
+Go Nuts!,msh,G,WG UG BG RG,pseudo,0.5,strict,fight,,False
+"Abomination, Terrifying Titan",msh,GR,RG,pseudo,0.5,strict,fight,,False
+Worlds Within Worlds,msh,GU,UG,hard,1.0,strict,exile all creatures,,True
+Photon Blast Barrage,msh,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Repulsor Blast,msh,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+HULK SMASH!,msh,R,WR UR BR RG,pseudo,0.5,strict,bite_its_power,,False
+Depower,msh,U,WU UB UR UG,pseudo,0.5,strict,temp_-X/-Y_until_eot,,False
+Final Showdown,mar,W,WU WB WR WG,hard,1.0,strict,destroy all creatures,,True
+Murdock's Crusade,msh,W,WU WB WR WG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,True
+Path to Exile,mar,W,WU WB WR WG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,True
+"Red Guardian, Super-Soldier",msh,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,False
+Super Villain Lockup,msh,W,WU WB WR WG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,False
+Web Up,msh,W,WU WB WR WG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,False

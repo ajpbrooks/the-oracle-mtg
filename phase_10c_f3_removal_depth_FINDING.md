@@ -1,6 +1,8 @@
 # F3 broad removal-depth signal — STOP-AND-REPORT (2026-06-19, Claude Code)
 
-**Status: built + ran; PRIMARY PROOF NOT MET → stopped per brief, did NOT tune. Awaiting Cowork decision. NOT merged.**
+> **⚠ SUPERSEDED 2026-06-25 — see `phase_10c_f3_removal_depth_s4_results.md` (finalized) + `phase_10c_f3_removal_depth_s3_investigation.md`.** This stop-and-report fired against the **"~13" anchor, since discredited** (D10c-11/12; ceilings-brief correction). The "13" is the **liberal-weighted B-in-`ci` (14.0)**; the corrected anchor is the **strict band 6–8**, which the parked build's reading of 6/8 already hit. The signal was near-correct; it "failed" a bad target. The §4 finalize adds the strict/liberal split + per-card audits and shows the reconciliation from data — including that the "missed" cards below are NOT phantom (they are real `mar` bonus-sheet sources; M.O.D.O.K. has a real static anthem). Retained as audit trail; the analysis below reflects the 2026-06-19 understanding, not the current one.
+
+**Status (2026-06-19, historical): built + ran; PRIMARY PROOF NOT MET → stopped per brief, did NOT tune. Awaiting Cowork decision. NOT merged.**
 
 Module `removal_depth.py` (branch `f3-removal-depth`) implements the F3 signal exactly as specified:
 adapt the project's existing removal patterns, **drop the instant/sorcery type gate**, keep it conservative,

@@ -1,0 +1,19 @@
+name,set,color_identity,pairs,bucket,weight,tier,matched_rule,note,narrow_is_removal
+Everything Pizza,tmt,BGRUW,,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+Weather Maker,tmt,C,WU WB WR WG UB UR UG BR BG RG,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+Anchovy & Banana Pizza,tmt,B,WB UB BR BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,False
+Death in the Family,tmt,B,WB UB BR BG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,True
+The Cloning of Shredder,tmt,B,WB UB BR BG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,False
+Tainted Treats,tmt,BG,BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+The Last Ronin,tmt,BG,BG,hard,1.0,strict,destroy all creatures,,False
+Karai's Technique,tmt,BW,WB,pseudo,0.5,strict,temp_-X/-Y_until_eot,,False
+Henchbots,tmt,C,WU WB WR WG UB UR UG BR BG RG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,False
+Novel Nunchaku,tmt,G,WG UG BG RG,pseudo,0.5,strict,fight,,False
+Tenderize,tmt,G,WG UG BG RG,pseudo,0.5,strict,bite_its_power,,False
+Bot Bashing Time,tmt,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+"General Traag, Heart of Stone",tmt,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,False
+Manhole Missile,tmt,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Mouser Foundry,tmt,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,False
+Brilliance Unleashed,tmt,RU,UR,hard,1.0,strict,deals \d+ damage to target creature,,True
+Dimensional Exile,tmt,W,WU WB WR WG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,False
+Grounded for Life,tmt,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True

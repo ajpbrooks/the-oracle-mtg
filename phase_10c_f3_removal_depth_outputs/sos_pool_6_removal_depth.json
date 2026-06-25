@@ -1,0 +1,209 @@
+{
+  "label": "Pool_6 (RW SOS Lorehold Flashback)",
+  "pool": "stage2_anchor_pools.json::Pool_6",
+  "cards": "(inline)",
+  "screen_applied": false,
+  "n_cards": 69,
+  "pair_depth": {
+    "WU": {
+      "hard": 1.0,
+      "pseudo": 0,
+      "strict": 1.0,
+      "liberal": 1.0,
+      "mar": 0
+    },
+    "WB": {
+      "hard": 4.0,
+      "pseudo": 0.5,
+      "strict": 4.5,
+      "liberal": 4.5,
+      "mar": 0
+    },
+    "WR": {
+      "hard": 3.0,
+      "pseudo": 0,
+      "strict": 3.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "WG": {
+      "hard": 1.0,
+      "pseudo": 0,
+      "strict": 1.0,
+      "liberal": 1.0,
+      "mar": 0
+    },
+    "UB": {
+      "hard": 3.0,
+      "pseudo": 0.5,
+      "strict": 3.5,
+      "liberal": 3.5,
+      "mar": 0
+    },
+    "UR": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 2.0,
+      "mar": 0
+    },
+    "UG": {
+      "hard": 0,
+      "pseudo": 0,
+      "strict": 0,
+      "liberal": 0,
+      "mar": 0
+    },
+    "BR": {
+      "hard": 5.0,
+      "pseudo": 0.5,
+      "strict": 5.5,
+      "liberal": 5.5,
+      "mar": 0
+    },
+    "BG": {
+      "hard": 3.0,
+      "pseudo": 0.5,
+      "strict": 3.5,
+      "liberal": 3.5,
+      "mar": 0
+    },
+    "RG": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 2.0,
+      "mar": 0
+    }
+  },
+  "rows": [
+    {
+      "name": "Stand Up for Yourself",
+      "set": "sos",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Duel Tactics",
+      "set": "sos",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Heated Argument",
+      "set": "sos",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Last Gasp",
+      "set": "sos",
+      "ci_str": "B",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "temp_-X/-Y_until_eot",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Bitter Triumph",
+      "set": "tdc",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "End of the Hunt",
+      "set": "sos",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "target (?:\\w+ )?opponent exiles? (?:a |an )?(?:\\w+ )*(?:creature|planeswalker)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Wander Off",
+      "set": "sos",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    }
+  ],
+  "missing": [],
+  "skipped_count": 4
+}

@@ -1,0 +1,8 @@
+name,set,color_identity,pairs,bucket,weight,tier,matched_rule,note,narrow_is_removal
+Bitter Triumph,tdc,B,WB UB BR BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+End of the Hunt,sos,B,WB UB BR BG,hard,1.0,strict,target (?:\w+ )?opponent exiles? (?:a |an )?(?:\w+ )*(?:creature|planeswalker),,True
+Wander Off,sos,B,WB UB BR BG,hard,1.0,strict,exile target (?:\w+ )*(?:creature|permanent),,True
+Last Gasp,sos,B,WB UB BR BG,pseudo,0.5,strict,temp_-X/-Y_until_eot,,False
+Duel Tactics,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Heated Argument,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Stand Up for Yourself,sos,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True

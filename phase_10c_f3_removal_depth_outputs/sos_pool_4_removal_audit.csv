@@ -1,0 +1,8 @@
+name,set,color_identity,pairs,bucket,weight,tier,matched_rule,note,narrow_is_removal
+Burst Lightning,fdn,R,WR UR BR RG,hard,1.0,liberal,damage_to_any_target,pinger; equipment combat-triggers precision-guarded out (§7.5),False
+Foolish Fate,sos,B,WB UB BR BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Witherbloom Charm,sos,BG,BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Unsubtle Mockery,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Pongify,tdc,U,WU UB UR UG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Harsh Annotation,sos,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Repel Calamity,blb,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True

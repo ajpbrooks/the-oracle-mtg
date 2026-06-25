@@ -1,0 +1,667 @@
+{
+  "label": "msh",
+  "pool": "msh_claude_opus_4_6_20260614T150313Z_screened.json",
+  "cards": "marvel_msh_card_data.json",
+  "screen_applied": true,
+  "n_cards": 314,
+  "pair_depth": {
+    "WU": {
+      "hard": 6.0,
+      "pseudo": 0.5,
+      "strict": 6.5,
+      "liberal": 6.5,
+      "mar": 2.0
+    },
+    "WB": {
+      "hard": 12.0,
+      "pseudo": 2.0,
+      "strict": 11.0,
+      "liberal": 14.0,
+      "mar": 5.5
+    },
+    "WR": {
+      "hard": 10.0,
+      "pseudo": 0.5,
+      "strict": 8.5,
+      "liberal": 10.5,
+      "mar": 2.0
+    },
+    "WG": {
+      "hard": 8.0,
+      "pseudo": 1.0,
+      "strict": 8.0,
+      "liberal": 9.0,
+      "mar": 3.0
+    },
+    "UB": {
+      "hard": 6.0,
+      "pseudo": 2.5,
+      "strict": 5.5,
+      "liberal": 8.5,
+      "mar": 3.5
+    },
+    "UR": {
+      "hard": 4.0,
+      "pseudo": 1.0,
+      "strict": 3.0,
+      "liberal": 5.0,
+      "mar": 0
+    },
+    "UG": {
+      "hard": 3.0,
+      "pseudo": 1.5,
+      "strict": 3.5,
+      "liberal": 4.5,
+      "mar": 1.0
+    },
+    "BR": {
+      "hard": 12.0,
+      "pseudo": 2.5,
+      "strict": 7.5,
+      "liberal": 14.5,
+      "mar": 3.5
+    },
+    "BG": {
+      "hard": 10.0,
+      "pseudo": 3.0,
+      "strict": 8.0,
+      "liberal": 13.0,
+      "mar": 4.5
+    },
+    "RG": {
+      "hard": 6.0,
+      "pseudo": 2.0,
+      "strict": 5.0,
+      "liberal": 8.0,
+      "mar": 1.0
+    }
+  },
+  "rows": [
+    {
+      "name": "The Coming of Galactus",
+      "set": "msh",
+      "ci_str": "BG",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "up_to_one_destroy",
+      "note": "may hit nothing; often saga-gated",
+      "src": "other-permanent",
+      "pairs": [
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Elektra, Daughter of the Hand",
+      "set": "msh",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "HULK SMASH!",
+      "set": "msh",
+      "ci_str": "R",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "bite_its_power",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Super-Skrull",
+      "set": "msh",
+      "ci_str": "BGRUW",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [],
+      "narrow": false
+    },
+    {
+      "name": "Go Nuts!",
+      "set": "msh",
+      "ci_str": "G",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "fight",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Super Villain Lockup",
+      "set": "msh",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Thanos, the Mad Titan",
+      "set": "msh",
+      "ci_str": "BGRUW",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "mass_destroy_exile_each",
+      "note": "mass/partial wipe (mana-value/odd-even); conditional",
+      "src": "creature-borne",
+      "pairs": [],
+      "narrow": false
+    },
+    {
+      "name": "Abomination, Terrifying Titan",
+      "set": "msh",
+      "ci_str": "GR",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "fight",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Worlds Within Worlds",
+      "set": "msh",
+      "ci_str": "GU",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile all creatures",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "UG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Depower",
+      "set": "msh",
+      "ci_str": "U",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "temp_-X/-Y_until_eot",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "UB",
+        "UR",
+        "UG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "set": "msh",
+      "ci_str": "B",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "liberal",
+      "rule": "static_opp_anthem",
+      "note": "anthem-on-a-body (\u00a77.2: count or exclude)",
+      "src": "creature-borne",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Epic Fight",
+      "set": "msh",
+      "ci_str": "G",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "fight",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Dark Deed",
+      "set": "msh",
+      "ci_str": "B",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "temp_-X/-Y_until_eot",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "The Ruinous Wrecking Crew",
+      "set": "msh",
+      "ci_str": "BR",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "edict_sacrifice",
+      "note": "opponent chooses the body; anchored to edict phrasing (not sac-cost)",
+      "src": "creature-borne",
+      "pairs": [
+        "BR"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Killmonger, Scourge of Wakanda",
+      "set": "msh",
+      "ci_str": "BG",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Truck Toss",
+      "set": "msh",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Repulsor Blast",
+      "set": "msh",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Bullseye, Death Dealer",
+      "set": "msh",
+      "ci_str": "BR",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "creature-borne",
+      "pairs": [
+        "BR"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Lightning Strike",
+      "set": "msh",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Murdock's Crusade",
+      "set": "msh",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Web Up",
+      "set": "msh",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Hour of Defeat",
+      "set": "msh",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Punishing Punch",
+      "set": "msh",
+      "ci_str": "G",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "bite_twice_power",
+      "note": "one-sided fight; immediate fight/bite = hard per kickoff \u00a73.3 + F7 (\u00a77.4)",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Red Guardian, Super-Soldier",
+      "set": "msh",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Cruel Alliance",
+      "set": "msh",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Ronin, Shadow Stalker",
+      "set": "msh",
+      "ci_str": "B",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "temp_-X/-Y_until_eot",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Photon Blast Barrage",
+      "set": "msh",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Massacre Girl",
+      "set": "mar",
+      "ci_str": "B",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "liberal",
+      "rule": "mass_each_creature_debuff",
+      "note": "mass shrink; small base (e.g. -1/-1)",
+      "src": "creature-borne",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "No Mercy",
+      "set": "mar",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "trigger_destroy_it",
+      "note": "reactive / repeatable",
+      "src": "other-permanent",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Final Showdown",
+      "set": "mar",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy all creatures",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Beast Within",
+      "set": "mar",
+      "ci_str": "G",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Final Act",
+      "set": "mar",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy all creatures",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Path to Exile",
+      "set": "mar",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Extinction Event",
+      "set": "mar",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "mass_destroy_exile_each",
+      "note": "mass/partial wipe (mana-value/odd-even); conditional",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    }
+  ],
+  "missing": [],
+  "skipped_count": 0
+}
