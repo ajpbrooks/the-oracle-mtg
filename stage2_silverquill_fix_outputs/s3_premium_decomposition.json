@@ -1,0 +1,640 @@
+{
+  "regime": "rules-fallback (no ANTHROPIC_API_KEY) \u2014 matches committed snapshot baseline",
+  "baseline_picks": [
+    {
+      "pool": "Pool_1",
+      "expected": "BW SOS Silverquill Repartee",
+      "pick": "BW+G SOS Silverquill Repartee",
+      "hit": true,
+      "viability": 9.91
+    },
+    {
+      "pool": "Pool_2",
+      "expected": "BW SOS Silverquill Repartee",
+      "pick": "BW+R SOS Silverquill Repartee",
+      "hit": true,
+      "viability": 8.23
+    },
+    {
+      "pool": "Pool_3",
+      "expected": "BG SOS Witherbloom Lifegain",
+      "pick": "BW+R SOS Silverquill Repartee",
+      "hit": false,
+      "viability": 9.35
+    },
+    {
+      "pool": "Pool_4",
+      "expected": "RW SOS Lorehold Flashback",
+      "pick": "RW+U SOS Lorehold Flashback",
+      "hit": true,
+      "viability": 9.26
+    },
+    {
+      "pool": "Pool_5",
+      "expected": "RU SOS Prismari Opus",
+      "pick": "BW+R SOS Silverquill Repartee",
+      "hit": false,
+      "viability": 9.67
+    },
+    {
+      "pool": "Pool_6",
+      "expected": "RW SOS Lorehold Flashback",
+      "pick": "BW+R SOS Silverquill Repartee",
+      "hit": false,
+      "viability": 9.36
+    }
+  ],
+  "per_engine_tags": [
+    {
+      "pool": "Pool_1",
+      "nonland": 76,
+      "SOS Lorehold Flashback": 17,
+      "SOS Prismari Opus": 8,
+      "SOS Quandrix Increment": 5,
+      "SOS Silverquill Repartee": 20,
+      "SOS Witherbloom Lifegain": 9
+    },
+    {
+      "pool": "Pool_2",
+      "nonland": 77,
+      "SOS Lorehold Flashback": 9,
+      "SOS Prismari Opus": 8,
+      "SOS Quandrix Increment": 2,
+      "SOS Silverquill Repartee": 21,
+      "SOS Witherbloom Lifegain": 9
+    },
+    {
+      "pool": "Pool_3",
+      "nonland": 74,
+      "SOS Lorehold Flashback": 9,
+      "SOS Prismari Opus": 7,
+      "SOS Quandrix Increment": 6,
+      "SOS Silverquill Repartee": 20,
+      "SOS Witherbloom Lifegain": 10
+    },
+    {
+      "pool": "Pool_4",
+      "nonland": 76,
+      "SOS Lorehold Flashback": 17,
+      "SOS Prismari Opus": 10,
+      "SOS Quandrix Increment": 8,
+      "SOS Silverquill Repartee": 25,
+      "SOS Witherbloom Lifegain": 10
+    },
+    {
+      "pool": "Pool_5",
+      "nonland": 77,
+      "SOS Lorehold Flashback": 17,
+      "SOS Prismari Opus": 13,
+      "SOS Quandrix Increment": 6,
+      "SOS Silverquill Repartee": 21,
+      "SOS Witherbloom Lifegain": 11
+    },
+    {
+      "pool": "Pool_6",
+      "nonland": 77,
+      "SOS Lorehold Flashback": 17,
+      "SOS Prismari Opus": 6,
+      "SOS Quandrix Increment": 7,
+      "SOS Silverquill Repartee": 23,
+      "SOS Witherbloom Lifegain": 12
+    }
+  ],
+  "silver_tier_breakdown": [
+    {
+      "pool": "Pool_1",
+      "S": 0,
+      "A": 1,
+      "B": 9,
+      "C": 11,
+      "noise": 55
+    },
+    {
+      "pool": "Pool_2",
+      "S": 0,
+      "A": 0,
+      "B": 18,
+      "C": 9,
+      "noise": 50
+    },
+    {
+      "pool": "Pool_3",
+      "S": 0,
+      "A": 0,
+      "B": 12,
+      "C": 10,
+      "noise": 52
+    },
+    {
+      "pool": "Pool_4",
+      "S": 0,
+      "A": 1,
+      "B": 19,
+      "C": 10,
+      "noise": 46
+    },
+    {
+      "pool": "Pool_5",
+      "S": 0,
+      "A": 0,
+      "B": 9,
+      "C": 13,
+      "noise": 55
+    },
+    {
+      "pool": "Pool_6",
+      "S": 0,
+      "A": 0,
+      "B": 14,
+      "C": 12,
+      "noise": 51
+    }
+  ],
+  "role_decomposition": [
+    {
+      "pool": "Pool_1",
+      "tagged_total": 21,
+      "R1_fired_any": 4,
+      "R1_fired_and_tagged": 4,
+      "tag_with_R1": 4,
+      "tag_R2_only": 10,
+      "tag_R2_plus_nonR1": 0,
+      "tag_other_nonR1R2": 7,
+      "tag_R2_fired_any": 10,
+      "src_R1_repartee_payoff": 4,
+      "src_R2_creature_targeting": 10,
+      "src_R3_prepare_spell": 6,
+      "src_R4_inkling_tokens": 2,
+      "src_R5_creature_protection": 0
+    },
+    {
+      "pool": "Pool_2",
+      "tagged_total": 27,
+      "R1_fired_any": 2,
+      "R1_fired_and_tagged": 2,
+      "tag_with_R1": 2,
+      "tag_R2_only": 8,
+      "tag_R2_plus_nonR1": 2,
+      "tag_other_nonR1R2": 15,
+      "tag_R2_fired_any": 10,
+      "src_R1_repartee_payoff": 2,
+      "src_R2_creature_targeting": 10,
+      "src_R3_prepare_spell": 14,
+      "src_R4_inkling_tokens": 0,
+      "src_R5_creature_protection": 2
+    },
+    {
+      "pool": "Pool_3",
+      "tagged_total": 22,
+      "R1_fired_any": 1,
+      "R1_fired_and_tagged": 1,
+      "tag_with_R1": 1,
+      "tag_R2_only": 11,
+      "tag_R2_plus_nonR1": 0,
+      "tag_other_nonR1R2": 10,
+      "tag_R2_fired_any": 11,
+      "src_R1_repartee_payoff": 1,
+      "src_R2_creature_targeting": 11,
+      "src_R3_prepare_spell": 10,
+      "src_R4_inkling_tokens": 0,
+      "src_R5_creature_protection": 0
+    },
+    {
+      "pool": "Pool_4",
+      "tagged_total": 30,
+      "R1_fired_any": 7,
+      "R1_fired_and_tagged": 7,
+      "tag_with_R1": 7,
+      "tag_R2_only": 9,
+      "tag_R2_plus_nonR1": 2,
+      "tag_other_nonR1R2": 12,
+      "tag_R2_fired_any": 11,
+      "src_R1_repartee_payoff": 7,
+      "src_R2_creature_targeting": 11,
+      "src_R3_prepare_spell": 10,
+      "src_R4_inkling_tokens": 2,
+      "src_R5_creature_protection": 2
+    },
+    {
+      "pool": "Pool_5",
+      "tagged_total": 22,
+      "R1_fired_any": 2,
+      "R1_fired_and_tagged": 2,
+      "tag_with_R1": 2,
+      "tag_R2_only": 10,
+      "tag_R2_plus_nonR1": 0,
+      "tag_other_nonR1R2": 10,
+      "tag_R2_fired_any": 10,
+      "src_R1_repartee_payoff": 2,
+      "src_R2_creature_targeting": 10,
+      "src_R3_prepare_spell": 7,
+      "src_R4_inkling_tokens": 1,
+      "src_R5_creature_protection": 1
+    },
+    {
+      "pool": "Pool_6",
+      "tagged_total": 26,
+      "R1_fired_any": 1,
+      "R1_fired_and_tagged": 1,
+      "tag_with_R1": 1,
+      "tag_R2_only": 12,
+      "tag_R2_plus_nonR1": 1,
+      "tag_other_nonR1R2": 12,
+      "tag_R2_fired_any": 13,
+      "src_R1_repartee_payoff": 1,
+      "src_R2_creature_targeting": 13,
+      "src_R3_prepare_spell": 11,
+      "src_R4_inkling_tokens": 0,
+      "src_R5_creature_protection": 2
+    }
+  ],
+  "r1_payoff_cards": {
+    "Pool_1": [
+      {
+        "name": "Informed Inkwright",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Lecturing Scornmage",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Melancholic Poet",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Inkling Mascot",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      }
+    ],
+    "Pool_2": [
+      {
+        "name": "Melancholic Poet",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Scolding Administrator",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      }
+    ],
+    "Pool_3": [
+      {
+        "name": "Inkshape Demonstrator",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      }
+    ],
+    "Pool_4": [
+      {
+        "name": "Melancholic Poet",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Inkling Mascot",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Inkling Mascot",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Snooping Page",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Rehearsed Debater",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Rehearsed Debater",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Stirring Hopesinger",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      }
+    ],
+    "Pool_5": [
+      {
+        "name": "Lecturing Scornmage",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      },
+      {
+        "name": "Melancholic Poet",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      }
+    ],
+    "Pool_6": [
+      {
+        "name": "Scolding Administrator",
+        "evidence": [
+          [
+            0.95,
+            "Repartee \u2014 Whenever you cast an instant or sorcery spell that targets a creature"
+          ]
+        ]
+      }
+    ]
+  },
+  "premium_echo_silverquill_BW": [
+    {
+      "pool": "Pool_1",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 6.407,
+      "tagged_in_top23": 12,
+      "avg_quality_tagged": 6.846,
+      "depth_factor": 1.0,
+      "premium_raw": 6.846,
+      "premium_after_alignment": 6.846,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.068
+    },
+    {
+      "pool": "Pool_2",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 5.358,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 5.529,
+      "depth_factor": 1.0,
+      "premium_raw": 5.529,
+      "premium_after_alignment": 5.529,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.032
+    },
+    {
+      "pool": "Pool_3",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 5.994,
+      "tagged_in_top23": 7,
+      "avg_quality_tagged": 6.086,
+      "depth_factor": 1.0,
+      "premium_raw": 6.086,
+      "premium_after_alignment": 6.086,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.015
+    },
+    {
+      "pool": "Pool_4",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 6.452,
+      "tagged_in_top23": 17,
+      "avg_quality_tagged": 6.608,
+      "depth_factor": 1.0,
+      "premium_raw": 6.608,
+      "premium_after_alignment": 6.608,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.024
+    },
+    {
+      "pool": "Pool_5",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 6.05,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 6.532,
+      "depth_factor": 1.0,
+      "premium_raw": 6.532,
+      "premium_after_alignment": 6.532,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.08
+    },
+    {
+      "pool": "Pool_6",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 6.308,
+      "tagged_in_top23": 13,
+      "avg_quality_tagged": 6.462,
+      "depth_factor": 1.0,
+      "premium_raw": 6.462,
+      "premium_after_alignment": 6.462,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.024
+    }
+  ],
+  "premium_echo_lorehold_RW": [
+    {
+      "pool": "Pool_1",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.234,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 6.134,
+      "depth_factor": 1.0,
+      "premium_raw": 6.134,
+      "premium_after_alignment": 6.134,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.984
+    },
+    {
+      "pool": "Pool_2",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 5.693,
+      "tagged_in_top23": 5,
+      "avg_quality_tagged": 5.752,
+      "depth_factor": 0.714,
+      "premium_raw": 4.109,
+      "premium_after_alignment": 4.109,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.722
+    },
+    {
+      "pool": "Pool_3",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.456,
+      "tagged_in_top23": 5,
+      "avg_quality_tagged": 6.812,
+      "depth_factor": 0.714,
+      "premium_raw": 4.866,
+      "premium_after_alignment": 4.866,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.754
+    },
+    {
+      "pool": "Pool_4",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.622,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 6.406,
+      "depth_factor": 1.0,
+      "premium_raw": 6.406,
+      "premium_after_alignment": 6.406,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.967
+    },
+    {
+      "pool": "Pool_5",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.39,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 6.059,
+      "depth_factor": 1.0,
+      "premium_raw": 6.059,
+      "premium_after_alignment": 6.059,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.948
+    },
+    {
+      "pool": "Pool_6",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.336,
+      "tagged_in_top23": 9,
+      "avg_quality_tagged": 6.142,
+      "depth_factor": 1.0,
+      "premium_raw": 6.142,
+      "premium_after_alignment": 6.142,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.969
+    }
+  ],
+  "premium_expected_config": [
+    {
+      "pool": "Pool_1",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 6.407,
+      "tagged_in_top23": 12,
+      "avg_quality_tagged": 6.846,
+      "depth_factor": 1.0,
+      "premium_raw": 6.846,
+      "premium_after_alignment": 6.846,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.068
+    },
+    {
+      "pool": "Pool_2",
+      "config": "BW SOS Silverquill Repartee",
+      "avg_top23": 5.358,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 5.529,
+      "depth_factor": 1.0,
+      "premium_raw": 5.529,
+      "premium_after_alignment": 5.529,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.032
+    },
+    {
+      "pool": "Pool_3",
+      "config": "BG SOS Witherbloom Lifegain",
+      "avg_top23": 5.947,
+      "tagged_in_top23": 8,
+      "avg_quality_tagged": 5.8,
+      "depth_factor": 1.0,
+      "premium_raw": 5.8,
+      "premium_after_alignment": 5.8,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.975
+    },
+    {
+      "pool": "Pool_4",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.622,
+      "tagged_in_top23": 10,
+      "avg_quality_tagged": 6.406,
+      "depth_factor": 1.0,
+      "premium_raw": 6.406,
+      "premium_after_alignment": 6.406,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.967
+    },
+    {
+      "pool": "Pool_5",
+      "config": "RU SOS Prismari Opus",
+      "avg_top23": 6.365,
+      "tagged_in_top23": 7,
+      "avg_quality_tagged": 7.486,
+      "depth_factor": 1.0,
+      "premium_raw": 7.486,
+      "premium_after_alignment": 7.486,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 1.176
+    },
+    {
+      "pool": "Pool_6",
+      "config": "RW SOS Lorehold Flashback",
+      "avg_top23": 6.336,
+      "tagged_in_top23": 9,
+      "avg_quality_tagged": 6.142,
+      "depth_factor": 1.0,
+      "premium_raw": 6.142,
+      "premium_after_alignment": 6.142,
+      "alignment": 1.0,
+      "echo_ratio_premium_over_avgtop23": 0.969
+    }
+  ]
+}
