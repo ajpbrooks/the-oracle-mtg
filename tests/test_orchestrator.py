@@ -7,8 +7,9 @@ SOS-only, stops at Stage 3. It does NOT exercise Stage 4/5 or the profiler->engi
 adapter (fork A): those are out of scope by the kickoff and are only *surfaced*
 here, never asserted as correct. The Stage 2 Silverquill over-fire was FIXED
 2026-06-25 (L1 payoff-conditional fuel + L2 distinctiveness-weighted premium);
-the snapshot (section 7) now records 5/6, with Pool_3 the lone remaining miss
-(a flagged out-of-scope healthy-Lorehold-vs-Witherbloom call).
+section 7 is now a TOLERANT pick assertion (4 deterministic HITs + Pool_3 a
+documented miss vs the Witherbloom label + Pool_5 a tolerated 0.08-margin
+coin-flip), which PASSes in both the warm/LLM and cold/rules-only regimes.
 
 What it checks (HARD = affects exit code):
   1. HARD  Happy path / structural freeze -- all 6 SOS anchor pools build a top deck
@@ -22,25 +23,27 @@ What it checks (HARD = affects exit code):
   5. HARD  goodstuff archetype path builds without error.
   6. HARD  Degenerate inputs -- empty pool -> errors populated, no exception;
            build="all" -> one build per ranked config.
-  7. INFO  Stage 2 archetype-pick SNAPSHOT (NON-gating) -- prints the current
-           expected-vs-#1 table and flags drift from the recorded baseline (now 5/6
-           after the over-fire fix). It is deliberately NOT a pass/fail assert: the
-           lone remaining miss (Pool_3) is a flagged out-of-scope calibration call,
-           and freezing picks as a hard gate would over-constrain future tuning. The
-           drift line surfaces any change for review.
+  7. HARD  Stage 2 archetype-pick SNAPSHOT (TOLERANT assertion) -- asserts each
+           pool's #1 archetype. Pool_5 is a 0.08-margin coin-flip tolerated as
+           {Prismari, Lorehold} (warm/LLM -> Lorehold, cold/rules -> Prismari --
+           both pass); the other 5 assert deterministically (Pool_1/2 Silverquill,
+           Pool_4/6 Lorehold = HIT; Pool_3 Lorehold = a documented MISS vs the
+           Witherbloom anchor label, routed to label-review -- not a gate failure).
+           See the revised §2 of stage2_snapshot_reproducibility_brief_2026-06-25.md
+           and stage2_snapshot_reproducibility_s1_findings_2026-06-25.md.
 
-Determinism note (recorded with the baseline below): select_archetypes and the deck
-output were verified DETERMINISTIC across repeated runs in the rules-fallback regime.
-Stage 1 load_pool() attempts Haiku LLM overrides for low-confidence cards; with no
-ANTHROPIC_API_KEY each attempt fails, is caught, and falls back to the rules-based
-base_quality (you will see [LLM OVERRIDE FAIL] noise -- muted here, harmless). The
-STRUCTURAL invariants (1-6) hold in either regime; the pick/deck SNAPSHOT (7) is
-specific to the no-key rules-fallback regime and is informational for that reason.
+Regime note: Stage 1 load_pool() applies Haiku LLM overrides to low-confidence cards
+when a key + warm llm_cache_stage1.sqlite are present (deployment "warm" regime); with
+no key/cache each attempt falls back to rules-based base_quality (the "cold" regime;
+you will see [LLM OVERRIDE FAIL] noise -- muted here, harmless). The §1 investigation
+pinned that ONLY Pool_5's #1 flips between the two regimes (warm -> Lorehold, cold ->
+Prismari, a 0.08 coin-flip); the structural invariants (1-6) and the other 5 picks are
+regime-stable. Section 7's tolerance is exactly that one pool, so it PASSes in BOTH.
 
 Usage:
     python tests/test_orchestrator.py
-Exit code: 0 = all HARD sections pass, 1 = any HARD section fails. Snapshot drift (7)
-prints a warning but does NOT change the exit code.
+Exit code: 0 = all HARD sections pass, 1 = any HARD section fails. Section 7 is now a
+HARD tolerant assertion and DOES affect the exit code.
 """
 
 import contextlib
@@ -74,27 +77,27 @@ MUST_INCLUDE_JSON = "must_include_confirmations_2026-05-15.json"
 DECK_SIZE = 23
 
 # ---------------------------------------------------------------------------
-# Frozen baseline -- updated 2026-06-25 after the Stage 2 Silverquill over-fire fix
-# (L1 payoff-conditional fuel + L2 distinctiveness-weighted premium; branch
-# stage2-silverquill-fix). Rules-fallback regime (no ANTHROPIC_API_KEY). 6/6
-# structural freeze; now 5/6 expected-archetype match (was 3/6).
-#   FIXED by the over-fire fix: Pool_5 -> RU Prismari, Pool_6 -> RW Lorehold.
-#   HELD: Pool_1/2 -> Silverquill, Pool_4 -> Lorehold.
-#   REMAINING MISS: Pool_3. This is NOT a Silverquill over-fire -- once Silverquill
-#   is de-degenerated the honest #1 is a HEALTHY RW Lorehold (echo 0.754, A-tier
-#   core) that out-scores BG Witherbloom (better top-23 quality + more removal).
-#   Flagged out-of-scope (Lorehold-vs-Witherbloom calibration; Pool_3 went 0-2);
-#   see stage2_silverquill_fix_outputs/s4_lever_analysis_and_scope_flag.md.
-# Compared on (main_colors, splash_colors, archetype); viability floats intentionally
-# excluded to keep the snapshot stable.
+# Expected #1 ARCHETYPE per pool -- tolerant assertion (revised 2026-06-25; the
+# brief's "DECISION + revised §2" + stage2_snapshot_reproducibility_s1_findings_
+# 2026-06-25.md). The §1 investigation pinned that the Pool_5 flip is driven by the
+# Stage-1 scoring REGIME (warm/LLM-override -> Lorehold; cold/rules-only -> Prismari),
+# a genuine 0.08-margin coin-flip -- so Pool_5 is tolerated as EITHER side and the
+# snapshot passes in both regimes. The other 5 picks are regime-stable.
+#   NOTE Pool_3's expected #1 is RW Lorehold, a DOCUMENTED MISS vs its BG Witherbloom
+#   anchor label (Lorehold honestly out-scores Witherbloom in both regimes; routed to
+#   the near-tie/label review). It is asserted as Lorehold because that is what the
+#   engine deterministically returns -- NOT because the Witherbloom label was abandoned.
+# Asserted on archetype only (the snapshot's unit); colors/splash are printed for
+# visibility but not gated (a splash can shift with the scoring regime). Supersedes
+# the old EXPECTED_PICK_SNAPSHOT full-tuple/DRIFT framing.
 # ---------------------------------------------------------------------------
-EXPECTED_PICK_SNAPSHOT = {
-    "Pool_1": (["B", "W"], ["G"], "SOS Silverquill Repartee"),  # HIT (held)
-    "Pool_2": (["B", "W"], ["R"], "SOS Silverquill Repartee"),  # HIT (held; knife-edge vs Prismari)
-    "Pool_3": (["R", "W"], ["U"], "SOS Lorehold Flashback"),    # miss (exp BG Witherbloom; healthy Lorehold, out-of-scope)
-    "Pool_4": (["R", "W"], ["U"], "SOS Lorehold Flashback"),    # HIT (held)
-    "Pool_5": (["R", "U"], ["W"], "SOS Prismari Opus"),         # HIT (FIXED -- was BW Silverquill)
-    "Pool_6": (["R", "W"], ["B"], "SOS Lorehold Flashback"),    # HIT (FIXED -- was BW Silverquill)
+EXPECTED_PICK_ARCHETYPE = {
+    "Pool_1": {"SOS Silverquill Repartee"},                      # HIT vs label
+    "Pool_2": {"SOS Silverquill Repartee"},                      # HIT vs label (knife-edge vs Prismari cold)
+    "Pool_3": {"SOS Lorehold Flashback"},                        # documented MISS vs BG Witherbloom label
+    "Pool_4": {"SOS Lorehold Flashback"},                        # HIT vs label
+    "Pool_5": {"SOS Prismari Opus", "SOS Lorehold Flashback"},   # tolerated coin-flip (0.08 margin)
+    "Pool_6": {"SOS Lorehold Flashback"},                        # HIT vs label
 }
 
 
@@ -318,50 +321,51 @@ def section_degenerate():
 
 
 # ===========================================================================
-# 7. Stage 2 archetype-pick SNAPSHOT (INFORMATIONAL -- non-gating)
+# 7. Stage 2 archetype-pick SNAPSHOT (HARD -- tolerant assertion)
 # ===========================================================================
 
+_ARCH_SHORT = {
+    "SOS Prismari Opus": "Prismari", "SOS Lorehold Flashback": "Lorehold",
+    "SOS Silverquill Repartee": "Silverquill", "SOS Witherbloom Lifegain": "Witherbloom",
+    "SOS Quandrix Increment": "Quandrix", "goodstuff": "goodstuff",
+}
+
+
 def section_pick_snapshot(happy_results):
-    print("\n[7] STAGE 2 PICK SNAPSHOT (informational -- does NOT affect exit code)")
-    print("    Recorded baseline: 6/6 build Optimal; 5/6 expected-vs-#1 archetype match")
-    print("    (after the 2026-06-25 Silverquill over-fire fix). The lone miss is Pool_3,")
-    print("    a flagged out-of-scope healthy-Lorehold-vs-Witherbloom call (NOT asserted).")
+    print("\n[7] STAGE 2 PICK SNAPSHOT (HARD -- tolerant assertion on the #1 archetype)")
+    print("    4 deterministic HITs (Pool_1/2/4/6) / 1 documented miss (Pool_3, label-review) /")
+    print("    1 tolerated coin-flip (Pool_5, 0.08 margin; warm->Lorehold, cold->Prismari, both pass).")
     anchors = {p["pool_id"]: p for p in load_anchor_pools()}
-    drift = []
-    n_match = 0
-    print(f"    {'pool':<7} {'expected':<28} {'stage2 #1 pick':<30} {'match':<5} snapshot")
+    ok = True
+    print(f"    {'pool':<7} {'expected #1 archetype':<32} {'stage2 #1 pick':<26} result")
     for pid in ["Pool_1", "Pool_2", "Pool_3", "Pool_4", "Pool_5", "Pool_6"]:
         res = happy_results.get(pid)
         if not res or not res["stage2_configs"]:
-            drift.append(f"{pid}: no config")
+            ok &= _check(f"{pid}: stage2 produced a #1 config", False, "no config")
             continue
         c = res["stage2_configs"][0]
-        cur = (list(c["main_colors"]), list(c["splash_colors"]), c["archetype"])
+        arch = c["archetype"]
+        allowed = EXPECTED_PICK_ARCHETYPE[pid]
         a = anchors[pid]
-        exp = "".join(a["expected_main_colors"]) + " " + a["expected_archetype"]
         pick = ("".join(c["main_colors"])
                 + ("+" + "".join(c["splash_colors"]) if c["splash_colors"] else "")
-                + " " + c["archetype"])
-        is_match = (sorted(c["main_colors"]) == sorted(a["expected_main_colors"])
-                    and c["archetype"] == a["expected_archetype"])
-        n_match += is_match
-        base = EXPECTED_PICK_SNAPSHOT.get(pid)
-        same = (base is not None
-                and cur[0] == base[0] and cur[1] == base[1] and cur[2] == base[2])
-        if not same:
-            drift.append(f"{pid}: baseline={base} now={cur}")
-        print(f"    {pid:<7} {exp:<28} {pick:<30} "
-              f"{('HIT' if is_match else 'miss'):<5} {'(baseline)' if same else 'DRIFT'}")
+                + " " + _ARCH_SHORT.get(arch, arch))
+        passed = arch in allowed
+        if not passed:
+            tag = ">>> FAIL <<<"
+        elif pid == "Pool_5":
+            tag = f"coin-flip ({_ARCH_SHORT.get(arch, arch)})"
+        elif arch == a["expected_archetype"]:
+            tag = "HIT"
+        else:
+            tag = "miss (label-review)"
+        exp_str = " | ".join(_ARCH_SHORT.get(x, x) for x in sorted(allowed))
+        print(f"    {pid:<7} {exp_str:<32} {pick:<26} {tag}")
+        ok &= passed
 
-    print(f"\n    expected-vs-#1 match this run: {n_match}/6 (baseline 5/6 post over-fire fix)")
-    if drift:
-        print("    [SNAPSHOT DRIFT] Stage 2 picks changed from the recorded baseline:")
-        for d in drift:
-            print(f"      - {d}")
-        print("    -> Review intended (e.g. the Silverquill over-fire fix may have landed).")
-    else:
-        print("    [SNAPSHOT] Stage 2 picks match the recorded baseline (no drift).")
-    return drift  # returned for the report; NOT folded into the exit code
+    print(f"\n    [7] snapshot {'PASS' if ok else 'FAIL'} -- Pool_5 tolerated either side; "
+          f"the other 5 asserted deterministically.")
+    return ok  # HARD: folded into the exit code by main()
 
 
 # ===========================================================================
@@ -384,12 +388,11 @@ def main():
     ok &= section_goodstuff()
     ok &= section_degenerate()
 
-    # Informational snapshot -- never changes the exit code.
-    drift = section_pick_snapshot(happy_results)
+    # Stage 2 pick snapshot -- tolerant assertion (HARD; folded into the exit code).
+    ok &= section_pick_snapshot(happy_results)
 
     print("\n" + "=" * 74)
-    print(f"ORCHESTRATOR SPINE GATE: {'PASS' if ok else 'FAIL'}"
-          f"   (snapshot: {'DRIFT' if drift else 'baseline'}, informational)")
+    print(f"ORCHESTRATOR SPINE GATE: {'PASS' if ok else 'FAIL'}")
     print("=" * 74 + "\n")
     return 0 if ok else 1
 
