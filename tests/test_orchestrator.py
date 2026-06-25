@@ -3,9 +3,12 @@ tests/test_orchestrator.py -- Stage 2 -> Stage 3 spine v1 regression + edge-case
 (orchestrator.py; build brief: orchestrator_spine_v1_brief.md, 2026-06-19).
 
 Hardens the minimal v1 spine. Scope is test coverage of the spine AS SCOPED --
-SOS-only, stops at Stage 3. It does NOT exercise Stage 4/5, the profiler->engine
-adapter (fork A), or the parked Stage 2 "Silverquill over-fire" (F3): those are
-out of scope by the kickoff and are only *surfaced* here, never asserted as correct.
+SOS-only, stops at Stage 3. It does NOT exercise Stage 4/5 or the profiler->engine
+adapter (fork A): those are out of scope by the kickoff and are only *surfaced*
+here, never asserted as correct. The Stage 2 Silverquill over-fire was FIXED
+2026-06-25 (L1 payoff-conditional fuel + L2 distinctiveness-weighted premium);
+the snapshot (section 7) now records 5/6, with Pool_3 the lone remaining miss
+(a flagged out-of-scope healthy-Lorehold-vs-Witherbloom call).
 
 What it checks (HARD = affects exit code):
   1. HARD  Happy path / structural freeze -- all 6 SOS anchor pools build a top deck
@@ -20,10 +23,11 @@ What it checks (HARD = affects exit code):
   6. HARD  Degenerate inputs -- empty pool -> errors populated, no exception;
            build="all" -> one build per ranked config.
   7. INFO  Stage 2 archetype-pick SNAPSHOT (NON-gating) -- prints the current
-           expected-vs-#1 table and flags drift from the recorded baseline. It is
-           deliberately NOT a pass/fail assert: asserting the picks would freeze the
-           known Silverquill over-fire as "correct". When the over-fire fix lands,
-           the drift line surfaces the diff for review.
+           expected-vs-#1 table and flags drift from the recorded baseline (now 5/6
+           after the over-fire fix). It is deliberately NOT a pass/fail assert: the
+           lone remaining miss (Pool_3) is a flagged out-of-scope calibration call,
+           and freezing picks as a hard gate would over-constrain future tuning. The
+           drift line surfaces any change for review.
 
 Determinism note (recorded with the baseline below): select_archetypes and the deck
 output were verified DETERMINISTIC across repeated runs in the rules-fallback regime.
@@ -70,19 +74,27 @@ MUST_INCLUDE_JSON = "must_include_confirmations_2026-05-15.json"
 DECK_SIZE = 23
 
 # ---------------------------------------------------------------------------
-# Frozen baseline -- recorded 2026-06-19 at commit 0866484, rules-fallback regime
-# (no ANTHROPIC_API_KEY). 6/6 structural freeze; 3/6 expected-archetype match. The
-# 3 misses are the F3 Silverquill over-fire surfaced end-to-end -- INFORMATIONAL.
+# Frozen baseline -- updated 2026-06-25 after the Stage 2 Silverquill over-fire fix
+# (L1 payoff-conditional fuel + L2 distinctiveness-weighted premium; branch
+# stage2-silverquill-fix). Rules-fallback regime (no ANTHROPIC_API_KEY). 6/6
+# structural freeze; now 5/6 expected-archetype match (was 3/6).
+#   FIXED by the over-fire fix: Pool_5 -> RU Prismari, Pool_6 -> RW Lorehold.
+#   HELD: Pool_1/2 -> Silverquill, Pool_4 -> Lorehold.
+#   REMAINING MISS: Pool_3. This is NOT a Silverquill over-fire -- once Silverquill
+#   is de-degenerated the honest #1 is a HEALTHY RW Lorehold (echo 0.754, A-tier
+#   core) that out-scores BG Witherbloom (better top-23 quality + more removal).
+#   Flagged out-of-scope (Lorehold-vs-Witherbloom calibration; Pool_3 went 0-2);
+#   see stage2_silverquill_fix_outputs/s4_lever_analysis_and_scope_flag.md.
 # Compared on (main_colors, splash_colors, archetype); viability floats intentionally
 # excluded to keep the snapshot stable.
 # ---------------------------------------------------------------------------
 EXPECTED_PICK_SNAPSHOT = {
-    "Pool_1": (["B", "W"], ["G"], "SOS Silverquill Repartee"),  # HIT
-    "Pool_2": (["B", "W"], ["R"], "SOS Silverquill Repartee"),  # HIT
-    "Pool_3": (["B", "W"], ["R"], "SOS Silverquill Repartee"),  # miss (exp BG Witherbloom)
-    "Pool_4": (["R", "W"], ["U"], "SOS Lorehold Flashback"),    # HIT
-    "Pool_5": (["B", "W"], ["R"], "SOS Silverquill Repartee"),  # miss (exp RU Prismari)
-    "Pool_6": (["B", "W"], ["R"], "SOS Silverquill Repartee"),  # miss (exp RW Lorehold)
+    "Pool_1": (["B", "W"], ["G"], "SOS Silverquill Repartee"),  # HIT (held)
+    "Pool_2": (["B", "W"], ["R"], "SOS Silverquill Repartee"),  # HIT (held; knife-edge vs Prismari)
+    "Pool_3": (["R", "W"], ["U"], "SOS Lorehold Flashback"),    # miss (exp BG Witherbloom; healthy Lorehold, out-of-scope)
+    "Pool_4": (["R", "W"], ["U"], "SOS Lorehold Flashback"),    # HIT (held)
+    "Pool_5": (["R", "U"], ["W"], "SOS Prismari Opus"),         # HIT (FIXED -- was BW Silverquill)
+    "Pool_6": (["R", "W"], ["B"], "SOS Lorehold Flashback"),    # HIT (FIXED -- was BW Silverquill)
 }
 
 
@@ -311,8 +323,9 @@ def section_degenerate():
 
 def section_pick_snapshot(happy_results):
     print("\n[7] STAGE 2 PICK SNAPSHOT (informational -- does NOT affect exit code)")
-    print("    Recorded baseline: 6/6 build Optimal; 3/6 expected-vs-#1 archetype match.")
-    print("    The 3 misses are the known, parked F3 Silverquill over-fire (NOT asserted).")
+    print("    Recorded baseline: 6/6 build Optimal; 5/6 expected-vs-#1 archetype match")
+    print("    (after the 2026-06-25 Silverquill over-fire fix). The lone miss is Pool_3,")
+    print("    a flagged out-of-scope healthy-Lorehold-vs-Witherbloom call (NOT asserted).")
     anchors = {p["pool_id"]: p for p in load_anchor_pools()}
     drift = []
     n_match = 0
@@ -340,7 +353,7 @@ def section_pick_snapshot(happy_results):
         print(f"    {pid:<7} {exp:<28} {pick:<30} "
               f"{('HIT' if is_match else 'miss'):<5} {'(baseline)' if same else 'DRIFT'}")
 
-    print(f"\n    expected-vs-#1 match this run: {n_match}/6 (baseline 3/6)")
+    print(f"\n    expected-vs-#1 match this run: {n_match}/6 (baseline 5/6 post over-fire fix)")
     if drift:
         print("    [SNAPSHOT DRIFT] Stage 2 picks changed from the recorded baseline:")
         for d in drift:

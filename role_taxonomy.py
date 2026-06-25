@@ -196,6 +196,29 @@ class EngineTemplate:
     # Chatterfang ~60% over 1-hit while keeping 5-hit cards bounded.
     per_role_rank_decay: float = 0.6
 
+    # --- Archetype-membership precision (Stage 2 over-fire guard, 2026-06-25) -----------
+    # General mechanism for engines whose "fuel" roles match generic-good cards
+    # (removal, set-wide mechanics) that any colour pair owns, which makes the
+    # Stage 2 archetype premium degenerate into a quality echo. Default values
+    # disable both levers, so engines that do NOT declare them behave exactly as
+    # before (no regression). Consumed by stage2_archetype_selector
+    # (tag_archetypes = L1, _archetype_premium = L2). See
+    # stage2_silverquill_overfire_fix_code_kickoff.md.
+    #
+    #   payoff_roles            -- role names that signal genuine archetype identity
+    #                              (the distinctive payoff). A card that fires one of
+    #                              these is "payoff-anchored".
+    #   fuel_payoff_threshold   -- L1: generic-fuel tags (any tag NOT payoff-anchored)
+    #                              count as archetype membership only if the pool holds
+    #                              >= this many payoff-anchored cards. 0 disables L1.
+    #   fuel_distinctiveness_weight -- L2: weight a non-payoff (fuel) tagged card gets in
+    #                              the archetype premium (payoff-anchored = 1.0). 1.0
+    #                              disables L2; <1.0 down-weights breadth-of-fuel so it
+    #                              can neither saturate depth nor echo avg_top23.
+    payoff_roles: list[str] = field(default_factory=list)
+    fuel_payoff_threshold: int = 0
+    fuel_distinctiveness_weight: float = 1.0
+
 
 # ---------------------------------------------------------------------------
 # 3. MUTAGEN ENGINE DEFINITION
@@ -6170,6 +6193,22 @@ SOS_SILVERQUILL_REPARTEE_ENGINE = EngineTemplate(
 
     tier_thresholds=(3.5, 2.2, 1.0, 0.3),  # Set-specific: smaller playable pool, more forgiving
     multi_role_bonus=1.30,
+
+    # --- Archetype-membership precision (Stage 2 over-fire fix, 2026-06-25) ---
+    # Repartee is the ONLY role that signals "this pool is Silverquill". Role 2
+    # (creature_targeting_spell = all generic removal/tricks) and Role 3
+    # (prepare_spell = the SET-WIDE prepare mechanic, on creatures of every colour)
+    # are generic FUEL: relevant only when Repartee payoffs exist. Without this
+    # guard Silverquill tags 20-25 of ~76 nonland cards (all B/C, no S/A), so its
+    # premium degenerates into a quality echo and BW over-fires (3/6 -> see the
+    # §3/§4 investigation artifacts). N=2 derived from the Role-1 payoff density
+    # gap (true-Silverquill Pool_1=4/Pool_2=2 vs no-payoff Pool_3=1/Pool_6=1);
+    # weight 0.5 de-degenerates the premium while holding the genuine Silverquill
+    # pools. Fixes Pool_5/Pool_6, holds Pool_1/2/4 (5/6; Pool_3 is an out-of-scope
+    # Lorehold-vs-Witherbloom call — see s4_lever_analysis_and_scope_flag.md).
+    payoff_roles=["repartee_payoff"],
+    fuel_payoff_threshold=2,
+    fuel_distinctiveness_weight=0.5,
 )
 
 
@@ -7483,6 +7522,25 @@ def _assign_tier(score: float, engine: EngineTemplate) -> str:
         return "C"
     else:
         return "noise"
+
+
+def is_payoff_anchored(classification: CardClassification, engine: EngineTemplate) -> bool:
+    """
+    True if the card fired at least one of the engine's declared `payoff_roles`
+    (the distinctive identity roles), i.e. its archetype tag is anchored by a real
+    payoff rather than purely by generic fuel. Engines that declare no payoff_roles
+    return False for every card (the membership-precision levers are then inert).
+
+    Used by stage2_archetype_selector for the L1 fuel-gate (tag_archetypes) and the
+    L2 distinctiveness-weighted premium (_archetype_premium).
+    """
+    if not engine.payoff_roles:
+        return False
+    payoff = set(engine.payoff_roles)
+    return any(
+        m.role_name in payoff and m.role_type != RoleType.NONE
+        for m in classification.roles
+    )
 
 
 # ---------------------------------------------------------------------------

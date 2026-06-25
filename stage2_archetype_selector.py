@@ -50,6 +50,7 @@ from card_quality_scorer import score_card
 from stage1_card_loader import load_card_from_scryfall
 from role_taxonomy import (
     classify_card,
+    is_payoff_anchored,
     SOS_LOREHOLD_FLASHBACK_ENGINE,
     SOS_PRISMARI_OPUS_ENGINE,
     SOS_QUANDRIX_INCREMENT_ENGINE,
@@ -217,8 +218,18 @@ def tag_archetypes(pool: list) -> dict:
     For each SOS engine, find which pool cards have a non-noise classification.
     Skips lands (they don't participate in archetype scoring).
     Returns: {archetype_name: set_of_card_names}
+
+    L1 — payoff-conditional fuel (2026-06-25 over-fire fix). For an engine that
+    declares `payoff_roles` + `fuel_payoff_threshold > 0`, a tag that is NOT
+    payoff-anchored is generic FUEL (e.g. Silverquill's creature-targeting removal
+    and the set-wide prepare mechanic). Fuel counts as archetype membership only
+    when the pool holds >= threshold payoff-anchored cards; otherwise it is just
+    generic interaction, not an archetype signal, and is dropped. Engines that
+    declare no gate are unaffected (their full non-noise tag set is returned).
     """
     tags = {name: set() for name in SOS_ENGINES}
+    payoff_tags = {name: set() for name in SOS_ENGINES}      # tagged AND payoff-anchored
+    fuel_tags = {name: set() for name in SOS_ENGINES}        # tagged AND NOT payoff-anchored
 
     for card in pool:
         if "Land" in card.type_line:
@@ -234,6 +245,18 @@ def tag_archetypes(pool: list) -> dict:
             )
             if result.tier != "noise":
                 tags[archetype].add(card.name)
+                if is_payoff_anchored(result, engine):
+                    payoff_tags[archetype].add(card.name)
+                else:
+                    fuel_tags[archetype].add(card.name)
+
+    # L1 gate: drop fuel-only tags on pools that lack the payoff core to support them.
+    for archetype, engine in SOS_ENGINES.items():
+        if engine is None:
+            continue
+        if (engine.fuel_payoff_threshold > 0
+                and len(payoff_tags[archetype]) < engine.fuel_payoff_threshold):
+            tags[archetype] -= fuel_tags[archetype]
 
     return tags
 
@@ -359,7 +382,12 @@ ALPHA_THIN             = 0.80  # thinness penalty
 
 THIN_THRESHOLD = 20     # fewer eligible cards = penalized (lowered from 23 for non-sealed pools)
 HIGH_SCORE_THRESHOLD = 7.0
-ARCHETYPE_DEPTH_TARGET = 7  # 7+ archetype cards = full depth factor
+ARCHETYPE_DEPTH_TARGET = 7  # 7+ archetype cards = full depth factor (baseline premium)
+# L2 distinctiveness-weighted depth target (over-fire fix). Smaller than
+# ARCHETYPE_DEPTH_TARGET because the weighted count down-weights generic fuel: a
+# distinctive core of ~5 effective cards earns full depth. Only used for engines
+# that set fuel_distinctiveness_weight < 1.0 (others keep the baseline path).
+ARCHETYPE_DISTINCT_TARGET = 5
 
 
 def _eligible_cards(pool: list, main_colors: frozenset, splash_colors: frozenset) -> list:
@@ -391,13 +419,20 @@ def _color_alignment_factor(main_colors: frozenset, archetype: str) -> float:
 def _archetype_premium(top23: list, archetype_card_names: set, archetype: str, allowed_colors: frozenset) -> float:
     """
     Quality-weighted archetype density in the top 23.
-    Two factors:
+    Baseline (engines with no distinctiveness weighting):
     1. avg_quality of archetype-tagged cards in top 23 (from brief)
     2. depth_factor = min(1.0, count / ARCHETYPE_DEPTH_TARGET) — rewards deeper engine
     Returns 0.0 if no archetype-tagged cards in top 23.
 
     allowed_colors: main_colors | splash_colors — cards whose color identity falls
     outside this set are excluded to prevent cross-color tag contamination.
+
+    L2 — distinctiveness-weighted premium (2026-06-25 over-fire fix). If the engine
+    declares `fuel_distinctiveness_weight < 1.0`, each tagged card is weighted by
+    distinctiveness (payoff-anchored = 1.0, generic fuel = the engine's weight) in
+    BOTH the quality average and the depth term, so a near-universal low-tier fuel
+    set can no longer saturate depth or echo avg_top23. Engines that keep the
+    default weight 1.0 take the baseline path unchanged (no regression).
     """
     archetype_in_top23 = [
         c for c in top23
@@ -406,10 +441,30 @@ def _archetype_premium(top23: list, archetype_card_names: set, archetype: str, a
     ]
     if not archetype_in_top23:
         return 0.0
-    count = len(archetype_in_top23)
-    avg_quality = sum(c.base_quality for c in archetype_in_top23) / count
-    depth_factor = min(1.0, count / ARCHETYPE_DEPTH_TARGET)
-    return avg_quality * depth_factor
+
+    engine = SOS_ENGINES.get(archetype)
+    w_fuel = getattr(engine, "fuel_distinctiveness_weight", 1.0) if engine else 1.0
+
+    if w_fuel >= 1.0:
+        # Baseline premium (no distinctiveness weighting declared).
+        count = len(archetype_in_top23)
+        avg_quality = sum(c.base_quality for c in archetype_in_top23) / count
+        depth_factor = min(1.0, count / ARCHETYPE_DEPTH_TARGET)
+        return avg_quality * depth_factor
+
+    # L2: weight each tagged card by distinctiveness (payoff-anchored vs generic fuel).
+    weights = []
+    for c in archetype_in_top23:
+        cl = classify_card(
+            name=c.name, oracle_text=c.oracle_text, type_line=c.type_line, engine=engine,
+        )
+        weights.append(1.0 if is_payoff_anchored(cl, engine) else w_fuel)
+    weight_sum = sum(weights)
+    if weight_sum <= 0:
+        return 0.0
+    weighted_quality = sum(w * c.base_quality for w, c in zip(weights, archetype_in_top23)) / weight_sum
+    depth_factor = min(1.0, weight_sum / ARCHETYPE_DISTINCT_TARGET)
+    return weighted_quality * depth_factor
 
 
 def _removal_density(eligible: list) -> int:
