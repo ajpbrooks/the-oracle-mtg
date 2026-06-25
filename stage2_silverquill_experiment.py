@@ -179,6 +179,7 @@ def main():
         ("C5_L1N2_L2w20", 2,    0.20, 5),
         ("C6_L1N2_L2w35", 2,    0.35, 5),
         ("C7_L1N3_L2w20", 3,    0.20, 5),
+        ("REC_L1N2_L2w50", 2,   0.50, 5),   # the recommended 5/6 setting (see _diag_sweep.py)
     ]
     results = [run_candidate(*c) for c in candidates]
     baseline = results[0]

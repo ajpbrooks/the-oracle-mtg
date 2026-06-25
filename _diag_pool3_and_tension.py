@@ -30,9 +30,11 @@ def echo(scored, main, arch):
     cnt = len(in23)
     avgq = mean(c.base_quality for c in in23) if in23 else 0
     depth = min(1.0, cnt / 7)
+    removal = s2._removal_density(elig)  # is_removal count over the color-eligible set
     return dict(avg23=round(avg23, 3), cnt=cnt, avgq=round(avgq, 3),
                 depth=round(depth, 3), prem=round(avgq * depth, 3),
-                echo=round(avgq * depth / avg23, 3) if avg23 else None)
+                echo=round(avgq * depth / avg23, 3) if avg23 else None,
+                removal=removal)
 
 
 def tier_hist(scored, arch):

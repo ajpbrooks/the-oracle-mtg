@@ -6,9 +6,11 @@ production code changed yet — this records the lever experiments, the recommen
 in-scope fix, and a **flag-and-stop** the §3 data forces.
 
 Reproduce: `python stage2_silverquill_experiment.py` (candidate grid + per-engine
-regression), `python _diag_sweep.py` (fine sweep / max achievable), `python
-_diag_pool3_and_tension.py` (Pool_3 + Pool_2/5 scope checks), `python _diag_rankings.py`
-(full per-pool config rankings). Deterministic rules-fallback regime.
+regression — includes the **`REC_L1N2_L2w50`** candidate that prints the recommended 5/6
+directly), `python _diag_sweep.py` (fine sweep → MAX achievable = 5/6, and "0 settings
+reach Pool_3"), `python _diag_pool3_and_tension.py` (Pool_3 echo/tier/removal + Pool_2/5
+tension), `python _diag_rankings.py` (full per-pool config rankings, incl. splashed-config
+removal). Deterministic rules-fallback regime (no `ANTHROPIC_API_KEY`).
 
 ---
 
@@ -111,19 +113,26 @@ normalization in `stage2_archetype_selector.py` was added specifically "for Pool
 
 ## 4. SCOPE FLAG — Pool_3 is not a Silverquill over-fire
 
-`_diag_pool3_and_tension.py`, Pool_3, premium echo + tier histograms:
+`_diag_pool3_and_tension.py`, Pool_3, premium echo + tier histograms + color-eligible
+removal (all over the **no-splash** color-eligible set, computed by that script):
 
-| Engine (config) | echo (prem/avg23) | tiers | premium_raw | avg_top23 | removal |
+| Engine (config) | echo (prem/avg23) | tiers | premium_raw | avg_top23 | removal (no-splash) |
 |---|---|---|---|---|---|
 | **RW Lorehold** | **0.754** | A=2 B=3 C=5 | 4.866 | 6.456 | 5 |
-| BG Witherbloom | 0.975 | A=2 B=4 C=5 | 5.800 | 5.947 | 4 |
-| BW Silverquill | 1.015 | **A=0** B=12 C=10 | 6.086 | 5.994 | — |
+| BG Witherbloom | 0.975 | A=2 B=4 C=5 | 5.800 | 5.947 | 1 |
+| BW Silverquill | 1.015 | **A=0** B=12 C=10 | 6.086 | 5.994 | 4 |
+
+(The actual #1 picks carry a splash; the splashed winning configs are RW+U Lorehold
+removal **5** vs BG+W Witherbloom removal **4** — `_diag_rankings.py`. Either way Lorehold
+has materially more removal than Witherbloom on Pool_3.)
 
 - **Lorehold on Pool_3 is healthy, not degenerate**: echo 0.754 (well below 1.0) with a
   real **A-tier core**. It is exactly the "genuine engine" profile from §3.2.
 - Once Silverquill's degenerate premium is removed, the honest ranking is **RW Lorehold
-  (8.63) > BG Witherbloom (8.27)** — Lorehold's top-23 is ~0.5 higher quality and it has
-  more removal. The model **honestly prefers RW Lorehold** as Pool_3's build.
+  (8.63) > BG Witherbloom (8.27)** (`_diag_rankings.py`) — Lorehold's top-23 is ~0.5
+  higher quality and it has materially more removal (BG is removal-light here, consistent
+  with the Phase 8 Pool_3 removal target of 1.5). The model **honestly prefers RW
+  Lorehold** as Pool_3's build.
 - Therefore **no Silverquill-precision fix can deliver Pool_3 → Witherbloom.** It would
   require down-weighting a *healthy* Lorehold or boosting Witherbloom — recalibrating
   other engines, which is **out of scope** (brief §6; "DO NOT … gut the Silverquill
