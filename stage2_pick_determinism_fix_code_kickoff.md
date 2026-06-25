@@ -1,5 +1,7 @@
 # Code Kickoff — Stage 2 Pick Determinism Fix (2026-06-25)
 
+> **⚠ SUPERSEDED 2026-06-25** by `stage2_snapshot_reproducibility_brief_2026-06-25.md`. Code's §1 investigation **refuted this brief's premise**: the Pool_5 flip is driven by the **LLM-override score** of low-confidence cards (cache/regime state), **not** `set`/`dict` iteration order. There is no iteration-order bug to pin. The real fix is a **frozen score fixture** (see the superseding brief). Retained as audit trail.
+
 **Handoff:** Cowork (drafts/owns) → Claude Code (implements). **Model: Opus 4.8.** **Investigation-first: §1 before §2.** Branch: fresh worktree off master named `stage2-determinism` (create explicitly; no internal `.claude/worktrees/`). Git is Code/Anthony — Cowork never runs git.
 
 ## Context / symptom
