@@ -1,0 +1,281 @@
+{
+  "label": "Pool_3 (BG SOS Witherbloom Lifegain)",
+  "pool": "stage2_anchor_pools.json::Pool_3",
+  "cards": "(inline)",
+  "screen_applied": false,
+  "n_cards": 72,
+  "pair_depth": {
+    "WU": {
+      "hard": 3.0,
+      "pseudo": 0,
+      "strict": 3.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "WB": {
+      "hard": 5.0,
+      "pseudo": 0,
+      "strict": 5.0,
+      "liberal": 5.0,
+      "mar": 0
+    },
+    "WR": {
+      "hard": 7.0,
+      "pseudo": 0,
+      "strict": 6.0,
+      "liberal": 7.0,
+      "mar": 0
+    },
+    "WG": {
+      "hard": 3.0,
+      "pseudo": 0.5,
+      "strict": 3.5,
+      "liberal": 3.5,
+      "mar": 0
+    },
+    "UB": {
+      "hard": 2.0,
+      "pseudo": 0,
+      "strict": 2.0,
+      "liberal": 2.0,
+      "mar": 0
+    },
+    "UR": {
+      "hard": 6.0,
+      "pseudo": 0,
+      "strict": 4.0,
+      "liberal": 6.0,
+      "mar": 0
+    },
+    "UG": {
+      "hard": 1.0,
+      "pseudo": 0.5,
+      "strict": 1.5,
+      "liberal": 1.5,
+      "mar": 0
+    },
+    "BR": {
+      "hard": 6.0,
+      "pseudo": 0,
+      "strict": 5.0,
+      "liberal": 6.0,
+      "mar": 0
+    },
+    "BG": {
+      "hard": 2.0,
+      "pseudo": 0.5,
+      "strict": 2.5,
+      "liberal": 2.5,
+      "mar": 0
+    },
+    "RG": {
+      "hard": 5.0,
+      "pseudo": 0.5,
+      "strict": 4.5,
+      "liberal": 5.5,
+      "mar": 0
+    }
+  },
+  "rows": [
+    {
+      "name": "Knockout Maneuver",
+      "set": "tdm",
+      "ci_str": "G",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "bite_its_power",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Sundering Archaic",
+      "set": "sos",
+      "ci_str": "C",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG",
+        "UB",
+        "UR",
+        "UG",
+        "BR",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "End of the Hunt",
+      "set": "sos",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "target (?:\\w+ )?opponent exiles? (?:a |an )?(?:\\w+ )*(?:creature|planeswalker)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Abrade",
+      "set": "soc",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Repel Calamity",
+      "set": "blb",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Ajani's Response",
+      "set": "sos",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Duel Tactics",
+      "set": "sos",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Heated Argument",
+      "set": "sos",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Tome Blast",
+      "set": "sos",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Moment of Reckoning",
+      "set": "sos",
+      "ci_str": "BW",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Vibrant Outburst",
+      "set": "sos",
+      "ci_str": "RU",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "instant/sorcery",
+      "pairs": [
+        "UR"
+      ],
+      "narrow": false
+    }
+  ],
+  "missing": [],
+  "skipped_count": 7
+}

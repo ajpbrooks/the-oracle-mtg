@@ -1,0 +1,402 @@
+{
+  "label": "tmt",
+  "pool": "tmt_claude_opus_4_6_20260612T172620Z_screened.json",
+  "cards": "oracle_cards.json",
+  "screen_applied": true,
+  "n_cards": 182,
+  "pair_depth": {
+    "WU": {
+      "hard": 4.0,
+      "pseudo": 0,
+      "strict": 3.0,
+      "liberal": 4.0,
+      "mar": 0
+    },
+    "WB": {
+      "hard": 7.0,
+      "pseudo": 0.5,
+      "strict": 6.5,
+      "liberal": 7.5,
+      "mar": 0
+    },
+    "WR": {
+      "hard": 8.0,
+      "pseudo": 0,
+      "strict": 7.0,
+      "liberal": 8.0,
+      "mar": 0
+    },
+    "WG": {
+      "hard": 4.0,
+      "pseudo": 1.0,
+      "strict": 4.0,
+      "liberal": 5.0,
+      "mar": 0
+    },
+    "UB": {
+      "hard": 5.0,
+      "pseudo": 0,
+      "strict": 4.0,
+      "liberal": 5.0,
+      "mar": 0
+    },
+    "UR": {
+      "hard": 7.0,
+      "pseudo": 0,
+      "strict": 6.0,
+      "liberal": 7.0,
+      "mar": 0
+    },
+    "UG": {
+      "hard": 2.0,
+      "pseudo": 1.0,
+      "strict": 2.0,
+      "liberal": 3.0,
+      "mar": 0
+    },
+    "BR": {
+      "hard": 9.0,
+      "pseudo": 0,
+      "strict": 8.0,
+      "liberal": 9.0,
+      "mar": 0
+    },
+    "BG": {
+      "hard": 7.0,
+      "pseudo": 1.0,
+      "strict": 7.0,
+      "liberal": 8.0,
+      "mar": 0
+    },
+    "RG": {
+      "hard": 6.0,
+      "pseudo": 1.0,
+      "strict": 6.0,
+      "liberal": 7.0,
+      "mar": 0
+    }
+  },
+  "rows": [
+    {
+      "name": "Bot Bashing Time",
+      "set": "tmt",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Henchbots",
+      "set": "tmt",
+      "ci_str": "C",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG",
+        "UB",
+        "UR",
+        "UG",
+        "BR",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Mouser Foundry",
+      "set": "tmt",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Weather Maker",
+      "set": "tmt",
+      "ci_str": "C",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "other-permanent",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG",
+        "UB",
+        "UR",
+        "UG",
+        "BR",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Anchovy & Banana Pizza",
+      "set": "tmt",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Tainted Treats",
+      "set": "tmt",
+      "ci_str": "BG",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "BG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Novel Nunchaku",
+      "set": "tmt",
+      "ci_str": "G",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "fight",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Dimensional Exile",
+      "set": "tmt",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Grounded for Life",
+      "set": "tmt",
+      "ci_str": "W",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WU",
+        "WB",
+        "WR",
+        "WG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "Tenderize",
+      "set": "tmt",
+      "ci_str": "G",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "bite_its_power",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WG",
+        "UG",
+        "BG",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Everything Pizza",
+      "set": "tmt",
+      "ci_str": "BGRUW",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "liberal",
+      "rule": "damage_to_any_target",
+      "note": "pinger; equipment combat-triggers precision-guarded out (\u00a77.5)",
+      "src": "other-permanent",
+      "pairs": [],
+      "narrow": false
+    },
+    {
+      "name": "General Traag, Heart of Stone",
+      "set": "tmt",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "creature-borne",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Brilliance Unleashed",
+      "set": "tmt",
+      "ci_str": "RU",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "UR"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "The Cloning of Shredder",
+      "set": "tmt",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Manhole Missile",
+      "set": "tmt",
+      "ci_str": "R",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "deals \\d+ damage to target creature",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WR",
+        "UR",
+        "BR",
+        "RG"
+      ],
+      "narrow": true
+    },
+    {
+      "name": "The Last Ronin",
+      "set": "tmt",
+      "ci_str": "BG",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "destroy all creatures",
+      "note": "",
+      "src": "other-permanent",
+      "pairs": [
+        "BG"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Karai's Technique",
+      "set": "tmt",
+      "ci_str": "BW",
+      "bucket": "pseudo",
+      "weight": 0.5,
+      "tier": "strict",
+      "rule": "temp_-X/-Y_until_eot",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB"
+      ],
+      "narrow": false
+    },
+    {
+      "name": "Death in the Family",
+      "set": "tmt",
+      "ci_str": "B",
+      "bucket": "hard",
+      "weight": 1.0,
+      "tier": "strict",
+      "rule": "exile target (?:\\w+ )*(?:creature|permanent)",
+      "note": "",
+      "src": "instant/sorcery",
+      "pairs": [
+        "WB",
+        "UB",
+        "BR",
+        "BG"
+      ],
+      "narrow": true
+    }
+  ],
+  "missing": [],
+  "skipped_count": 0
+}

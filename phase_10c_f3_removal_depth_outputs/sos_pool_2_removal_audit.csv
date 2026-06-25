@@ -1,0 +1,11 @@
+name,set,color_identity,pairs,bucket,weight,tier,matched_rule,note,narrow_is_removal
+Social Snub,sos,BW,WB,hard,1.0,liberal,edict_sacrifice,opponent chooses the body; anchored to edict phrasing (not sac-cost),False
+Bitter Triumph,tdc,B,WB UB BR BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Grapple with Death,sos,BG,BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Witherbloom Charm,sos,BG,BG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Moment of Reckoning,sos,BW,WB,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
+Chelonian Tackle,sos,G,WG UG BG RG,pseudo,0.5,strict,fight,,False
+Archaic's Agony,sos,R,WR UR BR RG,hard,1.0,strict,deals x damage to target creature,,True
+Artistic Process,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Heated Argument,sos,R,WR UR BR RG,hard,1.0,strict,deals \d+ damage to target creature,,True
+Ajani's Response,sos,W,WU WB WR WG,hard,1.0,strict,destroy target (?:\w+ )*(?:creature|permanent),,True
