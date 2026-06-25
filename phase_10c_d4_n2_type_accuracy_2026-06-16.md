@@ -51,3 +51,18 @@ UB being **high-confidence, correct-type `synergy-payoff`** is exactly why the r
 
 ## Method note
 Comparison script joined committed artifacts to the manifest label stores by `color_pair`; identity check (`emitted == ref`) is what exposed F1. Reproducible from the committed runs + manifest; no pipeline mutation.
+
+---
+
+## LIVED UPDATE (2026-06-25, Cowork — recommendation #2 executed)
+
+Recommendation #2 above (lock lived Marvel type labels **before** re-reading model output) is now **done** — Anthony played Marvel sealed 6/23–6/25 and filled `marvel_lived_label_capture_worksheet.md` blind to the model output, then Cowork compared to `MSH-2`. Full record: `phase_10c_decisions.md` **D10c-11**.
+
+**Outcome (consistent with this doc's F1 disposition — no headline rate banked):**
+- Raw token agreement 2/10 (UB, RG) — but token-match is the wrong yardstick; adjudicated against emitted `removal_density` + mechanic_summary.
+- **Zero clear misses.** All 10 model type calls correctly identify the mechanics/anchors; every disagreement is a defensible alternate mode on the synergy-payoff↔midrange↔control spectrum (this doc's F3 boundary, exactly).
+- After Anthony's Rule-4 weigh-in: only **WU** (lived control, ↑removal) and **WG** (lived synergy-payoff, ↓removal) remain genuinely consequential, and they point opposite ways → **no systematic bias.** UG reversed to agree (synergy-payoff/2.0).
+- **F4 update (the confidence-calibration weakness):** UB was lived-confirmed `synergy-payoff` — so UB's high-confidence is now *correct* on lived play, not "high-confidence but wrong." The F4 worry was about TMNT-UB being a pre-tune miss; the Marvel-UB high-confidence call holds up lived. The residual F4 risk (synergy-payoff↔midrange high-confidence on value shells) is **not refuted** but is one notch less alarming on the UB exemplar.
+- **Independence caveat (honest):** still NOT a clean held-out test — Anthony ratified these labels on 6/14 (D10c-9). Divergence-despite-exposure (8/10 tokens) makes the lived reads credibly his own, but the appropriate framing remains "lived re-derivation," not "blind accuracy." Net independent evidence is still ≈ N≈1, as F2 warned.
+- **Canonical labels unchanged** (Anthony Rule-4): MSH-2 stays; lived sheet recorded as signal, not ground truth.
+- **New finding routed out:** Anthony's multi-modality observation (a pair supports multiple archetypes → a single per-pair type/ceiling is mis-specified) → `phase_10c_color_pair_ceilings_investigation_brief.md` F6, flagged framework-relevant.

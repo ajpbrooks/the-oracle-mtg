@@ -23,16 +23,16 @@
 
 | Color pair | Your archetype-type call | Your one-line reason (what the deck's plan is) |
 |---|---|---|
-| WU |  |  |
-| WB |  |  |
-| WR |  |  |
-| WG |  |  |
-| UB |  |  |
-| UR |  |  |
-| UG |  |  |
-| BR |  |  |
-| RG |  |  |
-| BG |  |  |
+| WU | control | Hero support and card draw/Power-up engines. Wants to stablize and protect key pieces, and grind with value and flash-speed spells |
+| WB | midrange | Strongest Villain connive and Plan engines paired with white Hero/value and removal. Balanced mix of interaction, connive payoffs, and fair threats |
+| WR | aggro | Hero beatdown with first strike, vigilance, and damage spells. Plus some teamwork upgrade potential. Proactive pressure and curve-out focused. |
+| WG | synergy-payoff | Heavy +1/+1 counter theme and landfall plan payoffs. Wants enablers (counters, landfall) and big payoff creatures/effects. |
+| UB | synergy-payoff | Classic connive and draw and power-up engine on creatures (Bold Biochemist, A.I.M. Scientists, etc.). Prioritizes enablers and payoffs over pure removal density. |
+| UR | spell-velocity | Prowess (Crimson Operative), spell copying (Fin Fang Foom), and non creature spell synergies. Tempo plan that is supported by instants/sorceries and power-up mechanic. |
+| UG | midrange | Ramp/value creatures and connive and counter synergies. Fair to powerful midrange that builds through +1/+1 counters and draw engines. |
+| BR | midrange | Villain synergies (connive, Crossbones, Baron Strucker) and removal and direct damage. Grindy or sacrifice centered midrange rather than pure aggro. |
+| RG | midrange | Big creatures, fight, enrage (Hulk), reach/trample, and power-up potential. Value midrange with power and some reach. |
+| BG | control | Villain Plan engines (Construct a Cosmic Cube, Doom Reigns Supreme) and attrition and recursion. Slow and grindy control plan that wins with big plan payoffs. |
 
 *(10 guild archetypes; pairs listed in the run's order. If your lived experience says a pair's real archetype differs from the guild theme, label what you actually played.)*
 

@@ -149,3 +149,93 @@ Closes the "built but never fired" gap on the `novel` branch (D10c-9 / Q1). Inst
 3. **Design-call lesson (owned):** keeping the 2 odds-shifters for "coherence" (Code flagged the enabler risk pre-run; Cowork recommended keep; Anthony confirmed) was the *sole* cause of the Run-1 force-fit. Code's pre-run flag was correct; the bounded pure-gamble re-run corrected the confound and produced the clean W1.
 
 **Disposition:** `novel` branch **validated**; synthetic-test thread **CLOSED** (pre-committed stop — no alt-win variant). Finding 2 logged into the color-pair-ceilings investigation. Artifacts committed for the trail.
+
+## D10c-11 — Lived Marvel type-label capture → D-4 N=2 upgraded to lived; 0 clear misses; multi-modality finding; canonical labels unchanged (2026-06-25, Cowork-analyzed, Anthony Rule-4)
+
+Executes the deferred lived anchor (`phase_10c_d4_n2_type_accuracy_2026-06-16.md` recommendation #2): Anthony filled `marvel_lived_label_capture_worksheet.md` from lived Marvel sealed play (6/23–6/25 Arena, played/encountered nearly all 10 pairs; the few unseen pairs assessed from the pool) **before re-reading** the model output, then Cowork compared to `MSH-2.reference_labels_by_color_pair`.
+
+**Raw token agreement: 2/10** (UB, RG). But token-match is the **wrong yardstick** — the structurally consequential output is the emitted `removal_density`, not the 7-token label. Adjudicated each disagreement against the model's emitted removal# + `mechanic_summary` (`msh_*150313Z.json`):
+
+| Pair | Model type → removal# | Lived call | Verdict |
+|---|---|---|---|
+| WB | aggro → 4.5 | midrange | Cosmetic — 4.5 removal already = lived "balanced interaction" |
+| BR | aggro → 4.5 | midrange | Cosmetic — lived "grindy, not pure aggro"; 4.5 agrees structurally |
+| BG | midrange → 4.5 | control | Cosmetic — both want heavy removal; 4.5 already there |
+| WR | spell-velocity → 3.0 | aggro | Minor — different shell, both proactive/low-removal, same ceiling |
+| UR | synergy-payoff → 2.0 | spell-velocity | Minor — different engine (artifacts vs spells), both ~2.0 |
+| WU | synergy-payoff → 2.5 | control | Consequential — lived wants MORE removal |
+| UG | synergy-payoff → 2.0 | midrange→**synergy-payoff** | RESOLVED to agree — Anthony reversed to synergy-payoff on weigh-in |
+| WG | midrange → 2.5 | synergy-payoff | Consequential — lived wants LESS removal |
+| UB | synergy-payoff → 2.0 | synergy-payoff | Agree (the lead-item proof case) |
+| RG | midrange → 2.5 | midrange | Agree |
+
+**Adjudication outcome: ZERO clear misses.** The model correctly identified mechanics + anchor cards on all 10 pairs (Equipment voltron, connive, prowess, power-up, graveyard, counters/tokens). Every disagreement is a defensible point on the synergy-payoff↔midrange↔control spectrum — the exact fuzzy boundary D-4 exists to wrestle (`d4_n2` F3). The 2/10 reflects an enum too coarse for a continuous quantity, NOT a bad classifier.
+
+**Anthony weigh-in (Rule-4) on the 3 consequential cells:** WU → **control** (stands; wants more removal than synergy-payoff/2.5); UG → **synergy-payoff** (REVERSES the worksheet's midrange → now AGREES the model at 2.0; drops off); WG → **synergy-payoff** (stands; wants less removal than midrange/2.5). Net live divergences = **WU (↑removal) + WG (↓removal) only — opposite directions → no systematic bias.** (Corrects an earlier Cowork token-level read that floated a "model skews proactive" bias; it dissolves once the 4.5 removal#s on WB/BR/BG are read.)
+
+**UB CONFIRMED lived `synergy-payoff` @ 2.0** — independently corroborates D10c-9: UB genuinely wants its slots for the connive engine, so its removal over-count is the **color-blind ceiling** bug, not a type error. Strengthens the lead post-Marvel item.
+
+**Multi-modality finding (Anthony — FLAGGED framework-relevant, NOT adopted).** Marvel is deliberately designed so every one of the 10 pairs is playable AND most pairs support more than one archetype depending on which engine/payoff cards you open (e.g. BR can be built aggro OR midrange). Implication: a **single removal ceiling per color pair is the wrong object — even a type-aware one** — because the pair has no single type. The ceiling should key off the **engine/payoff cards actually present in the build**, not the pair or a fixed per-pair type. This also explains why lived≠model labels are harmless: each picks a different valid mode. Routed to the color-pair ceilings investigation as a design input. Per governance (sealed-MTG framework assumption) it is logged, NOT baked in — wants validation + a Chat/Grok pass before it changes how ceilings are built.
+
+**Canonical-label ruling (Anthony Rule-4): KEEP `MSH-2.reference_labels_by_color_pair` AS-IS.** The lived labels are one valid mode each; the model's are another. Overwriting would swap one defensible opinion for another and violate the project's "type selection is inherently subjective" principle. The lived sheet is recorded as the accuracy signal, not the new ground truth.
+
+**D-4 N=2 status:** the lived-anchor recommendation is now executed, but **no headline accuracy rate is banked** (consistent with `d4_n2` F1 disposition). Honest framing: the capture was NOT blind (Anthony ratified these same labels 6/14, D10c-9), so this is "lived re-derivation diverges on 8/10 tokens, 0 clear misses, and on the removal axis aligns everywhere except WU↑/WG↓." Divergence-despite-prior-exposure makes the lived reads credibly his own, not anchored.
+
+**Handoff:** WU↑ / WG↓ removal nudges + the UB lived confirmation + the multi-modality design input → `phase_10c_color_pair_ceilings_investigation_brief.md` (F5 upgraded to lived; new F6). The §4 implementation gate is **UNCHANGED** — ceiling numbers still wait on the built F3 broad depth signal + anchor validation; lived Marvel now counts as one lived anchor for UB/WU/WG. The other 7 pairs need no action.
+
+## D10c-12 — Ceiling-unit fork RESOLVED: (ii) per-archetype-type + (c) floor + (d) low-conf suppression RATIFIED; (iii) deferred (circularity); F6 informs-not-blocks (2026-06-25, Cowork-triangulated + Grok-consulted + Anthony Rule-4)
+
+Resolves the F6 multi-modality fork (D10c-11) via the `phase_10c_ceilings_multimodality_review_request_2026-06-25.md` vetting cycle. Grok recommended (ii)+(c)+(d) and independently made **circularity** the decisive objection to (iii) (convergent with Cowork's Q2). Cowork triangulated (two caveats below); **Anthony Rule-4 ratified (ii)+(c)+(d).**
+
+- **Ratified ceiling unit:** per-archetype-TYPE ceiling (current mechanism) **+ (c)** a color-pair removal FLOOR so a removal-deep pair is never silently cut below its pool truth (closes the UB color-blind bug) **+ (d)** suppress the type-ceiling on a low-confidence fit (treat like `novel`). Stays aligned with the unit-agnostic mandate (archetype-unit convention brief 2026-06-17 — write per-archetype, never hardcoded per-pair).
+- **(iii) build-conditional DEFERRED (not dead).** Decisive objection = circularity: the ceiling shapes which cards the LP puts in the 23, and those cards determine which mode/ceiling would have been "correct" → any pure build-conditional form needs a provisional→optimize→re-profile fixed-point loop, too heavy for the hot path now. Graduates to (iii) only if future lived pools show **systematic** sub-optimality on the non-chosen mode.
+- **F6 disposition: INFORMS, does NOT block.** The §4 number-tuning gate (lived anchors + the F3 broad depth signal) stands unchanged. Multi-modality reinterprets validation "misses": a build landing in the non-chosen mode is a confidence/suppression-band signal, not a profiler failure.
+- **Cowork triangulation caveats (recorded; Anthony aware at ratification):**
+  1. Grok's "D10c-11 zero clear misses validated the single-type lens" **overstates the evidence** — D10c-11 validated type-LABEL defensibility, NOT that the single-type ceiling produced an endorsable removal COUNT. Build/removal validation is still missing → Grok's own next-step Q1 is the correct fill. (ii) is a sound default but currently under-evidenced on the build axis.
+  2. Grok's Q3 (emit a profiler `multi_modal_flag` / `mode_entropy`) is **profiler scope-expansion — PARKED as a candidate-to-vet, NOT adopted.** Anthony did not greenlight vetting it this round. (Attractive but assumes synergy-graph density predicts multi-modality + an undefined ceiling-layer consumer; both unvetted.)
+- **Grok Q2 (floor formula: `max(type_ceiling, color_prior·factor)`, factor ~0.7–0.8, vs a hard "never below observed pool removal") → a §4 NUMBERS decision**, gated behind the depth signal + anchors. Not decided now.
+- **Next data step — Grok Q1 (partially gatherable now):** Anthony built **BR + WU** 23s in lived Marvel (NOT WG — faced only). Pull his actual removal count in those two 23s vs the model's applied ceiling (BR `aggro` 4.5 · WU `synergy-payoff` 2.5). The per-pair delta measures whether the appetite swing actually **clipped** removal — the first lived build/removal anchor for the ceilings §4. Counting must use the broad F3 removal definition (type-unrestricted) for comparability, not Anthony's eyeball strict count.
+
+## D10c-13 — F3 broad removal-depth signal FINALIZED + Cowork-verified; record corrections; §7 definitions pending Anthony (2026-06-25, Code-built + Cowork-independent-verification, merge pending)
+
+Code finalized the parked `removal_depth.py` (branch `f3-removal-depth`, 3 commits rebased on master, **committed not merged**) per `phase_10c_f3_removal_depth_signal_code_kickoff.md`: one inspectable pattern set (strict core + 8 liberal families + an equipment precision-guard excluding Sword of Fire and Ice), per-pair hard/pseudo/strict/liberal + msh-vs-mar split, per-card audit (JSON+CSV, 16 artifacts), SOS/TMNT/Marvel runs. oracle-validator OVERALL PASS/HIGH (re-ran + from-scratch CSV re-derivation).
+
+**Cowork independent verification (from the pool data, own removal vocab — NOT reading Code's audit):** black-in-CI removal = **16 cards vs green 7 (2.29×)**, in Code's stated 2–2.7× band; mono-B 12. **UB ≫ UG confirmed.** Strict band ~7–8 / liberal ~14–16 reproduced. The signal was always near-correct; it had been parked against a **bad target** ("~13" treated as a clean anchor).
+
+**Record corrections (verified from full card text; logged in ceilings brief CORRECTIONS 2026-06-25):**
+- **World War Hulk** ch. III = pump (double P/T + trample), NOT a fight → **0 removal**. Corrects this session's F7: lived UG **in-pair ≈ 1.0**, not 1.5 (conclusion strengthens).
+- **"3 phantom cards" RETRACTED** — Massacre Girl / Extinction Event / No Mercy are real, `set=mar`, in the 314 pool. The 2026-06-19 check inspected msh-main only (256), not msh∪mar (314) — a verification-scope error. **Supersedes the 2026-06-19 F3-park "phantom" reconciliation.**
+- **M.O.D.O.K.** carries a real static −1/−1 anthem → a genuine strict↔liberal flip, not a misread.
+- **"~13" is the LIBERAL count, not a discredited number** — strict ~7 / liberal ~14. The strict-vs-liberal spread is the operationalization F3 was built to expose; now inspectable per-card.
+
+**Two Code caveats carried:** (a) SOS prepare-DFC back-face removal (Swords to Plowshares, Rocket Volley) undercounted — loader returns front-faces only; pre-existing, pipeline-consistent, SOS-only. (b) liberal = high-recall/mixed-precision.
+
+**§7 definitional decisions — PENDING Anthony Rule-4 (Code presented both counts + flip-list, did NOT pick):**
+1. **Canonical strict-vs-liberal + msh-vs-mar knob** (which number the (c) floor reads) — LEAD decision. Cowork rec: **include `mar`** (the pool IS msh∪mar, ratified D10c-7/8); strict-vs-liberal needs Anthony's MTG judgment + lived play (lean a curated strict-plus, not raw liberal).
+2. **Anthem-on-a-body** (M.O.D.O.K. static −1/−1) — Cowork rec: **pseudo 0.5** (persistent board effect, but dies to removal, doesn't target).
+3. **Activated/repeatable removal** — Cowork rec: **flat** (matches profiler convention; weight-for-repeatability is a later refinement).
+4. **Fight/bite hard-vs-pseudo** — Code defaulted **hard**; Cowork concurs (Punishing Punch reliably kills) — note creature-conditional.
+5. **Liberal equipment precision-guard** (exclude Sword of Fire and Ice's "2 damage to any target") — Cowork rec: **ratify** (equipment trigger, not a removal spell).
+
+**Governance flag:** Code's handoff said "Cowork does the `--no-ff` merge" — but the **hard rule is Cowork NEVER runs git**. Cowork verifies (done, PASS); the merge is **Anthony/Code's hand**. Merge command handed to Anthony.
+
+**Next:** Anthony rules §7 (esp. #1) → the canonical depth number feeds the §4 (c)-floor design, which **stays gated** (anchors-before-formulas; don't tune off N=2). The §4 floor formula remains a separate, later Code phase.
+
+## D10c-14 — §7 removal-depth definitions RESOLVED (Anthony Rule-4, 2026-06-25)
+
+Closes the five §7 decisions from D10c-13:
+1. **Canonical depth number = STRICT as primary** (the count the (c) floor will read); **liberal retained as a diagnostic**. Pool = the full **314-card msh∪mar** (mar included — it IS the sealed pool, D10c-7/8). Rationale: a floor should reflect *reliably accessible* removal, not be inflated by marginal/conditional cards.
+2. **Anthem-on-a-body** (e.g. M.O.D.O.K. static −1/−1) → **pseudo (0.5)**. Composition note: pseudo anthems land in the **liberal** bucket, so under strict-primary they do **not** inflate the floor — consistent with #1's rationale.
+3. **Activated/repeatable removal** → **flat** weighting (profiler convention; repeatability-weighting deferred as a later refinement).
+4. **Fight/bite** → **hard (1.0)** (creature-conditional, noted). Confirms Code's default over the parked "pseudo."
+5. **Liberal equipment precision-guard** (exclude Sword of Fire and Ice's "2 damage to any target") → **ratified** (equipment trigger, not a removal spell).
+
+**Consequence:** the (c) floor reads the **STRICT per-pair depth on the 314 pool**. Bracket holds: UB strict ~7 ≫ UG strict (in-pair lived ~1.0). The **§4 floor FORMULA** (how strict-depth maps to a floor value, and its composition with the type-ceiling) remains a **separate, gated Code phase** — anchors-before-formulas; do not tune off N=2.
+
+**F3 status:** Cowork-verified PASS (D10c-13); **safe to merge** (`--no-ff`, Anthony/Code — Cowork never runs git). §7 now fully resolved; nothing further gates the merge.
+
+## D10c-15 — Lived run-counts are pool-variance-confounded → tune §4 to set-depth + appetite, NOT run-counts (2026-06-25, Cowork + Anthony)
+
+Second lived Marvel deck = **WR Boros aggro** (17/23). Ran ~1.5 strict removal, but Anthony **"wanted more, pool-starved."** Independent set-depth scan (314 pool): **RW strict ≈ 8 ≫ run** → the low run was **individual-pool variance**, not RW's removal profile; does **not** refute the model's WR 3.0 prior (RW is removal-rich at set level). **Recontextualizes UG (F7):** UG set-depth ~5; Anthony's ~1.0 run was low **appetite** (his mode), not availability.
+
+**Finding:** lived single-deck removal **run-counts confound appetite + set-availability + individual-pool variance** → cannot anchor set-level priors at N=1. WR is variance-bound; UG is appetite-bound. **§4 ceiling/floor numbers tune to the F3 SET-DEPTH signal (availability) + worksheet APPETITE labels, NOT lived run-counts.** Strengthens the (c)-floor-on-measured-depth choice (D10c-12/14); hard caution against "calibrate to what Anthony ran." Ceilings brief F8. §4 stays gated. (Grok-Q1 "clip" question still technically open — WR showed the *over/under-provision-by-variance* axis, not a clean clip.)

@@ -54,3 +54,77 @@ Independent recount over the committed 314-card screened pool (`msh_*150313Z_scr
 | Marvel | **none yet (spoiler only)** — upgrades post 6/19–6/23 | UB-synergy 2.0 (the proof case), WG-mid 2.5 (secondary low flag), rest per `msh_*150313Z` |
 
 §4 gate is unchanged: do not fit ceiling numbers until the F3 depth signal is built and checked against ≥2–3 clean **lived** anchors. SOS (6) + TMNT (1) give a real start now; Marvel becomes a true anchor only after lived play. Recommended §4 entry when pulled: build the F3 broad depth signal first (independently verifiable, not formula-tuning), then evaluate candidate (c)+(d) against the lived anchors.
+
+---
+
+## LIVED MARVEL UPDATE (2026-06-25, Cowork — D10c-11)
+
+Anthony played Marvel sealed (6/23–6/25) and filled `marvel_lived_label_capture_worksheet.md` before re-reading the model output. Full adjudication in `phase_10c_decisions.md` D10c-11. Net for this brief:
+
+### F5 — Marvel anchor upgraded: spoiler → LIVED (partial)
+The F5 table's "Marvel — none yet (spoiler only)" row is **superseded** for three pairs:
+- **UB-synergy 2.0 — LIVED-CONFIRMED.** Lived type = `synergy-payoff`; Anthony's read ("prioritizes enablers and payoffs over pure removal density") matches the model. The proof case for the whole brief now has a lived anchor, not just spoiler text. (Still subject to the F2-CORRECTION caveat: the *magnitude* of UB's removal depth is "6–8 vs the 2.0 cut," to be pinned by the F3 broad depth signal — lived play confirms the *direction* and the type, not a specific depth number.)
+- **WU — lived `control`, wants MORE removal** than the model's synergy-payoff/2.5. New consequential nudge (lived wants the ceiling raised).
+- **WG — lived `synergy-payoff`, wants LESS removal** than the model's midrange/2.5. New consequential nudge (lived wants the ceiling lowered).
+
+WU↑ and WG↓ point opposite directions — there is **no systematic ceiling bias**, just two pairs to nudge in opposite directions. The other 7 Marvel pairs are lived-aligned or cosmetic (token differs, removal# already matches): WB/BR/BG carry emitted removal 4.5 = Anthony's fair/grindy reads; UG reversed to agree at 2.0; WR/UR are low-removal either way; RG agrees. **Zero clear misses across all 10.**
+
+### F6 — Multi-modality: the ceiling object itself may be mis-specified (Anthony, FLAGGED framework-relevant — NOT yet adopted)
+Anthony's lived observation: Marvel deliberately makes all 10 pairs playable AND most pairs support **more than one archetype** depending on the engine/payoff cards opened (BR aggro *or* midrange; WU control *or* value-synergy). Consequence for this brief's design space:
+- A **single removal ceiling per color pair is the wrong object — even the type-aware version (option b)** — because a multi-modal pair has no single type, so any per-pair-or-per-type constant is a mode-average that fits no actual build.
+- This **elevates option (c)** — compose the type ceiling with a measured floor — and argues the whole bound should be **build-conditional**: derive removal expectation from the engine/payoff cards *actually in the build*, not the pair label. Option (c)'s `clamp(color_prior, floor=f(depth), ceiling=type_ceiling)` is the closest current candidate but `f(depth)` (and arguably the ceiling) should read the build's payoff density, not just pair-level removal depth.
+- It also reframes D10c-10 Finding-2 / option (d): a low-confidence *type* fit is often a **multi-modal pair** the classifier can't collapse — so suppressing the type-ceiling (treat like `novel`) is more principled than forcing a mode.
+
+**Discipline:** F6 is a sealed-MTG framework assumption (changes what the ceiling *is*). It is **logged, not adopted** — wants validation and a Chat/Grok pass before it reshapes §4. §4 implementation gate otherwise **UNCHANGED**: build the F3 broad depth signal first, then evaluate (c)+(d) against lived anchors (SOS 6 + TMNT 1 + now Marvel UB/WU/WG lived).
+
+> **F6 RESOLVED 2026-06-25 (D10c-12).** Vetted via `phase_10c_ceilings_multimodality_review_request_2026-06-25.md` (Grok + Cowork triangulation + Anthony Rule-4). Outcome: ceiling unit = **(ii) per-archetype-type + (c) floor + (d) low-conf suppression**; build-conditional **(iii) deferred** on circularity; **F6 informs, does not block** §4. So this brief's §4 plan stands: build the F3 broad depth signal, then evaluate (c)+(d) numbers against lived anchors. New lived anchor incoming: Grok-Q1 removal-count deltas on Anthony's lived **BR + WU** 23s.
+
+---
+
+## F7 — First lived removal-DEPTH anchor: UG (2026-06-25, Cowork; D10c-11/12 follow-up)
+
+Anthony provided his one full lived Marvel decklist (the only one retained). It is **not** a bimodal-pair build — the Grok-Q1 target was BR/WU (no lists available) — it's a **UG green-primary value/counters deck splashing red** (17 land / 23 spell; manabase 6 Forest / 4 Island / 3 Mountain + 4 nonbasics). Anchored by Ant-Man Colony Commander (the model's UG card) + the Pym/power-up package, splashing R for World War Hulk, Crimson Operative, Repulsor Blast. Usable for the (c) depth-floor design; the bimodal-**clip** question (Grok Q1) stays OPEN pending a BR/WU/other multi-modal lived list.
+
+**Removal count (broad F3 definition, type-unrestricted):**
+- Repulsor Blast ×2 ({3}{R}, 5 dmg to creature) = **2.0 hard** — *red splash*
+- Punishing Punch ({2}{G}, your creature deals 2× power to opp creature / bite) = **1.0 hard** — in-pair
+- World War Hulk (Saga ch. III fight, slow) = **0.5 pseudo** — in-pair
+- **Total ≈ 3.0–3.5; in-pair (GU) ≈ 1.5; red-splash = 2.0.**
+
+**Splash intent (Anthony Rule-4): the red splash was for the PAYOFFS** (World War Hulk, Crimson Operative), removal incidental → the 2.0 splash removal is NOT evidence of a UG removal deficit. Cleanest read of lived UG removal appetite ≈ **1.5 in-pair**. Anthony also reads the built deck as **midrange goodstuff** (not the synergy-payoff he reversed to in D10c-11) — yet it still ran only ~1.5 in-pair removal, i.e. the type label barely moved the actual count; the pair's removal-light color identity dominated.
+
+**Interpretation — VINDICATES the low UG ceiling + sharpens the depth-dominant thesis:**
+- Model UG ceiling 2.0 vs lived in-pair ~1.5 → **correct-to-slightly-high, NOT too low.** GU is a genuinely removal-light pair and lived play confirms it. A `midrange` label would prescribe ≥ that (≈ color_prior), so relabeling wouldn't have produced a lower, more-accurate ceiling — either way lived sits at/below the ceiling. **No upward pressure on UG.**
+- **Contrast with UB (lead proof case) brackets the thesis:** UB removal-DEEP → 2.0 ceiling too LOW (lived wants more, floor must raise); UG removal-LIGHT → 2.0 ceiling right (lived ~1.5, floor must hold). ⇒ the ceiling must track **measured pair removal depth** (raise for deep, hold for light), archetype type secondary. Direct support for option (c) as the load-bearing fix, and for keying the floor on **in-pair** depth, NOT deck-total (else splash removal inflates it — exactly what would happen here if the 2.0 splashed Repulsor Blasts were counted toward a UG floor).
+
+**Methodology note (carry to the anchor set):** lived sealed decks are frequently 3-color splashes, which **contaminate clean 2-color-pair removal readings**. Future lived anchors should record splash vs in-pair removal separately. This is a general caution for the F5 anchor methodology.
+
+**Caveats:** N=1, single retained list, 3-color splash, wrong pair vs Grok Q1. Directional support for the (c) depth-floor + in-pair keying; NOT a calibration number. §4 gate unchanged.
+
+---
+
+## CORRECTIONS (2026-06-25, Cowork — post-F3-verification; audit trail, not silent edits)
+
+The F3 depth signal (branch `f3-removal-depth`, Cowork-verified) surfaced factual errors in earlier records here. Conclusions are UNCHANGED or strengthened; the supporting card-level claims are corrected:
+
+1. **F7 — World War Hulk is NOT removal.** Full oracle text ch. III = "double its power and toughness and it gains trample" (a PUMP), not the "ch. III fight" F7 assumed (text was truncated when first read). Correct removal contribution = **0**. ⇒ lived UG **in-pair removal ≈ 1.0** (Punishing Punch only), not 1.5. The UG-vindicates-low-ceiling conclusion **strengthens** (1.0 is further below the 2.0 ceiling).
+
+2. **F2 CORRECTION (2026-06-19) — the "3 phantom cards" claim is RETRACTED.** Massacre Girl, Extinction Event, No Mercy are **real, set=`mar`, mono-black, in the 314-card pool** (msh∪mar, ratified D10c-7/8). The 2026-06-19 Cowork check that called them "not in Marvel" inspected the **256-card msh main set only**, not the full msh∪mar pool — a verification-scope error. M.O.D.O.K. (msh) is connive **and** carries a genuine removal-relevant static (`opponents' creatures get -1/-1`) — a strict↔liberal flip, not a "misread."
+
+3. **The "~13" is NOT discredited — it's the LIBERAL count.** Independent re-derivation (Cowork, own vocab) + Code's signal agree: black-in-CI removal = **16 cards liberal (~14 wt) vs ~8 strict (~7 wt)**; B/G ratio ≈ **2.3×**. So "6–8 strict vs ~13 liberal" is the real strict-vs-liberal spread the F3 signal was built to expose — exactly the operationalization question, now answered with an inspectable per-card audit. The 2026-06-19 "don't trust the 13" instinct was right for the wrong reason (it's a definition band, not a phantom artifact).
+
+**Net:** UB (deep: strict ~7 / liberal ~14) ≫ UG (light: in-pair lived ~1.0, pool depth higher). The depth-dominant thesis + (c)-floor-on-in-pair-depth direction are intact and better-evidenced. The canonical strict-vs-liberal definition is the lead §7 Rule-4 decision.
+
+---
+
+## F8 — Second + third lived anchors (WR; UG recontextualized): lived RUN-counts are pool-variance-confounded (2026-06-25, Cowork)
+
+**WR Boros Hero-aggro deck** (2nd lived Marvel list; 17 land / 23 spell; W+R, lone G splash = Tigra). Lived removal ≈ **1.5 strict / ~3 liberal**, all in-pair (Repulsor Blast strict; Bullseye repeatable 2-dmg ping + Helicarrier Strike combat-conditional = liberal). **Anthony: he WANTED more removal but his sealed pool was removal-starved** ("wanted more, pool-starved").
+
+**Set-level depth scan (Cowork, own vocab over the 314 pool — Code's audited signal is authoritative):** RW strict removal depth ≈ **8** (Path to Exile, Lightning Strike, Repulsor Blast, HULK SMASH!, Truck Toss, Photon Blast Barrage, Murdock's Crusade, Red Guardian; excl. Sword of Fire and Ice per the D10c-14 guard + Ephemerate as a self-blink false-positive) — **higher than UB (5) and UG (5).** So **RW is removal-RICH at set level**; the low lived run was **individual-pool variance**, not RW's profile → it does **NOT** refute the model's WR `spell-velocity` 3.0 prior (RW supports ≥3).
+
+**Recontextualizes UG (F7):** UG set-depth ≈ 5 strict (moderate, NOT light). UG's lived ~1.0 run was **low appetite** (Anthony's synergy/goodstuff mode; removal wasn't the splash motive) — appetite-bound, not availability-bound. So "UG removal-light" describes Anthony's BUILD, not the pair.
+
+**METHODOLOGY GUARDRAIL (the load-bearing finding):** a lived single-deck removal **RUN-count confounds three things** — (1) archetype-mode appetite, (2) set-level availability, (3) individual-pool variance. WR is variance-bound; UG is appetite-bound; **neither cleanly validates a set-level removal prior at N=1.** ⇒ §4 ceiling/floor NUMBERS must be tuned to the **F3 SET-DEPTH signal (availability) + lived APPETITE judgments (worksheet labels), NOT lived run-counts** (sealed noise). This strengthens the ratified (c)-floor-on-measured-depth choice and is a hard caution against the tempting "calibrate ceilings to what Anthony actually ran" path.
+
+**Caveats:** set-depth scan approximate (own vocab; Code's signal authoritative); N=2 lived decks; sealed-pool variance is exactly the confound, not noise to dismiss.
