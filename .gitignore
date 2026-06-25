@@ -65,3 +65,6 @@ Thumbs.db
 
 # Claude Code worktree directories (local, transient)
 .claude/worktrees/
+
+stage2_snapshot_outputs/
+zfGb4BJ8Bf_EN_MTGMSH_ReleaseNotes_20260513.pdf

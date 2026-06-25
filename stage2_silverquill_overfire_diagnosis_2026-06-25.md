@@ -103,3 +103,13 @@ Two corrections to the RESOLUTION above, surfaced when Anthony ran the merged co
 **What still holds (unchanged):** Silverquill is de-degenerated and Pool_6 Lorehold is genuinely fixed — neither is a close call. Honest deployment scorecard: **4/6 solid** (Pool_1, 2, 4, 6) + **Pool_3 and Pool_5 as borderline near-ties** + **Pool_2 a fragile hold** (8.21 vs 8.10).
 
 **Two follow-ups:** (a) **Determinism fix** (`stage2_pick_determinism_fix_code_kickoff.md`) — pin the order-sensitive iteration so picks don't flip across Python versions (reproducible snapshot + deterministic demo); (b) **Pool_5 folded into the Pool_3 label-review** — both borderline near-ties; re-examine the expected labels rather than force the engines. The recorded test snapshot should be re-baselined to **4/6** under the deployment environment.
+
+---
+
+## POOL_3 LABEL-REVIEW RULING (Anthony Rule-4, 2026-06-25) — FLIP to Lorehold → snapshot 5/6
+
+Anthony ruled to **flip Pool_3's expected label from BG Witherbloom → RW Lorehold.** Evidence converges: lived BG Witherbloom went **0-2** (weakest of the 6 anchors); the post-Silverquill-fix optimizer ranks **RW Lorehold #1 over Witherbloom regime-stably** (+0.22 warm / +0.36 cold — not a coin-flip); the **stage2 holdout** independently ranks Lorehold #1 (Witherbloom → #2); the pool is genuinely **bimodal** (7 RW flashback/recast cards vs 8 BG lifegain). Lorehold's premium is a real A-tier core.
+
+**Consequence:** the SOS snapshot is honestly **5/6** (Pool_1/2/3/4/6 HIT + Pool_5 tolerated coin-flip) — corrected by fixing a weak **ground-truth anchor**, NOT by touching the engines (the principled path, consistent with the D10c-11 multi-modality finding). The lived-BG-Witherbloom-0-2 history is **preserved** in the anchor notes. **Pool_5 stays a tolerated coin-flip** (genuine 0.08 near-tie — not flipped).
+
+**Implementation (tiny, data+test):** `stage2_anchor_pools.json` Pool_3 (`expected_archetype` → SOS Lorehold Flashback, `expected_main_colors` → [R,W], `notes` append the flip + preserved history) + `tests/test_orchestrator.py` Pool_3 framing (documented-miss → HIT; summary 4→5 HITs). All 5 `expected_archetype` consumers (holdout, demo, orchestrator/removal_depth displays) read it consistently → no breakage; gate + holdout re-verified by Code.
