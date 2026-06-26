@@ -7,9 +7,10 @@ SOS-only, stops at Stage 3. It does NOT exercise Stage 4/5 or the profiler->engi
 adapter (fork A): those are out of scope by the kickoff and are only *surfaced*
 here, never asserted as correct. The Stage 2 Silverquill over-fire was FIXED
 2026-06-25 (L1 payoff-conditional fuel + L2 distinctiveness-weighted premium);
-section 7 is now a TOLERANT pick assertion (4 deterministic HITs + Pool_3 a
-documented miss vs the Witherbloom label + Pool_5 a tolerated 0.08-margin
-coin-flip), which PASSes in both the warm/LLM and cold/rules-only regimes.
+section 7 is now a TOLERANT pick assertion (5 deterministic HITs Pool_1/2/3/4/6
++ Pool_5 a tolerated 0.08-margin coin-flip), which PASSes in both the warm/LLM
+and cold/rules-only regimes. Pool_3's anchor label was flipped Witherbloom->Lorehold
+2026-06-25 (Anthony Rule-4), making it the 5th HIT (was a documented miss).
 
 What it checks (HARD = affects exit code):
   1. HARD  Happy path / structural freeze -- all 6 SOS anchor pools build a top deck
@@ -27,8 +28,9 @@ What it checks (HARD = affects exit code):
            pool's #1 archetype. Pool_5 is a 0.08-margin coin-flip tolerated as
            {Prismari, Lorehold} (warm/LLM -> Lorehold, cold/rules -> Prismari --
            both pass); the other 5 assert deterministically (Pool_1/2 Silverquill,
-           Pool_4/6 Lorehold = HIT; Pool_3 Lorehold = a documented MISS vs the
-           Witherbloom anchor label, routed to label-review -- not a gate failure).
+           Pool_3/4/6 Lorehold = HIT). Pool_3's anchor label was flipped
+           Witherbloom -> Lorehold 2026-06-25 (Anthony Rule-4), so it is now a
+           deterministic HIT, not a documented label-review miss.
            See the revised §2 of stage2_snapshot_reproducibility_brief_2026-06-25.md
            and stage2_snapshot_reproducibility_s1_findings_2026-06-25.md.
 
@@ -83,10 +85,12 @@ DECK_SIZE = 23
 # Stage-1 scoring REGIME (warm/LLM-override -> Lorehold; cold/rules-only -> Prismari),
 # a genuine 0.08-margin coin-flip -- so Pool_5 is tolerated as EITHER side and the
 # snapshot passes in both regimes. The other 5 picks are regime-stable.
-#   NOTE Pool_3's expected #1 is RW Lorehold, a DOCUMENTED MISS vs its BG Witherbloom
-#   anchor label (Lorehold honestly out-scores Witherbloom in both regimes; routed to
-#   the near-tie/label review). It is asserted as Lorehold because that is what the
-#   engine deterministically returns -- NOT because the Witherbloom label was abandoned.
+#   NOTE Pool_3's anchor label was FLIPPED Witherbloom -> Lorehold 2026-06-25 (Anthony
+#   Rule-4): lived BG Witherbloom went 0-2, and RW Lorehold honestly out-scores it in
+#   both regimes (post-Silverquill-fix optimizer + stage2 holdout both rank RW Lorehold
+#   #1, regime-stable; the pool is bimodal). So RW Lorehold is now a HIT vs the label,
+#   not a documented miss. See stage2_silverquill_overfire_diagnosis_2026-06-25.md
+#   (POOL_3 LABEL-REVIEW RULING).
 # Asserted on archetype only (the snapshot's unit); colors/splash are printed for
 # visibility but not gated (a splash can shift with the scoring regime). Supersedes
 # the old EXPECTED_PICK_SNAPSHOT full-tuple/DRIFT framing.
@@ -94,7 +98,7 @@ DECK_SIZE = 23
 EXPECTED_PICK_ARCHETYPE = {
     "Pool_1": {"SOS Silverquill Repartee"},                      # HIT vs label
     "Pool_2": {"SOS Silverquill Repartee"},                      # HIT vs label (knife-edge vs Prismari cold)
-    "Pool_3": {"SOS Lorehold Flashback"},                        # documented MISS vs BG Witherbloom label
+    "Pool_3": {"SOS Lorehold Flashback"},                        # HIT (label flipped to Lorehold 2026-06-25)
     "Pool_4": {"SOS Lorehold Flashback"},                        # HIT vs label
     "Pool_5": {"SOS Prismari Opus", "SOS Lorehold Flashback"},   # tolerated coin-flip (0.08 margin)
     "Pool_6": {"SOS Lorehold Flashback"},                        # HIT vs label
@@ -333,8 +337,8 @@ _ARCH_SHORT = {
 
 def section_pick_snapshot(happy_results):
     print("\n[7] STAGE 2 PICK SNAPSHOT (HARD -- tolerant assertion on the #1 archetype)")
-    print("    4 deterministic HITs (Pool_1/2/4/6) / 1 documented miss (Pool_3, label-review) /")
-    print("    1 tolerated coin-flip (Pool_5, 0.08 margin; warm->Lorehold, cold->Prismari, both pass).")
+    print("    5 deterministic HITs (Pool_1/2/3/4/6) / 1 tolerated coin-flip")
+    print("    (Pool_5, 0.08 margin; warm->Lorehold, cold->Prismari, both pass).")
     anchors = {p["pool_id"]: p for p in load_anchor_pools()}
     ok = True
     print(f"    {'pool':<7} {'expected #1 archetype':<32} {'stage2 #1 pick':<26} result")

@@ -21342,14 +21342,14 @@
     {
       "pool_id": "Pool_3",
       "expected_main_colors": [
-        "B",
-        "G"
+        "R",
+        "W"
       ],
-      "expected_archetype": "SOS Witherbloom Lifegain",
+      "expected_archetype": "SOS Lorehold Flashback",
       "expected_splash": [],
       "splash_card": null,
       "splash_dual": null,
-      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet3. Anthony-confirmed archetype.",
+      "notes": "Auto-generated from SOS Sealed Decklists.xlsx Sheet3. Anthony-confirmed archetype. Label flipped Witherbloom->Lorehold 2026-06-25 (Anthony Rule-4): lived BG Witherbloom went 0-2; post-Silverquill-fix optimizer + stage2 holdout both rank RW Lorehold #1 (regime-stable); pool is bimodal. Lived BG-Witherbloom-0-2 deck history preserved here.",
       "alternatives": [],
       "cards": [
         {
