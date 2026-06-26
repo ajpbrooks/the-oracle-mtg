@@ -57,6 +57,7 @@ from role_taxonomy import (
     SOS_SILVERQUILL_REPARTEE_ENGINE,
     SOS_WITHERBLOOM_INFUSION_ENGINE,
 )
+from profiler_engine import EngineSet, register_engine_set
 
 
 # ---------------------------------------------------------------------------
@@ -213,11 +214,18 @@ ARCHETYPE_COLORS = {
 }
 
 
-def tag_archetypes(pool: list) -> dict:
+def tag_archetypes(pool: list, engines: dict = None) -> dict:
     """
-    For each SOS engine, find which pool cards have a non-noise classification.
+    For each engine, find which pool cards have a non-noise classification.
     Skips lands (they don't participate in archetype scoring).
     Returns: {archetype_name: set_of_card_names}
+
+    `engines` defaults to the authored SOS engines (behavior-preserving). Pass a
+    profiler-backed {archetype: ProfilerEngine} dict to tag from a profile. A
+    ProfilerEngine declares no `payoff_roles` and `fuel_payoff_threshold = 0`, so
+    `is_payoff_anchored` is False for every profiler card and the L1 gate below is
+    inert for it — the profiler keeps its full non-noise tag set (the tier gradient
+    is exploited later, in `_archetype_premium`, not by this fuel gate).
 
     L1 — payoff-conditional fuel (2026-06-25 over-fire fix). For an engine that
     declares `payoff_roles` + `fuel_payoff_threshold > 0`, a tag that is NOT
@@ -227,14 +235,16 @@ def tag_archetypes(pool: list) -> dict:
     generic interaction, not an archetype signal, and is dropped. Engines that
     declare no gate are unaffected (their full non-noise tag set is returned).
     """
-    tags = {name: set() for name in SOS_ENGINES}
-    payoff_tags = {name: set() for name in SOS_ENGINES}      # tagged AND payoff-anchored
-    fuel_tags = {name: set() for name in SOS_ENGINES}        # tagged AND NOT payoff-anchored
+    if engines is None:
+        engines = SOS_ENGINES
+    tags = {name: set() for name in engines}
+    payoff_tags = {name: set() for name in engines}      # tagged AND payoff-anchored
+    fuel_tags = {name: set() for name in engines}        # tagged AND NOT payoff-anchored
 
     for card in pool:
         if "Land" in card.type_line:
             continue  # lands don't get archetype tags
-        for archetype, engine in SOS_ENGINES.items():
+        for archetype, engine in engines.items():
             if engine is None:
                 continue
             result = classify_card(
@@ -251,7 +261,7 @@ def tag_archetypes(pool: list) -> dict:
                     fuel_tags[archetype].add(card.name)
 
     # L1 gate: drop fuel-only tags on pools that lack the payoff core to support them.
-    for archetype, engine in SOS_ENGINES.items():
+    for archetype, engine in engines.items():
         if engine is None:
             continue
         if (engine.fuel_payoff_threshold > 0
@@ -269,15 +279,34 @@ ALL_COLORS = list("WUBRG")
 TWO_COLOR_COMBOS = [frozenset(pair) for pair in combinations(ALL_COLORS, 2)]
 ARCHETYPE_NAMES = list(SOS_ENGINES.keys())
 
+# Authored SOS bundle — the calibration baseline and the SOS A/B reference. It
+# wraps the three module constants above so Stage 2/3 can be made
+# engine-source-polymorphic (regex EngineTemplate OR profiler ProfilerEngine)
+# while the default path stays byte-for-byte the authored behavior. Registered
+# under its set_code so a per-set registry can resolve it (Fork A, 2026-06-19).
+SOS_ENGINE_SET = EngineSet(
+    engines=SOS_ENGINES,
+    colors=ARCHETYPE_COLORS,
+    names=ARCHETYPE_NAMES,
+    set_code="SOS",
+    source="authored",
+)
+register_engine_set(SOS_ENGINE_SET)
 
-def enumerate_configs(pool: list, archetype_tags: dict) -> list:
+
+def enumerate_configs(pool: list, archetype_tags: dict, archetype_names: list = None) -> list:
     """
     Generate (main_colors, splash_colors, archetype) tuples to evaluate.
     Returns list of (frozenset, frozenset, str) triples.
+
+    `archetype_names` defaults to the authored SOS archetype names
+    (behavior-preserving); pass a profile's archetype names to enumerate over them.
     """
+    if archetype_names is None:
+        archetype_names = ARCHETYPE_NAMES
     configs = []
     for combo in TWO_COLOR_COMBOS:
-        for archetype in ARCHETYPE_NAMES:
+        for archetype in archetype_names:
             configs.append((combo, frozenset(), archetype))
 
         for splash_color in ALL_COLORS:
@@ -285,7 +314,7 @@ def enumerate_configs(pool: list, archetype_tags: dict) -> list:
                 continue
             splash_meta = splash_candidate_for(combo, splash_color, pool)
             if splash_meta is not None:
-                for archetype in ARCHETYPE_NAMES:
+                for archetype in archetype_names:
                     configs.append((combo, frozenset([splash_color]), archetype))
                 break  # at most one splash per combo (best candidate only)
 
@@ -390,6 +419,39 @@ ARCHETYPE_DEPTH_TARGET = 7  # 7+ archetype cards = full depth factor (baseline p
 ARCHETYPE_DISTINCT_TARGET = 5
 
 
+def _profiler_tier_distinctiveness(tier: str) -> float:
+    """
+    Per-card distinctiveness weight for a profiler tier S/A/B/C — the profiler's
+    analogue of the authored payoff-anchored (1.0) vs generic-fuel (w) binary, but
+    *graded* over the four affinity tiers the profiler natively emits.
+
+    NOT a new magic constant: it is REBASED from the project's already-calibrated
+    `stage3_lp.ARCHETYPE_TIER_MULTIPLIERS` (the single source of truth for "how
+    much more does an S matter than a C"), linearly mapped so the key payoff tier
+    S -> 1.0 (matching an authored payoff-anchored card) and off-archetype noise
+    -> 0.0, with A/B/C descending by that same calibrated gradient:
+
+        w(tier) = (M[tier] - M[noise]) / (M[S] - M[noise])
+
+    With the committed multipliers {S:2.50, A:1.90, B:1.45, C:1.15, noise:0.85}
+    this yields S=1.00, A≈0.636, B≈0.364, C≈0.182, noise=0.0. The effect: the
+    profiler's broad low-tier fuel (B/C, the bulk of its 15-28 tags/archetype)
+    weighs a fraction of an S, so the weighted depth count no longer saturates
+    ARCHETYPE_DISTINCT_TARGET — the profiler's tier *gradient* discriminates
+    archetypes instead of flat membership swamping `depth_factor` to 1.0.
+
+    Imported locally to avoid a stage2<->stage3 import cycle (stage3 imports
+    stage2); cached in sys.modules after first use, and only ever called on the
+    profiler path, so the authored path never triggers the import.
+    """
+    from stage3_lp import ARCHETYPE_TIER_MULTIPLIERS as M  # local: avoid import cycle
+    lo, hi = M.get("noise", 0.0), M.get("S", 1.0)
+    span = hi - lo
+    if span <= 0:
+        return 1.0 if tier == "S" else 0.0
+    return max(0.0, (M.get(tier, lo) - lo) / span)
+
+
 def _eligible_cards(pool: list, main_colors: frozenset, splash_colors: frozenset) -> list:
     """Cards whose color identity fits within main+splash (excluding lands from scoring)."""
     return [c for c in pool
@@ -402,13 +464,19 @@ def _top_n_cards(eligible: list, n: int = 23) -> list:
     return sorted(eligible, key=lambda c: c.base_quality, reverse=True)[:n]
 
 
-def _color_alignment_factor(main_colors: frozenset, archetype: str) -> float:
+def _color_alignment_factor(main_colors: frozenset, archetype: str,
+                            archetype_colors: dict = None) -> float:
     """
     Multiplier based on how well main_colors align with the archetype's natural pair.
     Natural pair: 1.0, one shared color: 0.75, no overlap: 0.5.
     This prevents off-color configs from claiming full archetype credit.
+
+    `archetype_colors` defaults to the authored SOS color map (behavior-preserving);
+    pass a profile-derived {archetype: frozenset} to align against profiled pairs.
     """
-    natural = ARCHETYPE_COLORS.get(archetype, frozenset())
+    if archetype_colors is None:
+        archetype_colors = ARCHETYPE_COLORS
+    natural = archetype_colors.get(archetype, frozenset())
     if not natural:
         return 1.0  # goodstuff: no alignment required
     overlap = len(main_colors & natural)
@@ -416,7 +484,8 @@ def _color_alignment_factor(main_colors: frozenset, archetype: str) -> float:
     return 0.5 + 0.5 * (overlap / max_overlap)  # [0.5, 1.0]
 
 
-def _archetype_premium(top23: list, archetype_card_names: set, archetype: str, allowed_colors: frozenset) -> float:
+def _archetype_premium(top23: list, archetype_card_names: set, archetype: str,
+                       allowed_colors: frozenset, engines: dict = None) -> float:
     """
     Quality-weighted archetype density in the top 23.
     Baseline (engines with no distinctiveness weighting):
@@ -427,13 +496,32 @@ def _archetype_premium(top23: list, archetype_card_names: set, archetype: str, a
     allowed_colors: main_colors | splash_colors — cards whose color identity falls
     outside this set are excluded to prevent cross-color tag contamination.
 
+    `engines` defaults to the authored SOS engines (behavior-preserving); pass a
+    profiler-backed {archetype: ProfilerEngine} dict to source the engine from a
+    profile. (Previously this looked up `SOS_ENGINES` directly — threading the
+    engine map is what lets the profiler path reach the tier-weighting below.)
+
     L2 — distinctiveness-weighted premium (2026-06-25 over-fire fix). If the engine
     declares `fuel_distinctiveness_weight < 1.0`, each tagged card is weighted by
     distinctiveness (payoff-anchored = 1.0, generic fuel = the engine's weight) in
     BOTH the quality average and the depth term, so a near-universal low-tier fuel
     set can no longer saturate depth or echo avg_top23. Engines that keep the
     default weight 1.0 take the baseline path unchanged (no regression).
+
+    L2′ — profiler tier-distinctiveness (Fork A premium redesign, 2026-06-26). A
+    ProfilerEngine has no payoff/fuel role binary, but it DOES emit a per-card
+    affinity tier S/A/B/C. On the profiler path each tagged card is weighted by
+    `_profiler_tier_distinctiveness(tier)` (S=1.0 … C light) in both the quality
+    average and the depth term — the same machinery as L2, but graded over tiers
+    instead of the authored payoff binary. This stops the profiler's broad
+    low-tier membership (15-28 tags/archetype, all ≫ ARCHETYPE_DEPTH_TARGET) from
+    saturating `depth_factor` to 1.0 and collapsing the premium to flat
+    avg-quality, which was the parked adapter's 0/6 root cause. The authored path
+    never enters this branch (its engines are not profiler engines).
     """
+    if engines is None:
+        engines = SOS_ENGINES
+
     archetype_in_top23 = [
         c for c in top23
         if c.name in archetype_card_names
@@ -442,7 +530,21 @@ def _archetype_premium(top23: list, archetype_card_names: set, archetype: str, a
     if not archetype_in_top23:
         return 0.0
 
-    engine = SOS_ENGINES.get(archetype)
+    engine = engines.get(archetype)
+
+    # L2′ — profiler tier-distinctiveness path (graded over S/A/B/C).
+    if getattr(engine, "is_profiler_engine", False):
+        weights = [
+            _profiler_tier_distinctiveness(engine.classify(c.name).tier)
+            for c in archetype_in_top23
+        ]
+        weight_sum = sum(weights)
+        if weight_sum <= 0:
+            return 0.0
+        weighted_quality = sum(w * c.base_quality for w, c in zip(weights, archetype_in_top23)) / weight_sum
+        depth_factor = min(1.0, weight_sum / ARCHETYPE_DISTINCT_TARGET)
+        return weighted_quality * depth_factor
+
     w_fuel = getattr(engine, "fuel_distinctiveness_weight", 1.0) if engine else 1.0
 
     if w_fuel >= 1.0:
@@ -516,15 +618,22 @@ def score_config(
     archetype: str,
     pool: list,
     archetype_tags: dict,
+    archetype_colors: dict = None,
+    engines: dict = None,
 ) -> dict:
-    """Compute viability score for a (main_colors, splash_colors, archetype) config."""
+    """Compute viability score for a (main_colors, splash_colors, archetype) config.
+
+    `archetype_colors` / `engines` default to the authored SOS maps
+    (behavior-preserving); pass profile-derived maps to score profiled archetypes.
+    """
     eligible = _eligible_cards(pool, main_colors, splash_colors)
     top23 = _top_n_cards(eligible)
 
     avg_top23 = (sum(c.base_quality for c in top23) / len(top23)) if top23 else 0.0
     archetype_card_names = archetype_tags.get(archetype, set())
-    arch_prem_raw = _archetype_premium(top23, archetype_card_names, archetype, main_colors | splash_colors)
-    alignment = _color_alignment_factor(main_colors, archetype)
+    arch_prem_raw = _archetype_premium(top23, archetype_card_names, archetype,
+                                       main_colors | splash_colors, engines=engines)
+    alignment = _color_alignment_factor(main_colors, archetype, archetype_colors)
     arch_prem = arch_prem_raw * alignment
 
     removal = _removal_density(eligible)
@@ -661,13 +770,17 @@ def _color_set_key(main_colors: frozenset) -> int:
     return len(main_colors)
 
 
-def select_archetypes(pool: list, top_n: int = 3) -> list:
+def select_archetypes(pool: list, top_n: int = 3, engine_set=None) -> list:
     """
     Main Stage 2 entry point.
 
     Args:
         pool: list of Scryfall card dicts (raw 90-card sealed pool)
         top_n: number of configurations to return (default 3)
+        engine_set: optional EngineSet (profiler_engine.EngineSet). Defaults to the
+            authored SOS engines (SOS_ENGINE_SET) — behavior-preserving. Pass a
+            profiler-built EngineSet to drive tagging/enumeration/alignment/premium
+            from a profile instead of the regex engines (Fork A profiler→engine adapter).
 
     Returns:
         list of dicts (see output schema in module docstring)
@@ -675,16 +788,21 @@ def select_archetypes(pool: list, top_n: int = 3) -> list:
     if not pool:
         return []
 
+    if engine_set is None:
+        engine_set = SOS_ENGINE_SET
+
     scored_pool = load_pool(pool)
     if not scored_pool:
         return []
 
-    archetype_tags = tag_archetypes(scored_pool)
-    configs = enumerate_configs(scored_pool, archetype_tags)
+    archetype_tags = tag_archetypes(scored_pool, engines=engine_set.engines)
+    configs = enumerate_configs(scored_pool, archetype_tags, archetype_names=engine_set.names)
 
     configs_with_scores = []
     for main_colors, splash_colors, archetype in configs:
-        metrics = score_config(main_colors, splash_colors, archetype, scored_pool, archetype_tags)
+        metrics = score_config(main_colors, splash_colors, archetype, scored_pool,
+                               archetype_tags, archetype_colors=engine_set.colors,
+                               engines=engine_set.engines)
         configs_with_scores.append((main_colors, splash_colors, archetype, metrics))
 
     include_gs = _should_include_goodstuff(configs_with_scores)

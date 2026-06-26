@@ -185,6 +185,7 @@ def run_spine(
     build: str = "top",
     lean: str = DEFAULT_LEAN,
     must_include: Optional[list] = None,
+    engine_set=None,
 ) -> dict:
     """
     Run the Stage 2 → Stage 3 spine on one raw sealed pool.
@@ -196,6 +197,12 @@ def run_spine(
         lean:         Stage 3 curve lean; "auto" (default) derives it per config via
                       select_lean. "aggro"|"midrange"|"defensive" forces that lean.
         must_include: optional list of card names to hard-constrain into the deck.
+        engine_set:   optional EngineSet (profiler_engine.EngineSet). Defaults to the
+                      authored SOS engines (behavior-preserving; the default is set
+                      inside select_archetypes/build_deck). Pass a profiler-built
+                      EngineSet to run the spine off a profile (Fork A profiler→engine
+                      adapter); the SOS A/B harness uses this to compare authored vs
+                      profiler.
 
     Returns a structured dict:
         {
@@ -226,7 +233,7 @@ def run_spine(
 
     # Stage 2 — archetype/config ranking
     try:
-        configs = select_archetypes(pool_raw, top_n=top_n)
+        configs = select_archetypes(pool_raw, top_n=top_n, engine_set=engine_set)
     except Exception as e:  # noqa: BLE001 — spine surfaces, doesn't swallow
         result["errors"].append(f"stage2 select_archetypes failed: {e}")
         return result
@@ -247,7 +254,8 @@ def run_spine(
         s3_cfg = _s2_to_s3_config(s2_cfg, lean=resolved_lean)
         s3_cfg["_lean_source"] = "auto-derived" if lean == "auto" else "override"
         try:
-            deck = build_deck(scored_pool, s3_cfg, must_include=must_include)
+            deck = build_deck(scored_pool, s3_cfg, must_include=must_include,
+                              engine_set=engine_set)
         except Exception as e:  # noqa: BLE001
             result["errors"].append(
                 f"stage3 build_deck failed for rank {s2_cfg.get('rank')}: {e}"

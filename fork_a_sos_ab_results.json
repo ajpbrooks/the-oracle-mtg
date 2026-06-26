@@ -1,0 +1,233 @@
+{
+  "profile": "phase_10a_profiler_outputs/sos_claude_opus_4_6_20260528T172748Z_screened.json",
+  "rows": [
+    {
+      "pool_id": "Pool_1",
+      "expected_main_colors": [
+        "B",
+        "W"
+      ],
+      "expected_archetype": "SOS Silverquill Repartee",
+      "authored": {
+        "pick_main_colors": [
+          "B",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "G"
+        ],
+        "pick_archetype": "SOS Silverquill Repartee",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "profiler": {
+        "pick_main_colors": [
+          "B",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "G"
+        ],
+        "pick_archetype": "Silverquill Repartee",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "deck_overlap_vs_authored": 16
+    },
+    {
+      "pool_id": "Pool_2",
+      "expected_main_colors": [
+        "B",
+        "W"
+      ],
+      "expected_archetype": "SOS Silverquill Repartee",
+      "authored": {
+        "pick_main_colors": [
+          "B",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "R"
+        ],
+        "pick_archetype": "SOS Silverquill Repartee",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "profiler": {
+        "pick_main_colors": [
+          "R",
+          "U"
+        ],
+        "pick_splash_colors": [
+          "W"
+        ],
+        "pick_archetype": "Prismari Opus",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": false
+      },
+      "deck_overlap_vs_authored": 8
+    },
+    {
+      "pool_id": "Pool_3",
+      "expected_main_colors": [
+        "R",
+        "W"
+      ],
+      "expected_archetype": "SOS Lorehold Flashback",
+      "authored": {
+        "pick_main_colors": [
+          "R",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "U"
+        ],
+        "pick_archetype": "SOS Lorehold Flashback",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "profiler": {
+        "pick_main_colors": [
+          "B",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "R"
+        ],
+        "pick_archetype": "Silverquill Repartee",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": false
+      },
+      "deck_overlap_vs_authored": 11
+    },
+    {
+      "pool_id": "Pool_4",
+      "expected_main_colors": [
+        "R",
+        "W"
+      ],
+      "expected_archetype": "SOS Lorehold Flashback",
+      "authored": {
+        "pick_main_colors": [
+          "R",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "U"
+        ],
+        "pick_archetype": "SOS Lorehold Flashback",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "profiler": {
+        "pick_main_colors": [
+          "B",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "R"
+        ],
+        "pick_archetype": "Silverquill Repartee",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": false
+      },
+      "deck_overlap_vs_authored": 8
+    },
+    {
+      "pool_id": "Pool_5",
+      "expected_main_colors": [
+        "R",
+        "U"
+      ],
+      "expected_archetype": "SOS Prismari Opus",
+      "authored": {
+        "pick_main_colors": [
+          "R",
+          "U"
+        ],
+        "pick_splash_colors": [
+          "W"
+        ],
+        "pick_archetype": "SOS Prismari Opus",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "profiler": {
+        "pick_main_colors": [
+          "R",
+          "U"
+        ],
+        "pick_splash_colors": [
+          "W"
+        ],
+        "pick_archetype": "Prismari Opus",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "deck_overlap_vs_authored": 14
+    },
+    {
+      "pool_id": "Pool_6",
+      "expected_main_colors": [
+        "R",
+        "W"
+      ],
+      "expected_archetype": "SOS Lorehold Flashback",
+      "authored": {
+        "pick_main_colors": [
+          "R",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "B"
+        ],
+        "pick_archetype": "SOS Lorehold Flashback",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "profiler": {
+        "pick_main_colors": [
+          "R",
+          "W"
+        ],
+        "pick_splash_colors": [
+          "B"
+        ],
+        "pick_archetype": "Lorehold Flashback",
+        "lp_status": "Optimal",
+        "deck_size": 23,
+        "errors": [],
+        "matches_expected": true
+      },
+      "deck_overlap_vs_authored": 13
+    }
+  ],
+  "authored_expected_match": 6,
+  "profiler_expected_match": 3,
+  "authored_all_optimal": true,
+  "profiler_all_optimal": true,
+  "parity_bar": 3,
+  "passes_bar": true
+}
