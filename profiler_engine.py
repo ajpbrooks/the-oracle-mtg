@@ -275,3 +275,78 @@ def register_engine_set(engine_set: EngineSet) -> None:
 
 def get_engine_set(set_code: str) -> Optional[EngineSet]:
     return ENGINE_SET_REGISTRY.get(set_code)
+
+
+# Committed profiler screened profiles for adapter-driven (non-authored) sets.
+# Phase A wires Marvel (msh) to its onboarding run. Add a set here when its
+# screened profile lands; the profile path must be committed to git.
+PROFILER_PROFILES: dict[str, str] = {
+    "MSH": "phase_10a_profiler_outputs/msh_claude_opus_4_6_20260614T150313Z_screened.json",
+}
+
+
+def _authored_engine_set(code: str) -> Optional[EngineSet]:
+    """
+    Assemble an authored `EngineSet` from the regex `EngineTemplate`s that
+    `role_taxonomy` already carries for a set tag (e.g. "TMT"). Used only for
+    authored sets NOT pre-registered by their owning module. SOS is excluded in
+    practice — it is registered verbatim as `SOS_ENGINE_SET` at stage2 import,
+    so `engines_for("SOS")` returns that canonical object (byte-identical),
+    never this re-derivation. Returns None when the set has no authored engines.
+    """
+    # Local import: role_taxonomy has no profiler_engine dependency, so importing
+    # it here (rather than at module top) keeps the dependency graph acyclic.
+    from role_taxonomy import engines_for_set
+
+    regex_engines = engines_for_set(code)
+    if not regex_engines:
+        return None
+    engines: dict = dict(regex_engines)
+    colors: dict = {
+        name: frozenset(e.preferred_colors or []) for name, e in regex_engines.items()
+    }
+    names: list = list(regex_engines.keys())
+    # goodstuff fallback, mirroring the authored SOS bundle structure.
+    engines[GOODSTUFF] = None
+    colors[GOODSTUFF] = frozenset()
+    names.append(GOODSTUFF)
+    return EngineSet(
+        engines=engines, colors=colors, names=names, set_code=code, source="authored"
+    )
+
+
+def engines_for(set_code: str) -> EngineSet:
+    """
+    Resolve a set code to its `EngineSet` — the source-polymorphic unit Stage 2/3
+    consume. Authored sets (SOS/TMT) resolve to their regex `EngineTemplate`
+    bundle; adapter sets (msh) resolve to a profiler-built bundle over the
+    committed screened profile. Results are cached in `ENGINE_SET_REGISTRY`.
+
+    Resolution order:
+      1. Already registered (SOS is registered by stage2 at import; anything
+         built below is cached) → return it verbatim.
+      2. A committed profiler profile exists → build + register a ProfilerEngine
+         bundle (the msh adapter path).
+      3. Authored regex engines exist for the tag → assemble + register.
+      4. Otherwise → ValueError.
+    """
+    code = (set_code or "").upper()
+
+    existing = get_engine_set(code)
+    if existing is not None:
+        return existing
+
+    if code in PROFILER_PROFILES:
+        es = build_profiler_engine_set(PROFILER_PROFILES[code], set_code=code)
+        register_engine_set(es)
+        return es
+
+    authored = _authored_engine_set(code)
+    if authored is not None:
+        register_engine_set(authored)
+        return authored
+
+    raise ValueError(
+        f"engines_for: no EngineSet for set '{set_code}' "
+        f"(not registered, no profiler profile, no authored engines)."
+    )
