@@ -7351,7 +7351,16 @@ def classify_card(
     1. Primary roles -- does the card fill a functional role in the engine loop?
     2. Implicit events -- does the card trigger off side-effects the engine produces?
     3. Tribal -- does the card care about or belong to relevant creature types?
+
+    Profiler→engine adapter (Fork A): `engine` may instead be a
+    `profiler_engine.ProfilerEngine`, which classifies by a per-archetype lookup
+    over an LLM profiler output rather than regex roles. It is duck-typed
+    (`engine.is_profiler_engine`) so this module takes no import on the adapter.
+    The authored `EngineTemplate` path below is unchanged.
     """
+    if getattr(engine, "is_profiler_engine", False):
+        return engine.classify(name)
+
     if not isinstance(oracle_text, str) or not oracle_text.strip():
         return CardClassification(card_name=name, oracle_text="", type_line=type_line or "",
                                   flags=["no_oracle_text"])

@@ -185,6 +185,7 @@ def run_spine(
     build: str = "top",
     lean: str = DEFAULT_LEAN,
     must_include: Optional[list] = None,
+    engine_set=None,
 ) -> dict:
     """
     Run the Stage 2 → Stage 3 spine on one raw sealed pool.
@@ -196,6 +197,12 @@ def run_spine(
         lean:         Stage 3 curve lean; "auto" (default) derives it per config via
                       select_lean. "aggro"|"midrange"|"defensive" forces that lean.
         must_include: optional list of card names to hard-constrain into the deck.
+        engine_set:   optional EngineSet (profiler_engine.EngineSet). Defaults to the
+                      authored SOS engines (behavior-preserving; the default is set
+                      inside select_archetypes/build_deck). Pass a profiler-built
+                      EngineSet to run the spine off a profile (Fork A profiler→engine
+                      adapter); the SOS A/B harness uses this to compare authored vs
+                      profiler.
 
     Returns a structured dict:
         {
@@ -214,19 +221,36 @@ def run_spine(
           "errors": [ ... ],
         }
     """
+    # Provisional firewall (Marvel Phase A). Any non-authored engine source (the
+    # profiler-driven adapter, e.g. Marvel/msh) is the measurement INSTRUMENT,
+    # not a validated recommendation. Stamp the whole result AND every build so
+    # no downstream consumer (demo, Mode A, future UI) can present it as a
+    # verdict. Authored sets (SOS/TMT) and the default (engine_set=None → SOS)
+    # are non-provisional.
+    _source = getattr(engine_set, "source", "authored") if engine_set is not None else "authored"
+    _provisional = _source not in (None, "authored")
+    _prov_note = (
+        "ADAPTER-SOURCED, NOT VALIDATED — profiler-driven build; Marvel Phase A "
+        "measurement instrument only, NOT a recommendation."
+    )
+
     result: dict = {
         "pool_size": len(pool_raw),
         "stage2_configs": [],
         "builds": [],
         "errors": [],
+        "provisional": _provisional,
+        "engine_source": _source,
     }
+    if _provisional:
+        result["provisional_note"] = _prov_note
     if not pool_raw:
         result["errors"].append("empty pool")
         return result
 
     # Stage 2 — archetype/config ranking
     try:
-        configs = select_archetypes(pool_raw, top_n=top_n)
+        configs = select_archetypes(pool_raw, top_n=top_n, engine_set=engine_set)
     except Exception as e:  # noqa: BLE001 — spine surfaces, doesn't swallow
         result["errors"].append(f"stage2 select_archetypes failed: {e}")
         return result
@@ -247,20 +271,25 @@ def run_spine(
         s3_cfg = _s2_to_s3_config(s2_cfg, lean=resolved_lean)
         s3_cfg["_lean_source"] = "auto-derived" if lean == "auto" else "override"
         try:
-            deck = build_deck(scored_pool, s3_cfg, must_include=must_include)
+            deck = build_deck(scored_pool, s3_cfg, must_include=must_include,
+                              engine_set=engine_set)
         except Exception as e:  # noqa: BLE001
             result["errors"].append(
                 f"stage3 build_deck failed for rank {s2_cfg.get('rank')}: {e}"
             )
             continue
-        result["builds"].append({
+        build_entry = {
             "config": s3_cfg,
             "lp_status": deck.get("lp_status", "?"),
             "solve_time_s": deck.get("solve_time_s"),
             "deck": deck.get("deck", []),
             "splash_flags": deck.get("splash_flags", []),
             "rationale": deck.get("rationale", {}),
-        })
+            "provisional": _provisional,
+        }
+        if _provisional:
+            build_entry["provisional_note"] = _prov_note
+        result["builds"].append(build_entry)
 
     return result
 
@@ -288,6 +317,12 @@ def find_anchor_pool(pool_id: str, path: Path = ANCHOR_POOLS_PATH) -> Optional[d
 
 def format_summary(result: dict, pool_meta: Optional[dict] = None) -> str:
     lines = []
+    if result.get("provisional"):
+        lines.append("*" * 70)
+        lines.append("** PROVISIONAL — ADAPTER-SOURCED, NOT VALIDATED **")
+        lines.append(f"** engine source: {result.get('engine_source')}  |  "
+                     f"measurement instrument only, NOT a recommendation (Phase A) **")
+        lines.append("*" * 70)
     head = f"Pool size: {result['pool_size']} cards"
     if pool_meta:
         exp_c = "".join(pool_meta.get("expected_main_colors", []) or [])
@@ -336,12 +371,86 @@ def format_summary(result: dict, pool_meta: Optional[dict] = None) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Non-SOS instrument path (Marvel Phase A)
+# ---------------------------------------------------------------------------
+
+# Default opened-pool capture per non-SOS set (a tracked §3 fixture for msh).
+_DEFAULT_CAPTURES = {"MSH": "marvel_capture/_example_event.md"}
+
+
+def _run_nonsos_instrument(args, set_code: str, build_mode: str) -> int:
+    """
+    Run the adapter-sourced instrument spine for a non-SOS set (Phase A: msh).
+
+    Resolves the set's EngineSet (profiler-driven for msh), ingests an opened
+    pool from a capture file, and runs the spine — which stamps the result
+    provisional. This is the measurement instrument, NOT a recommendation path.
+    """
+    # Lazy imports keep the SOS dev-harness path's import graph untouched.
+    from profiler_engine import engines_for
+    import marvel_ingest
+
+    try:
+        engine_set = engines_for(set_code)
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+
+    capture = args.capture or _DEFAULT_CAPTURES.get(set_code)
+    if not capture:
+        print(f"ERROR: --set {set_code} needs --capture <pool.md|names.txt> "
+              f"(no default capture registered).", file=sys.stderr)
+        return 1
+    if not Path(capture).exists():
+        print(f"ERROR: capture file not found: {capture}", file=sys.stderr)
+        return 1
+
+    pool, missing = marvel_ingest.ingest_pool(capture)
+    print(f"[{set_code}] capture: {capture}")
+    print(f"[{set_code}] pool resolved: {len(pool)} cards"
+          + (f"  ({len(missing)} unresolved)" if missing else ""))
+    for name, suggestion in missing:
+        hint = f" -> did you mean '{suggestion}'?" if suggestion else " (no close match)"
+        print(f"    UNRESOLVED: {name}{hint}")
+    if not pool:
+        print(f"ERROR: no cards resolved from {capture}; nothing to build.", file=sys.stderr)
+        return 1
+
+    res = run_spine(
+        pool, top_n=args.top_n, build=build_mode, lean=args.lean,
+        engine_set=engine_set,
+    )
+    print("=" * 70)
+    print(format_summary(res))
+    print("=" * 70)
+
+    n_opt = sum(1 for b in res["builds"] if b["lp_status"] == "Optimal")
+    print(f"\nInstrument roll-up [{set_code}]: {n_opt}/{len(res['builds'])} "
+          f"config(s) built Optimal  |  provisional={res['provisional']}")
+
+    if args.json_out:
+        Path(args.json_out).write_text(
+            json.dumps({"set": set_code, "capture": capture,
+                        "unresolved": missing, "result": res},
+                       indent=2, default=str),
+            encoding="utf-8",
+        )
+        print(f"Structured results written: {args.json_out}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Stage 2 → Stage 3 spine (SOS dev harness)")
-    ap.add_argument("--pool", help="anchor pool_id to run (default: all)")
+    ap = argparse.ArgumentParser(description="Stage 2 → Stage 3 spine (SOS dev harness + Marvel instrument)")
+    ap.add_argument("--set", dest="set_code", default="SOS",
+                    help="set to run: SOS (default, authored dev harness) | MSH "
+                         "(Marvel, adapter-sourced PROVISIONAL instrument)")
+    ap.add_argument("--capture", help="capture .md / name-list path for a non-SOS "
+                    "opened pool (default for MSH: marvel_capture/_example_event.md)")
+    ap.add_argument("--pool", help="anchor pool_id to run (SOS only; default: all)")
     ap.add_argument("--all-configs", action="store_true",
                     help="build every top-N config, not just #1")
     ap.add_argument("--top-n", type=int, default=3, help="Stage 2 configs to rank")
@@ -349,6 +458,15 @@ def main(argv=None):
                     help="Stage 3 lean: auto (default; per-config) | aggro | midrange | defensive")
     ap.add_argument("--json", dest="json_out", help="dump structured results to this path")
     args = ap.parse_args(argv)
+
+    set_code = (args.set_code or "SOS").upper()
+    build_mode = "all" if args.all_configs else "top"
+
+    # Non-SOS sets run the Marvel-style instrument path: resolve the set's
+    # (adapter-sourced) EngineSet, ingest an opened pool from a capture file, and
+    # run the spine with that engine_set — which stamps the result provisional.
+    if set_code != "SOS":
+        return _run_nonsos_instrument(args, set_code, build_mode)
 
     if not ANCHOR_POOLS_PATH.exists():
         print(f"ERROR: {ANCHOR_POOLS_PATH} not found.", file=sys.stderr)
@@ -361,7 +479,6 @@ def main(argv=None):
             print(f"ERROR: pool '{args.pool}' not found.", file=sys.stderr)
             return 1
 
-    build_mode = "all" if args.all_configs else "top"
     all_results = []
     for p in pools:
         res = run_spine(

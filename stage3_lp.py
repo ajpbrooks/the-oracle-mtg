@@ -68,6 +68,7 @@ from stage2_archetype_selector import (
     splash_candidate_for,
     SOS_ENGINES,
     ARCHETYPE_COLORS,
+    SOS_ENGINE_SET,
 )
 from role_taxonomy import classify_card
 from profiler.structural_flags import structural_extreme_flags
@@ -166,14 +167,20 @@ ARCHETYPE_NEUTRAL_MULTIPLIER = 1.0  # used for goodstuff / unknown archetype
 # Archetype premium function
 # ─────────────────────────────────────────────────────────────────────────────
 
-def archetype_premium(card: ScoredCard, archetype: str) -> float:
+def archetype_premium(card: ScoredCard, archetype: str, engines: dict = None) -> float:
     """
     Per-card archetype multiplier in [0.95, 1.50] based on role_taxonomy tier.
     Returns ARCHETYPE_NEUTRAL_MULTIPLIER (1.0) for goodstuff, unknown archetypes,
     or lands (which don't participate in archetype premium scoring).
+
+    `engines` defaults to the authored SOS engines (behavior-preserving). Pass a
+    profiler-backed {archetype: ProfilerEngine} dict to derive the tier from a
+    profile instead of the regex engine — `classify_card` dispatches on engine type.
     """
+    if engines is None:
+        engines = SOS_ENGINES
     # Goodstuff: no engine, no differentiation
-    engine = SOS_ENGINES.get(archetype)
+    engine = engines.get(archetype)
     if engine is None:
         return ARCHETYPE_NEUTRAL_MULTIPLIER
 
@@ -330,7 +337,8 @@ def _curve_bucket(card: ScoredCard) -> int:
 # Main LP builder
 # ─────────────────────────────────────────────────────────────────────────────
 
-def build_deck(pool: list, config: dict, must_include: Optional[list] = None) -> dict:
+def build_deck(pool: list, config: dict, must_include: Optional[list] = None,
+               engine_set=None) -> dict:
     """
     Build the optimal 23-spell deck for the given config using ILP (PuLP/CBC).
 
@@ -344,9 +352,16 @@ def build_deck(pool: list, config: dict, must_include: Optional[list] = None) ->
                       candidates are skipped — Gate 1 in stage3_validate.py will
                       catch the miss post-solve rather than crashing the LP.
 
+        engine_set:   optional EngineSet (profiler_engine.EngineSet). Defaults to the
+                      authored SOS engines (SOS_ENGINE_SET) — behavior-preserving.
+                      Pass a profiler-built EngineSet to source the archetype premium
+                      from a profile (Fork A profiler→engine adapter).
+
     Returns a dict matching the Stage 3 output schema (§5 of design brief).
     LP failure falls back to a greedy top-23-by-quality pick with a status note.
     """
+    if engine_set is None:
+        engine_set = SOS_ENGINE_SET
     t_start = time.time()
 
     # ── 0. Parse config ──────────────────────────────────────────────────────
@@ -395,7 +410,7 @@ def build_deck(pool: list, config: dict, must_include: Optional[list] = None) ->
 
     # ── 3. Pre-compute per-card effective values ─────────────────────────────
     card_roles = [_detect_roles(c) for c in candidates]
-    arch_prems = [archetype_premium(c, archetype) for c in candidates]
+    arch_prems = [archetype_premium(c, archetype, engines=engine_set.engines) for c in candidates]
     lean_mods  = [lean_modifier(c, lean) for c in candidates]
     splash_taxes = [splash_tax(c, splash_card_names) for c in candidates]
 
@@ -535,7 +550,7 @@ def build_deck(pool: list, config: dict, must_include: Optional[list] = None) ->
 
     role_coverage  = _compute_role_coverage(selected)
     curve_dist     = _compute_curve_distribution(selected)
-    arch_density   = _compute_arch_density(selected, archetype)
+    arch_density   = _compute_arch_density(selected, archetype, engines=engine_set.engines)
     curve_pen_val  = _compute_curve_penalty_value(curve_dist, lean)
     close_cuts     = _build_close_cuts(candidates, selected, eff_values, card_roles)
     obj_val        = pulp.value(prob.objective)
@@ -595,10 +610,12 @@ def _compute_curve_distribution(deck: list) -> dict:
     return dist
 
 
-def _compute_arch_density(deck: list, archetype: str) -> float:
+def _compute_arch_density(deck: list, archetype: str, engines: dict = None) -> float:
     if not deck:
         return 0.0
-    engine = SOS_ENGINES.get(archetype)
+    if engines is None:
+        engines = SOS_ENGINES
+    engine = engines.get(archetype)
     if engine is None:
         return 0.0
     on_arch = 0

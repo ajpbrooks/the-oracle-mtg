@@ -68,3 +68,7 @@ Thumbs.db
 
 stage2_snapshot_outputs/
 zfGb4BJ8Bf_EN_MTGMSH_ReleaseNotes_20260513.pdf
+
+# Marvel capture: commit the kit (TEMPLATE.md, validate_capture.py, *_event.md)
+# but never the generated per-capture enrichment artifacts (Phase A Q3 ruling).
+marvel_capture/*.enriched.json
