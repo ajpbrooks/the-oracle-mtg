@@ -13,6 +13,7 @@
 - confidence: med             # high | med | low
 - record:  1-3                # optional, e.g. 3-1 (fill after the event)
 - copilot_wish: which splash would have been better, red or blue?           # ONE line: what you wish the tool had told you before you built. This is the co-pilot signal.
+- intended_theme: Hero
 
 ## POOL
 # Every nonland card you opened, one name per line. This is the raw material.

@@ -6,6 +6,7 @@
 - final_colors: URG
 - archetype_read: midrange
 - confidence: med
+- intended_theme: Power-up
 
 ## POOL
 Thirst for Knowledge
