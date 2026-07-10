@@ -1,0 +1,228 @@
+[
+  {
+    "event_id": "msh-sealed-test-1",
+    "capture_file": "sealed_test_1.md",
+    "human_colors": "WB",
+    "human_archetype": "midrange",
+    "instrument_colors": "BW",
+    "instrument_archetype": "WB Equipment Valor",
+    "colors_match": true,
+    "slot_overlap": "15/23",
+    "slot_overlap_pct": 65,
+    "engine_cards": [
+      "Baron Strucker, HYDRA Overlord",
+      "Madame Masque",
+      "Construct a Cosmic Cube",
+      "Elektra, Daughter of the Hand",
+      "Bullseye, Death Dealer"
+    ],
+    "engine_capture": "0/5",
+    "engine_capture_pct": 0,
+    "cut_payoffs": [
+      "Baron Strucker, HYDRA Overlord",
+      "Madame Masque",
+      "Construct a Cosmic Cube",
+      "Elektra, Daughter of the Hand",
+      "Bullseye, Death Dealer"
+    ],
+    "unresolved_pool": [
+      "Fisk Tower",
+      "Asgardian Citadel",
+      "Birnin Zana Plaza",
+      "Surveillance Room"
+    ],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-sealed-test-2",
+    "capture_file": "sealed_test_2.md",
+    "human_colors": "URG",
+    "human_archetype": "midrange",
+    "instrument_colors": "RU",
+    "instrument_archetype": "UR Artifacts Matter",
+    "colors_match": false,
+    "slot_overlap": "12/23",
+    "slot_overlap_pct": 52,
+    "engine_cards": [
+      "Crimson Operative",
+      "Trickster's Stratagem",
+      "Fin Fang Foom",
+      "Thirst for Knowledge",
+      "Human Torch, Johnny Storm"
+    ],
+    "engine_capture": "3/5",
+    "engine_capture_pct": 60,
+    "cut_payoffs": [
+      "Crimson Operative",
+      "Trickster's Stratagem"
+    ],
+    "unresolved_pool": [],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-<2026-07-09>-<MSH>",
+    "capture_file": "sealed_test_3.md",
+    "human_colors": "BW splash G&R",
+    "human_archetype": "Synergy-payoff",
+    "instrument_colors": "UW",
+    "instrument_archetype": "WU Second Draw Value",
+    "colors_match": false,
+    "slot_overlap": "10/24",
+    "slot_overlap_pct": 42,
+    "engine_cards": [
+      "Avengers Assemble!",
+      "Kang, Temporal Tyrant",
+      "The Ruinous Wrecking Crew",
+      "Doom Reigns Supreme"
+    ],
+    "engine_capture": "1/4",
+    "engine_capture_pct": 25,
+    "cut_payoffs": [
+      "Kang, Temporal Tyrant",
+      "The Ruinous Wrecking Crew",
+      "Doom Reigns Supreme"
+    ],
+    "unresolved_pool": [
+      "Asgardian Citadel",
+      "Avengers Hangar",
+      "Fisk Tower",
+      "Villainous Hideout",
+      "Villainous Hideout",
+      "Surveillance Room"
+    ],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-<2026-07-09>-<MSH>",
+    "capture_file": "sealed_test_4.md",
+    "human_colors": "WG splash R",
+    "human_archetype": "spell-velocity",
+    "instrument_colors": "BG",
+    "instrument_archetype": "BG Graveyard Midrange",
+    "colors_match": false,
+    "slot_overlap": "4/23",
+    "slot_overlap_pct": 17,
+    "engine_cards": [
+      "Monica Rambeau//Photon",
+      "Living Light",
+      "Thor Odinson",
+      "Black Panther, Vanguard",
+      "Captain America, Super-Soldier"
+    ],
+    "engine_capture": "0/5",
+    "engine_capture_pct": 0,
+    "cut_payoffs": [
+      "Monica Rambeau//Photon",
+      "Living Light",
+      "Thor Odinson",
+      "Black Panther, Vanguard",
+      "Captain America, Super-Soldier"
+    ],
+    "unresolved_pool": [
+      "Avengers Hangar",
+      "Hidden Lair",
+      "Subterranean Cavern",
+      "Villainous Hideout",
+      "Villainous Hideout"
+    ],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-<2026-07-09>-<MSH>",
+    "capture_file": "sealed_test_5.md",
+    "human_colors": "BU",
+    "human_archetype": "combo",
+    "instrument_colors": "GR",
+    "instrument_archetype": "RG Power-up Beatdown",
+    "colors_match": false,
+    "slot_overlap": "3/23",
+    "slot_overlap_pct": 13,
+    "engine_cards": [
+      "Doctor Doom",
+      "Crossbones, Malicious Mercenary",
+      "Kang the Conqueror"
+    ],
+    "engine_capture": "0/3",
+    "engine_capture_pct": 0,
+    "cut_payoffs": [
+      "Doctor Doom",
+      "Crossbones, Malicious Mercenary",
+      "Kang the Conqueror"
+    ],
+    "unresolved_pool": [
+      "Baxter Building",
+      "Surveillance Room",
+      "Avengers Hangar",
+      "Birnin Zana Plaza",
+      "Dark Fortress",
+      "Fisk Tower",
+      "Stark Industries",
+      "Training Compound"
+    ],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-<2026-07-09>-<MSH>",
+    "capture_file": "sealed_test_6.md",
+    "human_colors": "WU splash R&G",
+    "human_archetype": "synergy-payoff",
+    "instrument_colors": "RW",
+    "instrument_archetype": "WR Prowess Spellslinger",
+    "colors_match": false,
+    "slot_overlap": "10/23",
+    "slot_overlap_pct": 43,
+    "engine_cards": [
+      "The Mighty Thor, Jane Foster",
+      "Loki, God of Mischief",
+      "Leader, Super-Genius"
+    ],
+    "engine_capture": "0/3",
+    "engine_capture_pct": 0,
+    "cut_payoffs": [
+      "The Mighty Thor, Jane Foster",
+      "Loki, God of Mischief",
+      "Leader, Super-Genius"
+    ],
+    "unresolved_pool": [
+      "Birnin Zana Plaza",
+      "Los Diablos Missile Base",
+      "Pym Technologies",
+      "Dark Fortress",
+      "Hell's Kitchen",
+      "Subterranean Cavern"
+    ],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-<2026-07-10>-<MSH>",
+    "capture_file": "sealed_test_7.md",
+    "human_colors": "BU",
+    "human_archetype": "synergy-payoff",
+    "instrument_colors": "BU",
+    "instrument_archetype": "UB Villain Connive",
+    "colors_match": true,
+    "slot_overlap": "15/23",
+    "slot_overlap_pct": 65,
+    "engine_cards": [
+      "Doom Reigns Supreme",
+      "Thunderbolts Conspiracy"
+    ],
+    "engine_capture": "2/2",
+    "engine_capture_pct": 100,
+    "cut_payoffs": [],
+    "unresolved_pool": [
+      "A.I.M. Labs",
+      "Avengers Hangar",
+      "Pym Technologies",
+      "Stark Industries"
+    ],
+    "provisional": true
+  },
+  {
+    "event_id": "msh-<YYYY-MM-DD>-<a|b>",
+    "error": "no build",
+    "errors": [
+      "empty pool"
+    ]
+  }
+]

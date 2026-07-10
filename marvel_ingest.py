@@ -41,6 +41,21 @@ DEFAULT_CARD_DATA = "marvel_msh_card_data.json"
 _POOL_SECTION = "POOL"
 
 
+
+_QTY_RE = re.compile(r"^(\d+)\s*[xX]?\s+(.+)$")
+
+
+def _norm_card_line(line: str):
+    """(count, name) from a capture line, tolerating Arena 'N Card' / 'Nx Card'
+    quantity prefixes and trailing ' # ...' inline comments. count >= 1."""
+    if "#" in line:
+        line = line.split("#", 1)[0].strip()
+    m = _QTY_RE.match(line)
+    if m:
+        return int(m.group(1)), m.group(2).strip()
+    return 1, line
+
+
 def parse_capture_names(md_path, section: str = _POOL_SECTION) -> list[str]:
     """
     Extract the card-name list from one `## <section>` block of a capture .md.
@@ -68,7 +83,9 @@ def parse_capture_names(md_path, section: str = _POOL_SECTION) -> list[str]:
             continue  # deck land shorthand, not a pool spell
         if line.startswith("- ") or line.startswith("#"):
             continue  # stray meta / sub-header
-        names.append(line)
+        cnt, nm = _norm_card_line(line)
+        if nm:
+            names.extend([nm] * cnt)
     return names
 
 

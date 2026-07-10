@@ -15,6 +15,9 @@
 - copilot_wish:            # ONE line: what you wish the tool had told you before you built. This is the co-pilot signal.
 
 ## POOL
+# Formatting: paste straight from Arena — 'N CardName' quantity prefixes are fine,
+# and you can leave these '# ...' hint lines in place. One card per line is cleanest,
+# but the ENGINE section also accepts a comma-separated list.
 # Every nonland card you opened, one name per line. This is the raw material.
 <paste names here, one per line>
 
@@ -22,6 +25,12 @@
 # Your 40. Nonland spells one per line, then a single LANDS: line at the end.
 <paste your maindeck spells here, one per line>
 LANDS:                     # e.g. 9 Island, 8 Plains   (basics + any nonbasics you ran)
+
+## ENGINE
+# The 3-8 cards that DEFINE your deck's plan — the payoffs/build-arounds you built around,
+# the ones you'd be sad to cut. This is the ground truth for the engine-capture metric
+# (did the tool keep the cards that make your deck YOUR deck?). One name per line.
+<paste your key engine/payoff cards here>
 
 ## KEY CUTS
 # Optional. Cards you left in the sideboard that were genuinely close calls —

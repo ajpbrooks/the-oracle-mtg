@@ -8,6 +8,7 @@ depth. Writes <capture>.enriched.json next to the input and prints a summary.
 
 Usage:  python marvel_capture/validate_capture.py marvel_capture/<file>.md
 """
+import re
 import sys, json, difflib
 from pathlib import Path
 
@@ -20,6 +21,17 @@ PAIRS = ["WU","WB","WR","WG","UB","UR","UG","BR","BG","RG"]
 
 
 # ---- capture parsing ------------------------------------------------------
+
+
+_QTY_RE = re.compile(r"^(\d+)\s*[xX]?\s+(.+)$")
+def _norm_card_line(line):
+    """(count, name): tolerate Arena 'N Card' quantity prefixes + inline ' #' comments."""
+    if "#" in line:
+        line = line.split("#", 1)[0].strip()
+    m = _QTY_RE.match(line)
+    return (int(m.group(1)), m.group(2).strip()) if m else (1, line)
+
+
 def parse_capture(path):
     meta, sections, cur = {}, {"POOL": [], "DECK": [], "KEY CUTS": []}, None
     lands = ""
@@ -36,7 +48,8 @@ def parse_capture(path):
         if cur == "META":
             if s.startswith("- ") and ":" in s:
                 k, v = s[2:].split(":", 1)
-                meta[k.strip()] = v.strip()
+                v = v.split("#", 1)[0].strip() if "#" in v else v.strip()
+                meta[k.strip()] = v
             continue
         if cur == "DECK" and s.upper().startswith("LANDS:"):
             lands = s.split(":", 1)[1].strip()
@@ -48,7 +61,13 @@ def parse_capture(path):
                     if delim in name:
                         name = name.split(delim, 1)[0].strip()
                         break
-            sections[cur].append(name)
+                _, nm = _norm_card_line(name)
+                if nm:
+                    sections[cur].append(nm)
+            else:
+                cnt, nm = _norm_card_line(name)
+                if nm:
+                    sections[cur].extend([nm] * cnt)
     meta["_lands"] = lands
     return meta, sections
 
