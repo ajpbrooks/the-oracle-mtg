@@ -275,6 +275,11 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 - Validator may PASS pending-Anthony fields under OR-clauses where required actor is named (Phase 9 pattern). Watch for placeholders that should be substantive content.
 - **Verify the committed artifact, not the reported claim (Phase 10a A6 lesson).** Phase 10a §5 reported A6 PASS while the base_quality screen had never run, and the A7 JSONs were gitignored-not-committed (5/29). The gate must confirm each acceptance criterion's *committed artifact* exists and substantiates the claim — including a "gitignored-but-required → must be `git add -f`'d" check. Phase 10b §10b-A hardens this.
 
+### Code-auditor gate — spec-vs-code (standing, from 2026-07-10)
+- **`oracle-code-auditor` (`.claude/agents/oracle-code-auditor.md`) runs at every phase close alongside `oracle-validator`.** They are complementary: `oracle-validator` verifies that gates RAN and artifacts EXIST; `oracle-code-auditor` verifies that the CODE MATCHES THE SPEC (EXISTS ≠ BINDS; dead-pattern, constraint-integrity, comment-vs-code, cross-stage-constant sweeps). Read-only, Opus.
+- **Why it's standing policy:** the verification culture caught every *process* error and zero *code* defects. The Pipeline Integrity review (2026-07-10) found 4 verified LP/parsing defects (phantom splash cap, constraint-dropping fallback, dead ETB regex, any-target burn invisible to removal) that survived every phase because nothing audited code-vs-spec — the auditor was drafted but left uninstalled. Invoke it on any brief claim that a constraint/coefficient/pattern is "implemented".
+- **Make it fire, don't just install it.** Subagents don't self-trigger — name the auditor in each brief's acceptance section and wire it into the `Makefile verify` target so "did the code-audit run?" is not a question.
+
 ### Git from Cowork — hard rule
 - **Never run `git` from inside Cowork.** Two corruption incidents trace to this.
 - Cowork edits files; Claude Code or PowerShell handles git.

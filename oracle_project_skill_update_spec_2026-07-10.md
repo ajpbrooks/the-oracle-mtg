@@ -56,7 +56,22 @@ Replace the "Phase 10b — CLOSED / Next is Phase 10c" item with:
 Update item 3 (Silverquill) to note it **MERGED (2026-06-25, 4/6)**, and that the standing lead is the
 **Stage-2 archetype-signal re-weight** (D10c-16).
 
-## 4. (Optional) Current Architecture table
+## 4. Operational Discipline — add a "Code-auditor gate" subsection
+After the "Validator subagent gate" bullets (the "Verify the committed artifact…" bullet), add a new
+subsection:
+
+> ### Code-auditor gate — spec-vs-code (standing, from 2026-07-10)
+> - **`oracle-code-auditor` (`.claude/agents/oracle-code-auditor.md`) runs at every phase close
+>   alongside `oracle-validator`.** Complementary: the validator verifies gates RAN + artifacts EXIST;
+>   the code-auditor verifies the CODE MATCHES THE SPEC (EXISTS ≠ BINDS; dead-pattern,
+>   constraint-integrity, comment-vs-code, cross-stage-constant sweeps). Read-only, Opus.
+> - **Why standing:** the verification culture caught every *process* error and zero *code* defects;
+>   the Pipeline Integrity review (2026-07-10) found 4 verified LP/parsing defects that survived every
+>   phase because nothing audited code-vs-spec — the auditor was drafted but left uninstalled.
+> - **Make it fire, don't just install it.** Subagents don't self-trigger — name it in each brief's
+>   acceptance section + wire it into the `Makefile verify` target.
+
+## 5. (Optional) Current Architecture table
 The architecture table still describes the Phase-10b-era state. Low priority for a durable orientation
 doc (the new header defers live status to `PROJECT_STATE.md`), but if syncing wholesale from the repo
 copy, note that even the repo copy's table interior was not rewritten for 10c — `PROJECT_STATE.md`

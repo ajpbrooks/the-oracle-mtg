@@ -2,7 +2,7 @@
 
 **Drafted:** 2026-07-10 (Cowork, wearing Chat-role hat — vetted from an external Fable review).
 **Owned by:** Cowork (canonical). **Type:** investigation-first → fix (two-gate: §3 stop-check before §4).
-**Recommended model:** Opus 4.8 (Code). **Validator gate:** oracle-validator + `validate_acceptance` manifest entries required.
+**Recommended model:** Opus 4.8 (Code). **Validator gate:** oracle-validator + `validate_acceptance` manifest entries + **oracle-code-auditor** (spec-vs-code) required.
 **Standing rules apply:** Cowork never runs git; Code stops-and-flags on scope expansion; §3 completes and returns to Anthony before any §4 work.
 
 ---
@@ -149,8 +149,9 @@ gates drift; that drift is the true price of the defects, not a regression this 
 - **A5** — Blast-radius report (3b) committed.
 - **A6** — Regex corpus report (3c) committed; the 0-hit list is empty or each entry is justified.
 - **A7** — D-3 disposition recorded per D-E (deleted, or fixed-with-recalibration-log). No silent re-enable.
+- **A8** — **oracle-code-auditor PASS on the fixed spec claims** (spec-vs-code, not just artifact existence): "splash cap binds on *every* deck-emitting path"; "fallback hard-fails (no constraint-violating deck can be returned)"; "must_include binds on every path"; "the D-4 burn patterns fire on any-target templating"; "no 0-hit pattern remains in Stage-1". EXISTS-not-BINDS and dead-pattern findings must be resolved or explicitly triaged. This is the criterion the pre-existing artifact/gate discipline structurally could not provide (§0 headline).
 
-Add A1–A7 to `profiler/acceptance_manifest.json` so `validate_acceptance` and oracle-validator gate them.
+Add A1–A8 to `profiler/acceptance_manifest.json` so `validate_acceptance` and oracle-validator gate them; invoke **oracle-code-auditor** for A8.
 
 ---
 
@@ -165,6 +166,13 @@ Add A1–A7 to `profiler/acceptance_manifest.json` so `validate_acceptance` and 
 - **P-4 Definition of Done.** Any change touching a regex, an LP constraint, or a cross-stage field
   ships with a unit test in the same commit. This is the structural repair for the §0 headline —
   verification energy has pointed at reports and caught every *process* error and zero *code* defects.
+- **P-5 Code-auditor at phase close.** The `oracle-code-auditor` subagent (spec-vs-code verification)
+  runs at every phase close alongside `oracle-validator`, invoked on the phase's "implemented"/"passed"
+  spec claims. `oracle-validator` checks that gates ran and artifacts exist; the code-auditor checks
+  that the code matches the spec (EXISTS ≠ BINDS; dead-pattern + constraint-integrity + comment-vs-code
+  + cross-stage-constant sweeps). The agent was drafted but never installed while D-1/D-2/D-3 rode
+  through every phase — installing **and invoking** it is the standing complement to P-4. Wire it into
+  the `Makefile verify` target so "did the code-audit run?" stops being a question.
 
 ---
 
