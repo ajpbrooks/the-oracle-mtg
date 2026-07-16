@@ -8,12 +8,12 @@
 
 ## §1 The problem
 
-`init_db()` calls `sqlite3.connect(str(db_path))` with **no timeout**. If the archive is locked when the daily SYSTEM task fires (e.g., a manual `--stats`/`--export-csv` or a backup holding the file), `init_db` raises `sqlite3.OperationalError: database is locked` after SQLite's ~5 s default — and that raise happens **outside `main()`'s try block**, so:
+`init_db()` calls `sqlite3.connect(str(db_path))` with **no timeout**. If the archive is locked when the daily SYSTEM task fires (a manual `--stats`/`--export-csv`, a backup, a file copy), `init_db` raises `sqlite3.OperationalError: database is locked` after SQLite's ~5 s default, outside `main()`'s try block. The genuine gaps:
 
-- the task exits on an **uncaught traceback** with no clean nonzero exit code the way `main()`'s handled errors produce; and
-- by the module's own logic a **skipped day is unrecoverable** (the archive is the whole point of the track) — and it skips *silently* rather than surfacing as a clean, logged, retry-able failure.
+- **it gives up after ~5 s** — no wait for a transient lock, on a once-a-day job where a missed day is unrecoverable; and
+- **the miss is illegible** — the run ends in a bare stderr stack dump with empty stdout, so what reaches the operator is a traceback, not "today's snapshot was skipped, re-run it."
 
-This is the sharpest residual risk to a track whose value depends entirely on the job running unattended, every day.
+**Correction (2026-07-16, per Code's verify against the parent commit):** an earlier draft of this §1 also claimed the uncaught traceback gave *"no clean nonzero exit code."* That was false — Python exits 1 on any uncaught exception and the `.bat`'s `2>&1` already routed it, so Task Scheduler always recorded a non-zero Last Result. The exit code was never the problem; the give-up timing and the illegible failure were. This is the **second brief premise (after F1)** to assert a mechanism claim about existing behavior without grounding it — logged as a pattern to fix in how briefs are written (ground behavior claims or mark them "assumption, Code verify"), not just a one-off.
 
 ---
 
