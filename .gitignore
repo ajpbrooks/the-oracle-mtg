@@ -75,3 +75,6 @@ marvel_capture/*.enriched.json
 
 # Disposable cross-session handover briefs (overwritten each session, not durable state)
 next_cowork_session_brief_*.md
+
+# Captured external MCP tool-schema catalog (regenerable from the MCP server; not Oracle content)
+mcps/
