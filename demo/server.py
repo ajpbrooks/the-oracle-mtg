@@ -94,8 +94,17 @@ def build(payload: dict = Body(...)) -> JSONResponse:
     preset = payload.get("preset")
     names = payload.get("names")
     text = payload.get("text")
+    randomize = payload.get("randomize")
 
-    if preset:
+    if randomize:
+        from .sealed_randomizer import random_pool
+        sc = randomize if isinstance(randomize, str) and randomize else "sos"
+        try:
+            pool_raw = random_pool(set_code=sc)
+        except (FileNotFoundError, ValueError) as e:
+            return JSONResponse({"error": str(e)}, status_code=503)
+        unresolved, set_label = [], "SOS"
+    elif preset:
         try:
             p = _presets().get(preset)
         except FileNotFoundError as e:

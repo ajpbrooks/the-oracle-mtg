@@ -68,6 +68,19 @@ def _front_mana_cost(card: dict) -> str:
     return mc.split(" // ")[0] if " // " in mc else mc
 
 
+def _image_url(card: dict) -> str | None:
+    """Front-face 'normal' Scryfall image URL (488x680), DFC-aware. None if absent.
+    Used only by the demo UI for hover previews — no API call; the browser loads it
+    from Scryfall's CDN on hover."""
+    iu = card.get("image_uris")
+    if iu and iu.get("normal"):
+        return iu["normal"]
+    faces = card.get("card_faces")
+    if faces and isinstance(faces, list) and faces[0].get("image_uris", {}).get("normal"):
+        return faces[0]["image_uris"]["normal"]
+    return None
+
+
 def _build_lookup(pool_raw: list) -> dict:
     """name -> raw card dict, WITH a DFC front-face fallback. Stage 3's deck uses
     front-face names ('Elite Interceptor'), but the pool dict's name is the full
@@ -123,6 +136,7 @@ def _deck_entries(deck_names: list, lookup: dict) -> list:
             "cmc": cmc,
             "type": _primary_type(c.get("type_line", "")),
             "qty": counts[nm],
+            "img": _image_url(c),  # demo-only: hover preview URL (may be None)
         })
     return out
 
@@ -244,6 +258,47 @@ def _base_caveats(set_label: str) -> list:
 # entry point
 # ---------------------------------------------------------------------------
 
+def _cuts_split(deck_names: list, pool_raw: list, deck_colors: set) -> tuple[list, list]:
+    """Pool cards NOT used in the deck, so reviewers can see what was left out.
+    Returns (in_colors, off_color): each [{name,cmc,type,qty,img}], qty = leftover
+    copies (pool copies minus deck copies). Basic lands omitted. 'In colors' = color
+    identity fits the deck's colors+splash (colorless counts as in-colors)."""
+    from collections import Counter
+    fn = lambda nm: (nm or "").split(" // ")[0]
+    deck_count = Counter(fn(n) for n in deck_names)
+    order: list = []
+    pool_count: Counter = Counter()
+    rep: dict = {}
+    for c in pool_raw:
+        nm = c.get("name")
+        if not nm:
+            continue
+        k = fn(nm)
+        if k not in rep:
+            order.append(k)
+            rep[k] = c
+        pool_count[k] += 1
+    in_colors: list = []
+    off_color: list = []
+    for k in order:
+        rem = pool_count[k] - deck_count.get(k, 0)
+        if rem <= 0:
+            continue
+        c = rep[k]
+        tl = c.get("type_line", "") or ""
+        if "Basic Land" in tl:
+            continue
+        try:
+            cmc = int(float(c.get("cmc", 0) or 0))
+        except (TypeError, ValueError):
+            cmc = 0
+        entry = {"name": c.get("name"), "cmc": cmc, "type": _primary_type(tl),
+                 "qty": rem, "img": _image_url(c)}
+        ci = set(c.get("color_identity") or [])
+        (in_colors if ci.issubset(deck_colors) else off_color).append(entry)
+    return in_colors, off_color
+
+
 def build_view_model(
     run_spine_result: dict,
     pool_raw: list,
@@ -297,6 +352,11 @@ def build_view_model(
         caveats.append(
             "Pool nonbasic lands you can slot over basics: " + ", ".join(duals) + "."
         )
+
+    deck_colors = set(cfg.get("colors", []) or []) | (
+        {cfg["splash_color"]} if cfg.get("splash_color") else set())
+    cuts_in, cuts_off = _cuts_split(build.get("deck", []), pool_raw, deck_colors)
+    vm["cuts"] = {"in_colors": cuts_in, "off_color": cuts_off}
 
     vm["recommendation"] = {
         "colors": cfg.get("colors", []),
