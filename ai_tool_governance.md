@@ -64,6 +64,8 @@ Surfaces this project uses:
 - Patch around problems the brief didn't anticipate (must stop and flag)
 - Decide what to build next
 
+**Scope of "implementation" — clarified 2026-07-16 (snapshotter incident):** "Code" owns **all production code, not only the sealed pipeline** — standalone utilities, ops/automation scripts (schedulers, data snapshotters, exporters), and analysis/validation harnesses are implementation and route through a brief like anything else. **Low stakes do not exempt them:** a silent bug in a "mere utility" can corrupt data — e.g., the PPR price archive is precious and non-regenerable, so an unaudited snapshotter is exactly the dangerous case, not a safe one. **Narrow prototyping lane:** Cowork/Chat MAY write a throwaway prototype to get a fast read, but it must be (a) labeled a prototype, (b) NOT committed or relied on in production until Code has re-implemented or audited it under the validator/auditor gates, and (c) logged as a flagged deviation in `PROJECT_STATE.md`. Anything that skips (a)–(c) is a Rule-1/Rule-3 slip regardless of how small the script is.
+
 **Git discipline (handoff integrity) — added 2026-06-19 after a stranded-worktree incident:**
 - **Commit where the main repo can see it.** Create any worktree with `git worktree add` *from* the main checkout (`C:\dev\the-oracle-mtg`), or commit on a branch in the main checkout itself. Do NOT work in a sibling directory the main repo doesn't track: its commits may reach the shared object store, but the branch/worktree stay invisible to `master`, so `git merge <branch>` fails with "branch not found" and the work appears lost.
 - **Report the commit SHA + the `git log --oneline` line(s)** for the handoff. Verification starts from `git log` (ground truth) — never infer a file's presence from `git status`, because a tracked-and-unmodified file and an absent file both read as "clean."
@@ -210,6 +212,8 @@ These are the specific failure modes this governance is meant to prevent. If any
 5. **External ideas landing directly in the plan.** A YouTube video, creator post, or Grok output gets added to "things to build" without Chat-role vetting. Solution: external ideas always go through Chat-role vetting first; vetting produces an artifact (brief, decision-log entry, or rejection note).
 
 6. **Multi-hat discipline slipping.** Cowork drifts into Chat-mode architecture work without producing the brief artifact, or makes a scope decision without writing the decision-log entry. Solution: the artifact requirement is what enforces discipline, not the instance identity. If you can't point to the artifact, the discipline slipped — produce it before moving on.
+
+7. **Cowork/Chat writing production utilities or ops scripts directly.** A "just a helper" script (a snapshotter, scheduler, exporter, one-off harness) gets authored, self-tested, and committed outside Code's validator/auditor discipline because it felt too small to brief. This happened 2026-07-16 with `price_snapshotter.py` + `run_price_snapshot.bat` (Cowork-authored and self-tested — then routed to Code for retroactive audit via `price_snapshotter_audit_code_kickoff_2026-07-16.md`). Solution: production code of any kind is Code's job (see Code role → "Scope of implementation"); a fast prototype is allowed only if it's labeled, kept out of production until Code audits it, and logged as a deviation. Self-testing your own code is not the independent verification the gate exists to provide.
 
 ---
 
