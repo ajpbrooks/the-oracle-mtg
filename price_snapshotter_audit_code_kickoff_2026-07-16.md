@@ -23,7 +23,7 @@ For each, confirm the code does what's claimed, on **all** paths (including the 
 
 | # | Claim | Why it matters |
 |---|---|---|
-| C1 | **Missing / `None` / unparseable prices are stored as SQL `NULL`, never the sealed pipeline's `0.5` fallback.** `_to_price()` returns `None` on `None` or bad string; `write_snapshot` passes it through as NULL. | This is the highest-risk correctness point. A `0.5` for "no data" would make a card that later gets real data at \$0.25 look like a **price drop** — silently corrupting the movement signal the whole PPR track depends on. |
+| C1 | **Missing / `None` / unparseable prices are stored as SQL `NULL` — never a stand-in number.** `_to_price()` returns `None` on `None`/bad string; `write_snapshot` passes it through as NULL. | Highest-risk point. For a price *history* archive, "no data" must stay distinct from a real low price — a fabricated number for a card that later prints real data at \$0.25 would look like a **price move**, silently corrupting the signal the PPR track depends on. *(Premise corrected 2026-07-16 per Code F1 — an earlier draft wrongly justified this by a nonexistent sealed-pipeline `safe_price(fallback=0.5)`; see §6.)* |
 | C2 | **Idempotent writes.** PK `(snapshot_date, oracle_id)` + `INSERT OR REPLACE` → re-running the same day refreshes, never duplicates. | The task can fire more than once/day (manual + scheduled). Duplicate rows would double-count. |
 | C3 | **Cards without `oracle_id` are skipped** (tokens, art-series, special objects). | Prevents junk / null-key rows. |
 | C4 | **`default_cards` mode aggregates to the cheapest non-foil `usd` per `oracle_id`;** a `None` usd never displaces a real number. | The "cheapest to acquire" price is the revival-relevant one. Wrong aggregation = wrong price series. |
@@ -57,6 +57,26 @@ Cowork ran ad-hoc synthetic checks that passed: NULL-not-0.5 (C1), token skip (C
 - **The live archive `price_history.sqlite` is precious and non-regenerable.** The audit and its tests must use a **temp DB** — never drop, rewrite, or run tests against the real archive.
 - If you find a defect: **stop and report to Cowork** (Rule 1). Do not silently fix and expand. In the report, state explicitly **whether any already-collected snapshot rows are affected** (e.g., if C1 were wrong, existing rows may carry bad values and need a re-pull) — archive integrity is the priority.
 - Handoff: report the commit SHA + `git log --oneline` line(s) per the Code git-discipline rules.
+
+---
+
+---
+
+## §6 Audit outcome + authorized follow-up scoped change (2026-07-16)
+
+**Code's audit result: behavior is sound.** NULL-not-fallback (C1), idempotency (C2), oracle_id skip (C3), and cheapest-printing aggregation (C4) all verified. The auditor's "no price-`0.5` fallback in the sealed pipeline" conclusion holds — the `0.5`s in `card_quality_scorer` / `stage2_archetype_selector` are infusion-penalty / color-alignment math, not prices. Two findings + minors returned via flag-and-stop (Rule 1); Anthony's Rule-4 calls below.
+
+- **F1 — false premise (ACCEPTED; behavior unchanged).** The docstring justified NULL-handling by claiming the sealed pipeline uses `safe_price(fallback=0.5)`. No such function exists: `sweep_engine.get_price_usd` already returns `float|None`; the only price-`0.5` is `oracle_engine_v12_final.py` (legacy backup). The claim came from the `scryfall-data` skill's example, was written into the docstring as fact, and propagated into C1 — the exact reported-vs-true gap this audit exists to close, caught by independent review. **The NULL behavior is correct and stays; only the stated reason is wrong.** Fix: Code corrects the docstring; Cowork has corrected the C1 wording above. Per `ai_tool_governance.md` (Code role → Scope of implementation), Cowork does **not** edit `price_snapshotter.py`.
+- **F3 — `--limit` can silently corrupt the archive (ACCEPTED).** `INSERT OR REPLACE` refreshes only the current run's oracle_ids, so `--limit` against the default/live `--db` is a row-merge, not a snapshot-replace: a same-date partial run orphans the other ~38k rows at stale values with mixed provenance inside one `snapshot_date` (and under `default_cards` corrupts the min-aggregate while storing it as complete). Latent — no `--limit` run has hit the live DB. Fix: gate it.
+
+**Authorized scoped change — SEPARATE commit from the audit merge (do not fold in):**
+1. **F1** — correct the docstring: remove the false sealed-pipeline premise; state the history-archive rationale on its own terms.
+2. **F3** — gate `--limit` so it cannot write a partial snapshot into the default/live archive (refuse unless a throwaway `--db` is given, or mark partial rows so they can't masquerade as complete). Add a committed regression test: a partial run must not corrupt a full snapshot.
+3. **Minors (Code's judgment):** `--limit` help text ("card objects" → oracle_id-bearing cards); a finite-guard in `_to_price` so `"inf"`/`"nan"` → NULL; import `SCRYFALL_HEADERS` from `data_manager` instead of duplicating (weigh import cost vs single-source-of-truth).
+
+Flag-and-stop still applies for anything outside `price_snapshotter.py` / `run_price_snapshot.bat`.
+
+**Separate ops item (Anthony, not Code):** at HEAD the `price_snapshot.log` ignore rule is uncommitted, so the scheduled task writes an untracked file into the repo root — commit the pending `.gitignore`.
 
 ---
 
