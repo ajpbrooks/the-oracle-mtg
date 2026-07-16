@@ -83,3 +83,4 @@ mcps/
 # Kept out of git (daily-growing binary); BACK IT UP separately (see price_snapshotter.py).
 price_history.sqlite
 price_history.sqlite-journal
+price_snapshot.log
