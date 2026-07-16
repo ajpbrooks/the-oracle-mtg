@@ -16,6 +16,8 @@ Claims covered:
   F3  --limit refuses the live archive, so a partial run cannot corrupt a full snapshot
       (§6 scoped change; DEFAULT_DB is monkeypatched to a decoy — never the real archive)
   F4  that guard FAILS CLOSED — a locked/unreadable archive refuses rather than passes
+  LOCK a locked archive is a HANDLED miss — nonzero + logged, never a bare traceback
+       (lock-resilience follow-up brief §4)
   minors: _to_price finite-guard (inf/nan -> NULL); SCRYFALL_HEADERS single-source
 
 Everything runs offline against a small synthetic bulk JSON and a TEMP db — the live
@@ -26,10 +28,14 @@ Usage:
 Exit code: 0 = PASS (all claims hold), 1 = FAIL.
 """
 
+import contextlib
+import hashlib
+import io
 import json
 import sqlite3
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -442,6 +448,191 @@ def test_f3_limit_zero_coupling(tmp: Path) -> None:
 
 
 # --------------------------------------------------------------------------- #
+# Lock resilience — a locked archive is a HANDLED, visible miss
+# --------------------------------------------------------------------------- #
+
+def test_lock_resilience(tmp: Path) -> None:
+    """Follow-up brief §4: a held-lock archive must surface a HANDLED failure —
+    nonzero return, a log line, no uncaught traceback — and leave the archive intact.
+
+    Mirrors test_f4_fails_closed's lock-holding pattern. The distinction that matters:
+    F4 is about a PARTIAL run being refused; this is about the REAL daily run failing
+    visibly instead of dying in a stack dump. Both must never quietly succeed.
+    """
+    print("\nLOCK — a locked archive is a handled, logged, nonzero miss (no traceback)")
+
+    archive = tmp / "daily_archive.sqlite"
+    conn = ps.init_db(archive)
+    rows = ps.rows_from_bulk(write_bulk(tmp, "lock.json", ORACLE_BULK), "oracle_cards")
+    ps.write_snapshot(conn, DATE, rows, PROV)
+    conn.close()
+    before = (archive.stat().st_size, hashlib.sha256(archive.read_bytes()).hexdigest())
+
+    # init_db must WAIT rather than die on SQLite's ~5s default, then raise cleanly.
+    locker = sqlite3.connect(str(archive))
+    locker.execute("BEGIN EXCLUSIVE")
+    try:
+        t0 = time.time()
+        try:
+            # Short timeout: assert the wait/raise contract without a 30s test.
+            ps.init_db(archive, timeout=1.0)
+            check("init_db raises on a lock rather than returning", False, "it returned a conn")
+        except sqlite3.OperationalError as e:
+            waited = time.time() - t0
+            check("init_db raises OperationalError on a held lock", "locked" in str(e).lower(),
+                  f"got {e}")
+            check("init_db WAITS for the timeout (not an instant give-up)", waited >= 0.9,
+                  f"waited {waited:.2f}s")
+            # TEETH — bound it ABOVE too. A lower bound alone proves nothing: if the
+            # timeout were dropped from the connect() call, SQLite falls back to its ~5s
+            # default and waits ~6.5s, which SATISFIES ">= 0.9" by waiting LONGER. An
+            # unwired timeout would look identical to a wired one. Honoured lands ~1.7s
+            # (the busy handler overshoots, ~1.5x at this scale); unwired lands ~6.5s.
+            # 4.0s sits in the gap. The margin is structural, not just empirical: SQLite
+            # never gives up BEFORE its timeout, so the unwired case has a hard 5.0s floor.
+            check("init_db HONOURS the passed timeout (not SQLite's ~5s default)",
+                  waited < 4.0,
+                  f"waited {waited:.2f}s for timeout=1.0 (unwired would be ~6.5s)")
+
+        check("CONNECT_TIMEOUT_S is the long, daily-job-appropriate wait",
+              ps.CONNECT_TIMEOUT_S >= 30.0, f"got {ps.CONNECT_TIMEOUT_S}")
+        check("and it is longer than the --limit guard's deliberately short wait",
+              ps.CONNECT_TIMEOUT_S > ps.LOCK_TIMEOUT_S,
+              f"connect={ps.CONNECT_TIMEOUT_S} guard={ps.LOCK_TIMEOUT_S}")
+
+        # main() must HANDLE it: nonzero return, no exception escaping.
+        original_default, original_argv = ps.DEFAULT_DB, sys.argv
+        original_timeout = ps.CONNECT_TIMEOUT_S
+        try:
+            ps.CONNECT_TIMEOUT_S = 1.0  # keep the gate fast; the contract is the same
+            ps.DEFAULT_DB = tmp / "elsewhere.sqlite"
+            sys.argv = ["price_snapshotter.py", "--db", str(archive), "--stats"]
+            t_main = time.time()
+            try:
+                rc = ps.main()
+                escaped = None
+            except Exception as e:  # an uncaught traceback is exactly the bug
+                rc, escaped = None, e
+            main_took = time.time() - t_main
+            check("main() returns instead of raising on a locked archive", escaped is None,
+                  f"escaped: {type(escaped).__name__}: {escaped}" if escaped else "")
+            check("main() returns nonzero (a VISIBLE miss, not a fake success)", rc == 1,
+                  f"rc={rc}")
+            # TEETH — this is why init_db resolves CONNECT_TIMEOUT_S at CALL time. If it
+            # were a default argument bound at import, the patch above would be inert,
+            # main() would wait the full 30s, and rc==1 would still pass — the test would
+            # go quietly slow instead of red. Bound the duration so that regression is a
+            # FAILURE, not a 30s pause nobody notices.
+            check("main() honours the patched CONNECT_TIMEOUT_S (resolved at call time)",
+                  main_took < 10.0,
+                  f"took {main_took:.1f}s with CONNECT_TIMEOUT_S patched to 1.0 "
+                  f"(import-bound would ignore the patch and wait the full 30s)")
+
+            # The case the brief is actually about: the DAILY job (a write run, no
+            # --stats) finding the archive locked. init_db fails before any download, so
+            # this exercises the real shape without touching the network.
+            real_resolve = ps.resolve_bulk_entry
+            try:
+                def _must_not_run(_bulk):
+                    raise AssertionError("reached the network despite a locked archive")
+                ps.resolve_bulk_entry = _must_not_run
+                sys.argv = ["price_snapshotter.py", "--db", str(archive)]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc_daily = ps.main()
+                said = out.getvalue()
+            finally:
+                ps.resolve_bulk_entry = real_resolve
+
+            check("daily-shaped run (no --stats) on a locked archive returns 1",
+                  rc_daily == 1, f"rc={rc_daily}")
+            check("it never reaches the network", "reached the network" not in said)
+            check("and it DOES say the day was missed", "SNAPSHOT WAS NOT TAKEN" in said,
+                  f"log was: {said!r}")
+
+            # ...whereas the read-only aux run above must NOT say that: --stats writes
+            # nothing, so it cannot miss a day. Pins the is_write_run split.
+            out = io.StringIO()
+            sys.argv = ["price_snapshotter.py", "--db", str(archive), "--stats"]
+            with contextlib.redirect_stdout(out):
+                ps.main()
+            check("a locked --stats does NOT claim a missed snapshot",
+                  "SNAPSHOT WAS NOT TAKEN" not in out.getvalue(),
+                  f"log was: {out.getvalue()!r}")
+
+            # The same invariant one level up: the __main__ last-resort handler runs
+            # outside main() and cannot know the mode, so it must not claim a missed day
+            # either — a bad --export-csv path reaches it from a read-only run.
+            guard = Path(ps.__file__).read_text(encoding="utf-8").split('if __name__ == "__main__":')[1]
+            check("the FATAL guard does not assert a missed snapshot",
+                  "SNAPSHOT WAS NOT TAKEN" not in guard,
+                  "the last-resort guard claims a missed day it cannot know about")
+            check("the FATAL guard still reports the failure and keeps the traceback",
+                  "did not complete" in guard and "print_exc" in guard)
+        finally:
+            ps.CONNECT_TIMEOUT_S = original_timeout
+            ps.DEFAULT_DB, sys.argv = original_default, original_argv
+    finally:
+        locker.rollback()
+        locker.close()
+
+    after = (archive.stat().st_size, hashlib.sha256(archive.read_bytes()).hexdigest())
+    check("archive byte-identical after the failed run", after == before)
+
+    # And it recovers once the lock clears — the miss is retry-able, which is the whole
+    # point of exiting nonzero rather than swallowing it.
+    conn = ps.init_db(archive)
+    check("after unlock, init_db opens normally again",
+          conn.execute("SELECT COUNT(*) FROM price_history").fetchone()[0] == 5)
+    conn.close()
+
+
+def test_daily_happy_path(tmp: Path) -> None:
+    """Follow-up brief §4: the daily happy path is unchanged — no --limit, unlocked db,
+    exit 0. Drives the REAL main() end-to-end with only the network stubbed, so the
+    startup restructure (init_db + aux + count now inside a try) is proven not to have
+    broken the one path that actually matters every morning.
+    """
+    print("\nDAILY — the unattended happy path still takes a full snapshot (exit 0)")
+
+    db = tmp / "daily_happy.sqlite"
+    bulk = write_bulk(tmp, "daily.json", ORACLE_BULK)
+
+    real_resolve, real_download = ps.resolve_bulk_entry, ps.download_bulk
+    original_default, original_argv = ps.DEFAULT_DB, sys.argv
+    try:
+        # Stub the network only: everything else is the real code path.
+        ps.resolve_bulk_entry = lambda bulk_type: {
+            "download_uri": "https://example.invalid/bulk.json",
+            "updated_at": PROV, "size": 123,
+        }
+        ps.download_bulk = lambda uri, dest, **kw: dest.write_bytes(bulk.read_bytes())
+        ps.DEFAULT_DB = tmp / "elsewhere.sqlite"
+
+        sys.argv = ["price_snapshotter.py", "--db", str(db), "--date", DATE]
+        rc = ps.main()
+        check("daily run exits 0", rc == 0, f"rc={rc}")
+
+        conn = sqlite3.connect(str(db))
+        check("daily run wrote the full snapshot",
+              conn.execute("SELECT COUNT(*) FROM price_history").fetchone()[0] == 5)
+        check("NULL-not-fabricated still holds end-to-end via main()",
+              conn.execute("SELECT usd FROM price_history WHERE oracle_id='oid-none'").fetchone()[0] is None)
+        conn.close()
+
+        # Idempotency through main(), the way a manual re-run after a miss would go.
+        rc2 = ps.main()
+        conn = sqlite3.connect(str(db))
+        check("same-day re-run via main() exits 0 and does not duplicate",
+              rc2 == 0 and conn.execute("SELECT COUNT(*) FROM price_history").fetchone()[0] == 5,
+              f"rc={rc2}")
+        conn.close()
+    finally:
+        ps.resolve_bulk_entry, ps.download_bulk = real_resolve, real_download
+        ps.DEFAULT_DB, sys.argv = original_default, original_argv
+
+
+# --------------------------------------------------------------------------- #
 # Minors — finite guard + single-source UA header
 # --------------------------------------------------------------------------- #
 
@@ -490,6 +681,8 @@ def main() -> int:
         test_f3_limit_allowed_on_throwaway(tmp)
         test_f3_limit_zero_coupling(tmp)
         test_f4_fails_closed(tmp)
+        test_lock_resilience(tmp)
+        test_daily_happy_path(tmp)
         test_minor_finite_guard(tmp)
         test_minor_ua_single_source(tmp)
 

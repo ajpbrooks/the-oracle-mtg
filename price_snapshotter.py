@@ -78,6 +78,7 @@ import sqlite3
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 
 import requests
@@ -101,6 +102,12 @@ BULK_INDEX_URL = "https://api.scryfall.com/bulk-data"
 # means a snapshot may be committing right now — refusing is the point, not a fallback.
 LOCK_TIMEOUT_S = 2.0
 
+# How long the real run waits for a locked archive before giving up. Long on purpose,
+# and deliberately the opposite trade-off to LOCK_TIMEOUT_S above: this is the once-a-day
+# job, the lock it hits is transient (a --stats run, a backup, a file copy), and a
+# skipped day can never be recovered. Waiting half a minute is free; missing a day isn't.
+CONNECT_TIMEOUT_S = 30.0
+
 VALID_BULK_TYPES = ("oracle_cards", "default_cards")
 
 
@@ -116,29 +123,45 @@ def log(msg: str) -> None:
 # SQLite
 # --------------------------------------------------------------------------- #
 
-def init_db(db_path: Path) -> sqlite3.Connection:
-    """Open (creating if needed) the price-history DB and ensure the schema exists."""
-    conn = sqlite3.connect(str(db_path))
-    conn.execute(
-        """
-        CREATE TABLE IF NOT EXISTS price_history (
-            snapshot_date        TEXT NOT NULL,   -- YYYY-MM-DD (UTC)
-            oracle_id            TEXT NOT NULL,
-            name                 TEXT,
-            usd                  REAL,            -- non-foil; NULL = no market data that day
-            usd_foil             REAL,
-            usd_etched           REAL,
-            set_code             TEXT,            -- representative printing's set
-            scryfall_updated_at  TEXT,            -- provenance: Scryfall bulk timestamp
-            PRIMARY KEY (snapshot_date, oracle_id)
+def init_db(db_path: Path, timeout: float | None = None) -> sqlite3.Connection:
+    """Open (creating if needed) the price-history DB and ensure the schema exists.
+
+    Waits out a transient lock rather than dying on SQLite's ~5s default: the caller is
+    usually the unattended daily job, and a missed day is unrecoverable. Still raises
+    sqlite3.OperationalError if the lock outlasts `timeout` — main() turns that into a
+    logged, nonzero, retry-able miss rather than swallowing it into a fake success.
+
+    `timeout=None` resolves CONNECT_TIMEOUT_S at call time, not as a default argument
+    bound at import: otherwise the wait would freeze at definition while main()'s "it
+    stayed locked for Ns" message read the live global, and the two could disagree.
+    """
+    conn = sqlite3.connect(str(db_path), timeout=CONNECT_TIMEOUT_S if timeout is None else timeout)
+    # connect() is lazy — a lock surfaces on the first execute below, not above — so the
+    # schema work is wrapped: failing out must not leave an open handle on the archive.
+    try:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS price_history (
+                snapshot_date        TEXT NOT NULL,   -- YYYY-MM-DD (UTC)
+                oracle_id            TEXT NOT NULL,
+                name                 TEXT,
+                usd                  REAL,            -- non-foil; NULL = no market data that day
+                usd_foil             REAL,
+                usd_etched           REAL,
+                set_code             TEXT,            -- representative printing's set
+                scryfall_updated_at  TEXT,            -- provenance: Scryfall bulk timestamp
+                PRIMARY KEY (snapshot_date, oracle_id)
+            )
+            """
         )
-        """
-    )
-    # Index to make per-card time-series queries fast as the archive grows.
-    conn.execute(
-        "CREATE INDEX IF NOT EXISTS idx_price_history_oracle ON price_history(oracle_id, snapshot_date)"
-    )
-    conn.commit()
+        # Index to make per-card time-series queries fast as the archive grows.
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_price_history_oracle ON price_history(oracle_id, snapshot_date)"
+        )
+        conn.commit()
+    except Exception:
+        conn.close()
+        raise
     return conn
 
 
@@ -424,55 +447,106 @@ def main() -> int:
             log("  Smoke-test against a fresh throwaway db instead:  --limit N --db smoke.sqlite")
             return 2
 
-    conn = init_db(args.db)
-
-    # Aux modes: no network needed.
-    if args.stats:
-        print_stats(conn)
-        return 0
-    if args.export_csv is not None:
-        export_csv(conn, args.export_csv, args.date)
-        return 0
-
-    snapshot_date = args.date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    log(f"Snapshot date: {snapshot_date}  |  bulk: {args.bulk}  |  db: {args.db}")
-
-    # Guard: if this date already has data, note it (INSERT OR REPLACE will refresh it).
-    existing = conn.execute(
-        "SELECT COUNT(*) FROM price_history WHERE snapshot_date = ?", (snapshot_date,)
-    ).fetchone()[0]
-    if existing:
-        log(f"NOTE: {existing} rows already exist for {snapshot_date} — they will be refreshed (idempotent).")
-
-    t0 = time.time()
+    # --- Startup, inside handled error paths. ---------------------------------
+    # Every db touch before the download lives here. A lock used to raise straight out
+    # of main() as a bare traceback: the exit code was nonzero (Python does that for
+    # any uncaught exception), but the log got a stack dump instead of a sentence, and
+    # nothing said the day had been missed. Now a failure says so in one line, so the
+    # log is readable by whoever finds it and the miss is retry-able rather than a
+    # puzzle. Deliberately NOT swallowed into a success: a skipped day must stay visible.
+    conn = None
+    t_open = time.time()
     try:
-        entry = resolve_bulk_entry(args.bulk)
-    except Exception as e:
-        log(f"ERROR resolving bulk index: {e}")
-        return 1
-    log(f"Scryfall {args.bulk} updated_at={entry.get('updated_at')} size={entry.get('size', 0)/1e6:.0f}MB")
+        try:
+            conn = init_db(args.db)
 
-    tmp_dir = Path(tempfile.gettempdir())
-    tmp_json = tmp_dir / f"scryfall_{args.bulk}_{snapshot_date}.json"
-    try:
-        download_bulk(entry["download_uri"], tmp_json)
-        rows = rows_from_bulk(tmp_json, args.bulk, limit=args.limit)
-        written = write_snapshot(conn, snapshot_date, rows, entry.get("updated_at"))
-        with_usd = sum(1 for r in rows.values() if r["usd"] is not None)
-        log(f"WROTE {written} rows for {snapshot_date}  ({with_usd} with a usd price)  "
-            f"in {time.time() - t0:.0f}s")
-    except Exception as e:
-        log(f"ERROR during snapshot: {e}")
-        return 1
+            # Aux modes: no network needed.
+            if args.stats:
+                print_stats(conn)
+                return 0
+            if args.export_csv is not None:
+                export_csv(conn, args.export_csv, args.date)
+                return 0
+
+            snapshot_date = args.date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+            log(f"Snapshot date: {snapshot_date}  |  bulk: {args.bulk}  |  db: {args.db}")
+
+            # Guard: if this date already has data, note it (INSERT OR REPLACE will refresh it).
+            existing = conn.execute(
+                "SELECT COUNT(*) FROM price_history WHERE snapshot_date = ?", (snapshot_date,)
+            ).fetchone()[0]
+            if existing:
+                log(f"NOTE: {existing} rows already exist for {snapshot_date} — they will be refreshed (idempotent).")
+        except sqlite3.Error as e:
+            # "unavailable", not "could not open": this also covers a db error from the
+            # aux modes and the same-date count, which are inside this try too.
+            log(f"ERROR: archive unavailable at {args.db}: {e}")
+            if "locked" in str(e).lower():
+                # Report the wait we MEASURED, not CONNECT_TIMEOUT_S. SQLite's busy
+                # handler overshoots the timeout (~1.3x), so printing the constant would
+                # quietly understate the real wait in the one log a human reads later.
+                log(f"  It stayed locked for {time.time() - t_open:.0f}s (timeout is "
+                    f"{CONNECT_TIMEOUT_S:.0f}s). Something else is holding it —")
+                log("  a --stats/--export-csv run, a backup, or a file copy.")
+            if is_write_run:
+                # Only a real run can miss a day. --stats/--export-csv write nothing, so
+                # telling their user the snapshot was missed would be a plain untruth in
+                # the one log anyone actually reads.
+                log("  TODAY'S SNAPSHOT WAS NOT TAKEN. Re-run once it clears; the run is idempotent,")
+                log("  so a same-day re-run is safe and will simply refresh the date.")
+            return 1
+
+        t0 = time.time()
+        try:
+            entry = resolve_bulk_entry(args.bulk)
+        except Exception as e:
+            log(f"ERROR resolving bulk index: {e}")
+            return 1
+        log(f"Scryfall {args.bulk} updated_at={entry.get('updated_at')} size={entry.get('size', 0)/1e6:.0f}MB")
+
+        tmp_dir = Path(tempfile.gettempdir())
+        tmp_json = tmp_dir / f"scryfall_{args.bulk}_{snapshot_date}.json"
+        try:
+            download_bulk(entry["download_uri"], tmp_json)
+            rows = rows_from_bulk(tmp_json, args.bulk, limit=args.limit)
+            written = write_snapshot(conn, snapshot_date, rows, entry.get("updated_at"))
+            with_usd = sum(1 for r in rows.values() if r["usd"] is not None)
+            log(f"WROTE {written} rows for {snapshot_date}  ({with_usd} with a usd price)  "
+                f"in {time.time() - t0:.0f}s")
+        except Exception as e:
+            log(f"ERROR during snapshot: {e}")
+            return 1
+        finally:
+            if tmp_json.exists() and not args.keep_json:
+                try:
+                    os.remove(tmp_json)
+                except OSError:
+                    pass
+
+        return 0
     finally:
-        if tmp_json.exists() and not args.keep_json:
-            try:
-                os.remove(tmp_json)
-            except OSError:
-                pass
-
-    return 0
+        # Release the archive on EVERY exit. Harmless when the process is about to end
+        # anyway, but it means no run leaves a handle on the file another process may be
+        # waiting for -- and it is what lets the gate drive main() in-process at all.
+        # Only closes; the inner handlers above still own what each failure MEANS.
+        if conn is not None:
+            conn.close()
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        # Last resort for an unattended task: SystemExit/KeyboardInterrupt aren't
+        # Exceptions, so a clean return still passes through untouched. Anything else
+        # becomes one plain line, then the traceback — which is kept, not swallowed,
+        # because for an unforeseen failure it is the only diagnostic, and a silent
+        # exit 1 would just trade one puzzle for another.
+        #
+        # Says "did not complete", NOT "the snapshot was missed": this runs outside
+        # main(), so it cannot know whether this was the daily run or a read-only
+        # --stats/--export-csv (a bad --export-csv path reaches here). "Did not
+        # complete" is true either way, and for a real run it says the same thing.
+        log("FATAL: unhandled error — the run did not complete. Traceback follows.")
+        traceback.print_exc()
+        sys.exit(1)
