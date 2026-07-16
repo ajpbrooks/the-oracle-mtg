@@ -72,3 +72,6 @@ zfGb4BJ8Bf_EN_MTGMSH_ReleaseNotes_20260513.pdf
 # Marvel capture: commit the kit (TEMPLATE.md, validate_capture.py, *_event.md)
 # but never the generated per-capture enrichment artifacts (Phase A Q3 ruling).
 marvel_capture/*.enriched.json
+
+# Disposable cross-session handover briefs (overwritten each session, not durable state)
+next_cowork_session_brief_*.md
