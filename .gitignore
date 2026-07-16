@@ -78,3 +78,8 @@ next_cowork_session_brief_*.md
 
 # Captured external MCP tool-schema catalog (regenerable from the MCP server; not Oracle content)
 mcps/
+
+# PPR price-history archive — PRECIOUS + NON-REGENERABLE (accumulating daily snapshots).
+# Kept out of git (daily-growing binary); BACK IT UP separately (see price_snapshotter.py).
+price_history.sqlite
+price_history.sqlite-journal
