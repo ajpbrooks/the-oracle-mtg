@@ -1,6 +1,7 @@
 # Archetype-Tracking Unit — Convention & Per-Set Axis Parameter
 
 **Status:** **RATIFIED for the 2-color default** (Cowork-drafted, Grok-reviewed + concurred, Anthony-confirmed 2026-06-17). Wedge/shard framework **Grok-endorsed, implementation deferred** until a 3-color set is queued. Grok consult recorded in `archetype_unit_convention_grok_response_2026-06-17.md`; review request in `archetype_unit_convention_grok_review_request_2026-06-17.md`.
+**Amendment (2026-07-16, pre-full-ratification — Grok flag):** the original axis enum captures *color structure* only and silently assumes archetypes are **guild-mapped** (one designed archetype per color unit). Marvel Phase B proved that assumption is the binding constraint on **theme-driven** sets. A second, orthogonal `archetype_binding` parameter is added in **§3a**; the top-level convention is not fully ratified until it can express the theme-driven case. Design-record only — no code now (consistent with `sealed_done_for_now_decision_2026-07-16.md`).
 **Trigger:** Anthony's question (2026-06-17) — SOS was tracked as the 5 designed colleges; TMNT/Marvel as all 10 two-color pairs. Which is right, and how do 3-color sets (Tarkir: Dragonstorm) fit?
 **Scope:** the archetype *atom* the profiler/optimizer reasons in. Touches the profiler prompt, the `color_pair` schema, the removal-density prior table, and the color-pair ceilings work — so it is framework-level, not cosmetic.
 
@@ -30,6 +31,8 @@
 
 For a standard 2-color set (Marvel, TMNT): **all 10 two-color pairs**, with the set's designed pairs tagged `designed` and the rest `coverage`. (SOS retroactively = 5 `designed` + 5 `coverage`, reconciling the drift.)
 
+> **Caveat added 2026-07-16:** this convention treats the color unit *as* the archetype unit. That identity holds only for **guild-mapped** sets (SOS). For **theme-driven** sets (Marvel), the designed archetypes are cross-cutting mechanical themes, not one-per-pair — see **§3a**, which must be read alongside this section.
+
 **Rationale:**
 1. **The optimizer is pool-constrained.** In sealed you play the colors your bombs/removal land in, whether or not WotC blessed the pair. Restricting to the designed subset blinds the optimizer to legal builds a pool pushes you toward. Full coverage is a correctness requirement, not a nicety.
 2. **All-units is safe because the instrument degrades gracefully.** An unsupported pair returns `midrange`/`aggro` at low `type_confidence` — flagged, not hallucinated as a synergy engine. The type/confidence layer is what makes tracking every unit honest.
@@ -48,6 +51,27 @@ The unit set is **not** universally "10 two-color pairs." It is determined by th
 - **4-color-domain** / **artifact-colorless**: first-class per Grok (4-color payoffs/domain scaling; artifact/colorless-spine sets). `mono/devotion` and `no-fixed-archetype/good-stuff` live under **other** + a free-text onboarding note (escape hatch) until a set actually ships that way.
 
 Add "determine archetype axis → enumerate units → tag designed/coverage" as an explicit **Step** in `NEW_SET_ONBOARDING_RUNBOOK.md`, sourced from the official overview.
+
+---
+
+## 3a. The second axis: archetype *binding* (guild-mapped vs theme-driven) — added 2026-07-16
+
+**Why this was missing.** §3's `archetype_axis` enum answers "how do the colors combine" (2-color, 3-color, …). It never states a prior assumption it fully depends on: that archetypes **map onto color units at all**. SOS's five colleges do — each designed archetype ≅ a color pair (**guild-mapped**). Marvel (MSH) does **not**: its designed archetypes are cross-cutting **mechanical themes** (the Villain line and its siblings) that span and subdivide the color pairs rather than sitting one-per-pair. The §2 convention — "track all sealed-reachable color configs, tag designed/coverage" — silently treats the color unit *as* the archetype unit. For a theme-driven set that identity is simply false, and nothing in the original brief could say so.
+
+**This is not cosmetic — it is the Marvel ceiling, named.** Marvel Phase B's terminal finding (`marvel_phase_b_decision_record_2026-07-10.md`, PROJECT_STATE) is that the **22% engine-capture baseline is bound by the one-archetype-per-pair taxonomy** — every lever routed back to it. That is exactly what forcing a theme-driven set through a guild-mapped atom produces. So this brief, as ratified 2026-06-17, carried a **latent guild-mapped assumption** that Marvel later proved is the binding constraint on an entire class of sets. The Grok flag is correct: the convention cannot be treated as fully ratified until it can *express* the theme-driven case — even with zero code change.
+
+**The parameter.** Archetype binding is **orthogonal** to the color-structure axis. Add, as a per-set onboarding parameter read alongside `archetype_axis`:
+
+`archetype_binding ∈ { guild-mapped | theme-driven }`
+
+- **guild-mapped** (default; SOS, and the working assumption for TMNT): designed archetypes correspond to color units. §2 applies as written; the pair *is* the archetype atom.
+- **theme-driven** (Marvel/MSH): designed archetypes are cross-cutting mechanical themes. The color-pair atom is a **provisional instrument with a known ceiling**, not a faithful archetype unit. Onboarding still (a) enumerates the pairs as the sealed-reachable substrate, but (b) records that pick-quality is **capped** (expect the Marvel ~22% ceiling), and (c) falls back to the banked per-set heuristic — **"lean the format's dominant theme"** (Villain is usually the best Marvel deck) — rather than promising full-strength archetype selection.
+
+**It is already discoverable at onboarding — no new tooling.** The **set-classification recipe** banked from Marvel (multimodality + gold-card signal + SOS-control) *is* the SOS-like-vs-theme-driven discriminator. It runs before calibration effort is spent and sets this parameter: `guild-mapped` → proceed normally; `theme-driven` → expect the ceiling, don't fund a full guild-style calibration, apply the dominant-theme heuristic. This operationalizes the classification recipe that `NEW_SET_ONBOARDING_RUNBOOK.md` and `sealed_done_for_now_decision_2026-07-16.md` both already reference.
+
+**Interaction with the color-structure axis.** The two axes are independent: a set can be 2-color *and* theme-driven (Marvel), 2-color *and* guild-mapped (SOS), and in principle a 3-color set could be either. So `archetype_binding` is **not** a third value on `archetype_axis` — it is a separate parameter. The §4 unit-agnostic requirement on the ceilings work extends accordingly: ceilings are keyed on the **archetype**, where "archetype" may be a pair (guild-mapped) or a theme (theme-driven) — never hardcoded to either.
+
+**Timing — no code now, consistent with the shelf state.** Same philosophy as the rest of this brief: record the parameter and its discriminator now (cheap; stops the guild-mapped assumption from silently re-riding), and build theme-driven machinery only if a theme-driven set is deliberately funded for full strength — which `sealed_done_for_now_decision_2026-07-16.md` has explicitly parked (the taxonomy overhaul is Rule-4, not justified now). For the current shelf state, `theme-driven` means exactly: onboard as a provisional instrument, apply the dominant-theme heuristic, expect the ceiling.
 
 ---
 
@@ -75,3 +99,5 @@ Grok concurred on all five questions (all-pairs+tag substrate; trios-primary+pai
 
 ## 6. Disposition
 **Convention RATIFIED for the 2-color default** (effective now — Marvel/TMNT conform). **Wedge/shard (`3-color`) framework Grok-endorsed, implementation deferred** until a 3-color set is queued. Type enum unchanged. Axis enum extended (+`4-color-domain`, +`artifact-colorless`; `wedge`/`shard`→ one `3-color`). The confirmed 2-color archetype-axis step has graduated into the onboarding runbook. **No code changes now** — the profiler prompt's "2-color guild" wording is *correct* for the current 2-color sets and only needs the axis parameter when a non-2-color set is actually onboarded; same for the `color_pair` schema atom and the unit-agnostic requirement on the ceilings work.
+
+**Amendment disposition (2026-07-16 — §3a):** the second axis `archetype_binding ∈ { guild-mapped | theme-driven }` is **recorded as a per-set onboarding parameter**, set by the Marvel-banked classification recipe. `guild-mapped` is the ratified default (SOS/TMNT/Marvel-color-structure conform); **`theme-driven` is a first-class case, not an edge exception** — Marvel is the worked example and the reason the 2-color default alone was insufficient. No code now: for a theme-driven set, onboard the pair atom as a provisional instrument, expect the ~22% ceiling, and apply the dominant-theme heuristic. Full theme-driven machinery is gated behind a deliberate taxonomy investment (parked, Rule-4, per the sealed done-for-now decision). With §3a added, the convention can now *express* every set class it has actually encountered — the precondition the Grok flag required before full ratification.
