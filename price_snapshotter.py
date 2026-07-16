@@ -20,10 +20,14 @@ WHAT IT DOES
 
 CORRECTNESS NOTE (read before touching the price parse)
 -------------------------------------------------------
-The sealed pipeline uses `safe_price(..., fallback=0.5)` so a card always has *a* number.
-That is WRONG for a price-history archive: storing 0.5 for "no market data" would make a
-card that later gets real data at $0.25 look like it fell in price. Here, missing/None
-prices are stored as SQL NULL, meaning "no data on this date" — never a fake number.
+Missing / None / unparseable prices are stored as SQL NULL — "no market data on this
+date" — never a stand-in number. In a price *history* archive "no data" and "a real low
+price" are different facts and must stay distinguishable: substitute any number for
+"unknown" and a card that later prints real data at $0.25 looks like it MOVED, which is
+precisely the signal the PPR/revival forward test reads. Here, absence is data.
+
+A card genuinely worth $0.50 is fine and common — the rule is "never fabricate a price",
+not "distrust some particular value". tests/test_price_snapshotter.py pins both halves.
 
 REPRESENTATIVE vs CHEAPEST PRINTING
 -----------------------------------
@@ -38,6 +42,16 @@ The SQLite DB is PRECIOUS and NON-REGENERABLE — it is the accumulating history
 It is .gitignored (a daily-growing binary does not belong in git). Back it up (cloud
 folder / periodic `--export-csv`). Losing this file loses the history it took months to build.
 
+`--limit` therefore REFUSES to write to any db that already holds history — the live
+archive included (see `_partial_write_refusal`). A truncated parse is a PARTIAL
+snapshot, and because writes are INSERT OR REPLACE keyed on (snapshot_date, oracle_id)
+they refresh only the oracle_ids in the current run — a row merge, not a snapshot
+replace. A same-date partial run would leave the rest of the day's rows orphaned at
+stale values with mixed provenance inside one snapshot_date, and under `default_cards`
+would store a truncated min-aggregate as if it were complete. Corrupt, and
+indistinguishable from a good snapshot after the fact. Smoke-test against a fresh
+throwaway `--db` instead.
+
 SCHEDULING
 ----------
 Run daily. Windows Task Scheduler:  python C:\\dev\\the-oracle-mtg\\price_snapshotter.py
@@ -49,7 +63,7 @@ USAGE
     python price_snapshotter.py --bulk default_cards   # cheapest-printing prices (heavy)
     python price_snapshotter.py --stats            # show archive coverage, no download
     python price_snapshotter.py --export-csv out.csv --date 2026-07-16   # dump one snapshot for backup
-    python price_snapshotter.py --limit 500        # parse only first 500 cards (smoke test)
+    python price_snapshotter.py --limit 500 --db smoke.sqlite   # smoke test (PARTIAL; throwaway db required)
 """
 
 from __future__ import annotations
@@ -58,6 +72,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import math
 import os
 import sqlite3
 import sys
@@ -67,6 +82,13 @@ from pathlib import Path
 
 import requests
 
+# Scryfall rejects default HTTP-library User-Agents with HTTP 400, so every call must
+# identify the app. Imported rather than re-declared so there is ONE definition to
+# update if Scryfall's requirements change — a silently divergent copy here would mean
+# the daily job starts 400ing while the rest of the project keeps working.
+# (data_manager is stdlib-only at module scope; the import costs ~0.02s.)
+from data_manager import SCRYFALL_HEADERS
+
 # --------------------------------------------------------------------------- #
 # Constants — aligned with data_manager.py conventions
 # --------------------------------------------------------------------------- #
@@ -74,12 +96,10 @@ import requests
 DEFAULT_DB = Path("price_history.sqlite")
 BULK_INDEX_URL = "https://api.scryfall.com/bulk-data"
 
-# Scryfall rejects default HTTP-library User-Agents with HTTP 400, so identify the app.
-# (Same header the rest of the project uses — see data_manager.SCRYFALL_HEADERS.)
-SCRYFALL_HEADERS = {
-    "User-Agent": "the-oracle-mtg/1.0 (https://github.com/ajpbrooks/the-oracle-mtg)",
-    "Accept": "application/json",
-}
+# How long the --limit guard waits for a locked db before giving up and refusing.
+# Short on purpose: the guard only runs for --limit (never the daily job), and a lock
+# means a snapshot may be committing right now — refusing is the point, not a fallback.
+LOCK_TIMEOUT_S = 2.0
 
 VALID_BULK_TYPES = ("oracle_cards", "default_cards")
 
@@ -125,14 +145,86 @@ def init_db(db_path: Path) -> sqlite3.Connection:
 def _to_price(raw) -> float | None:
     """Cast a Scryfall price (string or None) to float, preserving None as None.
 
-    Deliberately does NOT fall back to 0.5 — see the module CORRECTNESS NOTE.
+    Deliberately does NOT substitute a stand-in number — see the module CORRECTNESS NOTE.
     """
     if raw is None:
         return None
     try:
-        return float(raw)
+        val = float(raw)
     except (TypeError, ValueError):
         return None
+    # float() also accepts "inf"/"nan", which are not prices. NaN would land as NULL
+    # anyway (SQLite coerces it), but inf would store as a real infinity and poison any
+    # movement arithmetic downstream. Both mean "not a usable price" -> NULL.
+    return val if math.isfinite(val) else None
+
+
+def _is_default_archive(db: Path) -> bool:
+    """True if `db` resolves to the live archive the daily job accumulates into.
+
+    Resolved, not compared as strings: the Task Scheduler wrapper passes the archive as
+    an absolute path, which must be recognised as the same file as the bare default.
+
+    NOTE this is CWD-relative (DEFAULT_DB is a bare filename), so it is necessary but
+    NOT sufficient to protect the archive: given `--db <absolute path to archive>` from
+    another CWD, the bare default resolves against that CWD and this returns False.
+    `_partial_write_refusal` therefore also checks the target's CONTENT, which is what
+    makes the guard CWD-independent — a file's rows do not move when your shell does.
+    """
+    try:
+        return db.resolve() == DEFAULT_DB.resolve()
+    except OSError:  # unresolvable path can't be the live archive
+        return False
+
+
+def _partial_write_refusal(db: Path) -> str | None:
+    """Reason to refuse a PARTIAL (`--limit`) write to `db`, or None if it is safe.
+
+    Refuses on two independent grounds, because either alone has a hole: the path check
+    is CWD-relative so it misses the archive when `--db` names it absolutely from another
+    CWD, and the row check would wave through a still-empty archive on day one.
+
+    Takes a path, not a connection, so it can answer BEFORE `init_db` — a refusal should
+    leave nothing behind, not create an empty db on its way to saying no.
+    """
+    if _is_default_archive(db):
+        return f"--db is the live archive ({db})"
+    if not db.exists():
+        return None  # fresh scratch db: no history to merge into
+    conn = None
+    try:
+        # The file exists, so connect does not create it, and a COUNT(*) does not write
+        # to it (this archive is journal_mode=delete; no WAL sidecars are involved).
+        conn = sqlite3.connect(str(db), timeout=LOCK_TIMEOUT_S)
+        existing = conn.execute("SELECT COUNT(*) FROM price_history").fetchone()[0]
+    except sqlite3.Error as e:
+        # FAIL CLOSED. Anything else — locked (a snapshot may be committing right now),
+        # corrupt page, permission denied, I/O error — means we could NOT rule out that
+        # this db holds history, and "unknown" must not be read as "empty". The
+        # asymmetry decides it: a wrong refusal costs a retry, a wrong allow silently
+        # corrupts a non-regenerable archive into something this module's own docstring
+        # says is indistinguishable from a good snapshot afterwards.
+        #
+        # These two are safe to wave through, for different reasons. "no such table"
+        # means the schema read fine and our table simply is not there — not our
+        # archive. "file is not a database" means SQLite cannot parse the file, so it
+        # cannot write it either: if that somehow IS a damaged archive of ours, init_db
+        # raises on the very next step and no partial write is reachable. Version drift
+        # fails safe — any rewording stops matching and becomes a refusal.
+        msg = str(e).lower()
+        if "no such table" in msg or "file is not a database" in msg:
+            return None
+        return (f"--db could not be read to check for existing history ({e}); refusing "
+                f"rather than risk merging a partial run into an archive")
+    finally:
+        if conn is not None:
+            conn.close()
+    if existing:
+        # Not the default path, but it holds history all the same — merging a truncated
+        # run into it is the same corruption, so refuse by content rather than by name.
+        return (f"--db already holds {existing} snapshot row(s); a partial run would merge "
+                f"into that history rather than replace it")
+    return None
 
 
 # --------------------------------------------------------------------------- #
@@ -215,7 +307,7 @@ def rows_from_bulk(path: Path, bulk_type: str, limit: int | None = None) -> dict
         if limit and seen >= limit:
             break
 
-    log(f"Parsed {seen} card objects -> {len(agg)} unique oracle_ids")
+    log(f"Parsed {seen} cards with an oracle_id -> {len(agg)} unique oracle_ids")
     return agg
 
 
@@ -309,11 +401,28 @@ def main() -> int:
     ap.add_argument("--bulk", choices=VALID_BULK_TYPES, default="oracle_cards",
                     help="oracle_cards = representative price (default); default_cards = cheapest printing (heavy)")
     ap.add_argument("--date", default=None, help="Snapshot date YYYY-MM-DD (default: today UTC)")
-    ap.add_argument("--limit", type=int, default=None, help="Parse only first N card objects (smoke test)")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="Parse only the first N oracle_id-bearing cards (smoke test). Writes a "
+                         "PARTIAL snapshot, so it requires a throwaway --db; refused against the live archive.")
     ap.add_argument("--keep-json", action="store_true", help="Keep the downloaded bulk file (debug)")
     ap.add_argument("--stats", action="store_true", help="Print archive coverage and exit (no download)")
     ap.add_argument("--export-csv", type=Path, default=None, help="Export snapshot to CSV and exit")
     args = ap.parse_args()
+
+    # --- F3 guard: a PARTIAL run must never merge into an archive. ------------
+    # Checked before init_db, so a refused run creates nothing. Gated on the write path
+    # only: --limit is meaningless to the read-only aux modes below, and refusing those
+    # would block harmless commands.
+    is_write_run = not args.stats and args.export_csv is None
+    if args.limit and is_write_run:
+        refusal = _partial_write_refusal(args.db)
+        if refusal:
+            log(f"REFUSING: --limit writes a PARTIAL snapshot and {refusal}.")
+            log("  Writes are INSERT OR REPLACE per (snapshot_date, oracle_id), so a truncated run")
+            log("  refreshes only the cards it parsed and silently orphans the rest of the day at")
+            log("  stale values — a corrupt snapshot that still looks complete.")
+            log("  Smoke-test against a fresh throwaway db instead:  --limit N --db smoke.sqlite")
+            return 2
 
     conn = init_db(args.db)
 
