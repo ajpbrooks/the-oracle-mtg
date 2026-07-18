@@ -33,20 +33,57 @@ Two consequences drive this module's design:
      node has none of. That path would capture complements only and silently
      drop shared-role and implicit.
 
-Replicated rules (all cited against synergy_graph.py):
-  * SHARED_ROLE   :573-600   w = role_weight * min(c_a, c_b) * SHARED_ROLE_WEIGHT
-                             with the dynamic confidence floor by role size.
-  * IMPLICIT_LINK :615-692   producer -> consumer, restricted to COMPLEMENTARY
-                             roles.  w = event_weight * consumer_conf
-                             * IMPLICIT_LINK_WEIGHT.   (Note: the weight uses the
-                             CONSUMER's confidence only.)
-  * TRIBAL        :697-702   flat 0.15 per shared tribal name.
-  * COMPLEMENT    :793-820   w = bonus * min(my_conf, partner_conf), deduped per
-                             reason tag exactly as neighbors() does.
+Replicated rules (line cites reconciled against the committed synergy_graph.py):
+  * SHARED_ROLE   :572-599   w = role_weight * min(c_a, c_b) * SHARED_ROLE_WEIGHT
+                             (:597), with the dynamic confidence floor by role
+                             size (:584-591).
+  * IMPLICIT_LINK :613-693   producer -> consumer, restricted to COMPLEMENTARY
+                             roles (eligibility :663-676).  w = event_weight *
+                             consumer_conf * IMPLICIT_LINK_WEIGHT (:689).
+                             (The weight uses the CONSUMER's confidence only.)
+                             Per-consumer cap IMPLICIT_MAX_PER_CONSUMER (:654),
+                             applied :678-686 with scored.sort(reverse=True)
+                             at :684.
+  * TRIBAL        :695-702   flat 0.15 per shared tribal name.
+  * COMPLEMENT    :793-820   w = bonus * min(my_conf, partner_conf) (:809),
+                             deduped per reason tag exactly as neighbors() does.
 
 Composition mirrors the pipeline: the three BUILD rules accumulate and are pruned
-at MIN_EDGE_WEIGHT (as build_graph does at :709-711); COMPLEMENT is then added on
+at MIN_EDGE_WEIGHT (as build_graph does at :704-712); COMPLEMENT is then added on
 top (as neighbors() does at query time); the total is filtered at --min-weight.
+
+-----------------------------------------------------------------------------
+RATIFIED DEVIATIONS FROM THE PIPELINE (Brief A §6 — intentional, not drift)
+-----------------------------------------------------------------------------
+  1. DIRECTION-B CAP = SATURATION SUPPRESSION. build_graph caps a consumer at
+     its top-100 producers BY NODE SCORE (:678-686). In Direction B the new card
+     is a candidate producer, and classify_card yields an engine-fit score on a
+     different scale from the stored node `score`, so an exact top-100 cutoff is
+     not computable. We instead suppress the Direction-B edge when the consumer
+     already has >= IMPLICIT_MAX_PER_CONSUMER eligible producers. A consumer
+     served by 100+ producers is not meaningfully revived by one more.
+     Deliberately conservative: slightly stricter than build_graph's exact cut,
+     which would keep a new producer beating the 100th-ranked. Precision-
+     favouring, which is what a top-20 signal wants. (Direction A — where the
+     new card is the CONSUMER and the producers are real scored nodes — applies
+     the exact cap and the exact tie-break instead.)
+  2. NO ALIASING MUTATION. synergy_graph.py:674 assigns
+     `eligible_producers = key_role_producers` (an ALIAS) and :676 discards into
+     it, permanently shrinking the shared set for every later pure-implicit
+     consumer. We copy instead. The module is deliberately MORE correct than the
+     code it replicates; the upstream bug is Brief B's. [defect (a)]
+  3. SORTED FROZENSET ITERATION. COMPLEMENTARY_PAIRS keys are frozensets, so
+     list(pair) leaks PYTHONHASHSEED into emitted reason order. We use
+     sorted(pair). Required for byte-identical reruns. [defect (c)]
+
+DEFERRED, NOT FIXED — known inflation caveat on the v1 read [defect (b)]:
+  We reproduce neighbors()' both-roles dedupe guard (:812-818) including its
+  defect. A card filling BOTH roles of a complementary pair emits
+  `complement:A+B` and `complement:B+A`; these are different tags, so the
+  `reason_tag not in reasons` guard never fires for that case and the weight is
+  counted twice. This inflates dual-role cards (Chatterfang-like) in BOTH the
+  pipeline and this module. Deliberately NOT fixed here: it spans both, so
+  fixing it in isolation would create a divergence Brief B must reconcile.
 
 -----------------------------------------------------------------------------
 KNOWN v1 LIMITATIONS (also emitted in the output header)
@@ -56,15 +93,10 @@ KNOWN v1 LIMITATIONS (also emitted in the output header)
   * Symbolic only — no LLM. Multi-step and thematic synergies are missed.
   * Node `price_usd`/`ppr` are STALE (April Gen4) and are ignored entirely;
     every candidate is re-priced from the price_history archive (column `usd`).
-  * IMPLICIT_LINK cap divergence: build_graph caps a consumer at
-    IMPLICIT_MAX_PER_CONSUMER=100 producers, keeping the highest-scoring
-    (:653-663). We replicate that cap when the NEW card is the consumer (the
-    producers are real nodes with comparable `score`). We deliberately do NOT
-    apply it when the new card is the PRODUCER: deciding whether the new card
-    displaces an existing producer needs a node-comparable quality score, and
-    `classify_card` returns an engine-fit score on a different scale. The cap is
-    documented in-source as a hub-explosion/performance control rather than a
-    semantic rule, so skipping it is recall-favoring and disclosed here.
+  * IMPLICIT_LINK cap: applied in BOTH directions — exactly in Direction A, as
+    saturation suppression in Direction B. See RATIFIED DEVIATIONS (1) above.
+  * Dual-role complement double-count [defect (b)] is reproduced, not fixed.
+    See the DEFERRED note above.
   * Revival strength is the unscaled aggregate of new-edge weight (kickoff §4B's
     "optionally scaled by the new card's score" is deliberately NOT taken in v1 —
     it would add an untuned knob).
@@ -141,6 +173,7 @@ class Config:
     target_set: str
     data_root: Path
     price_ceiling: float = 3.0
+    price_snapshot_date: str | None = None
     min_weight: float = 0.5
     min_tier: str = "C"
     top_k: int = 20
@@ -227,14 +260,34 @@ def dedupe_target_cards(cards: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------------
 # Fresh prices (grounding addendum §3 — the column is `usd`, NOT `price_usd`)
 # --------------------------------------------------------------------------
-def load_fresh_prices(db_path: Path) -> tuple[str, dict[str, float]]:
-    """Return (latest snapshot_date, {oracle_id: usd}) for non-null usd only."""
+def load_fresh_prices(db_path: Path,
+                      snapshot_date: str | None = None) -> tuple[str, dict[str, float]]:
+    """
+    Return (snapshot_date, {oracle_id: usd}) for non-null usd only.
+
+    `snapshot_date` pins the snapshot so byte-identical reruns are a STANDING
+    gate rather than a same-day coincidence (Brief A §4). Default: the latest
+    snapshot in the archive, which changes as the snapshotter runs.
+    """
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
-        row = con.execute("SELECT MAX(snapshot_date) FROM price_history").fetchone()
-        if not row or not row[0]:
-            raise RuntimeError(f"price archive {db_path} has no snapshots")
-        snapshot = row[0]
+        if snapshot_date:
+            row = con.execute(
+                "SELECT 1 FROM price_history WHERE snapshot_date = ? LIMIT 1",
+                (snapshot_date,)).fetchone()
+            if not row:
+                raise SystemExit(
+                    f"no rows for --price-snapshot-date {snapshot_date} in "
+                    f"{db_path}. Available: " + ", ".join(
+                        r[0] for r in con.execute(
+                            "SELECT DISTINCT snapshot_date FROM price_history "
+                            "ORDER BY snapshot_date DESC LIMIT 10")))
+            snapshot = snapshot_date
+        else:
+            row = con.execute("SELECT MAX(snapshot_date) FROM price_history").fetchone()
+            if not row or not row[0]:
+                raise RuntimeError(f"price archive {db_path} has no snapshots")
+            snapshot = row[0]
         prices = {
             oid: float(usd)
             for oid, usd in con.execute(
@@ -275,6 +328,11 @@ class ThemeIndex:
     key_role_producers: set[str]
     key_roles: list[str]
     excluded: int
+    # Direction-B saturation (Brief A §2): consumers already served by
+    # >= IMPLICIT_MAX_PER_CONSUMER eligible producers. A new producer cannot
+    # meaningfully revive these, and we have no node-comparable score to prove
+    # it would displace one of the existing 100+, so we suppress the edge.
+    saturated_consumers: set[str] = field(default_factory=set)
 
 
 def _shared_role_floor(n_members: int) -> float:
@@ -339,6 +397,37 @@ def build_theme_index(G, engine, exclude_oids: set[str] | None = None) -> ThemeI
         for oid, _ in role_index.get(kr, []):
             key_role_producers.add(oid)
 
+    # --- Direction-B saturation counts (Brief A §2) -----------------------
+    # For each consumer C, count its eligible producers exactly as build_graph
+    # does (synergy_graph.py:663-676): the union of role_to_producers over the
+    # roles COMPLEMENTARY to C's own roles, or key_role_producers when C is a
+    # pure-implicit consumer, minus C itself.
+    #
+    # Two deliberate differences from the pipeline, both ratified (see the
+    # module docstring): we never mutate a shared set (synergy_graph.py:674
+    # aliases key_role_producers and :676 discards into it, permanently
+    # shrinking it for later consumers — defect (a)), and we memoise by role
+    # signature since many consumers share one.
+    saturated: set[str] = set()
+    pool_by_sig: dict[frozenset, set[str]] = {}
+    for c_oid in sorted(oid for oid in nodes if nodes[oid].implicit_events):
+        sig = frozenset(nodes[c_oid].roles)
+        pool = pool_by_sig.get(sig)
+        if pool is None:
+            if sig:
+                pool = set()
+                for cr in sig:
+                    for comp_role in complement_neighbors.get(cr, set()):
+                        pool |= role_to_producers.get(comp_role, set())
+            else:
+                pool = set(key_role_producers)   # copy, never alias
+            pool_by_sig[sig] = pool
+        # build_graph discards the consumer from its OWN eligible set; we do it
+        # per consumer so the memoised pool stays shared and unmutated.
+        count = len(pool) - (1 if c_oid in pool else 0)
+        if count >= IMPLICIT_MAX_PER_CONSUMER:
+            saturated.add(c_oid)
+
     return ThemeIndex(
         engine_name=engine.name, nodes=nodes, role_weight=role_weight,
         event_weight=event_weight, pair_map=pair_map, role_index=dict(role_index),
@@ -346,7 +435,7 @@ def build_theme_index(G, engine, exclude_oids: set[str] | None = None) -> ThemeI
         tribal_index=dict(tribal_index), role_to_producers=dict(role_to_producers),
         complement_neighbors=dict(complement_neighbors),
         key_role_producers=key_role_producers, key_roles=key_roles,
-        excluded=excluded,
+        excluded=excluded, saturated_consumers=saturated,
     )
 
 
@@ -417,22 +506,35 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
         else:
             eligible = set(theme.key_role_producers)
         # Cap faithfully replicated here: the producers are real nodes with a
-        # comparable `score`. Deterministic tie-break on oracle_id.
+        # comparable `score`. Tie-break matches build_graph exactly — it sorts
+        # (score, oid) tuples with reverse=True (synergy_graph.py:684), i.e.
+        # score DESCENDING and oid DESCENDING on score ties (Brief A §3).
         if len(eligible) > IMPLICIT_MAX_PER_CONSUMER:
-            ranked = sorted(eligible, key=lambda o: (-theme.nodes[o].score, o))
+            ranked = sorted(eligible, key=lambda o: (theme.nodes[o].score, o),
+                            reverse=True)
             eligible = set(ranked[:IMPLICIT_MAX_PER_CONSUMER])
         for oid in sorted(eligible):
             add_build(oid, w_event * c_conf * IMPLICIT_LINK_WEIGHT,
                       f"implicit:{ename}")
 
     # Direction B — a NODE is the consumer, the new card is the producer.
-    # Weight uses the consumer node's confidence. The per-consumer cap is NOT
-    # applied here (see module docstring: no node-comparable score for the new
-    # card; disclosed, recall-favoring).
+    # Weight uses the consumer node's confidence.
+    #
+    # The per-consumer cap is applied here as SATURATION SUPPRESSION (Brief A
+    # §2): build_graph keeps a consumer's top-100 producers by node `score`,
+    # but the new card has no node-comparable score to rank against them, so an
+    # exact top-100 cutoff is not computable. Instead we suppress the edge when
+    # the consumer is already served by >= IMPLICIT_MAX_PER_CONSUMER eligible
+    # producers — a consumer with 100+ producers is not meaningfully revived by
+    # one more. Ratified as a deliberate, precision-favoring approximation:
+    # slightly stricter than build_graph's exact cut (which would keep a new
+    # producer that beats the 100th-ranked one).
     if new_roles:
         for ename in sorted(theme.event_index):
             w_event = theme.event_weight.get(ename, 0.5)
             for c_oid, c_conf in theme.event_index[ename]:
+                if c_oid in theme.saturated_consumers:
+                    continue
                 c_roles = theme.nodes[c_oid].roles
                 if c_roles:
                     linked = any(
@@ -541,7 +643,7 @@ def extract(cfg: Config) -> dict:
           file=sys.stderr)
 
     print(f"[2/5] reading fresh prices from {price_path.name}...", file=sys.stderr)
-    snapshot_date, prices = load_fresh_prices(price_path)
+    snapshot_date, prices = load_fresh_prices(price_path, cfg.price_snapshot_date)
     print(f"      snapshot {snapshot_date}: {len(prices)} priced oracle_ids",
           file=sys.stderr)
 
@@ -643,6 +745,7 @@ def extract(cfg: Config) -> dict:
         "generated_by": "revival_extractor.py v1",
         "target_set": cfg.target_set,
         "price_snapshot_date": snapshot_date,
+        "price_snapshot_pinned": bool(cfg.price_snapshot_date),
         "price_ceiling_usd": cfg.price_ceiling,
         "min_edge_weight": cfg.min_weight,
         "min_tier": cfg.min_tier,
@@ -745,6 +848,9 @@ def main(argv=None) -> int:
                     help="directory holding synergy_graph_*.pkl, default-cards.json, "
                          "price_history.sqlite (default: cwd)")
     ap.add_argument("--price-ceiling", type=float, default=3.0)
+    ap.add_argument("--price-snapshot-date", default=None,
+                    help="pin the price snapshot (YYYY-MM-DD) so byte-identical "
+                         "reruns are a standing gate; default: latest in archive")
     ap.add_argument("--min-weight", type=float, default=0.5)
     ap.add_argument("--min-tier", default="C", choices=sorted(TIER_RANK))
     ap.add_argument("--top-k", type=int, default=20,
@@ -764,6 +870,7 @@ def main(argv=None) -> int:
         target_set=args.target_set.lower(),
         data_root=args.data_root,
         price_ceiling=args.price_ceiling,
+        price_snapshot_date=args.price_snapshot_date,
         min_weight=args.min_weight,
         min_tier=args.min_tier,
         top_k=args.top_k,

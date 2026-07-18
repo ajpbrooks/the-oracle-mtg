@@ -262,12 +262,22 @@ def test_shared_role_floor():
     check(not any("shared:token_generation" in v["reasons"] for v in low.values()),
           "a sub-floor NEW card produces no SHARED_ROLE edge")
 
+    # The new card also carries the tribe: adding 600 token_generation
+    # producers SATURATES old-hybrid (a sacrifice_outlet consumer), so its
+    # Direction-B implicit edge is now correctly suppressed and shared-role
+    # alone (0.225) would fall under MIN_EDGE_WEIGHT. Pairing shared with
+    # tribal (0.15) keeps the composite above the floor so the shared-role
+    # reason is observable independently of the saturation rule.
     high = rx.score_new_card(
-        FakeClassification(roles=[("token_generation", 0.95)]), theme)
+        FakeClassification(roles=[("token_generation", 0.95)],
+                           tribal=["tribal:caring"]), theme)
     check(not any(k.startswith("filler-") for k in high),
           "sub-floor MEMBERS stay excluded even for a high-confidence new card")
     check("shared:token_generation" in reasons_for(high, "old-hybrid"),
           "an above-floor member is still linked")
+    check("old-hybrid" in theme.saturated_consumers
+          and "implicit:creature_death" not in reasons_for(high, "old-hybrid"),
+          "600 producers saturate old-hybrid, suppressing its Direction-B edge")
 
 
 # --------------------------------------------------------------------------
@@ -547,6 +557,151 @@ def test_complement_reason_order_is_hash_stable():
               "[6] byte-identical output under two different PYTHONHASHSEEDs")
 
 
+@with_engine
+def test_implicit_cap_and_saturation():
+    """
+    Brief A §5 — the coverage gap that let the Direction-B cap omission ship.
+
+    The base fixture never reaches 100 eligible producers for any consumer, so
+    neither cap branch was ever entered. This builds a theme that does.
+
+    Layout: 150 token_generation producers. token_generation is the complement
+    partner of sacrifice_outlet, so any consumer whose roles include
+    sacrifice_outlet has 150 eligible producers -> SATURATED. A consumer whose
+    only role is unrelated_role (no complement partner) has 0 -> unsaturated.
+    """
+    print("\n[5] IMPLICIT cap: Direction-A exact cap + Direction-B saturation")
+    G = make_graph()
+    for i in range(150):
+        n = node(f"prod-{i:04d}", f"Producer {i}",
+                 roles={"token_generation": 0.9}, score=float(i))
+        G.add_node(n.oracle_id, data=n)
+    # A saturated consumer: sacrifice_outlet -> 150 complementary producers.
+    sat = node("sat-consumer", "Saturated Consumer",
+               roles={"sacrifice_outlet": 0.9}, events={"creature_death": 0.9})
+    G.add_node(sat.oracle_id, data=sat)
+    # An unsaturated consumer: unrelated_role has no complement partner.
+    uns = node("uns-consumer", "Unsaturated Consumer",
+               roles={"unrelated_role": 0.9}, events={"creature_death": 0.9})
+    G.add_node(uns.oracle_id, data=uns)
+    theme = rx.build_theme_index(G, ENGINE)
+
+    check("sat-consumer" in theme.saturated_consumers,
+          "a consumer with 150 eligible producers is marked saturated")
+    check("uns-consumer" not in theme.saturated_consumers,
+          "a consumer with no complementary producers is not saturated")
+    # In THIS graph old-consumer is saturated too (it is a sacrifice_outlet
+    # consumer, so the 150 token_generation producers count for it). The base
+    # fixture, with only a handful of producers, must stay unsaturated.
+    check("old-consumer" in theme.saturated_consumers,
+          "old-consumer is also saturated once 150 producers exist")
+    check(not rx.build_theme_index(make_graph(), ENGINE).saturated_consumers,
+          "the base fixture has NO saturated consumers (<100 producers)")
+
+    # ---- (b)/(c) Direction B: suppressed vs kept -------------------------
+    # A new TOKEN GENERATOR is a producer for both consumers above.
+    new_producer = FakeClassification(roles=[("token_generation", 0.9)])
+    s = rx.score_new_card(new_producer, theme)
+    check("implicit:creature_death" not in reasons_for(s, "sat-consumer"),
+          "(b) Direction-B edge to a SATURATED consumer is suppressed")
+
+    # For the unsaturated consumer the new card must fill a role complementary
+    # to ITS roles; unrelated_role has no partner, so use the pure-implicit
+    # path instead: a consumer with NO roles links to key-role producers.
+    G2 = make_graph()
+    for i in range(150):
+        n = node(f"p-{i:04d}", f"P {i}", roles={"token_generation": 0.9})
+        G2.add_node(n.oracle_id, data=n)
+    pure = node("pure-consumer", "Pure Implicit Consumer",
+                events={"creature_death": 0.9})          # no roles at all
+    G2.add_node(pure.oracle_id, data=pure)
+    theme2 = rx.build_theme_index(G2, ENGINE)
+    check("pure-consumer" in theme2.saturated_consumers,
+          "a pure-implicit consumer is saturated off key_role_producers (150)")
+    s2 = rx.score_new_card(new_producer, theme2)
+    check("implicit:creature_death" not in reasons_for(s2, "pure-consumer"),
+          "(b) pure-implicit saturated consumer is suppressed too")
+
+    # (c) unsaturated consumer still gets its Direction-B edge: the base
+    # fixture's old-consumer has 2 eligible producers, well under the cap.
+    base = rx.build_theme_index(make_graph(), ENGINE)
+    check("implicit:creature_death" in reasons_for(
+              rx.score_new_card(new_producer, base), "old-consumer"),
+          "(c) Direction-B edge to an UNSATURATED consumer is kept")
+
+    # ---- (a) Direction A: exact cap of 100, build_graph's tie-break -------
+    # New card is the CONSUMER; the 150 producers are real scored nodes.
+    new_consumer = FakeClassification(roles=[("sacrifice_outlet", 0.9)],
+                                      events=[("creature_death", 0.7)])
+    s3 = rx.score_new_card(new_consumer, theme)
+    linked = {oid for oid in s3
+              if "implicit:creature_death" in s3[oid]["reasons"]
+              and oid.startswith("prod-")}
+    check(len(linked) == rx.IMPLICIT_MAX_PER_CONSUMER,
+          f"(a) Direction-A cap keeps exactly {rx.IMPLICIT_MAX_PER_CONSUMER} "
+          f"producers (got {len(linked)})")
+    # scores are 0..149, so the top 100 by score are prod-0050..prod-0149
+    check(linked == {f"prod-{i:04d}" for i in range(50, 150)},
+          "(a) the cap keeps the HIGHEST-scoring producers")
+
+    # Tie-break parity: build_graph sorts (score, oid) reverse=True, so on a
+    # score tie the LARGER oid wins. Give every producer an identical score.
+    G3 = make_graph()
+    for i in range(150):
+        n = node(f"tp-{i:04d}", f"TP {i}", roles={"token_generation": 0.9},
+                 score=5.0)                      # all tied
+        G3.add_node(n.oracle_id, data=n)
+    theme3 = rx.build_theme_index(G3, ENGINE)
+    s4 = rx.score_new_card(new_consumer, theme3)
+    tied = {oid for oid in s4
+            if "implicit:creature_death" in s4[oid]["reasons"]
+            and oid.startswith("tp-")}
+    check(tied == {f"tp-{i:04d}" for i in range(50, 150)},
+          "(a) on score ties the cap keeps the LARGEST oids, matching "
+          "build_graph's scored.sort(reverse=True)")
+
+
+def test_price_snapshot_pin():
+    """Brief A §4 — pinning makes byte-identity a standing gate."""
+    print("\n[4] --price-snapshot-date pin")
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_fixture(root)
+        db = root / "price_history.sqlite"
+        latest, prices = rx.load_fresh_prices(db)
+        check(latest == "2026-07-18", "unpinned resolves to the latest snapshot")
+        pinned, old = rx.load_fresh_prices(db, "2020-01-01")
+        check(pinned == "2020-01-01", "pinned resolves to the requested snapshot")
+        check(old.get("old-sac") == 0.10 and prices.get("old-sac") == 0.50,
+              "the pin actually changes the prices read (0.10 vs 0.50)")
+        try:
+            rx.load_fresh_prices(db, "1999-01-01")
+            check(False, "a missing snapshot date raises")
+        except SystemExit as e:
+            check("no rows for" in str(e), "a missing snapshot date fails loudly")
+
+
+@with_engine
+def test_pinned_determinism():
+    """Brief A §8 — byte-identical reruns with the snapshot PINNED."""
+    print("\n[6] determinism with the price snapshot pinned")
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_fixture(root)
+        cfg = rx.Config(target_set="new", data_root=root, min_tier="noise",
+                        price_snapshot_date="2026-07-18")
+        a = rx.extract(cfg)
+        b = rx.extract(cfg)
+        check(json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True),
+              "pinned reruns are identical")
+        check(a["header"]["price_snapshot_pinned"] is True,
+              "header records that the snapshot was pinned")
+        check(rx.extract(rx.Config(target_set="new", data_root=root,
+                                   min_tier="noise"))["header"]
+              ["price_snapshot_pinned"] is False,
+              "header records when the snapshot was NOT pinned")
+
+
 def test_dfc_helpers():
     print("\n[aux] DFC-safe text helpers (scryfall-data canonical version)")
     dfc = {"layout": "transform", "card_faces": [
@@ -572,6 +727,9 @@ def main():
     test_exclusion()
     test_extract()
     test_complement_reason_order_is_hash_stable()
+    test_implicit_cap_and_saturation()
+    test_price_snapshot_pin()
+    test_pinned_determinism()
     test_exclusion_end_to_end()
     test_dfc_helpers()
     print("\n" + "=" * 70)
