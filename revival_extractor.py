@@ -745,6 +745,9 @@ def _apply_metric(rows: list[dict], cfg: "Config",
         "baseline_evaluated": len(scored),
         "baseline_truncated": bool(cfg.baseline_top_n and len(gated) > cfg.baseline_top_n),
         "truncation_note": (
+            f"No truncation: baseline+lift computed for all {len(scored)} "
+            f"candidates passing the min-new-support gate."
+            if not (cfg.baseline_top_n and len(gated) > cfg.baseline_top_n) else
             f"Baseline+lift computed for the top {len(scored)} candidates by raw "
             f"sum (of {len(gated)} passing the min-new-support gate, {len(rows)} "
             f"total). Cards outside that budget carry revival_strength 0.0 and "

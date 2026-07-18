@@ -124,6 +124,23 @@ def main() -> int:
         # metric actually SEPARATES the top-20. If rank 20 and rank 21 are tied,
         # top-20 membership is decided by the oracle_id tie-break rather than by
         # the metric, and the set-invariance result cannot be trusted.
+        # Compute per SET, not msh-only: an earlier version looked at msh alone
+        # and so could not see that lift's sos ranking is a single 185-card tied
+        # plateau — which is what makes its 0.0 set-invariance overlap vacuous.
+        deg_by_set = {}
+        for set_code in runs:
+            v = [strength_of(r, metric)
+                 for r in rank(runs[set_code]["watchlist"], metric, 0)]
+            if len(v) > 100 and v[0] > 0:
+                deg_by_set[set_code] = {
+                    "distinct_values_in_top20": len({round(x, 9) for x in v[:20]}),
+                    "largest_tied_run_in_top50": max(
+                        (sum(1 for y in v[:50] if abs(y - x) < 1e-9) for x in v[:50]),
+                        default=0),
+                    "size_of_top_value_plateau": sum(
+                        1 for x in v if abs(x - v[0]) < 1e-9),
+                    "rank20_over_top": round(v[19] / v[0], 4),
+                }
         ranked_all = rank(runs["msh"]["watchlist"], metric, 0)
         vals = [strength_of(r, metric) for r in ranked_all]
         deg = {}
@@ -163,6 +180,7 @@ def main() -> int:
             "connectivity_correlation_common_population": (
                 round(corr_common, 4) if corr_common is not None else None),
             "degeneracy": deg,
+            "degeneracy_by_set": deg_by_set,
             "common_population_size": len(common),
             "native_population_size": len(
                 [r for r in runs["msh"]["watchlist"]
@@ -191,34 +209,84 @@ def main() -> int:
         bases = [r["baseline_support"] for r in scored_rows]
         raws = [r["raw_sum_diagnostic"] for r in scored_rows]
         inv = [1.0 / (b + 1.0) for b in bases]
+        min_base_by_set = {}
+        for sc in runs:
+            bb = [r["baseline_support"] for r in runs[sc]["watchlist"]
+                  if r.get("baseline_support") is not None]
+            if bb:
+                min_base_by_set[sc] = round(min(bb), 4)
         report["lift_composition"] = {
             "corr_lift_vs_inverse_baseline": round(statistics.correlation(lifts, inv), 4),
             "corr_lift_vs_raw_sum": round(statistics.correlation(lifts, raws), 4),
             "corr_raw_sum_vs_baseline": round(statistics.correlation(raws, bases), 4),
             "min_baseline": round(min(bases), 2),
+            "min_baseline_by_set": min_base_by_set,
             "note": (
                 "If lift tracks 1/baseline far more strongly than it tracks new "
                 "support, it is ranking by 'who was least connected before' "
                 "rather than 'who gained most' — a degenerate reading of revival. "
-                "Note also that PRIOR is inert at this scale: the smallest "
-                "baseline is orders of magnitude above it, so the ratio "
-                "guardrail never binds."
+                "CORRECTED: the earlier claim that PRIOR 'never binds' was "
+                "computed on msh ONLY and is false. See min_baseline_by_set: on "
+                "sos the smallest baseline is ~1.0, comparable to PRIOR itself, "
+                "and PRIOR is ~20% of the denominator across the whole sos lift "
+                "top-20. The guardrail binds materially on the very ranking the "
+                "set-invariance leg depends on. It is also conditional on the "
+                "min_new_support gate: with the gate off, msh min baseline is "
+                "~8.9, where PRIOR is still ~11% of the denominator."
             ),
         }
 
     for metric, c in report["candidates"].items():
         if metric == "sum":
             continue
-        # Baseline is now computed for EVERY candidate, so native and common
-        # populations coincide and the verdict is population-consistent. The
-        # earlier version keyed off the native correlation while lift and
-        # concentration had different native populations — apples-to-oranges
-        # inside the machine verdict itself.
+        # VERDICT keys off the NATIVE correlation, which is the principled
+        # choice. The "common" population (those passing min_new_support) is
+        # defined by a LIFT-SPECIFIC guardrail — §3 attaches it to lift and it
+        # is applied only in the lift branch. Concentration has no such gate and
+        # would rank all candidates in production, so scoring it on the common
+        # population would mean borrowing lift's guardrail to pass
+        # concentration's bar. Concentration's number is the native one.
+        #
+        # CORRECTION: an earlier comment here claimed untruncation made native
+        # and common coincide. That is true for LIFT ONLY (both 12,418). For sum
+        # and concentration native is the full candidate set — see the
+        # native_population_size / common_population_size fields.
         c["VERDICT"] = ("PASS (both machine legs; face-validity still Anthony's)"
                         if (c["passes_overlap_ratio_bar"]
                             and c["passes_overlap_absolute_bar"]
                             and c["passes_correlation_bar"])
                         else "FAIL")
+
+    # §3 permits concentration as "the single strongest edge OR the mean of the
+    # top-k". Only k=1 was ever measured, leaving the design space unexhausted —
+    # which would have made a STOP verdict an untested-alternatives stop rather
+    # than an earned negative. Sweep k over the full stored range.
+    sweep = {}
+    for k in range(1, rx.MAX_CONCENTRATION_K + 1):
+        def sk(r, _k=k):
+            e = r["top_k_edges"][:_k]
+            return sum(e) / len(e) if e else 0.0
+        tops = {}
+        for sc in runs:
+            tops[sc] = sorted(runs[sc]["watchlist"],
+                              key=lambda r: (-sk(r), r["oracle_id"]))[:TOP_K]
+        xs = [sk(r) for r in runs["msh"]["watchlist"]]
+        ys = [r["responsible_new_card_count"] for r in runs["msh"]["watchlist"]]
+        c = (statistics.correlation(xs, ys)
+             if len(set(xs)) > 1 and len(set(ys)) > 1 else None)
+        sweep[k] = {
+            "correlation": round(c, 4) if c is not None else None,
+            "top20_overlap": round(rx.top_k_jaccard(tops["msh"], tops["sos"], TOP_K), 4),
+            "passes_correlation_bar": c is not None and c <= BARS["max_connectivity_correlation"],
+        }
+    report["concentration_k_sweep"] = {
+        "sweep": sweep,
+        "any_k_passes_correlation_bar": any(v["passes_correlation_bar"]
+                                            for v in sweep.values()),
+        "note": ("Exhausts Brief C §3's free parameter for concentration. If no k "
+                 "clears the bar, the §3 design space is closed and a STOP is an "
+                 "EARNED negative rather than an untested-alternatives stop."),
+    }
 
     out = Path("revival_metric_eval_results.json")
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",

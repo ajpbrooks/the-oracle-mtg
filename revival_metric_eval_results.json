@@ -16,7 +16,7 @@
       "passed_min_new_support_gate": 12418,
       "baseline_evaluated": 12418,
       "baseline_truncated": false,
-      "truncation_note": "Baseline+lift computed for the top 12418 candidates by raw sum (of 12418 passing the min-new-support gate, 17360 total). Cards outside that budget carry revival_strength 0.0 and are NOT ranked. This truncation is by RAW SUM, the very quantity lift is meant to correct for, so a low-sum/low-baseline card with genuinely high lift can be pre-truncated — a known bias of the two-stage approach (Brief C §7)."
+      "truncation_note": "No truncation: baseline+lift computed for all 12418 candidates passing the min-new-support gate."
     },
     "sos": {
       "metric": "lift",
@@ -26,7 +26,7 @@
       "passed_min_new_support_gate": 14058,
       "baseline_evaluated": 14058,
       "baseline_truncated": false,
-      "truncation_note": "Baseline+lift computed for the top 14058 candidates by raw sum (of 14058 passing the min-new-support gate, 16553 total). Cards outside that budget carry revival_strength 0.0 and are NOT ranked. This truncation is by RAW SUM, the very quantity lift is meant to correct for, so a low-sum/low-baseline card with genuinely high lift can be pre-truncated — a known bias of the two-stage approach (Brief C §7)."
+      "truncation_note": "No truncation: baseline+lift computed for all 14058 candidates passing the min-new-support gate."
     }
   },
   "candidate_pool_sizes": {
@@ -60,6 +60,20 @@
         "within_5pct_of_top": 1,
         "distinct_values_in_top20": 19,
         "largest_tied_run_in_top50": 2
+      },
+      "degeneracy_by_set": {
+        "msh": {
+          "distinct_values_in_top20": 19,
+          "largest_tied_run_in_top50": 2,
+          "size_of_top_value_plateau": 1,
+          "rank20_over_top": 0.6567
+        },
+        "sos": {
+          "distinct_values_in_top20": 20,
+          "largest_tied_run_in_top50": 1,
+          "size_of_top_value_plateau": 1,
+          "rank20_over_top": 0.6562
+        }
       },
       "common_population_size": 12418,
       "native_population_size": 17360,
@@ -306,6 +320,20 @@
         "within_5pct_of_top": 2,
         "distinct_values_in_top20": 5,
         "largest_tied_run_in_top50": 16
+      },
+      "degeneracy_by_set": {
+        "msh": {
+          "distinct_values_in_top20": 5,
+          "largest_tied_run_in_top50": 16,
+          "size_of_top_value_plateau": 2,
+          "rank20_over_top": 0.829
+        },
+        "sos": {
+          "distinct_values_in_top20": 1,
+          "largest_tied_run_in_top50": 50,
+          "size_of_top_value_plateau": 185,
+          "rank20_over_top": 1.0
+        }
       },
       "common_population_size": 12418,
       "native_population_size": 12418,
@@ -554,6 +582,20 @@
         "distinct_values_in_top20": 16,
         "largest_tied_run_in_top50": 7
       },
+      "degeneracy_by_set": {
+        "msh": {
+          "distinct_values_in_top20": 16,
+          "largest_tied_run_in_top50": 7,
+          "size_of_top_value_plateau": 1,
+          "rank20_over_top": 0.7024
+        },
+        "sos": {
+          "distinct_values_in_top20": 12,
+          "largest_tied_run_in_top50": 17,
+          "size_of_top_value_plateau": 1,
+          "rank20_over_top": 0.7142
+        }
+      },
       "common_population_size": 12418,
       "native_population_size": 17360,
       "passes_overlap_ratio_bar": true,
@@ -789,6 +831,66 @@
     "corr_lift_vs_raw_sum": 0.0367,
     "corr_raw_sum_vs_baseline": 0.8844,
     "min_baseline": 133.31,
-    "note": "If lift tracks 1/baseline far more strongly than it tracks new support, it is ranking by 'who was least connected before' rather than 'who gained most' — a degenerate reading of revival. Note also that PRIOR is inert at this scale: the smallest baseline is orders of magnitude above it, so the ratio guardrail never binds."
+    "min_baseline_by_set": {
+      "msh": 133.31,
+      "sos": 1.03
+    },
+    "note": "If lift tracks 1/baseline far more strongly than it tracks new support, it is ranking by 'who was least connected before' rather than 'who gained most' — a degenerate reading of revival. CORRECTED: the earlier claim that PRIOR 'never binds' was computed on msh ONLY and is false. See min_baseline_by_set: on sos the smallest baseline is ~1.0, comparable to PRIOR itself, and PRIOR is ~20% of the denominator across the whole sos lift top-20. The guardrail binds materially on the very ranking the set-invariance leg depends on. It is also conditional on the min_new_support gate: with the gate off, msh min baseline is ~8.9, where PRIOR is still ~11% of the denominator."
+  },
+  "concentration_k_sweep": {
+    "sweep": {
+      "1": {
+        "correlation": 0.5801,
+        "top20_overlap": 0.0,
+        "passes_correlation_bar": false
+      },
+      "2": {
+        "correlation": 0.5738,
+        "top20_overlap": 0.0526,
+        "passes_correlation_bar": false
+      },
+      "3": {
+        "correlation": 0.5859,
+        "top20_overlap": 0.1429,
+        "passes_correlation_bar": false
+      },
+      "4": {
+        "correlation": 0.5904,
+        "top20_overlap": 0.2121,
+        "passes_correlation_bar": false
+      },
+      "5": {
+        "correlation": 0.5902,
+        "top20_overlap": 0.2121,
+        "passes_correlation_bar": false
+      },
+      "6": {
+        "correlation": 0.5866,
+        "top20_overlap": 0.2121,
+        "passes_correlation_bar": false
+      },
+      "7": {
+        "correlation": 0.5814,
+        "top20_overlap": 0.2121,
+        "passes_correlation_bar": false
+      },
+      "8": {
+        "correlation": 0.575,
+        "top20_overlap": 0.2121,
+        "passes_correlation_bar": false
+      },
+      "9": {
+        "correlation": 0.567,
+        "top20_overlap": 0.25,
+        "passes_correlation_bar": false
+      },
+      "10": {
+        "correlation": 0.557,
+        "top20_overlap": 0.25,
+        "passes_correlation_bar": false
+      }
+    },
+    "any_k_passes_correlation_bar": false,
+    "note": "Exhausts Brief C §3's free parameter for concentration. If no k clears the bar, the §3 design space is closed and a STOP is an EARNED negative rather than an untested-alternatives stop."
   }
 }
