@@ -1,0 +1,97 @@
+====================================================================================================
+REVIVAL WATCHLIST — target set 'msh'
+====================================================================================================
+prices: price_history.sqlite column `usd` at the latest snapshot_date. Node price_usd/ppr are stale April Gen4 values and are ignored.
+        snapshot 2026-07-18, ceiling $3.00
+RECALL CEILING: Recall is bounded to the 24 archetype themes on disk. A revival in an uncovered archetype is invisible to v1. Known ceiling, not a bug.
+complement blocks: All themes have a COMPLEMENTARY_PAIRS block.
+exclusion: 45 'msh' nodes removed from the scoring universe; role/event/tribal/producer indices and the dynamic SHARED_ROLE confidence floors were recomputed from the filtered node set, so the graphs are scored as pre-msh. Removal and recompute are deterministic.
+  limitation: Symbolic only (no LLM); multi-step and thematic synergies are missed.
+  limitation: IMPLICIT_LINK per-consumer cap not applied when the new card is the producer (no node-comparable quality score); recall-favoring.
+  limitation: Revival strength is unscaled aggregate new-edge weight.
+candidates: 19486 touched -> 17360 after filter ({'above_price_ceiling': 1817, 'no_fresh_price': 209, 'not_eternal_playable': 100})
+NOTE: JSON truncated to the top 200 of 17360 candidates (--limit); ranking and filtering ran over all of them.
+----------------------------------------------------------------------------------------------------
+  #  card                                    $       str  formats                      themes
+----------------------------------------------------------------------------------------------------
+  1  Ghave, Guru of Spores                1.09    209.61  commander                    +1/+1 Counters,TMNT Mutagen
+       <- Pet Avengers                             [+1/+1 Counters] implicit:counter_placed,complement:counter_placement+counter_mover,complement:counter_placement+counter_payoff
+       <- Castle Doom                              [Aristocrats] complement:fodder_generation+sac_outlet,complement:sac_outlet+fodder_generation,shared:sacrifice_fodder
+       <- Ultron Drone                             [+1/+1 Counters] complement:counter_placement+counter_mover,complement:counter_placement+counter_payoff,complement:fodder_generation+sac_outlet
+  2  Ninja Teen                           1.45    176.86  commander,modern,pioneer     TMNT Sneak,Tokens
+       <- Hire a Crew                              [TMNT Disappear] complement:sacrifice_fodder+leaves_battlefield_payoff,complement:attack_trigger+evasion_attacker,complement:evasion_attacker+attack_trigger
+       <- Black Panther, Vanguard                  [TMNT Alliance] complement:token_generator+board_buff,complement:sacrifice_fodder+leaves_battlefield_payoff,complement:attack_trigger+evasion_attacker
+       <- Falcon, Winged Wonder                    [TMNT Sneak] complement:attack_trigger+evasion_attacker,complement:evasion_attacker+attack_trigger,complement:attack_trigger+sneak_payoff
+  3  Cauldron of Essence                  2.51    163.53  commander,modern,pioneer     Aristocrats,TMNT Disappear
+       <- Castle Doom                              [Aristocrats] shared:sac_outlet,implicit:creature_death,complement:fodder_generation+death_payoff
+       <- Mole Man, Moloid Master                  [Aristocrats] implicit:creature_death,complement:fodder_generation+death_payoff,complement:fodder_generation+recursion
+       <- Black Panther, Vanguard                  [Aristocrats] implicit:creature_death,complement:fodder_generation+death_payoff,complement:fodder_generation+recursion
+  4  Zameck Guildmage                     0.25    160.32  commander,modern,pioneer     +1/+1 Counters,TMNT Mutagen
+       <- Training Regimen                         [+1/+1 Counters] shared:counter_payoff,implicit:counter_placed,complement:counter_payoff+counter_amplification
+       <- The Astonishing Ant-Man                  [+1/+1 Counters] shared:counter_mover,implicit:counter_placed,complement:counter_placement+counter_amplification
+       <- Ant-Man, Colony Commander                [+1/+1 Counters] complement:counter_placement+counter_amplification,complement:counter_placement+counter_mover,complement:counter_placement+counter_payoff
+  5  Sage of Fables                       0.24    160.32  commander,modern             +1/+1 Counters,TMNT Mutagen
+       <- Training Regimen                         [+1/+1 Counters] shared:counter_payoff,implicit:counter_placed,complement:counter_payoff+counter_amplification
+       <- The Astonishing Ant-Man                  [+1/+1 Counters] shared:counter_mover,implicit:counter_placed,complement:counter_placement+counter_amplification
+       <- Ant-Man, Colony Commander                [+1/+1 Counters] complement:counter_placement+counter_amplification,complement:counter_placement+counter_mover,complement:counter_placement+counter_payoff
+  6  Skyclave Shadowcat                   0.21    151.70  commander,modern,pioneer     +1/+1 Counters,TMNT Disappear
+       <- Alien Invasion                           [+1/+1 Counters] implicit:counter_placed,complement:counter_placement+counter_payoff,complement:fodder_generation+sac_outlet
+       <- Pet Avengers                             [+1/+1 Counters] implicit:counter_placed,complement:counter_placement+counter_payoff,complement:fodder_generation+sac_outlet
+       <- Castle Doom                              [Aristocrats] complement:fodder_generation+sac_outlet,shared:sacrifice_outlet,implicit:permanent_leaves
+  7  Suki, Courageous Rescuer             0.24    149.86  commander,modern,pioneer     TMNT Alliance,Tokens
+       <- Castle Doom                              [Aristocrats] complement:sac_outlet+fodder_generation,complement:sacrifice_fodder+leaves_battlefield_payoff,complement:sacrifice_outlet+leaves_battlefield_payoff
+       <- Black Panther, Vanguard                  [TMNT Alliance] shared:board_buff,shared:token_generator,implicit:creature_enters
+       <- The Unbeatable Squirrel Girl             [TMNT Alliance] shared:token_generator,implicit:creature_enters,complement:token_generator+board_buff
+  8  Gorma, the Gullet                    1.56    148.56  commander                    +1/+1 Counters,Aristocrats
+       <- Ant-Man, Colony Commander                [+1/+1 Counters] implicit:counter_placed,complement:counter_placement+counter_amplification,implicit:creature_death
+       <- Pet Avengers                             [+1/+1 Counters] implicit:counter_placed,complement:counter_placement+counter_amplification,implicit:creature_death
+       <- Invisible Woman, Sue Storm               [+1/+1 Counters] complement:counter_payoff+counter_amplification,complement:counter_payoff+counter_placement,implicit:creature_death
+  9  Fallen Ideal                         0.24    147.75  commander,modern             TMNT Sneak,Voltron
+       <- Black Panther, Vanguard                  [Aristocrats] complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+sacrifice_outlet,complement:token_generation+sacrifice_outlet
+       <- Madame Hydra                             [Aristocrats] complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+sacrifice_outlet,complement:token_generation+sacrifice_outlet
+       <- Super-Skrull                             [Aristocrats] complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+sacrifice_outlet,complement:token_generation+sacrifice_outlet
+ 10  Boss's Chauffeur                     0.31    144.46  commander                    TMNT Alliance,+1/+1 Counters
+       <- Black Panther, Vanguard                  [TMNT Alliance] shared:token_generator,implicit:creature_enters,complement:board_buff+alliance_payoff
+       <- Invisible Woman, Sue Storm               [+1/+1 Counters] shared:counter_payoff,implicit:counter_placed,complement:counter_payoff+counter_placement
+       <- Hire a Crew                              [TMNT Alliance] shared:token_generator,implicit:creature_enters,complement:board_buff+alliance_payoff
+ 11  Xavier Sal, Infested Captain         1.88    143.48  commander                    TMNT Mutagen,+1/+1 Counters
+       <- Pet Avengers                             [+1/+1 Counters] complement:counter_placement+proliferate,complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+sacrifice_outlet
+       <- Ultron Drone                             [+1/+1 Counters] complement:counter_placement+proliferate,complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+sacrifice_outlet
+       <- Ant-Man, Colony Commander                [+1/+1 Counters] complement:counter_placement+proliferate,complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+sacrifice_outlet
+ 12  Kavaron, Memorial World              1.14    143.10  commander,modern,pioneer     Tokens,TMNT Alliance
+       <- Castle Doom                              [Aristocrats] complement:fodder_generation+sac_outlet,complement:sac_outlet+fodder_generation,complement:sacrifice_outlet+sacrifice_fodder
+       <- Black Panther, Vanguard                  [Aristocrats] complement:fodder_generation+sac_outlet,complement:board_buff+token_generator,complement:token_generator+board_buff
+       <- The Unbeatable Squirrel Girl             [Aristocrats] complement:fodder_generation+sac_outlet,complement:token_generator+board_buff,complement:token_generation+sacrifice_outlet
+ 13  Leonardo, Leader in Blue             0.24    140.82  commander,modern,pioneer     TMNT Sneak,Tokens
+       <- Falcon, Winged Wonder                    [TMNT Sneak] complement:evasion_attacker+attack_trigger,complement:attack_trigger+sneak_payoff,complement:etb_value+sneak_payoff
+       <- Construct a Cosmic Cube                  [TMNT Alliance] complement:token_generator+board_buff,complement:evasion_attacker+attack_trigger,complement:evasion_attacker+sneak_payoff
+       <- Madame Hydra                             [TMNT Alliance] complement:token_generator+board_buff,complement:evasion_attacker+attack_trigger,complement:evasion_attacker+sneak_payoff
+ 14  Lord Dregg, Insect Invader           0.22    139.22  commander,modern,pioneer     TMNT Disappear,Aristocrats
+       <- Castle Doom                              [Aristocrats] complement:fodder_generation+sac_outlet,complement:sac_outlet+fodder_generation,shared:sacrifice_fodder
+       <- Black Panther, Vanguard                  [Aristocrats] complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+disappear_payoff,complement:sacrifice_fodder+leaves_battlefield_payoff
+       <- The Unbeatable Squirrel Girl             [Aristocrats] complement:fodder_generation+sac_outlet,complement:sacrifice_fodder+disappear_payoff,complement:sacrifice_fodder+leaves_battlefield_payoff
+ 15  Esper Origins // Summon: Esper Mad   0.81    137.98  commander,modern,pioneer     Tokens,TMNT Sneak
+       <- Black Panther, Vanguard                  [TMNT Alliance] shared:board_buff,implicit:creature_enters,complement:board_buff+mass_entry
+       <- Mole Man, Moloid Master                  [Reanimator] complement:self_mill+reanimation,complement:token_generator+board_buff,complement:token_generator+mass_entry
+       <- Hire a Crew                              [TMNT Alliance] complement:board_buff+mass_entry,complement:token_generator+board_buff,complement:token_generator+mass_entry
+ 16  King Darien XLVIII                   0.62    137.79  commander,modern,pioneer     Tokens,TMNT Alliance
+       <- Black Panther, Vanguard                  [TMNT Alliance] complement:board_buff+token_generator,complement:token_generator+board_buff,complement:anthem+token_producer
+       <- Castle Doom                              [Aristocrats] complement:sac_outlet+fodder_generation,complement:sacrifice_outlet+sacrifice_fodder,complement:token_generation+counter_placement
+       <- Hire a Crew                              [TMNT Alliance] complement:board_buff+token_generator,complement:token_generator+board_buff,complement:anthem+token_producer
+ 17  Slash, Reptile Rampager              1.02    136.92  commander,modern,pioneer     TMNT Alliance,TMNT Sneak
+       <- Black Panther, Vanguard                  [TMNT Alliance] shared:token_generator,implicit:creature_enters,complement:board_buff+alliance_payoff
+       <- Hire a Crew                              [TMNT Alliance] shared:token_generator,implicit:creature_enters,complement:board_buff+alliance_payoff
+       <- Okoye, Dora Milaje Leader                [Blink] complement:etb_payoff+etb_value,complement:mass_entry+alliance_payoff,complement:mass_entry+creature_entry_trigger
+ 18  Relic Vial                           0.22    136.33  commander,modern,pioneer     Aristocrats,TMNT Disappear
+       <- Castle Doom                              [Aristocrats] shared:sac_outlet,implicit:creature_death,complement:fodder_generation+death_payoff
+       <- Black Panther, Vanguard                  [Aristocrats] implicit:creature_death,complement:fodder_generation+death_payoff,complement:fodder_generation+sac_outlet
+       <- Madame Hydra                             [Aristocrats] implicit:creature_death,complement:fodder_generation+death_payoff,complement:fodder_generation+sac_outlet
+ 19  Scavenger's Talent                   0.89    133.87  commander,modern,pioneer     Aristocrats,TMNT Mutagen
+       <- Castle Doom                              [Aristocrats] complement:fodder_generation+death_payoff,complement:sac_outlet+death_payoff,complement:fodder_generation+recursion
+       <- Ant-Man, Colony Commander                [Aristocrats] complement:fodder_generation+death_payoff,complement:fodder_generation+recursion,complement:sacrifice_fodder+sacrifice_outlet
+       <- Mole Man, Moloid Master                  [Aristocrats] complement:fodder_generation+death_payoff,complement:fodder_generation+recursion,complement:self_mill+reanimation
+ 20  Gnawing Crescendo                    0.21    133.52  commander,modern,pioneer     TMNT Alliance,Tokens
+       <- Black Panther, Vanguard                  [Aristocrats] complement:fodder_generation+death_payoff,shared:board_buff,shared:token_generator
+       <- Castle Doom                              [Aristocrats] complement:fodder_generation+death_payoff,complement:sac_outlet+death_payoff,complement:sac_outlet+fodder_generation
+       <- The Unbeatable Squirrel Girl             [Aristocrats] complement:fodder_generation+death_payoff,shared:token_generator,implicit:creature_enters
+----------------------------------------------------------------------------------------------------
