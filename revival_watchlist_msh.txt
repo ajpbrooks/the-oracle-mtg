@@ -7,8 +7,9 @@ RECALL CEILING: Recall is bounded to the 24 archetype themes on disk. A revival 
 complement blocks: All themes have a COMPLEMENTARY_PAIRS block.
 exclusion: 45 'msh' nodes removed from the scoring universe; role/event/tribal/producer indices and the dynamic SHARED_ROLE confidence floors were recomputed from the filtered node set, so the graphs are scored as pre-msh. Removal and recompute are deterministic.
   limitation: Symbolic only (no LLM); multi-step and thematic synergies are missed.
-  limitation: IMPLICIT_LINK per-consumer cap not applied when the new card is the producer (no node-comparable quality score); recall-favoring.
-  limitation: Revival strength is unscaled aggregate new-edge weight.
+  limitation: IMPLICIT_LINK per-consumer cap IS applied in both directions: exactly when the new card is the consumer, and as saturation suppression (consumer already has >= 100 eligible producers) when the new card is the producer, since it has no node-comparable score to rank against them. Ratified, deliberately stricter than build_graph's exact top-100 cut. NOTE: on the current graphs ~99.6% of consumers are saturated, so Direction-B implicit edges are near-eliminated rather than merely capped; the pipeline would still create 100 per consumer.
+  limitation: KNOWN INFLATION, deferred: a card filling BOTH roles of a complementary pair is counted twice (tags 'complement:A+B' and 'complement:B+A' both pass the dedupe guard). Reproduced from neighbors() rather than fixed, so pipeline and module stay consistent; scoped to Brief B.
+  limitation: Revival strength is unscaled aggregate new-edge weight, and is ~0.95 correlated with the number of contributing new cards — it substantially measures connectivity, not revival. Complement is ~98.6% of emitted evidence, so the ranking is complement-driven.
 candidates: 19486 touched -> 17360 after filter ({'above_price_ceiling': 1817, 'no_fresh_price': 209, 'not_eternal_playable': 100})
 NOTE: JSON truncated to the top 200 of 17360 candidates (--limit); ranking and filtering ran over all of them.
 ----------------------------------------------------------------------------------------------------

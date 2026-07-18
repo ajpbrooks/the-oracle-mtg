@@ -19,8 +19,9 @@
     "price_source": "price_history.sqlite column `usd` at the latest snapshot_date. Node price_usd/ppr are stale April Gen4 values and are ignored.",
     "limitations": [
       "Symbolic only (no LLM); multi-step and thematic synergies are missed.",
-      "IMPLICIT_LINK per-consumer cap not applied when the new card is the producer (no node-comparable quality score); recall-favoring.",
-      "Revival strength is unscaled aggregate new-edge weight."
+      "IMPLICIT_LINK per-consumer cap IS applied in both directions: exactly when the new card is the consumer, and as saturation suppression (consumer already has >= 100 eligible producers) when the new card is the producer, since it has no node-comparable score to rank against them. Ratified, deliberately stricter than build_graph's exact top-100 cut. NOTE: on the current graphs ~99.6% of consumers are saturated, so Direction-B implicit edges are near-eliminated rather than merely capped; the pipeline would still create 100 per consumer.",
+      "KNOWN INFLATION, deferred: a card filling BOTH roles of a complementary pair is counted twice (tags 'complement:A+B' and 'complement:B+A' both pass the dedupe guard). Reproduced from neighbors() rather than fixed, so pipeline and module stay consistent; scoped to Brief B.",
+      "Revival strength is unscaled aggregate new-edge weight, and is ~0.95 correlated with the number of contributing new cards — it substantially measures connectivity, not revival. Complement is ~98.6% of emitted evidence, so the ranking is complement-driven."
     ],
     "candidates_before_filter": 19486,
     "candidates_after_filter": 17360,

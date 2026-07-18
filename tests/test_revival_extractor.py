@@ -661,6 +661,54 @@ def test_implicit_cap_and_saturation():
           "build_graph's scored.sort(reverse=True)")
 
 
+@with_engine
+def test_saturation_boundary_is_inclusive():
+    """
+    Brief A §2 ratifies `>= IMPLICIT_MAX_PER_CONSUMER` where build_graph caps at
+    `>` — a deliberate one-off strictness. It was untested: mutating `>=` to `>`
+    left the suite green, because no consumer in the corpus sits on the
+    boundary. Pin it directly so the ratified constant cannot drift silently.
+    """
+    print("\n[5] saturation boundary is inclusive (>=, not >)")
+    for n_producers, expect_saturated in ((99, False), (100, True), (101, True)):
+        G = nx.Graph()
+        for i in range(n_producers):
+            p = node(f"bp-{i:04d}", f"BP {i}", roles={"token_generation": 0.9})
+            G.add_node(p.oracle_id, data=p)
+        c = node("boundary", "Boundary Consumer",
+                 roles={"sacrifice_outlet": 0.9}, events={"creature_death": 0.9})
+        G.add_node(c.oracle_id, data=c)
+        theme = rx.build_theme_index(G, ENGINE)
+        got = "boundary" in theme.saturated_consumers
+        check(got is expect_saturated,
+              f"{n_producers} eligible producers -> saturated={expect_saturated}")
+
+
+@with_engine
+def test_header_limitations_match_behaviour():
+    """
+    Regression: the emitted `limitations` header once claimed the Direction-B
+    cap was "not applied" long after it was, contradicting the module docstring
+    and shipping a false statement into the artifact the face-validity gate
+    reads. Pin the header against the behaviour it describes.
+    """
+    print("\n[6] emitted header limitations match actual behaviour")
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_fixture(root)
+        h = rx.extract(rx.Config(target_set="new", data_root=root,
+                                 min_tier="noise"))["header"]
+        lims = " ".join(h["limitations"])
+        check("not applied" not in lims,
+              "header does NOT claim the cap is unapplied")
+        check("applied in both directions" in lims.lower(),
+              "header states the cap IS applied in both directions")
+        check("saturation suppression" in lims.lower(),
+              "header discloses the ratified saturation approximation")
+        check("counted twice" in lims or "double" in lims.lower(),
+              "header discloses the deferred defect (b) inflation caveat")
+
+
 def test_price_snapshot_pin():
     """Brief A §4 — pinning makes byte-identity a standing gate."""
     print("\n[4] --price-snapshot-date pin")
@@ -728,6 +776,8 @@ def main():
     test_extract()
     test_complement_reason_order_is_hash_stable()
     test_implicit_cap_and_saturation()
+    test_saturation_boundary_is_inclusive()
+    test_header_limitations_match_behaviour()
     test_price_snapshot_pin()
     test_pinned_determinism()
     test_exclusion_end_to_end()

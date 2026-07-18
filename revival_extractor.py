@@ -125,7 +125,7 @@ SHARED_ROLE_MIN_CONF = sg.SHARED_ROLE_MIN_CONF      # 0.60
 MIN_EDGE_WEIGHT = sg.MIN_EDGE_WEIGHT                # 0.3
 COMPLEMENTARY_PAIRS = sg.COMPLEMENTARY_PAIRS
 TRIBAL_EDGE_WEIGHT = 0.15                           # synergy_graph.py:702
-IMPLICIT_MAX_PER_CONSUMER = 100                     # synergy_graph.py:655
+IMPLICIT_MAX_PER_CONSUMER = 100                     # synergy_graph.py:654
 
 ETERNAL_FORMATS = ("modern", "pioneer", "commander")
 
@@ -134,7 +134,8 @@ ETERNAL_FORMATS = ("modern", "pioneer", "commander")
 # `responsible_new_card_count`.
 MAX_SOURCES_PER_ROW = 10
 
-# Same tier ladder / floor build_graph applies to nodes (synergy_graph.py:497-499)
+# Same tier ladder / floor build_graph applies to nodes (synergy_graph.py:475-476,
+# applied at :490)
 TIER_RANK = {"noise": 0, "C": 1, "B": 2, "A": 3, "S": 4, "": 0}
 
 # Canonical DFC-safe layouts, per the scryfall-data skill. The nested copies in
@@ -443,7 +444,7 @@ def build_theme_index(G, engine, exclude_oids: set[str] | None = None) -> ThemeI
 # The scorer — all three real rules, replicated
 # --------------------------------------------------------------------------
 def _collapse(matches, strip_prefix: str = "") -> dict[str, float]:
-    """Collapse multi-match per role into max confidence (synergy_graph.py:509-521)."""
+    """Collapse multi-match per role into max confidence (synergy_graph.py:497-509)."""
     out: dict[str, float] = {}
     for m in matches:
         key = m.role_name
@@ -779,9 +780,22 @@ def extract(cfg: Config) -> dict:
         ),
         "limitations": [
             "Symbolic only (no LLM); multi-step and thematic synergies are missed.",
-            "IMPLICIT_LINK per-consumer cap not applied when the new card is the "
-            "producer (no node-comparable quality score); recall-favoring.",
-            "Revival strength is unscaled aggregate new-edge weight.",
+            "IMPLICIT_LINK per-consumer cap IS applied in both directions: exactly "
+            "when the new card is the consumer, and as saturation suppression "
+            "(consumer already has >= 100 eligible producers) when the new card is "
+            "the producer, since it has no node-comparable score to rank against "
+            "them. Ratified, deliberately stricter than build_graph's exact top-100 "
+            "cut. NOTE: on the current graphs ~99.6% of consumers are saturated, so "
+            "Direction-B implicit edges are near-eliminated rather than merely "
+            "capped; the pipeline would still create 100 per consumer.",
+            "KNOWN INFLATION, deferred: a card filling BOTH roles of a complementary "
+            "pair is counted twice (tags 'complement:A+B' and 'complement:B+A' both "
+            "pass the dedupe guard). Reproduced from neighbors() rather than fixed, "
+            "so pipeline and module stay consistent; scoped to Brief B.",
+            "Revival strength is unscaled aggregate new-edge weight, and is ~0.95 "
+            "correlated with the number of contributing new cards — it substantially "
+            "measures connectivity, not revival. Complement is ~98.6% of emitted "
+            "evidence, so the ranking is complement-driven.",
         ],
         "candidates_before_filter": len(agg),
         "candidates_after_filter": len(rows),
