@@ -4,6 +4,9 @@
     "target_set": "msh",
     "price_snapshot_date": "2026-07-18",
     "price_snapshot_pinned": true,
+    "metric": {
+      "metric": "sum"
+    },
     "price_ceiling_usd": 3.0,
     "min_edge_weight": 0.5,
     "min_tier": "C",
@@ -232,6 +235,20 @@
       "oracle_id": "e579a72f-4933-40fe-9e57-96f8d65370bc",
       "name": "Ghave, Guru of Spores",
       "revival_strength": 189.7945,
+      "raw_sum_diagnostic": 189.7945,
+      "strongest_edge": 2.711,
+      "top_k_edges": [
+        2.711,
+        2.311,
+        1.935,
+        1.935,
+        1.935,
+        1.7625,
+        1.725,
+        1.61,
+        1.4,
+        1.34
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -402,6 +419,20 @@
       "oracle_id": "2c5044ff-a303-4276-8e23-7caac30a275b",
       "name": "Ninja Teen",
       "revival_strength": 176.86,
+      "raw_sum_diagnostic": 176.86,
+      "strongest_edge": 3.215,
+      "top_k_edges": [
+        3.215,
+        2.615,
+        2.4,
+        2.335,
+        1.96,
+        1.96,
+        1.96,
+        1.96,
+        1.96,
+        1.96
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -562,6 +593,20 @@
       "oracle_id": "98250fad-7fd0-431e-a87e-551185d26ec1",
       "name": "Zameck Guildmage",
       "revival_strength": 160.32375,
+      "raw_sum_diagnostic": 160.32375,
+      "strongest_edge": 4.151,
+      "top_k_edges": [
+        4.151,
+        3.071,
+        2.541,
+        2.541,
+        2.541,
+        1.98,
+        1.95,
+        1.85875,
+        1.82,
+        1.82
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -702,6 +747,20 @@
       "oracle_id": "f53da056-97be-41ad-8cfc-0d92e17dcd7b",
       "name": "Sage of Fables",
       "revival_strength": 160.32375,
+      "raw_sum_diagnostic": 160.32375,
+      "strongest_edge": 4.151,
+      "top_k_edges": [
+        4.151,
+        3.071,
+        2.541,
+        2.541,
+        2.541,
+        1.98,
+        1.95,
+        1.85875,
+        1.82,
+        1.82
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -841,6 +900,20 @@
       "oracle_id": "4b8183e6-4ff2-4254-9ee0-0ebbf8cef4a3",
       "name": "Fallen Ideal",
       "revival_strength": 145.345,
+      "raw_sum_diagnostic": 145.345,
+      "strongest_edge": 2.24,
+      "top_k_edges": [
+        2.24,
+        2.1,
+        2.005,
+        1.71,
+        1.65,
+        1.64,
+        1.465,
+        1.29,
+        1.2,
+        1.14
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -984,6 +1057,20 @@
       "oracle_id": "50a9c647-47ba-4732-852a-f0ab2b4549c9",
       "name": "Xavier Sal, Infested Captain",
       "revival_strength": 143.48,
+      "raw_sum_diagnostic": 143.48,
+      "strongest_edge": 1.65,
+      "top_k_edges": [
+        1.65,
+        1.65,
+        1.65,
+        1.3,
+        1.19,
+        1.18,
+        1.155,
+        1.09,
+        1.02,
+        1.02
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Mutagen",
@@ -1142,6 +1229,20 @@
       "oracle_id": "4fa826ca-d361-4391-ad0d-989ebcfa4a91",
       "name": "Kavaron, Memorial World",
       "revival_strength": 143.105,
+      "raw_sum_diagnostic": 143.105,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.4,
+        1.35,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -1303,6 +1404,20 @@
       "oracle_id": "a2f8cde8-bf7b-4234-89f0-a95f9dc937e3",
       "name": "Cauldron of Essence",
       "revival_strength": 143.10125,
+      "raw_sum_diagnostic": 143.10125,
+      "strongest_edge": 3.71,
+      "top_k_edges": [
+        3.71,
+        2.175,
+        2.175,
+        2.175,
+        2.175,
+        2.175,
+        2.175,
+        2.175,
+        2.175,
+        2.08
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -1475,6 +1590,20 @@
       "oracle_id": "348c7e22-2179-41b8-a5d2-8dd488e7e66d",
       "name": "Leonardo, Leader in Blue",
       "revival_strength": 140.82,
+      "raw_sum_diagnostic": 140.82,
+      "strongest_edge": 2.725,
+      "top_k_edges": [
+        2.725,
+        2.385,
+        2.125,
+        1.96,
+        1.96,
+        1.96,
+        1.96,
+        1.96,
+        1.96,
+        1.91
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -1615,6 +1744,20 @@
       "oracle_id": "5a6176cc-98bf-43ac-815a-1f19c4e9329c",
       "name": "Boss's Chauffeur",
       "revival_strength": 140.315,
+      "raw_sum_diagnostic": 140.315,
+      "strongest_edge": 3.147,
+      "top_k_edges": [
+        3.147,
+        2.54,
+        2.13,
+        2.13,
+        2.13,
+        2.13,
+        2.13,
+        2.13,
+        1.937,
+        1.937
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -1768,6 +1911,20 @@
       "oracle_id": "947b40a2-e272-4ef6-85fb-3d767a21bc7a",
       "name": "Esper Origins // Summon: Esper Maduin",
       "revival_strength": 137.982,
+      "raw_sum_diagnostic": 137.982,
+      "strongest_edge": 2.21,
+      "top_k_edges": [
+        2.21,
+        2.05,
+        1.847,
+        1.78,
+        1.665,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -1938,6 +2095,20 @@
       "oracle_id": "e923d956-b036-4789-9311-4763a71fcbf8",
       "name": "King Darien XLVIII",
       "revival_strength": 137.795,
+      "raw_sum_diagnostic": 137.795,
+      "strongest_edge": 2.675,
+      "top_k_edges": [
+        2.675,
+        2.47,
+        2.305,
+        2.165,
+        1.45,
+        1.45,
+        1.45,
+        1.45,
+        1.45,
+        1.45
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -2107,6 +2278,20 @@
       "oracle_id": "2db77e35-a54a-4e9c-8081-c97822515879",
       "name": "Lord Dregg, Insect Invader",
       "revival_strength": 135.68875,
+      "raw_sum_diagnostic": 135.68875,
+      "strongest_edge": 4.7425,
+      "top_k_edges": [
+        4.7425,
+        2.34,
+        2.34,
+        2.30625,
+        2.21,
+        2.21,
+        2.08,
+        2.08,
+        2.08,
+        2.08
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Disappear",
@@ -2278,6 +2463,20 @@
       "oracle_id": "8abff7b5-fe27-46bd-b951-b5d9f93f3a14",
       "name": "Slash, Reptile Rampager",
       "revival_strength": 133.65,
+      "raw_sum_diagnostic": 133.65,
+      "strongest_edge": 3.267,
+      "top_k_edges": [
+        3.267,
+        2.645,
+        2.22,
+        2.22,
+        2.22,
+        2.22,
+        2.22,
+        2.22,
+        1.952,
+        1.952
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -2441,6 +2640,20 @@
       "oracle_id": "0332f7b5-dad3-4fd0-b86c-78bd8301f59d",
       "name": "Gnawing Crescendo",
       "revival_strength": 133.5185,
+      "raw_sum_diagnostic": 133.5185,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        2.03,
+        1.87,
+        1.725,
+        1.617,
+        1.5,
+        1.45,
+        1.35,
+        1.35,
+        1.275
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -2608,6 +2821,20 @@
       "oracle_id": "a7c69802-99c4-4778-934e-cc09ba58c267",
       "name": "Basking Broodscale",
       "revival_strength": 127.7335,
+      "raw_sum_diagnostic": 127.7335,
+      "strongest_edge": 1.841,
+      "top_k_edges": [
+        1.841,
+        1.7625,
+        1.725,
+        1.635,
+        1.635,
+        1.635,
+        1.49,
+        1.37,
+        1.24,
+        1.175
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -2764,6 +2991,20 @@
       "oracle_id": "043ded41-2506-4dab-91c4-142d9287e7d7",
       "name": "Skyclave Shadowcat",
       "revival_strength": 127.54225,
+      "raw_sum_diagnostic": 127.54225,
+      "strongest_edge": 1.96,
+      "top_k_edges": [
+        1.96,
+        1.891,
+        1.61,
+        1.52,
+        1.38,
+        1.36,
+        1.36,
+        1.28,
+        1.28,
+        1.28
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -2922,6 +3163,20 @@
       "oracle_id": "5a5f39ab-21b4-415f-aa1f-d8fad420d372",
       "name": "Throne of Geth",
       "revival_strength": 126.865,
+      "raw_sum_diagnostic": 126.865,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.35,
+        1.35,
+        1.19,
+        1.155,
+        1.09,
+        0.81,
+        0.81,
+        0.81,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -3075,6 +3330,20 @@
       "oracle_id": "511e35cd-2e19-4803-a404-b790af0cea60",
       "name": "Kheru Bloodsucker",
       "revival_strength": 125.23625,
+      "raw_sum_diagnostic": 125.23625,
+      "strongest_edge": 2.59,
+      "top_k_edges": [
+        2.59,
+        1.96,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -3245,6 +3514,20 @@
       "oracle_id": "70ea1a9d-ec52-4c11-8c4d-0d957e5491ad",
       "name": "Suki, Courageous Rescuer",
       "revival_strength": 124.6385,
+      "raw_sum_diagnostic": 124.6385,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.96,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.4,
+        1.4,
+        1.35,
+        1.35
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -3408,6 +3691,20 @@
       "oracle_id": "d78518ee-df79-48d1-b9d5-4f968b441899",
       "name": "Coin of Mastery",
       "revival_strength": 124.26675,
+      "raw_sum_diagnostic": 124.26675,
+      "strongest_edge": 2.14,
+      "top_k_edges": [
+        2.14,
+        2.02,
+        1.905,
+        1.815,
+        1.815,
+        1.815,
+        1.58,
+        1.261,
+        1.261,
+        1.261
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Mutagen",
@@ -3559,6 +3856,20 @@
       "oracle_id": "107becb1-f8a3-4777-b39f-a0456c2d580e",
       "name": "Lorehold Command",
       "revival_strength": 123.99,
+      "raw_sum_diagnostic": 123.99,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.26,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.09
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -3711,6 +4022,20 @@
       "oracle_id": "b72cedc2-73b3-4e7f-8b58-8db532a69f6e",
       "name": "Oona's Blackguard",
       "revival_strength": 123.03775,
+      "raw_sum_diagnostic": 123.03775,
+      "strongest_edge": 3.331,
+      "top_k_edges": [
+        3.331,
+        2.28,
+        2.111,
+        2.111,
+        2.111,
+        1.89875,
+        1.58,
+        1.5,
+        1.4,
+        1.4
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -3843,6 +4168,20 @@
       "oracle_id": "36d8b701-f5dc-42c0-9869-268f8149cbd1",
       "name": "Cabaretti Charm",
       "revival_strength": 121.327,
+      "raw_sum_diagnostic": 121.327,
+      "strongest_edge": 4.34,
+      "top_k_edges": [
+        4.34,
+        3.86,
+        3.66,
+        2.745,
+        2.42,
+        2.42,
+        2.42,
+        2.42,
+        2.42,
+        2.42
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -4010,6 +4349,20 @@
       "oracle_id": "70697ad7-d4bb-4b63-b895-bbb69e9d04e1",
       "name": "Phabine, Boss's Confidant",
       "revival_strength": 120.64,
+      "raw_sum_diagnostic": 120.64,
+      "strongest_edge": 3.245,
+      "top_k_edges": [
+        3.245,
+        2.47,
+        2.405,
+        2.205,
+        1.45,
+        1.45,
+        1.45,
+        1.45,
+        1.45,
+        1.45
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -4170,6 +4523,20 @@
       "oracle_id": "6bb7d0df-7a9f-4e17-8c31-7628c4b12356",
       "name": "Arlinn Kord // Arlinn, Embraced by the Moon",
       "revival_strength": 119.965,
+      "raw_sum_diagnostic": 119.965,
+      "strongest_edge": 2.895,
+      "top_k_edges": [
+        2.895,
+        2.635,
+        2.42,
+        2.145,
+        1.725,
+        1.725,
+        1.65,
+        1.615,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -4325,6 +4692,20 @@
       "oracle_id": "07acb7e5-7aae-4d89-aabf-cbd329b3480b",
       "name": "Prosperity Tycoon",
       "revival_strength": 119.7,
+      "raw_sum_diagnostic": 119.7,
+      "strongest_edge": 1.44,
+      "top_k_edges": [
+        1.44,
+        1.3,
+        1.24,
+        1.185,
+        1.185,
+        1.14,
+        1.125,
+        1.09,
+        1.085,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -4483,6 +4864,20 @@
       "oracle_id": "ed8ec935-3359-42a1-8ac6-cac6f0e7f905",
       "name": "Maw of the Obzedat",
       "revival_strength": 119.39,
+      "raw_sum_diagnostic": 119.39,
+      "strongest_edge": 1.33,
+      "top_k_edges": [
+        1.33,
+        1.125,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -4640,6 +5035,20 @@
       "oracle_id": "1ef2415f-f88f-41fb-b084-ea52631a60c1",
       "name": "Rienne, Angel of Rebirth",
       "revival_strength": 119.335,
+      "raw_sum_diagnostic": 119.335,
+      "strongest_edge": 2.82,
+      "top_k_edges": [
+        2.82,
+        2.51,
+        2.06,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.61
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -4782,6 +5191,20 @@
       "oracle_id": "e6f95e3a-61a6-40a9-8070-ffd2767764ad",
       "name": "Ethereal Absolution",
       "revival_strength": 119.03,
+      "raw_sum_diagnostic": 119.03,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.52,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -4937,6 +5360,20 @@
       "oracle_id": "71ac4d8c-5b58-4ea8-996b-f0289717c4bb",
       "name": "Shilgengar, Sire of Famine",
       "revival_strength": 118.1125,
+      "raw_sum_diagnostic": 118.1125,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.74,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -5109,6 +5546,20 @@
       "oracle_id": "f088817a-570d-4480-bc59-f2ad6675a71b",
       "name": "Tromell, Seymour's Butler",
       "revival_strength": 116.99675,
+      "raw_sum_diagnostic": 116.99675,
+      "strongest_edge": 3.33,
+      "top_k_edges": [
+        3.33,
+        2.21,
+        2.071,
+        2.071,
+        2.071,
+        1.93875,
+        1.81,
+        1.425,
+        1.365,
+        1.33
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -5244,6 +5695,20 @@
       "oracle_id": "ba3bfe0c-2bd6-469c-802c-440b7caf7fb5",
       "name": "Vish Kal, Blood Arbiter",
       "revival_strength": 116.615,
+      "raw_sum_diagnostic": 116.615,
+      "strongest_edge": 1.075,
+      "top_k_edges": [
+        1.075,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -5395,6 +5860,20 @@
       "oracle_id": "7e86d4a6-e4cd-418a-8bbc-72cdad753e3a",
       "name": "Relic Vial",
       "revival_strength": 116.44125,
+      "raw_sum_diagnostic": 116.44125,
+      "strongest_edge": 2.59,
+      "top_k_edges": [
+        2.59,
+        1.96,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -5551,6 +6030,20 @@
       "oracle_id": "93c97e1a-bd7e-4307-8ada-58f53a887cf8",
       "name": "Kemba, Kha Enduring",
       "revival_strength": 116.156,
+      "raw_sum_diagnostic": 116.156,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.795,
+        1.685,
+        1.55,
+        1.497,
+        1.465,
+        1.3,
+        1.3,
+        1.3,
+        1.26
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -5712,6 +6205,20 @@
       "oracle_id": "0dc158ba-7ec8-4558-91f5-0a87ef8380d4",
       "name": "High-Society Hunter",
       "revival_strength": 116.05,
+      "raw_sum_diagnostic": 116.05,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.565,
+        1.515,
+        1.515,
+        1.515,
+        1.515,
+        1.515,
+        1.515,
+        1.515,
+        1.515
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -5863,6 +6370,20 @@
       "oracle_id": "698098b8-b8e4-4e88-b13a-6b039579d192",
       "name": "Ray Fillet, Man Ray",
       "revival_strength": 115.69,
+      "raw_sum_diagnostic": 115.69,
+      "strongest_edge": 1.52,
+      "top_k_edges": [
+        1.52,
+        1.52,
+        1.28,
+        1.28,
+        1.28,
+        1.2,
+        1.12,
+        1.12,
+        1.12,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -6000,6 +6521,20 @@
       "oracle_id": "be455184-c57d-4504-8c34-3be42bc3f04b",
       "name": "Bramblewood Paragon",
       "revival_strength": 115.24775,
+      "raw_sum_diagnostic": 115.24775,
+      "strongest_edge": 3.331,
+      "top_k_edges": [
+        3.331,
+        2.28,
+        2.061,
+        2.061,
+        2.061,
+        1.85875,
+        1.58,
+        1.5,
+        1.4,
+        1.4
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -6128,6 +6663,20 @@
       "oracle_id": "186b4def-4fff-4a2b-bcbf-5318b0ac5fa9",
       "name": "Garruk Wildspeaker",
       "revival_strength": 115.235,
+      "raw_sum_diagnostic": 115.235,
+      "strongest_edge": 2.81,
+      "top_k_edges": [
+        2.81,
+        2.59,
+        2.38,
+        2.145,
+        1.725,
+        1.725,
+        1.65,
+        1.57,
+        1.57,
+        1.57
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -6282,6 +6831,20 @@
       "oracle_id": "387ae7be-1cb5-4ae8-bb63-edf4941945a9",
       "name": "Grixis Charm",
       "revival_strength": 115.135,
+      "raw_sum_diagnostic": 115.135,
+      "strongest_edge": 1.97,
+      "top_k_edges": [
+        1.97,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.5,
+        1.33
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -6421,6 +6984,20 @@
       "oracle_id": "04ddb495-e9b0-47bf-b892-c7ae7b87c10c",
       "name": "Zariel, Archduke of Avernus",
       "revival_strength": 114.71,
+      "raw_sum_diagnostic": 114.71,
+      "strongest_edge": 2.725,
+      "top_k_edges": [
+        2.725,
+        2.545,
+        2.34,
+        2.145,
+        1.725,
+        1.725,
+        1.65,
+        1.525,
+        1.525,
+        1.525
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -6576,6 +7153,20 @@
       "oracle_id": "05b020fd-21be-495d-ae45-7de3b1224e6d",
       "name": "Angelic Shield",
       "revival_strength": 114.385,
+      "raw_sum_diagnostic": 114.385,
+      "strongest_edge": 1.97,
+      "top_k_edges": [
+        1.97,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.5,
+        1.33
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -6714,6 +7305,20 @@
       "oracle_id": "e3be8e19-cec1-43ae-9e22-d7cb374570bb",
       "name": "Sunscape Master",
       "revival_strength": 114.385,
+      "raw_sum_diagnostic": 114.385,
+      "strongest_edge": 1.97,
+      "top_k_edges": [
+        1.97,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.5,
+        1.33
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -6852,6 +7457,20 @@
       "oracle_id": "91b2520e-85b6-4e1f-88cf-a585feeb8e65",
       "name": "Krenko, Baron of Tin Street",
       "revival_strength": 113.7525,
+      "raw_sum_diagnostic": 113.7525,
+      "strongest_edge": 2.295,
+      "top_k_edges": [
+        2.295,
+        2.24,
+        1.845,
+        1.845,
+        1.845,
+        1.845,
+        1.845,
+        1.845,
+        1.845,
+        1.845
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Mutagen",
@@ -7028,6 +7647,20 @@
       "oracle_id": "11f21b50-b4b6-449e-a66a-eedd2920ed93",
       "name": "Squad Commander",
       "revival_strength": 113.33,
+      "raw_sum_diagnostic": 113.33,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.32,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.09
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -7180,6 +7813,20 @@
       "oracle_id": "3044a00d-7f88-47e8-9110-2e898b20416c",
       "name": "Terror Ballista",
       "revival_strength": 113.055,
+      "raw_sum_diagnostic": 113.055,
+      "strongest_edge": 1.82,
+      "top_k_edges": [
+        1.82,
+        1.465,
+        1.24,
+        1.24,
+        1.24,
+        1.24,
+        1.24,
+        1.24,
+        1.24,
+        1.24
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -7335,6 +7982,20 @@
       "oracle_id": "ae5f30cc-a22e-4fbb-9510-e9429de3623c",
       "name": "Gorma, the Gullet",
       "revival_strength": 112.88675,
+      "raw_sum_diagnostic": 112.88675,
+      "strongest_edge": 2.14,
+      "top_k_edges": [
+        2.14,
+        1.58,
+        1.33,
+        1.261,
+        1.261,
+        1.261,
+        1.24,
+        1.21875,
+        1.18,
+        0.765
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -7474,6 +8135,20 @@
       "oracle_id": "63788566-e25a-44bb-bb55-197e1b93b3e8",
       "name": "Trading Post",
       "revival_strength": 111.8925,
+      "raw_sum_diagnostic": 111.8925,
+      "strongest_edge": 2.44,
+      "top_k_edges": [
+        2.44,
+        1.7625,
+        1.59,
+        1.4,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -7643,6 +8318,20 @@
       "oracle_id": "420aaa77-f429-4f3d-a73e-91dc25cb38db",
       "name": "Tainted Observer",
       "revival_strength": 111.725,
+      "raw_sum_diagnostic": 111.725,
+      "strongest_edge": 1.2,
+      "top_k_edges": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.19,
+        1.09,
+        0.96,
+        0.96
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -7794,6 +8483,20 @@
       "oracle_id": "aefea339-8a0d-4531-8a62-afaecc88d078",
       "name": "Scavenger's Talent",
       "revival_strength": 111.67,
+      "raw_sum_diagnostic": 111.67,
+      "strongest_edge": 2.45,
+      "top_k_edges": [
+        2.45,
+        1.425,
+        1.325,
+        1.325,
+        1.325,
+        1.325,
+        1.325,
+        1.325,
+        1.325,
+        1.325
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -7959,6 +8662,20 @@
       "oracle_id": "d6b0198a-c1f2-4142-b5e2-8205adf14d0a",
       "name": "Zhao, Ruthless Admiral",
       "revival_strength": 110.93,
+      "raw_sum_diagnostic": 110.93,
+      "strongest_edge": 1.33,
+      "top_k_edges": [
+        1.33,
+        1.33,
+        1.125,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -8117,6 +8834,20 @@
       "oracle_id": "fc04bfa9-a8f9-478d-8164-34b1e6c85417",
       "name": "Path of Bravery",
       "revival_strength": 110.715,
+      "raw_sum_diagnostic": 110.715,
+      "strongest_edge": 2.5,
+      "top_k_edges": [
+        2.5,
+        2.2,
+        1.8,
+        1.725,
+        1.6,
+        1.6,
+        1.6,
+        1.6,
+        1.6,
+        1.6
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -8257,6 +8988,20 @@
       "oracle_id": "e5926e14-d30a-4f81-803c-f36542df2db3",
       "name": "Three Blind Mice",
       "revival_strength": 110.66,
+      "raw_sum_diagnostic": 110.66,
+      "strongest_edge": 2.5,
+      "top_k_edges": [
+        2.5,
+        2.43,
+        2.17,
+        2.085,
+        1.41,
+        1.41,
+        1.41,
+        1.41,
+        1.41,
+        1.41
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -8412,6 +9157,20 @@
       "oracle_id": "0a2075b5-9609-433d-bcd2-e0a637456cf8",
       "name": "Maja, Bretagard Protector",
       "revival_strength": 110.5485,
+      "raw_sum_diagnostic": 110.5485,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -8573,6 +9332,20 @@
       "oracle_id": "cc0cda37-9fea-48c6-897a-45f6b84e1eae",
       "name": "Retreat to Emeria",
       "revival_strength": 110.5485,
+      "raw_sum_diagnostic": 110.5485,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -8734,6 +9507,20 @@
       "oracle_id": "60e7130a-d321-4e50-93a4-999013c76054",
       "name": "Gut, True Soul Zealot",
       "revival_strength": 109.885,
+      "raw_sum_diagnostic": 109.885,
+      "strongest_edge": 1.465,
+      "top_k_edges": [
+        1.465,
+        1.4,
+        1.27,
+        1.27,
+        1.26,
+        1.235,
+        1.05,
+        1.05,
+        1.04,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -8882,6 +9669,20 @@
       "oracle_id": "4fca09ac-8134-43d9-a84b-686db5e2bf69",
       "name": "Kalain, Reclusive Painter",
       "revival_strength": 109.80675,
+      "raw_sum_diagnostic": 109.80675,
+      "strongest_edge": 2.14,
+      "top_k_edges": [
+        2.14,
+        1.58,
+        1.261,
+        1.261,
+        1.261,
+        1.21875,
+        1.18,
+        1.1,
+        1.1,
+        1.1
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -9032,6 +9833,20 @@
       "oracle_id": "3d01c351-6dbd-4d63-9843-3aa1a3c039a6",
       "name": "Namazu Trader",
       "revival_strength": 108.415,
+      "raw_sum_diagnostic": 108.415,
+      "strongest_edge": 1.365,
+      "top_k_edges": [
+        1.365,
+        1.3,
+        1.26,
+        1.18,
+        1.04,
+        1.02,
+        1.02,
+        1.02,
+        1.005,
+        1.0
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -9193,6 +10008,20 @@
       "oracle_id": "fb82cd81-0e71-43ab-88f9-b1fa158f5138",
       "name": "Zahur, Glory's Past",
       "revival_strength": 108.225,
+      "raw_sum_diagnostic": 108.225,
+      "strongest_edge": 2.73,
+      "top_k_edges": [
+        2.73,
+        2.04,
+        2.04,
+        1.92,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -9351,6 +10180,20 @@
       "oracle_id": "50477dc8-9a2a-41eb-984d-c9e1e78e08a2",
       "name": "Silk, Web Weaver",
       "revival_strength": 108.0485,
+      "raw_sum_diagnostic": 108.0485,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -9507,6 +10350,20 @@
       "oracle_id": "aa1de5ce-ddd4-4c1f-8c52-0311f4419e7b",
       "name": "Mardu Ascendancy",
       "revival_strength": 108.0485,
+      "raw_sum_diagnostic": 108.0485,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -9663,6 +10520,20 @@
       "oracle_id": "fd1b4523-2399-4771-89bf-1d65f5d67056",
       "name": "The Circle of Loyalty",
       "revival_strength": 108.0485,
+      "raw_sum_diagnostic": 108.0485,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -9819,6 +10690,20 @@
       "oracle_id": "f5ded323-75c8-471e-a516-238b9d6b06d3",
       "name": "Hidden Stockpile",
       "revival_strength": 107.95375,
+      "raw_sum_diagnostic": 107.95375,
+      "strongest_edge": 3.0425,
+      "top_k_edges": [
+        3.0425,
+        1.54125,
+        1.5,
+        1.44,
+        1.44,
+        1.4,
+        1.36,
+        1.36,
+        1.36,
+        1.325
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Disappear",
@@ -9978,6 +10863,20 @@
       "oracle_id": "7dfae95e-f67e-49e3-b68a-40ea7e5099dd",
       "name": "Ashnod, Flesh Mechanist",
       "revival_strength": 106.605,
+      "raw_sum_diagnostic": 106.605,
+      "strongest_edge": 1.5,
+      "top_k_edges": [
+        1.5,
+        1.4,
+        1.36,
+        1.26,
+        1.165,
+        1.165,
+        1.165,
+        1.04,
+        1.04,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -10123,6 +11022,20 @@
       "oracle_id": "1c0d4f28-2494-45b0-acb8-921fee602c01",
       "name": "Pentavus",
       "revival_strength": 106.55,
+      "raw_sum_diagnostic": 106.55,
+      "strongest_edge": 1.885,
+      "top_k_edges": [
+        1.885,
+        1.885,
+        1.885,
+        1.675,
+        1.56,
+        1.52,
+        1.4,
+        1.15,
+        1.12,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Mutagen",
@@ -10277,6 +11190,20 @@
       "oracle_id": "e2c141af-925e-42bd-8d83-e1a71f4c9794",
       "name": "Rakdos, the Muscle",
       "revival_strength": 106.465,
+      "raw_sum_diagnostic": 106.465,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.52
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -10431,6 +11358,20 @@
       "oracle_id": "0f1b5cea-2035-444c-9f63-87dcb9782c74",
       "name": "Gyome, Master Chef",
       "revival_strength": 105.75,
+      "raw_sum_diagnostic": 105.75,
+      "strongest_edge": 1.82,
+      "top_k_edges": [
+        1.82,
+        1.82,
+        1.45,
+        1.4,
+        1.4,
+        1.295,
+        1.295,
+        1.295,
+        1.295,
+        1.295
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -10583,6 +11524,20 @@
       "oracle_id": "fb8efd6e-b8f8-4da8-ac65-5b745c02d2bb",
       "name": "Jolene, Plundering Pugilist",
       "revival_strength": 105.69,
+      "raw_sum_diagnostic": 105.69,
+      "strongest_edge": 1.26,
+      "top_k_edges": [
+        1.26,
+        1.25,
+        1.16,
+        1.12,
+        1.06,
+        1.02,
+        1.02,
+        1.02,
+        0.95,
+        0.95
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -10738,6 +11693,20 @@
       "oracle_id": "1e67b4eb-e5d2-4368-8284-4ba5c4c42455",
       "name": "Creakwood Liege",
       "revival_strength": 105.561,
+      "raw_sum_diagnostic": 105.561,
+      "strongest_edge": 2.12,
+      "top_k_edges": [
+        2.12,
+        1.87,
+        1.725,
+        1.497,
+        1.4,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -10893,6 +11862,20 @@
       "oracle_id": "392a71c7-8f6d-46b8-bcc3-613e086d86ed",
       "name": "Wingnut, Bat on the Belfry",
       "revival_strength": 105.349,
+      "raw_sum_diagnostic": 105.349,
+      "strongest_edge": 2.335,
+      "top_k_edges": [
+        2.335,
+        2.05,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -11027,6 +12010,20 @@
       "oracle_id": "70fa209f-5e79-44de-81ce-1d8d0d8c1006",
       "name": "Cemetery Reaper",
       "revival_strength": 105.25,
+      "raw_sum_diagnostic": 105.25,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.12,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -11178,6 +12175,20 @@
       "oracle_id": "ee8cf4b4-2e23-4f01-a9fc-7b47ddda31b7",
       "name": "Thalia's Geistcaller",
       "revival_strength": 104.57,
+      "raw_sum_diagnostic": 104.57,
+      "strongest_edge": 1.45,
+      "top_k_edges": [
+        1.45,
+        1.4,
+        1.24,
+        1.225,
+        1.225,
+        1.19,
+        1.09,
+        1.04,
+        1.04,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -11339,6 +12350,20 @@
       "oracle_id": "259ac30c-cc05-4c04-9b23-71283f84b808",
       "name": "Wedding Announcement // Wedding Festivity",
       "revival_strength": 104.505,
+      "raw_sum_diagnostic": 104.505,
+      "strongest_edge": 2.12,
+      "top_k_edges": [
+        2.12,
+        1.87,
+        1.725,
+        1.4,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -11489,6 +12514,20 @@
       "oracle_id": "6e638587-30b3-4c4b-b463-fb415ea048f7",
       "name": "Mayor of Avabruck // Howlpack Alpha",
       "revival_strength": 104.505,
+      "raw_sum_diagnostic": 104.505,
+      "strongest_edge": 2.12,
+      "top_k_edges": [
+        2.12,
+        1.87,
+        1.725,
+        1.4,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -11638,6 +12677,20 @@
       "oracle_id": "ff24d18d-9c5d-4ffe-846f-a8d568b32724",
       "name": "Scurry of Gremlins",
       "revival_strength": 104.282,
+      "raw_sum_diagnostic": 104.282,
+      "strongest_edge": 3.14,
+      "top_k_edges": [
+        3.14,
+        2.98,
+        2.48,
+        2.205,
+        2.077,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        1.7
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -11796,6 +12849,20 @@
       "oracle_id": "01dbf1bc-ca62-4fb6-959c-ef7c0dc03bb0",
       "name": "Benevolent Hydra",
       "revival_strength": 104.1935,
+      "raw_sum_diagnostic": 104.1935,
+      "strongest_edge": 2.86,
+      "top_k_edges": [
+        2.86,
+        1.911,
+        1.82,
+        1.435,
+        1.38,
+        1.38,
+        1.38,
+        1.2,
+        1.17,
+        1.145
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -11932,6 +12999,20 @@
       "oracle_id": "20d0df30-013c-47c0-b70b-d628d427d30b",
       "name": "Jerren, Corrupted Bishop // Ormendahl, the Corrupter",
       "revival_strength": 103.8225,
+      "raw_sum_diagnostic": 103.8225,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.5,
+        1.4,
+        1.4,
+        1.36,
+        1.36,
+        1.36,
+        1.28,
+        1.24,
+        1.125
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -12095,6 +13176,20 @@
       "oracle_id": "a5690dc9-f12e-4ecc-b528-f2f83c79c3c8",
       "name": "Erebos, Bleak-Hearted",
       "revival_strength": 103.81625,
+      "raw_sum_diagnostic": 103.81625,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.96,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -12250,6 +13345,20 @@
       "oracle_id": "6be21185-f85c-49e8-988a-a76b6613fdaa",
       "name": "Giant Inheritance",
       "revival_strength": 102.755,
+      "raw_sum_diagnostic": 102.755,
+      "strongest_edge": 2.065,
+      "top_k_edges": [
+        2.065,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.5,
+        1.275
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -12382,6 +13491,20 @@
       "oracle_id": "a7e7059e-83f8-4124-9cc0-64ba150b5d96",
       "name": "Warren Warleader",
       "revival_strength": 102.7285,
+      "raw_sum_diagnostic": 102.7285,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -12533,6 +13656,20 @@
       "oracle_id": "d9bc6841-9f71-46af-ac1f-a01caee290c1",
       "name": "War Effort",
       "revival_strength": 102.7285,
+      "raw_sum_diagnostic": 102.7285,
+      "strongest_edge": 2.1825,
+      "top_k_edges": [
+        2.1825,
+        1.87,
+        1.725,
+        1.617,
+        1.45,
+        1.35,
+        1.35,
+        1.275,
+        1.26,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -12684,6 +13821,20 @@
       "oracle_id": "87e65e36-9483-49fe-b644-2caca092107f",
       "name": "Jarad, Golgari Lich Lord",
       "revival_strength": 102.57,
+      "raw_sum_diagnostic": 102.57,
+      "strongest_edge": 2.3,
+      "top_k_edges": [
+        2.3,
+        1.35,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305,
+        1.305
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -12845,6 +13996,20 @@
       "oracle_id": "1b340f71-502f-48e9-85ed-9af62f356115",
       "name": "Hostile Hostel // Creeping Inn",
       "revival_strength": 102.435,
+      "raw_sum_diagnostic": 102.435,
+      "strongest_edge": 1.09,
+      "top_k_edges": [
+        1.09,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -12983,6 +14148,20 @@
       "oracle_id": "a1cee8d7-f619-47b4-ba8c-faf3106d4e41",
       "name": "Combine Chrysalis",
       "revival_strength": 102.3375,
+      "raw_sum_diagnostic": 102.3375,
+      "strongest_edge": 1.825,
+      "top_k_edges": [
+        1.825,
+        1.7625,
+        1.705,
+        1.4,
+        1.4,
+        1.27,
+        1.255,
+        1.255,
+        1.24,
+        1.225
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -13143,6 +14322,20 @@
       "oracle_id": "d5b4e9fd-3df6-4d1d-8135-d7c8615b05a7",
       "name": "Tiger-Tribe Hunter",
       "revival_strength": 102.095,
+      "raw_sum_diagnostic": 102.095,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -13293,6 +14486,20 @@
       "oracle_id": "f701ada1-e9e1-42ce-9a62-c11bcec03da7",
       "name": "Surtland Flinger",
       "revival_strength": 102.095,
+      "raw_sum_diagnostic": 102.095,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -13443,6 +14650,20 @@
       "oracle_id": "c3adc698-a0c5-4c82-8347-536745c9e928",
       "name": "Boneyard Desecrator",
       "revival_strength": 101.4825,
+      "raw_sum_diagnostic": 101.4825,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.725,
+        1.61,
+        1.4,
+        1.35,
+        1.35,
+        1.35,
+        1.27,
+        1.255,
+        1.255
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -13613,6 +14834,20 @@
       "oracle_id": "8fbdca3a-7aa3-4b5a-98d7-9168856045ac",
       "name": "Selesnya Guildmage",
       "revival_strength": 101.25,
+      "raw_sum_diagnostic": 101.25,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.12,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -13760,6 +14995,20 @@
       "oracle_id": "a9c5b155-7c09-4100-9679-8fca2b5e9222",
       "name": "Child of the Pack // Savage Packmate",
       "revival_strength": 101.25,
+      "raw_sum_diagnostic": 101.25,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.12,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -13908,6 +15157,20 @@
       "oracle_id": "c2e2f21a-0338-44d7-96a5-5a277f0ec419",
       "name": "Moseo, Vein's New Dean",
       "revival_strength": 101.25,
+      "raw_sum_diagnostic": 101.25,
+      "strongest_edge": 3.325,
+      "top_k_edges": [
+        3.325,
+        3.035,
+        3.035,
+        1.8,
+        1.8,
+        1.69,
+        1.525,
+        1.525,
+        1.525,
+        1.525
+      ],
       "themes_strengthened": [
         {
           "theme": "SOS Witherbloom Lifegain",
@@ -14071,6 +15334,20 @@
       "oracle_id": "e05e70cd-7af3-428e-82e3-73418914d727",
       "name": "Thraben Doomsayer",
       "revival_strength": 101.25,
+      "raw_sum_diagnostic": 101.25,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.12,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -14218,6 +15495,20 @@
       "oracle_id": "f211d21f-7d78-4435-a592-a6896023af3b",
       "name": "Sunhome Guildmage",
       "revival_strength": 101.25,
+      "raw_sum_diagnostic": 101.25,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.12,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -14366,6 +15657,20 @@
       "oracle_id": "bd7c328e-0380-46f8-bb85-7bf4e201b7ac",
       "name": "Sidequest: Catch a Fish // Cooking Campsite",
       "revival_strength": 101.2125,
+      "raw_sum_diagnostic": 101.2125,
+      "strongest_edge": 1.825,
+      "top_k_edges": [
+        1.825,
+        1.7625,
+        1.61,
+        1.51,
+        1.4,
+        1.36,
+        1.35,
+        1.35,
+        1.35,
+        1.24
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -14530,6 +15835,20 @@
       "oracle_id": "c018f072-8f6d-4835-a717-ed4ecba70d97",
       "name": "Oni-Cult Anvil",
       "revival_strength": 100.7325,
+      "raw_sum_diagnostic": 100.7325,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.66,
+        1.5,
+        1.4,
+        1.36,
+        1.345,
+        1.345,
+        1.24,
+        1.225,
+        1.225
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -14689,6 +16008,20 @@
       "oracle_id": "421ec8a8-2b20-4296-b8f7-010acc3f8097",
       "name": "Pippin, Warden of Isengard",
       "revival_strength": 100.565,
+      "raw_sum_diagnostic": 100.565,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.685,
+        1.55,
+        1.4,
+        1.3,
+        1.3,
+        1.3,
+        1.26,
+        1.23,
+        1.23
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -14840,6 +16173,20 @@
       "oracle_id": "eaf194a7-d95f-4738-9052-92ad00443a76",
       "name": "Raphael, Most Attitude",
       "revival_strength": 100.479,
+      "raw_sum_diagnostic": 100.479,
+      "strongest_edge": 2.335,
+      "top_k_edges": [
+        2.335,
+        2.05,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -14973,6 +16320,20 @@
       "oracle_id": "8a825e4c-4a87-4b8d-84f7-3e50b896d7cb",
       "name": "Lightfoot Rogue",
       "revival_strength": 100.385,
+      "raw_sum_diagnostic": 100.385,
+      "strongest_edge": 2.45,
+      "top_k_edges": [
+        2.45,
+        1.89,
+        1.82,
+        1.82,
+        1.82,
+        1.82,
+        1.82,
+        1.82,
+        1.82,
+        1.75
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -15095,6 +16456,20 @@
       "oracle_id": "0b34581e-66df-4e2f-91fb-dddba632d203",
       "name": "Sun-Blessed Guardian // Furnace-Blessed Conqueror",
       "revival_strength": 100.27975,
+      "raw_sum_diagnostic": 100.27975,
+      "strongest_edge": 1.92475,
+      "top_k_edges": [
+        1.92475,
+        1.525,
+        1.5,
+        1.36,
+        1.35,
+        1.025,
+        1.025,
+        1.025,
+        1.02,
+        1.02
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -15229,6 +16604,20 @@
       "oracle_id": "cfc9a2f9-92fa-4608-b98d-f9763c89fc40",
       "name": "Ob Nixilis of the Black Oath",
       "revival_strength": 100.2125,
+      "raw_sum_diagnostic": 100.2125,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.3,
+        1.24,
+        1.185,
+        1.185,
+        1.14,
+        1.125,
+        1.005,
+        1.005,
+        1.005
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -15375,6 +16764,20 @@
       "oracle_id": "81622cf6-3021-4ad4-933d-a7e3d8ac817f",
       "name": "Tribute to Horobi // Echo of Death's Wail",
       "revival_strength": 100.2025,
+      "raw_sum_diagnostic": 100.2025,
+      "strongest_edge": 2.165,
+      "top_k_edges": [
+        2.165,
+        1.42375,
+        1.42375,
+        1.3,
+        1.26,
+        1.095,
+        1.095,
+        1.095,
+        1.09,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -15513,6 +16916,20 @@
       "oracle_id": "d18a014e-16a0-4641-9546-ff3729437eed",
       "name": "Cayth, Famed Mechanist",
       "revival_strength": 100.15,
+      "raw_sum_diagnostic": 100.15,
+      "strongest_edge": 1.79,
+      "top_k_edges": [
+        1.79,
+        1.32,
+        1.295,
+        1.275,
+        1.275,
+        1.275,
+        1.23,
+        1.09,
+        1.05,
+        1.025
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -15661,6 +17078,20 @@
       "oracle_id": "9768d43b-8b3f-4d03-ac1b-e603af832875",
       "name": "Vito, Fanatic of Aclazotz",
       "revival_strength": 100.125,
+      "raw_sum_diagnostic": 100.125,
+      "strongest_edge": 2.59,
+      "top_k_edges": [
+        2.59,
+        2.1,
+        1.275,
+        1.275,
+        1.26,
+        1.2,
+        1.05,
+        1.04,
+        1.005,
+        0.975
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -15817,6 +17248,20 @@
       "oracle_id": "a0218a14-8301-4484-aed5-90334349620e",
       "name": "Warhost's Frenzy",
       "revival_strength": 100.1,
+      "raw_sum_diagnostic": 100.1,
+      "strongest_edge": 1.33,
+      "top_k_edges": [
+        1.33,
+        1.33,
+        1.24,
+        1.125,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -15966,6 +17411,20 @@
       "oracle_id": "68d4d753-5e53-48a6-8ba2-56020893c239",
       "name": "Junkyard Genius",
       "revival_strength": 99.95,
+      "raw_sum_diagnostic": 99.95,
+      "strongest_edge": 2.02,
+      "top_k_edges": [
+        2.02,
+        1.33,
+        1.26,
+        1.125,
+        1.05,
+        1.05,
+        1.04,
+        1.01,
+        1.005,
+        0.98
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -16115,6 +17574,20 @@
       "oracle_id": "1b82312c-f748-4c36-8934-ecbcfc10cc7d",
       "name": "Denethor, Ruling Steward",
       "revival_strength": 99.63,
+      "raw_sum_diagnostic": 99.63,
+      "strongest_edge": 1.5,
+      "top_k_edges": [
+        1.5,
+        1.44,
+        1.4,
+        1.36,
+        1.325,
+        1.325,
+        1.28,
+        1.24,
+        1.125,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -16258,6 +17731,20 @@
       "oracle_id": "dabc4ba1-3f90-4cea-a737-d41537cce729",
       "name": "Dispersing Orb",
       "revival_strength": 99.275,
+      "raw_sum_diagnostic": 99.275,
+      "strongest_edge": 1.25,
+      "top_k_edges": [
+        1.25,
+        1.09,
+        1.09,
+        1.09,
+        1.09,
+        1.09,
+        1.09,
+        1.09,
+        1.01,
+        0.765
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -16392,6 +17879,20 @@
       "oracle_id": "885630a8-c43b-4804-acd6-14a7c7321d73",
       "name": "Dark Triumph",
       "revival_strength": 99.005,
+      "raw_sum_diagnostic": 99.005,
+      "strongest_edge": 1.33,
+      "top_k_edges": [
+        1.33,
+        1.125,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -16538,6 +18039,20 @@
       "oracle_id": "fe2e27a9-437e-4d22-aa22-982978793cff",
       "name": "Kels, Fight Fixer",
       "revival_strength": 98.955,
+      "raw_sum_diagnostic": 98.955,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.52
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -16684,6 +18199,20 @@
       "oracle_id": "68cf7415-b434-4284-89b4-c7d44a003eb8",
       "name": "Saheeli, Filigree Master",
       "revival_strength": 98.867,
+      "raw_sum_diagnostic": 98.867,
+      "strongest_edge": 2.077,
+      "top_k_edges": [
+        2.077,
+        1.915,
+        1.87,
+        1.605,
+        1.6,
+        1.6,
+        1.54,
+        1.52,
+        1.45,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -16833,6 +18362,20 @@
       "oracle_id": "19e483e7-a0a5-4164-a5ea-dab51c07a3d7",
       "name": "Hero of the Nyxborn",
       "revival_strength": 98.79,
+      "raw_sum_diagnostic": 98.79,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.32,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -16981,6 +18524,20 @@
       "oracle_id": "d4f72eac-2161-4fe8-8590-436e241c3b22",
       "name": "Heroes of the Revel",
       "revival_strength": 98.79,
+      "raw_sum_diagnostic": 98.79,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.32,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.085
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -17129,6 +18686,20 @@
       "oracle_id": "5c780dda-ee76-482a-a610-53c321c4fdec",
       "name": "Sorin, Lord of Innistrad",
       "revival_strength": 98.735,
+      "raw_sum_diagnostic": 98.735,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.085,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -17279,6 +18850,20 @@
       "oracle_id": "90abb55d-5c05-453f-b4a6-c0741dc36694",
       "name": "Combine Guildmage",
       "revival_strength": 98.24775,
+      "raw_sum_diagnostic": 98.24775,
+      "strongest_edge": 2.96,
+      "top_k_edges": [
+        2.96,
+        1.98,
+        1.971,
+        1.741,
+        1.741,
+        1.741,
+        1.365,
+        1.21875,
+        1.2,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -17407,6 +18992,20 @@
       "oracle_id": "76f5445a-5193-4794-8593-b44f961334b6",
       "name": "Ragost, Deft Gastronaut",
       "revival_strength": 98.225,
+      "raw_sum_diagnostic": 98.225,
+      "strongest_edge": 1.985,
+      "top_k_edges": [
+        1.985,
+        1.785,
+        1.785,
+        1.535,
+        1.135,
+        1.135,
+        0.975,
+        0.975,
+        0.85,
+        0.85
+      ],
       "themes_strengthened": [
         {
           "theme": "SOS Witherbloom Lifegain",
@@ -17549,6 +19148,20 @@
       "oracle_id": "e462e78d-2d26-4a2d-8d8f-5f31abe5c924",
       "name": "Invasion of Belenon // Belenon War Anthem",
       "revival_strength": 98.19,
+      "raw_sum_diagnostic": 98.19,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.085,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -17697,6 +19310,20 @@
       "oracle_id": "9b9a10ff-5a5d-4df8-88aa-18d84ff9117c",
       "name": "Inspiring Call",
       "revival_strength": 98.16,
+      "raw_sum_diagnostic": 98.16,
+      "strongest_edge": 1.53,
+      "top_k_edges": [
+        1.53,
+        1.28,
+        1.27,
+        1.1,
+        1.09,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -17816,6 +19443,20 @@
       "oracle_id": "640b67d8-75a4-44d4-a2f5-7323bad4e1a8",
       "name": "Stormwatch Eagle",
       "revival_strength": 98.005,
+      "raw_sum_diagnostic": 98.005,
+      "strongest_edge": 2.05,
+      "top_k_edges": [
+        2.05,
+        1.65,
+        1.2,
+        1.12,
+        1.09,
+        1.09,
+        1.09,
+        1.09,
+        1.09,
+        1.09
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -17950,6 +19591,20 @@
       "oracle_id": "8c1fda45-09f1-4b58-a487-e11c868e1357",
       "name": "Ainok Strike Leader",
       "revival_strength": 97.8275,
+      "raw_sum_diagnostic": 97.8275,
+      "strongest_edge": 1.975,
+      "top_k_edges": [
+        1.975,
+        1.855,
+        1.7625,
+        1.375,
+        1.24,
+        1.14,
+        1.125,
+        1.09,
+        1.08,
+        0.765
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -18095,6 +19750,20 @@
       "oracle_id": "28c7f2b6-ba67-4ccf-9e1b-99c89a9d1f72",
       "name": "Angel of Invention",
       "revival_strength": 97.41,
+      "raw_sum_diagnostic": 97.41,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.645,
+        1.52,
+        1.5,
+        1.25,
+        1.25,
+        1.25,
+        1.21,
+        1.185,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -18248,6 +19917,20 @@
       "oracle_id": "868882d2-ed4e-4171-a17c-478a341080fb",
       "name": "Prossh, Skyraider of Kher",
       "revival_strength": 97.3025,
+      "raw_sum_diagnostic": 97.3025,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.62,
+        1.62,
+        1.3,
+        1.24,
+        1.185,
+        1.185,
+        1.14,
+        1.125,
+        1.08
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -18404,6 +20087,20 @@
       "oracle_id": "2121bcb4-f5fe-447f-9112-c7e5b5c45baf",
       "name": "Dina, Soul Steeper",
       "revival_strength": 97.1575,
+      "raw_sum_diagnostic": 97.1575,
+      "strongest_edge": 1.22,
+      "top_k_edges": [
+        1.22,
+        1.155,
+        1.08,
+        1.08,
+        1.08,
+        1.08,
+        1.08,
+        1.08,
+        1.08,
+        1.08
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -18544,6 +20241,20 @@
       "oracle_id": "1779869a-5e54-4ab5-86b8-d4d20e2e1ba4",
       "name": "June, Bounty Hunter",
       "revival_strength": 96.88,
+      "raw_sum_diagnostic": 96.88,
+      "strongest_edge": 1.44,
+      "top_k_edges": [
+        1.44,
+        1.4,
+        1.4,
+        1.27,
+        1.255,
+        1.255,
+        1.24,
+        1.21,
+        1.125,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -18699,6 +20410,20 @@
       "oracle_id": "86084ed9-b8bb-4289-9579-6056194787bc",
       "name": "Pia and Kiran Nalaar",
       "revival_strength": 96.58,
+      "raw_sum_diagnostic": 96.58,
+      "strongest_edge": 1.66,
+      "top_k_edges": [
+        1.66,
+        1.345,
+        1.345,
+        1.3,
+        1.14,
+        1.05,
+        1.05,
+        1.05,
+        1.05,
+        1.005
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -18863,6 +20588,20 @@
       "oracle_id": "12401ad1-b5c9-43dc-9389-04aaf5db8b26",
       "name": "Tempestra, Dame of Games",
       "revival_strength": 96.5575,
+      "raw_sum_diagnostic": 96.5575,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.75,
+        1.67,
+        1.4,
+        1.4,
+        1.27,
+        1.24,
+        1.19,
+        1.125,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -19021,6 +20760,20 @@
       "oracle_id": "8305715e-f711-47d6-8efe-d0efe4ced418",
       "name": "Shefet Dunes",
       "revival_strength": 96.49,
+      "raw_sum_diagnostic": 96.49,
+      "strongest_edge": 1.33,
+      "top_k_edges": [
+        1.33,
+        1.125,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.85,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -19166,6 +20919,20 @@
       "oracle_id": "60c77b18-c111-4e16-ad19-2ef32582cd9e",
       "name": "Angelic Sell-Sword",
       "revival_strength": 96.341,
+      "raw_sum_diagnostic": 96.341,
+      "strongest_edge": 1.617,
+      "top_k_edges": [
+        1.617,
+        1.565,
+        1.14,
+        1.14,
+        1.14,
+        1.14,
+        1.14,
+        1.14,
+        1.12,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -19315,6 +21082,20 @@
       "oracle_id": "7f522ded-09fd-457e-9efe-0a6324925e4c",
       "name": "Decimator of the Provinces",
       "revival_strength": 95.89,
+      "raw_sum_diagnostic": 95.89,
+      "strongest_edge": 2.21,
+      "top_k_edges": [
+        2.21,
+        2.05,
+        1.78,
+        1.665,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -19462,6 +21243,20 @@
       "oracle_id": "3cc745d2-5021-43ff-ace8-35011011e62a",
       "name": "Strefan, Maurer Progenitor",
       "revival_strength": 95.65,
+      "raw_sum_diagnostic": 95.65,
+      "strongest_edge": 1.565,
+      "top_k_edges": [
+        1.565,
+        1.5,
+        1.36,
+        1.12,
+        1.12,
+        1.09,
+        1.05,
+        1.025,
+        1.025,
+        1.025
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -19607,6 +21402,20 @@
       "oracle_id": "a5656dab-5ce6-48fd-9eae-2c06969bb8df",
       "name": "Rat King, Verminister",
       "revival_strength": 95.52125,
+      "raw_sum_diagnostic": 95.52125,
+      "strongest_edge": 3.7,
+      "top_k_edges": [
+        3.7,
+        2.34,
+        2.34,
+        1.74,
+        1.62625,
+        1.62,
+        1.5,
+        1.445,
+        1.445,
+        1.36
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Disappear",
@@ -19765,6 +21574,20 @@
       "oracle_id": "3dc71e16-b935-4ad7-b3f7-945ac2c179a7",
       "name": "Chrome Dome",
       "revival_strength": 95.29,
+      "raw_sum_diagnostic": 95.29,
+      "strongest_edge": 2.6,
+      "top_k_edges": [
+        2.6,
+        2.43,
+        2.27,
+        2.165,
+        1.41,
+        1.41,
+        1.41,
+        1.41,
+        1.41,
+        1.41
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -19916,6 +21739,20 @@
       "oracle_id": "6a448862-e8d8-4a08-8e3d-5460afa29b4d",
       "name": "Urza, Prince of Kroog",
       "revival_strength": 95.29,
+      "raw_sum_diagnostic": 95.29,
+      "strongest_edge": 2.6,
+      "top_k_edges": [
+        2.6,
+        2.43,
+        2.27,
+        2.165,
+        1.41,
+        1.41,
+        1.41,
+        1.41,
+        1.41,
+        1.41
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -20067,6 +21904,20 @@
       "oracle_id": "51eae7ff-fed9-4afe-8053-7690379449dd",
       "name": "Gideon, Ally of Zendikar",
       "revival_strength": 94.99,
+      "raw_sum_diagnostic": 94.99,
+      "strongest_edge": 1.87,
+      "top_k_edges": [
+        1.87,
+        1.605,
+        1.45,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14,
+        1.085,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -20210,6 +22061,20 @@
       "oracle_id": "ca4936cf-48d4-4469-9243-8dbf8ec4cdca",
       "name": "Roalesk, Apex Hybrid",
       "revival_strength": 94.815,
+      "raw_sum_diagnostic": 94.815,
+      "strongest_edge": 1.89,
+      "top_k_edges": [
+        1.89,
+        1.42,
+        1.4,
+        1.33,
+        1.295,
+        1.125,
+        1.09,
+        1.09,
+        1.05,
+        0.995
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -20356,6 +22221,20 @@
       "oracle_id": "a5729f11-6cde-4830-b882-ab4c5251c1a9",
       "name": "Lorehold Charm",
       "revival_strength": 94.615,
+      "raw_sum_diagnostic": 94.615,
+      "strongest_edge": 2.21,
+      "top_k_edges": [
+        2.21,
+        2.05,
+        1.78,
+        1.665,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -20499,6 +22378,20 @@
       "oracle_id": "fcdc7dfc-04b5-411a-ab49-282b9c2608e2",
       "name": "Mighty Mutanimals",
       "revival_strength": 94.61,
+      "raw_sum_diagnostic": 94.61,
+      "strongest_edge": 3.147,
+      "top_k_edges": [
+        3.147,
+        2.54,
+        2.13,
+        2.13,
+        2.13,
+        2.13,
+        2.13,
+        2.13,
+        1.937,
+        1.937
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -20655,6 +22548,20 @@
       "oracle_id": "0efb0d7e-dea0-4817-a243-15066e9ef333",
       "name": "Grist, the Hunger Tide",
       "revival_strength": 94.57,
+      "raw_sum_diagnostic": 94.57,
+      "strongest_edge": 1.95,
+      "top_k_edges": [
+        1.95,
+        1.86,
+        1.8,
+        1.71,
+        1.26,
+        1.2,
+        1.2,
+        1.16,
+        1.16,
+        1.095
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -20804,6 +22711,20 @@
       "oracle_id": "ba968a1e-c946-4cbe-9727-160c73cde3f4",
       "name": "Silverwing Squadron",
       "revival_strength": 94.3025,
+      "raw_sum_diagnostic": 94.3025,
+      "strongest_edge": 3.4,
+      "top_k_edges": [
+        3.4,
+        3.15,
+        2.6825,
+        2.01,
+        1.74,
+        1.565,
+        1.39,
+        1.39,
+        1.39,
+        1.39
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -20948,6 +22869,20 @@
       "oracle_id": "ca9dde44-fdee-4bc1-a2ea-ef171737b9e4",
       "name": "Bubbling Cauldron",
       "revival_strength": 93.892,
+      "raw_sum_diagnostic": 93.892,
+      "strongest_edge": 1.655,
+      "top_k_edges": [
+        1.655,
+        1.655,
+        1.302,
+        1.302,
+        1.302,
+        1.302,
+        1.302,
+        1.302,
+        1.302,
+        1.302
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -21088,6 +23023,20 @@
       "oracle_id": "8b1aa532-4f19-407e-83a5-13b3160ad8c2",
       "name": "Chittering Witch",
       "revival_strength": 93.645,
+      "raw_sum_diagnostic": 93.645,
+      "strongest_edge": 1.62,
+      "top_k_edges": [
+        1.62,
+        1.62,
+        1.3,
+        1.185,
+        1.185,
+        1.14,
+        1.08,
+        1.08,
+        1.02,
+        1.02
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -21248,6 +23197,20 @@
       "oracle_id": "3dc51dfc-7a60-41bf-b944-6afad6b06c22",
       "name": "Goldnight Commander",
       "revival_strength": 93.397,
+      "raw_sum_diagnostic": 93.397,
+      "strongest_edge": 1.702,
+      "top_k_edges": [
+        1.702,
+        1.44,
+        1.44,
+        1.44,
+        1.44,
+        1.44,
+        1.44,
+        1.36,
+        1.36,
+        1.36
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -21381,6 +23344,20 @@
       "oracle_id": "56a60fcb-f9b7-438f-9221-eaca8fb2649b",
       "name": "Valor in Akros",
       "revival_strength": 93.397,
+      "raw_sum_diagnostic": 93.397,
+      "strongest_edge": 1.702,
+      "top_k_edges": [
+        1.702,
+        1.44,
+        1.44,
+        1.44,
+        1.44,
+        1.44,
+        1.44,
+        1.36,
+        1.36,
+        1.36
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -21515,6 +23492,20 @@
       "oracle_id": "7da19fc5-cb85-4ec7-beea-95210378bbfe",
       "name": "Balmor, Battlemage Captain",
       "revival_strength": 93.24,
+      "raw_sum_diagnostic": 93.24,
+      "strongest_edge": 2.21,
+      "top_k_edges": [
+        2.21,
+        2.05,
+        1.78,
+        1.665,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57,
+        1.57
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -21659,6 +23650,20 @@
       "oracle_id": "17c934a7-3480-4309-a217-ca2550538ae7",
       "name": "Venser, Corpse Puppet",
       "revival_strength": 93.2,
+      "raw_sum_diagnostic": 93.2,
+      "strongest_edge": 1.2,
+      "top_k_edges": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.19,
+        1.09,
+        0.96,
+        0.96
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -21810,6 +23815,20 @@
       "oracle_id": "744f79da-240f-4d14-a98c-e2796645ae88",
       "name": "Shapers of Nature",
       "revival_strength": 93.197,
+      "raw_sum_diagnostic": 93.197,
+      "strongest_edge": 2.711,
+      "top_k_edges": [
+        2.711,
+        2.311,
+        1.34,
+        1.28,
+        1.28,
+        1.28,
+        1.2,
+        1.12,
+        1.12,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -21938,6 +23957,20 @@
       "oracle_id": "b1462c82-7702-451b-b612-990353a79ac4",
       "name": "The Neutrinos",
       "revival_strength": 93.184,
+      "raw_sum_diagnostic": 93.184,
+      "strongest_edge": 2.335,
+      "top_k_edges": [
+        2.335,
+        2.05,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -22075,6 +24108,20 @@
       "oracle_id": "94751968-e006-45d0-970b-0ed45d28e6cc",
       "name": "Big Mother Mouser",
       "revival_strength": 92.985,
+      "raw_sum_diagnostic": 92.985,
+      "strongest_edge": 1.62,
+      "top_k_edges": [
+        1.62,
+        1.62,
+        1.365,
+        1.275,
+        1.275,
+        1.275,
+        1.1,
+        1.08,
+        1.08,
+        1.075
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Mutagen",
@@ -22210,6 +24257,20 @@
       "oracle_id": "da359f85-7a11-4575-848d-642d1ae0ddbb",
       "name": "Rat King, Pale Piper",
       "revival_strength": 92.6875,
+      "raw_sum_diagnostic": 92.6875,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.5,
+        1.4,
+        1.36,
+        1.36,
+        1.36,
+        1.28,
+        1.24,
+        1.125,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -22361,6 +24422,20 @@
       "oracle_id": "8fb9ff2d-1e90-4a26-8397-bb981fda2f7b",
       "name": "Breya's Apprentice",
       "revival_strength": 92.6675,
+      "raw_sum_diagnostic": 92.6675,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.66,
+        1.4,
+        1.345,
+        1.345,
+        1.3,
+        1.24,
+        1.125,
+        1.09,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -22514,6 +24589,20 @@
       "oracle_id": "9f800ebc-d6e4-4bfc-bebe-8baad51efa19",
       "name": "Emil, Vastlands Roamer",
       "revival_strength": 92.65,
+      "raw_sum_diagnostic": 92.65,
+      "strongest_edge": 1.235,
+      "top_k_edges": [
+        1.235,
+        1.235,
+        1.235,
+        1.1,
+        1.025,
+        1.025,
+        1.025,
+        1.025,
+        1.025,
+        0.91
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -22648,6 +24737,20 @@
       "oracle_id": "5d1d9914-3ef2-45c5-b1cb-cb85d2f7394c",
       "name": "Tolls of War",
       "revival_strength": 92.385,
+      "raw_sum_diagnostic": 92.385,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.5,
+        1.5,
+        1.36,
+        1.275,
+        1.275,
+        1.26,
+        1.2,
+        1.04,
+        1.025
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -22804,6 +24907,20 @@
       "oracle_id": "d9c6c9cc-2dbf-48ac-ad3a-c500e7074c62",
       "name": "Brokers Confluence",
       "revival_strength": 91.87,
+      "raw_sum_diagnostic": 91.87,
+      "strongest_edge": 1.19,
+      "top_k_edges": [
+        1.19,
+        1.09,
+        1.09,
+        0.81,
+        0.81,
+        0.81,
+        0.72,
+        0.72,
+        0.675,
+        0.65
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -22938,6 +25055,20 @@
       "oracle_id": "2cef4171-8151-4ee9-83a7-bcb5116451bf",
       "name": "Dorothea, Vengeful Victim // Dorothea's Retribution",
       "revival_strength": 91.745,
+      "raw_sum_diagnostic": 91.745,
+      "strongest_edge": 1.565,
+      "top_k_edges": [
+        1.565,
+        1.5,
+        1.36,
+        1.12,
+        1.12,
+        1.05,
+        1.025,
+        1.025,
+        1.025,
+        1.02
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -23084,6 +25215,20 @@
       "oracle_id": "fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd",
       "name": "Yahenni, Undying Partisan",
       "revival_strength": 91.64625,
+      "raw_sum_diagnostic": 91.64625,
+      "strongest_edge": 1.96,
+      "top_k_edges": [
+        1.96,
+        1.36,
+        1.36,
+        1.28,
+        1.28,
+        1.28,
+        1.28,
+        1.28,
+        1.28,
+        1.28
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Disappear",
@@ -23232,6 +25377,20 @@
       "oracle_id": "be2a4bc4-8af6-48c5-9421-32d26272e71a",
       "name": "Arguel's Blood Fast // Temple of Aclazotz",
       "revival_strength": 91.52,
+      "raw_sum_diagnostic": 91.52,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        1.04,
+        1.04,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -23381,6 +25540,20 @@
       "oracle_id": "0287d541-3f73-4c8b-9a77-87f99898758d",
       "name": "Bushmeat Poacher",
       "revival_strength": 91.45,
+      "raw_sum_diagnostic": 91.45,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        1.005,
+        1.005,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -23530,6 +25703,20 @@
       "oracle_id": "2d92a035-dd7a-4426-a8c0-f04e0b836dad",
       "name": "Disciple of Griselbrand",
       "revival_strength": 91.45,
+      "raw_sum_diagnostic": 91.45,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        1.005,
+        1.005,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -23678,6 +25865,20 @@
       "oracle_id": "6fa9debf-c60e-432d-86c8-aed16556c532",
       "name": "Animal Boneyard",
       "revival_strength": 91.45,
+      "raw_sum_diagnostic": 91.45,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        1.005,
+        1.005,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -23825,6 +26026,20 @@
       "oracle_id": "8c8c9f16-a3d0-49f2-a95b-dfef756de0b3",
       "name": "Kheru Dreadmaw",
       "revival_strength": 91.45,
+      "raw_sum_diagnostic": 91.45,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        1.005,
+        1.005,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -23974,6 +26189,20 @@
       "oracle_id": "e6a35729-edee-4a8c-9aa1-041114d66c69",
       "name": "Ayli, Eternal Pilgrim",
       "revival_strength": 91.45,
+      "raw_sum_diagnostic": 91.45,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.2,
+        1.17,
+        1.005,
+        1.005,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -24123,6 +26352,20 @@
       "oracle_id": "3a536065-d62a-44c9-886b-84209b6bce57",
       "name": "Nimbus Champion",
       "revival_strength": 91.2975,
+      "raw_sum_diagnostic": 91.2975,
+      "strongest_edge": 2.815,
+      "top_k_edges": [
+        2.815,
+        2.51375,
+        2.06375,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.61
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -24254,6 +26497,20 @@
       "oracle_id": "5af729e8-8a40-4991-8270-612e377451de",
       "name": "Wick, the Whorled Mind",
       "revival_strength": 91.25,
+      "raw_sum_diagnostic": 91.25,
+      "strongest_edge": 2.2,
+      "top_k_edges": [
+        2.2,
+        2.05,
+        1.71,
+        1.45,
+        1.45,
+        1.4,
+        1.24,
+        1.225,
+        1.225,
+        1.2
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -24408,6 +26665,20 @@
       "oracle_id": "0dc30c06-3900-44e8-9e63-c232e42c1b5c",
       "name": "Marshaling Cry",
       "revival_strength": 91.122,
+      "raw_sum_diagnostic": 91.122,
+      "strongest_edge": 1.847,
+      "top_k_edges": [
+        1.847,
+        1.4,
+        1.33,
+        1.2,
+        1.125,
+        1.015,
+        1.015,
+        1.015,
+        1.015,
+        1.015
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -24554,6 +26825,20 @@
       "oracle_id": "af42079b-a3c0-448c-9bb2-b915252e87a9",
       "name": "Animation Module",
       "revival_strength": 90.95,
+      "raw_sum_diagnostic": 90.95,
+      "strongest_edge": 1.1,
+      "top_k_edges": [
+        1.1,
+        0.9,
+        0.9,
+        0.9,
+        0.85,
+        0.85,
+        0.85,
+        0.765,
+        0.765,
+        0.75
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -24687,6 +26972,20 @@
       "oracle_id": "f41ea1b5-2c31-43fa-b142-244add1efd35",
       "name": "Spirit Bonds",
       "revival_strength": 90.515,
+      "raw_sum_diagnostic": 90.515,
+      "strongest_edge": 1.45,
+      "top_k_edges": [
+        1.45,
+        1.4,
+        1.24,
+        1.225,
+        1.225,
+        1.19,
+        1.09,
+        1.04,
+        1.04,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -24837,6 +27136,20 @@
       "oracle_id": "0dab592c-a230-408d-a383-044e561dbe5d",
       "name": "Voidwing Hybrid",
       "revival_strength": 90.4,
+      "raw_sum_diagnostic": 90.4,
+      "strongest_edge": 1.2,
+      "top_k_edges": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.19,
+        1.09,
+        1.04,
+        0.96
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -24983,6 +27296,20 @@
       "oracle_id": "3386414c-32fa-40ae-9b30-dab976a158c1",
       "name": "Vampire Gourmand",
       "revival_strength": 90.34,
+      "raw_sum_diagnostic": 90.34,
+      "strongest_edge": 1.665,
+      "top_k_edges": [
+        1.665,
+        1.155,
+        1.155,
+        1.05,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -25123,6 +27450,20 @@
       "oracle_id": "dcebce37-02eb-4b5d-86be-42b4a0287624",
       "name": "Bloodmist Infiltrator",
       "revival_strength": 90.34,
+      "raw_sum_diagnostic": 90.34,
+      "strongest_edge": 1.665,
+      "top_k_edges": [
+        1.665,
+        1.155,
+        1.155,
+        1.05,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -25263,6 +27604,20 @@
       "oracle_id": "0a094c5f-cefb-4ba1-90c8-dd78ae8efe95",
       "name": "Kaya, Spirits' Justice",
       "revival_strength": 90.31,
+      "raw_sum_diagnostic": 90.31,
+      "strongest_edge": 2.465,
+      "top_k_edges": [
+        2.465,
+        2.11,
+        2.01,
+        1.66,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.56,
+        1.56
+      ],
       "themes_strengthened": [
         {
           "theme": "Mill",
@@ -25424,6 +27779,20 @@
       "oracle_id": "dd5a9ea5-0f27-4492-97d1-1a9970094c19",
       "name": "Invasion of Mercadia // Kyren Flamewright",
       "revival_strength": 90.297,
+      "raw_sum_diagnostic": 90.297,
+      "strongest_edge": 2.077,
+      "top_k_edges": [
+        2.077,
+        1.87,
+        1.605,
+        1.54,
+        1.45,
+        1.2,
+        1.2,
+        1.2,
+        1.16,
+        1.14
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -25578,6 +27947,20 @@
       "oracle_id": "67631753-f37a-4f41-a6e6-1edead385acc",
       "name": "Bloodsoaked Altar",
       "revival_strength": 90.2,
+      "raw_sum_diagnostic": 90.2,
+      "strongest_edge": 1.44,
+      "top_k_edges": [
+        1.44,
+        1.4,
+        1.4,
+        1.27,
+        1.255,
+        1.255,
+        1.24,
+        1.21,
+        1.125,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -25724,6 +28107,20 @@
       "oracle_id": "a1bdba37-f034-412f-8395-adbaed95ad11",
       "name": "Biblioplex Kraken",
       "revival_strength": 89.9475,
+      "raw_sum_diagnostic": 89.9475,
+      "strongest_edge": 3.515,
+      "top_k_edges": [
+        3.515,
+        2.54875,
+        2.09875,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.61
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -25856,6 +28253,20 @@
       "oracle_id": "ce8ec966-ecff-425e-944c-36dc8d4aef23",
       "name": "Axgard Artisan",
       "revival_strength": 89.87,
+      "raw_sum_diagnostic": 89.87,
+      "strongest_edge": 1.1,
+      "top_k_edges": [
+        1.1,
+        0.975,
+        0.975,
+        0.975,
+        0.975,
+        0.9,
+        0.9,
+        0.9,
+        0.885,
+        0.885
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -25986,6 +28397,20 @@
       "oracle_id": "a26432ff-ae60-454d-a6de-fec3feafa669",
       "name": "Alora, Merry Thief",
       "revival_strength": 89.295,
+      "raw_sum_diagnostic": 89.295,
+      "strongest_edge": 2.915,
+      "top_k_edges": [
+        2.915,
+        2.54875,
+        2.09875,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.6325
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -26119,6 +28544,20 @@
       "oracle_id": "0166996d-941f-49fe-bf4f-64b6fd4b69e9",
       "name": "Ragefire Hellkite",
       "revival_strength": 89.24,
+      "raw_sum_diagnostic": 89.24,
+      "strongest_edge": 1.565,
+      "top_k_edges": [
+        1.565,
+        1.12,
+        1.12,
+        1.05,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -26255,6 +28694,20 @@
       "oracle_id": "08574d1b-4b76-42dd-884b-29c5a61cfdda",
       "name": "Seraph of New Capenna // Seraph of New Phyrexia",
       "revival_strength": 89.24,
+      "raw_sum_diagnostic": 89.24,
+      "strongest_edge": 1.565,
+      "top_k_edges": [
+        1.565,
+        1.12,
+        1.12,
+        1.05,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -26391,6 +28844,20 @@
       "oracle_id": "7c3982c5-6af3-4937-8d1f-e006f4e89342",
       "name": "Kill-Zone Acrobat",
       "revival_strength": 89.24,
+      "raw_sum_diagnostic": 89.24,
+      "strongest_edge": 1.565,
+      "top_k_edges": [
+        1.565,
+        1.12,
+        1.12,
+        1.05,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -26527,6 +28994,20 @@
       "oracle_id": "3f0a0a15-613a-4864-9309-a340dc4cf94d",
       "name": "Rally the Peasants",
       "revival_strength": 89.122,
+      "raw_sum_diagnostic": 89.122,
+      "strongest_edge": 1.847,
+      "top_k_edges": [
+        1.847,
+        1.4,
+        1.33,
+        1.2,
+        1.125,
+        1.015,
+        1.015,
+        1.015,
+        1.015,
+        1.015
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -26669,6 +29150,20 @@
       "oracle_id": "d73f02e0-53fa-4437-ab3a-89a9a1db27c5",
       "name": "Rose Room Treasurer",
       "revival_strength": 89.0995,
+      "raw_sum_diagnostic": 89.0995,
+      "strongest_edge": 2.335,
+      "top_k_edges": [
+        2.335,
+        2.05,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.71,
+        1.615,
+        1.615
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Alliance",
@@ -26808,6 +29303,20 @@
       "oracle_id": "688e5e19-8f28-45c4-ace4-a38144f494f1",
       "name": "Sifter of Skulls",
       "revival_strength": 88.8375,
+      "raw_sum_diagnostic": 88.8375,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.7625,
+        1.5,
+        1.5,
+        1.36,
+        1.275,
+        1.275,
+        1.24,
+        1.2,
+        1.125
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -26958,6 +29467,20 @@
       "oracle_id": "9bcaf141-1f1f-491f-aced-13dc093b9e2c",
       "name": "Pawn of Ulamog",
       "revival_strength": 88.8375,
+      "raw_sum_diagnostic": 88.8375,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.7625,
+        1.5,
+        1.5,
+        1.36,
+        1.275,
+        1.275,
+        1.24,
+        1.2,
+        1.125
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -27107,6 +29630,20 @@
       "oracle_id": "3b1647d1-9aec-454f-a215-e28633cb7a2d",
       "name": "Viral Drake",
       "revival_strength": 88.775,
+      "raw_sum_diagnostic": 88.775,
+      "strongest_edge": 1.2,
+      "top_k_edges": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.19,
+        1.09,
+        0.96,
+        0.96
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -27248,6 +29785,20 @@
       "oracle_id": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
       "name": "Mycoloth",
       "revival_strength": 88.57,
+      "raw_sum_diagnostic": 88.57,
+      "strongest_edge": 1.35,
+      "top_k_edges": [
+        1.35,
+        1.145,
+        1.145,
+        1.145,
+        1.075,
+        1.04,
+        1.04,
+        1.04,
+        1.04,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -27379,6 +29930,20 @@
       "oracle_id": "8fa0fe02-2452-4386-8e0c-165757b0f0a3",
       "name": "Witch's Oven",
       "revival_strength": 88.5025,
+      "raw_sum_diagnostic": 88.5025,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.4,
+        1.4,
+        1.27,
+        1.255,
+        1.255,
+        1.24,
+        1.21,
+        1.125,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -27527,6 +30092,20 @@
       "oracle_id": "c9610d33-4cef-4171-bbf4-48d720492d55",
       "name": "Cirith Ungol Patrol",
       "revival_strength": 88.5025,
+      "raw_sum_diagnostic": 88.5025,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.4,
+        1.4,
+        1.27,
+        1.255,
+        1.255,
+        1.24,
+        1.21,
+        1.125,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -27674,6 +30253,20 @@
       "oracle_id": "c4545884-35b7-47cf-939e-3d5d3fe555a4",
       "name": "Gollum, Patient Plotter",
       "revival_strength": 88.16,
+      "raw_sum_diagnostic": 88.16,
+      "strongest_edge": 1.845,
+      "top_k_edges": [
+        1.845,
+        1.82,
+        1.445,
+        1.445,
+        1.445,
+        1.445,
+        1.445,
+        1.445,
+        1.445,
+        1.445
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -27824,6 +30417,20 @@
       "oracle_id": "9fa0c9d1-2a63-41a8-8733-39bfaee4eb0a",
       "name": "Explorer's Cache",
       "revival_strength": 88.082,
+      "raw_sum_diagnostic": 88.082,
+      "strongest_edge": 2.711,
+      "top_k_edges": [
+        2.711,
+        2.311,
+        1.38,
+        1.33,
+        1.33,
+        1.33,
+        1.24,
+        1.2,
+        1.12,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -27953,6 +30560,20 @@
       "oracle_id": "003e5dc6-8b26-4a0a-a50b-5f0806a7bacd",
       "name": "South Wind Avatar",
       "revival_strength": 87.9475,
+      "raw_sum_diagnostic": 87.9475,
+      "strongest_edge": 1.85,
+      "top_k_edges": [
+        1.85,
+        1.52375,
+        1.52375,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
       "themes_strengthened": [
         {
           "theme": "Lifegain",
@@ -28099,6 +30720,20 @@
       "oracle_id": "cd2720c2-522c-4fdc-9cef-9c5ce250fe7b",
       "name": "Zara, Renegade Recruiter",
       "revival_strength": 87.7975,
+      "raw_sum_diagnostic": 87.7975,
+      "strongest_edge": 2.815,
+      "top_k_edges": [
+        2.815,
+        2.51375,
+        2.06375,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.65,
+        1.61
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -28226,6 +30861,20 @@
       "oracle_id": "f95bdf0d-5bd1-4215-b143-0930973807ce",
       "name": "Old Flitterfang",
       "revival_strength": 87.475,
+      "raw_sum_diagnostic": 87.475,
+      "strongest_edge": 1.84,
+      "top_k_edges": [
+        1.84,
+        1.5,
+        1.36,
+        1.35,
+        1.26,
+        1.04,
+        1.04,
+        1.04,
+        1.04,
+        1.025
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -28378,6 +31027,20 @@
       "oracle_id": "e448e27c-f66d-4369-8215-7f7275e456e1",
       "name": "Orochi Eggwatcher // Shidako, Broodmistress",
       "revival_strength": 87.1725,
+      "raw_sum_diagnostic": 87.1725,
+      "strongest_edge": 1.7625,
+      "top_k_edges": [
+        1.7625,
+        1.4,
+        1.4,
+        1.27,
+        1.255,
+        1.255,
+        1.24,
+        1.21,
+        1.125,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -28524,6 +31187,20 @@
       "oracle_id": "05e6b243-48a6-4a42-bc5f-413441de9c33",
       "name": "Elspeth, Sun's Champion",
       "revival_strength": 87.137,
+      "raw_sum_diagnostic": 87.137,
+      "strongest_edge": 2.077,
+      "top_k_edges": [
+        2.077,
+        1.87,
+        1.605,
+        1.54,
+        1.52,
+        1.45,
+        1.2,
+        1.2,
+        1.2,
+        1.16
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -28669,6 +31346,20 @@
       "oracle_id": "715336f5-a708-488b-9f30-5702a9013af0",
       "name": "Pia Nalaar",
       "revival_strength": 87.045,
+      "raw_sum_diagnostic": 87.045,
+      "strongest_edge": 1.66,
+      "top_k_edges": [
+        1.66,
+        1.44,
+        1.345,
+        1.345,
+        1.3,
+        1.24,
+        1.125,
+        1.05,
+        1.05,
+        1.05
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -28816,6 +31507,20 @@
       "oracle_id": "5a210b32-6e1f-4578-bd8b-4e481b761159",
       "name": "Izoni, Thousand-Eyed",
       "revival_strength": 87.025,
+      "raw_sum_diagnostic": 87.025,
+      "strongest_edge": 1.44,
+      "top_k_edges": [
+        1.44,
+        1.35,
+        1.24,
+        1.22,
+        1.22,
+        1.175,
+        1.125,
+        1.04,
+        1.04,
+        1.04
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -28966,6 +31671,20 @@
       "oracle_id": "8fba247e-9849-4a06-84ff-242894b0503a",
       "name": "Recon Craft Theta",
       "revival_strength": 87.025,
+      "raw_sum_diagnostic": 87.025,
+      "strongest_edge": 1.89,
+      "top_k_edges": [
+        1.89,
+        1.42,
+        1.33,
+        1.295,
+        1.09,
+        1.05,
+        0.995,
+        0.95,
+        0.95,
+        0.95
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -29114,6 +31833,20 @@
       "oracle_id": "dbfa5409-5706-4de8-8152-e74b8d93910a",
       "name": "Bolrac-Clan Crusher",
       "revival_strength": 86.945,
+      "raw_sum_diagnostic": 86.945,
+      "strongest_edge": 1.52,
+      "top_k_edges": [
+        1.52,
+        1.52,
+        1.28,
+        1.28,
+        1.28,
+        1.2,
+        1.12,
+        1.12,
+        1.12,
+        1.12
+      ],
       "themes_strengthened": [
         {
           "theme": "+1/+1 Counters",
@@ -29229,6 +31962,20 @@
       "oracle_id": "9e3b373f-05f5-44df-9568-bd1f8039aa54",
       "name": "Launch",
       "revival_strength": 86.75,
+      "raw_sum_diagnostic": 86.75,
+      "strongest_edge": 2.24,
+      "top_k_edges": [
+        2.24,
+        2.1,
+        2.005,
+        1.71,
+        1.65,
+        1.64,
+        1.465,
+        1.29,
+        1.2,
+        1.14
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -29356,6 +32103,20 @@
       "oracle_id": "9a2fdc0e-e0de-47fc-95e4-04e725ddf060",
       "name": "Trostani Discordant",
       "revival_strength": 86.592,
+      "raw_sum_diagnostic": 86.592,
+      "strongest_edge": 2.077,
+      "top_k_edges": [
+        2.077,
+        1.87,
+        1.605,
+        1.54,
+        1.45,
+        1.32,
+        1.2,
+        1.2,
+        1.2,
+        1.16
+      ],
       "themes_strengthened": [
         {
           "theme": "Tokens",
@@ -29510,6 +32271,20 @@
       "oracle_id": "c0c465ea-4242-4737-9c3e-69222bdb8f1b",
       "name": "Body Dropper",
       "revival_strength": 86.515,
+      "raw_sum_diagnostic": 86.515,
+      "strongest_edge": 2.03,
+      "top_k_edges": [
+        2.03,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.615,
+        1.52
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",
@@ -29658,6 +32433,20 @@
       "oracle_id": "9da74f0f-143d-4db2-81eb-c7873744a2d0",
       "name": "Phantom Wings",
       "revival_strength": 86.5,
+      "raw_sum_diagnostic": 86.5,
+      "strongest_edge": 2.24,
+      "top_k_edges": [
+        2.24,
+        2.05,
+        2.005,
+        1.71,
+        1.65,
+        1.64,
+        1.465,
+        1.29,
+        1.2,
+        1.14
+      ],
       "themes_strengthened": [
         {
           "theme": "TMNT Sneak",
@@ -29786,6 +32575,20 @@
       "oracle_id": "1a2ab12a-5778-40df-a2ec-2733a7121cb4",
       "name": "Brenard, Ginger Sculptor",
       "revival_strength": 86.0375,
+      "raw_sum_diagnostic": 86.0375,
+      "strongest_edge": 1.93,
+      "top_k_edges": [
+        1.93,
+        1.8075,
+        1.5,
+        1.36,
+        1.35,
+        1.275,
+        1.125,
+        1.1,
+        1.1,
+        1.06
+      ],
       "themes_strengthened": [
         {
           "theme": "Aristocrats",

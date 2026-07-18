@@ -750,6 +750,222 @@ def test_pinned_determinism():
               "header records when the snapshot was NOT pinned")
 
 
+@with_engine
+def test_baseline_is_same_scale():
+    """
+    Brief C §4 — baseline_support must be produced by the SAME scorer as
+    new_support, seeded with Y's own roles/events/tribal, excluding Y itself.
+    """
+    print("\n[C] baseline_support: same scorer, same scale, excludes self")
+    theme = rx.build_theme_index(make_graph(), ENGINE)
+
+    # old-sac is a pure sacrifice_outlet (0.9). Its baseline is whatever a NEW
+    # card with identical roles would score against the same theme, minus the
+    # self-edge. Compute the reference directly through score_new_card.
+    ref = rx.score_new_card(
+        FakeClassification(roles=[("sacrifice_outlet", 0.9)]), theme,
+        exclude_oid="old-sac")
+    expected = sum(r["weight"] for r in ref.values() if r["weight"] >= 0.5)
+    got = rx.baseline_support("old-sac", theme, 0.5)
+    check(approx(got, expected),
+          f"baseline == same-scorer score of an identical new card ({expected:.4f})")
+    check(got > 0, "baseline is non-zero for a connected node")
+
+    # Self-exclusion, probed on old-hybrid: it fills BOTH roles of the
+    # complement pair, so it would complement ITSELF for 1.0*min(0.9,0.8)=0.8.
+    # (old-sac fills one role only, so it cannot self-edge either way — it
+    # would make a vacuous probe.)
+    raw = rx.score_new_card(rx.NodeAsCandidate(theme.nodes["old-hybrid"]), theme,
+                            exclude_oid="old-hybrid")
+    check("old-hybrid" not in raw, "a node forms no edge to itself")
+    unguarded = rx.score_new_card(rx.NodeAsCandidate(theme.nodes["old-hybrid"]), theme)
+    check("old-hybrid" in unguarded,
+          "without exclude_oid the self-edge WOULD appear (exclusion is load-bearing)")
+    # The suppressed self-edge is a full composite (shared x2 + implicit both
+    # directions + tribal + BOTH complement directions), not a single term.
+    # Its presence of both complement tags is also a live witness of the
+    # deferred defect (b) dual-role double-count.
+    self_reasons = set(unguarded["old-hybrid"]["reasons"])
+    check(unguarded["old-hybrid"]["weight"] > 1.0,
+          "the suppressed self-edge is substantial, not a rounding artifact")
+    check({"complement:sacrifice_outlet+token_generation",
+           "complement:token_generation+sacrifice_outlet"} <= self_reasons,
+          "both complement directions fire on a dual-role card [defect (b) witness]")
+
+    # A node with no roles/events/tribe has zero baseline.
+    G = make_graph()
+    G.add_node("lonely", data=node("lonely", "Lonely"))
+    t2 = rx.build_theme_index(G, ENGINE)
+    check(rx.baseline_support("lonely", t2, 0.5) == 0.0,
+          "an unconnected node has zero baseline")
+    check(rx.baseline_support("not-a-node", t2, 0.5) == 0.0,
+          "an unknown oracle_id has zero baseline (no crash)")
+
+
+@with_engine
+def test_metric_lift():
+    """Brief C §3 candidate 1 — ordering, PRIOR floor, min-new-support gate."""
+    print("\n[C] metric=lift: ordering, PRIOR floor, min-support gate")
+
+    def rows():
+        return [
+            # hub: huge new support but also a huge baseline -> low lift
+            {"oracle_id": "hub", "raw_sum_diagnostic": 100.0, "top_k_edges": [5.0],
+             "themes_strengthened": [{"theme": ENGINE.name, "weight": 100.0}]},
+            # sleeper: modest new support, tiny baseline -> high lift
+            {"oracle_id": "sleeper", "raw_sum_diagnostic": 20.0, "top_k_edges": [9.0],
+             "themes_strengthened": [{"theme": ENGINE.name, "weight": 20.0}]},
+            # tiny: below the gate -> disqualified regardless of ratio
+            {"oracle_id": "tiny", "raw_sum_diagnostic": 0.4, "top_k_edges": [0.4],
+             "themes_strengthened": [{"theme": ENGINE.name, "weight": 0.4}]},
+        ]
+
+    fake_theme = {ENGINE.name: rx.build_theme_index(make_graph(), ENGINE)}
+    baselines = {"hub": 200.0, "sleeper": 1.0, "tiny": 0.0}
+    real = rx.baseline_support
+    rx.baseline_support = lambda oid, theme, mw: baselines[oid]
+    try:
+        cfg = rx.Config(target_set="x", data_root=Path("."), metric="lift",
+                        prior=1.0, min_new_support=5.0, baseline_top_n=0)
+        out, meta = rx._apply_metric(rows(), cfg, fake_theme)
+        by = {r["oracle_id"]: r for r in out}
+        check(approx(by["hub"]["revival_lift"], 100.0 / 201.0, 1e-6),
+              "lift == new_support / (baseline + PRIOR)")
+        check(approx(by["sleeper"]["revival_lift"], 20.0 / 2.0, 1e-6),
+              "low-baseline card gets the high lift")
+        check(by["sleeper"]["revival_strength"] > by["hub"]["revival_strength"],
+              "lift ranks the sleeper ABOVE the hub (the whole point)")
+        check(by["tiny"]["revival_strength"] == 0.0
+              and by["tiny"]["revival_lift"] is None,
+              "min-new-support gate disqualifies a near-zero-support card")
+        check(meta["passed_min_new_support_gate"] == 2, "gate count reported")
+
+        # PRIOR floor: raising it must compress lift toward the raw ratio.
+        cfg2 = rx.Config(target_set="x", data_root=Path("."), metric="lift",
+                         prior=100.0, min_new_support=5.0, baseline_top_n=0)
+        out2 = {r["oracle_id"]: r for r in rx._apply_metric(rows(), cfg2, fake_theme)[0]}
+        check(out2["sleeper"]["revival_lift"] < by["sleeper"]["revival_lift"],
+              "a larger PRIOR damps the small-baseline blow-up")
+        check(out2["sleeper"]["revival_lift"] == round(20.0 / 101.0, 6),
+              "PRIOR enters the denominator exactly")
+
+        # Two-stage truncation.
+        cfg3 = rx.Config(target_set="x", data_root=Path("."), metric="lift",
+                         prior=1.0, min_new_support=5.0, baseline_top_n=1)
+        out3, meta3 = rx._apply_metric(rows(), cfg3, fake_theme)
+        b3 = {r["oracle_id"]: r for r in out3}
+        check(meta3["baseline_evaluated"] == 1 and meta3["baseline_truncated"] is True,
+              "two-stage truncation is applied and disclosed")
+        check(b3["hub"]["revival_lift"] is not None
+              and b3["sleeper"]["revival_lift"] is None,
+              "truncation keeps the top raw-sum card, drops the rest")
+        check("pre-truncated" in meta3["truncation_note"],
+              "the truncation note discloses the raw-sum pre-truncation bias")
+    finally:
+        rx.baseline_support = real
+
+
+@with_engine
+def test_metric_concentration():
+    """Brief C §3 candidate 2 — strongest-enabler ordering, top-k mean."""
+    print("\n[C] metric=concentration: strongest enabler")
+    rows = [
+        # diffuse hub: many weak touches summing high
+        {"oracle_id": "diffuse", "raw_sum_diagnostic": 100.0,
+         "top_k_edges": [2.0, 1.9, 1.8], "themes_strengthened": []},
+        # focused: one very strong specific enabler
+        {"oracle_id": "focused", "raw_sum_diagnostic": 12.0,
+         "top_k_edges": [9.0, 1.0, 0.5], "themes_strengthened": []},
+    ]
+    cfg = rx.Config(target_set="x", data_root=Path("."), metric="concentration",
+                    concentration_k=1)
+    out = {r["oracle_id"]: r for r in rx._apply_metric([dict(r) for r in rows], cfg, {})[0]}
+    check(out["focused"]["revival_strength"] == 9.0,
+          "k=1 ranks by the single strongest edge")
+    check(out["focused"]["revival_strength"] > out["diffuse"]["revival_strength"],
+          "concentration ranks the focused card above the diffuse hub")
+
+    cfg3 = rx.Config(target_set="x", data_root=Path("."), metric="concentration",
+                     concentration_k=3)
+    out3 = {r["oracle_id"]: r for r in rx._apply_metric([dict(r) for r in rows], cfg3, {})[0]}
+    check(approx(out3["focused"]["revival_strength"], (9.0 + 1.0 + 0.5) / 3),
+          "k=3 uses the mean of the top-3 edges")
+    check(approx(out3["diffuse"]["revival_strength"], (2.0 + 1.9 + 1.8) / 3),
+          "k=3 mean computed per card")
+
+    empty = rx._apply_metric(
+        [{"oracle_id": "z", "raw_sum_diagnostic": 0.0, "top_k_edges": [],
+          "themes_strengthened": []}], cfg, {})[0]
+    check(empty[0]["revival_strength"] == 0.0, "no edges -> zero, no crash")
+
+
+@with_engine
+def test_raw_sum_diagnostic_retained():
+    """Brief C §6 — the raw sum must survive every metric, for auditability."""
+    print("\n[C] raw sum retained as a diagnostic under every metric")
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_fixture(root)
+        base = None
+        for metric in rx.METRICS:
+            r = rx.extract(rx.Config(target_set="new", data_root=root,
+                                     min_tier="noise", metric=metric,
+                                     min_new_support=0.0, baseline_top_n=0))
+            sums = {x["oracle_id"]: x["raw_sum_diagnostic"] for x in r["watchlist"]}
+            check(all(v > 0 for v in sums.values()),
+                  f"metric={metric}: raw_sum_diagnostic present and non-zero")
+            if base is None:
+                base = sums
+            else:
+                check(sums == base,
+                      f"metric={metric}: raw sum is IDENTICAL across metrics "
+                      f"(the metric changes ranking, never the underlying edges)")
+            check(r["header"]["metric"]["metric"] == metric,
+                  f"metric={metric}: header records the active metric")
+
+
+@with_engine
+def test_set_invariance_harness():
+    """Brief C §5 test 2 — the Jaccard harness itself must be correct."""
+    print("\n[C] set-invariance harness (top-k Jaccard)")
+    a = [{"oracle_id": c} for c in "abcde"]
+    check(rx.top_k_jaccard(a, a, 5) == 1.0, "identical top-5 -> overlap 1.0")
+    b = [{"oracle_id": c} for c in "fghij"]
+    check(rx.top_k_jaccard(a, b, 5) == 0.0, "disjoint top-5 -> overlap 0.0")
+    c = [{"oracle_id": x} for x in "abcfg"]
+    check(approx(rx.top_k_jaccard(a, c, 5), 3 / 7), "partial overlap = |∩|/|∪|")
+    check(rx.top_k_jaccard(a, b, 0) == 0.0, "k=0 -> 0.0, no ZeroDivisionError")
+    check(rx.top_k_jaccard([], [], 5) == 0.0, "two empty lists -> 0.0")
+    check(rx.top_k_jaccard(a, b, 100) == 0.0, "k beyond list length is safe")
+
+
+@with_engine
+def test_direction_a_cut_is_exclusive():
+    """
+    Brief C §9 housekeeping — the Direction-A exact cut uses strict `>` (cap
+    only when there are MORE than 100 eligible producers), mirroring
+    synergy_graph.py:678. Its Direction-B counterpart's `>=` is pinned by
+    test_saturation_boundary_is_inclusive; this pins the other side, which the
+    auditor flagged as unpinned.
+    """
+    print("\n[C/§9] Direction-A exact cut is exclusive (>, not >=)")
+    for n_producers, expect_linked in ((100, 100), (101, 100)):
+        G = nx.Graph()
+        for i in range(n_producers):
+            p = node(f"ap-{i:04d}", f"AP {i}", roles={"token_generation": 0.9},
+                     score=float(i))
+            G.add_node(p.oracle_id, data=p)
+        theme = rx.build_theme_index(G, ENGINE)
+        s = rx.score_new_card(
+            FakeClassification(roles=[("sacrifice_outlet", 0.9)],
+                               events=[("creature_death", 0.7)]), theme)
+        linked = sum(1 for oid in s
+                     if "implicit:creature_death" in s[oid]["reasons"])
+        check(linked == expect_linked,
+              f"{n_producers} producers -> {expect_linked} implicit links "
+              f"(got {linked}); at exactly 100 the cap must NOT fire")
+
+
 def test_dfc_helpers():
     print("\n[aux] DFC-safe text helpers (scryfall-data canonical version)")
     dfc = {"layout": "transform", "card_faces": [
@@ -781,6 +997,12 @@ def main():
     test_price_snapshot_pin()
     test_pinned_determinism()
     test_exclusion_end_to_end()
+    test_baseline_is_same_scale()
+    test_metric_lift()
+    test_metric_concentration()
+    test_raw_sum_diagnostic_retained()
+    test_set_invariance_harness()
+    test_direction_a_cut_is_exclusive()
     test_dfc_helpers()
     print("\n" + "=" * 70)
     if FAILURES:

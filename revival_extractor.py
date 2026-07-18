@@ -29,7 +29,7 @@ Two consequences drive this module's design:
      and floors.
 
   2. We do NOT inject a temp node into `neighbors()` and call it as-is:
-     neighbors() Step 1 reads STORED edges (:786-791), which a freshly injected
+     neighbors() Step 1 reads STORED edges (:787-791), which a freshly injected
      node has none of. That path would capture complements only and silently
      drop shared-role and implicit.
 
@@ -49,7 +49,8 @@ Replicated rules (line cites reconciled against the committed synergy_graph.py):
                              deduped per reason tag exactly as neighbors() does.
 
 Composition mirrors the pipeline: the three BUILD rules accumulate and are pruned
-at MIN_EDGE_WEIGHT (as build_graph does at :704-712); COMPLEMENT is then added on
+at MIN_EDGE_WEIGHT (as build_graph does at :711-712, in the :704-712 block);
+COMPLEMENT is then added on
 top (as neighbors() does at query time); the total is filtered at --min-weight.
 
 -----------------------------------------------------------------------------
@@ -134,6 +135,36 @@ ETERNAL_FORMATS = ("modern", "pioneer", "commander")
 # `responsible_new_card_count`.
 MAX_SOURCES_PER_ROW = 10
 
+# Largest --concentration-k we retain per-edge weights for.
+MAX_CONCENTRATION_K = 10
+
+METRICS = ("sum", "lift", "concentration")
+
+
+def _push_top_k(heap: list, value: float, k: int) -> None:
+    """Maintain the k largest values seen, as a sorted-descending list."""
+    if len(heap) < k:
+        heap.append(value)
+        heap.sort(reverse=True)
+    elif value > heap[-1]:
+        heap[-1] = value
+        heap.sort(reverse=True)
+
+
+def top_k_jaccard(rows_a: list[dict], rows_b: list[dict], k: int = 20) -> float:
+    """
+    Jaccard overlap of two watchlists' top-k oracle_ids (Brief C §5 test 2).
+
+    A hubness metric ranks intrinsic connectivity, so its top-k is largely the
+    same whichever set you call "new" -> high overlap. A genuine revival metric
+    is set-specific -> low overlap.
+    """
+    a = {r["oracle_id"] for r in rows_a[:k]}
+    b = {r["oracle_id"] for r in rows_b[:k]}
+    if not a and not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
 # Same tier ladder / floor build_graph applies to nodes (synergy_graph.py:475-476,
 # applied at :490)
 TIER_RANK = {"noise": 0, "C": 1, "B": 2, "A": 3, "S": 4, "": 0}
@@ -180,6 +211,12 @@ class Config:
     top_k: int = 20
     limit: int = 200
     exclude_target_set_nodes: bool = True
+    # --- Brief C metric knobs -------------------------------------------
+    metric: str = "sum"
+    prior: float = 1.0            # lift denominator floor (ratio guardrail)
+    min_new_support: float = 5.0  # lift: minimum absolute new support to qualify
+    baseline_top_n: int = 500     # lift: two-stage budget; 0 = no truncation
+    concentration_k: int = 1      # concentration: mean of the top-k edges
 
 
 # --------------------------------------------------------------------------
@@ -455,13 +492,21 @@ def _collapse(matches, strip_prefix: str = "") -> dict[str, float]:
     return out
 
 
-def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
+def score_new_card(cls, theme: ThemeIndex,
+                   exclude_oid: str | None = None) -> dict[str, dict]:
     """
     Score one classified new card against every node in `theme`.
 
     Returns {node_oracle_id: {"weight": float, "reasons": [str, ...]}} — the
     weight a new-card->node edge WOULD carry, composed exactly as the pipeline
     composes it (build rules pruned at MIN_EDGE_WEIGHT, then complement added).
+
+    `exclude_oid` removes one node from the scoring universe entirely (from
+    eligibility sets as well as from the result). It exists for baseline
+    computation (Brief C §4), where an EXISTING node Y is re-scored against its
+    own theme and must not form an edge to itself — mirroring build_graph's
+    `_add_edge` self-edge guard (synergy_graph.py:562-563) and its
+    `eligible_producers.discard(c_oid)` (:676).
     """
     new_roles = _collapse(cls.roles)
     new_events = _collapse(cls.implicit_event_matches, "implicit:")
@@ -488,7 +533,7 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
             continue
         w_role = theme.role_weight.get(rname, 0.5)
         for oid, conf in members:
-            if conf < floor:
+            if conf < floor or oid == exclude_oid:
                 continue
             add_build(oid, w_role * min(new_conf, conf) * SHARED_ROLE_WEIGHT,
                       f"shared:{rname}")
@@ -506,6 +551,7 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
                     eligible |= theme.role_to_producers.get(comp_role, set())
         else:
             eligible = set(theme.key_role_producers)
+        eligible.discard(exclude_oid)
         # Cap faithfully replicated here: the producers are real nodes with a
         # comparable `score`. Tie-break matches build_graph exactly — it sorts
         # (score, oid) tuples with reverse=True (synergy_graph.py:684), i.e.
@@ -534,7 +580,7 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
         for ename in sorted(theme.event_index):
             w_event = theme.event_weight.get(ename, 0.5)
             for c_oid, c_conf in theme.event_index[ename]:
-                if c_oid in theme.saturated_consumers:
+                if c_oid == exclude_oid or c_oid in theme.saturated_consumers:
                     continue
                 c_roles = theme.nodes[c_oid].roles
                 if c_roles:
@@ -552,9 +598,11 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
     # --- Rule 3: TRIBAL (synergy_graph.py:697-702) ------------------------
     for tname in new_tribal:
         for oid in theme.tribal_index.get(tname, []):
+            if oid == exclude_oid:
+                continue
             add_build(oid, TRIBAL_EDGE_WEIGHT, f"tribal:{tname}")
 
-    # --- Build-edge pruning, exactly as build_graph does (:709-711) -------
+    # --- Build-edge pruning, exactly as build_graph does (:711-712) -------
     scores: dict[str, dict] = {}
     for oid, rec in build.items():
         if rec["weight"] < MIN_EDGE_WEIGHT:
@@ -585,6 +633,8 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
             my_conf = new_roles[my_role]
             reason_tag = f"complement:{my_role}+{partner_role}"
             for oid, partner_conf in theme.role_index.get(partner_role, []):
+                if oid == exclude_oid:
+                    continue
                 w = bonus * min(my_conf, partner_conf)
                 rec = scores.get(oid)
                 if rec:
@@ -595,6 +645,136 @@ def score_new_card(cls, theme: ThemeIndex) -> dict[str, dict]:
                     scores[oid] = {"weight": w, "reasons": [reason_tag]}
 
     return scores
+
+
+def _apply_metric(rows: list[dict], cfg: "Config",
+                  theme_by_name: dict[str, ThemeIndex]) -> tuple[list[dict], dict]:
+    """
+    Set `revival_strength` per the selected metric (Brief C §3).
+
+    `raw_sum_diagnostic` is always retained so the ranking shift stays auditable
+    and the set-invariance comparison against the old metric is reproducible
+    (§6). Rows are not dropped by the metric — a disqualified row (below the
+    min-new-support gate) gets strength 0.0 and sinks, rather than vanishing.
+    """
+    meta = {"metric": cfg.metric}
+
+    if cfg.metric == "sum":
+        for r in rows:
+            r["revival_strength"] = r["raw_sum_diagnostic"]
+        return rows, meta
+
+    if cfg.metric == "concentration":
+        k = max(1, min(cfg.concentration_k, MAX_CONCENTRATION_K))
+        meta["concentration_k"] = k
+        for r in rows:
+            edges = r["top_k_edges"][:k]
+            r["revival_strength"] = round(sum(edges) / len(edges), 6) if edges else 0.0
+        return rows, meta
+
+    # --- lift ------------------------------------------------------------
+    # Two-stage (§7): baseline is O(nodes) per candidate per theme, far too
+    # heavy for all ~17K. Rank by raw sum, keep the top N, and compute baseline
+    # only for those. The N-truncation is disclosed in the header.
+    #
+    # The min-new-support gate is applied BEFORE truncation so the N budget is
+    # spent on cards that could actually qualify.
+    gated = [r for r in rows if r["raw_sum_diagnostic"] >= cfg.min_new_support]
+    gated.sort(key=lambda r: (-r["raw_sum_diagnostic"], r["oracle_id"]))
+    scored = gated[:cfg.baseline_top_n] if cfg.baseline_top_n else gated
+
+    print(f"[4/5] lift: baseline for {len(scored)} of {len(rows)} candidates "
+          f"({len(gated)} passed the min-new-support gate)", file=sys.stderr)
+
+    chosen = {r["oracle_id"] for r in scored}
+    for i, r in enumerate(scored):
+        if i and i % 100 == 0:
+            print(f"      baseline {i}/{len(scored)}", file=sys.stderr)
+        base = 0.0
+        for t in r["themes_strengthened"]:
+            theme = theme_by_name.get(t["theme"])
+            if theme is not None:
+                base += baseline_support(r["oracle_id"], theme, cfg.min_weight)
+        r["baseline_support"] = round(base, 6)
+        r["revival_lift"] = round(
+            r["raw_sum_diagnostic"] / (base + cfg.prior), 6)
+        r["revival_strength"] = r["revival_lift"]
+
+    for r in rows:
+        if r["oracle_id"] not in chosen:
+            # Not evaluated: below the gate, or outside the top-N budget.
+            r["baseline_support"] = None
+            r["revival_lift"] = None
+            r["revival_strength"] = 0.0
+
+    meta.update({
+        "prior": cfg.prior,
+        "min_new_support": cfg.min_new_support,
+        "baseline_top_n": cfg.baseline_top_n,
+        "passed_min_new_support_gate": len(gated),
+        "baseline_evaluated": len(scored),
+        "baseline_truncated": bool(cfg.baseline_top_n and len(gated) > cfg.baseline_top_n),
+        "truncation_note": (
+            f"Baseline+lift computed for the top {len(scored)} candidates by raw "
+            f"sum (of {len(gated)} passing the min-new-support gate, {len(rows)} "
+            f"total). Cards outside that budget carry revival_strength 0.0 and "
+            f"are NOT ranked. This truncation is by RAW SUM, the very quantity "
+            f"lift is meant to correct for, so a low-sum/low-baseline card with "
+            f"genuinely high lift can be pre-truncated — a known bias of the "
+            f"two-stage approach (Brief C §7)."
+        ),
+    })
+    return rows, meta
+
+
+# --------------------------------------------------------------------------
+# Baseline support (Brief C §4) — same-scale, via the SAME three-rule scorer
+# --------------------------------------------------------------------------
+class _Match:
+    """Minimal RoleMatch stand-in (score_new_card reads name + confidence)."""
+    __slots__ = ("role_name", "confidence")
+
+    def __init__(self, role_name: str, confidence: float):
+        self.role_name = role_name
+        self.confidence = confidence
+
+
+class NodeAsCandidate:
+    """
+    Adapt an existing NodeData into the duck-typed shape `score_new_card`
+    expects, so a node can be re-scored against its own theme with the exact
+    same rules, weights and floors used for new cards.
+
+    This is what makes `baseline_support` and `new_support` commensurable
+    (Brief C §4): both are sums of edge weights incident to Y, produced by one
+    scorer. We deliberately do NOT read Y's stored pkl edges — those were built
+    pre-neutralisation and include target-set nodes.
+    """
+    __slots__ = ("roles", "implicit_event_matches", "tribal_matches", "tier")
+
+    def __init__(self, data):
+        self.roles = [_Match(r, c) for r, c in sorted(data.roles.items())]
+        self.implicit_event_matches = [
+            _Match(f"implicit:{e}", c)
+            for e, c in sorted(data.implicit_events.items())
+        ]
+        self.tribal_matches = [_Match(t, 1.0) for t in sorted(set(data.tribal))]
+        self.tier = data.tier
+
+
+def baseline_support(oid: str, theme: ThemeIndex, min_weight: float) -> float:
+    """
+    Y's synergy connectivity to the EXISTING neutralised graph, on the same
+    scale as new_support: the summed weight of the edges Y would form to the
+    other nodes of `theme`, under the identical scorer, excluding Y itself and
+    applying the same --min-weight edge filter used for new support.
+    """
+    node = theme.nodes.get(oid)
+    if node is None:
+        return 0.0
+    scores = score_new_card(NodeAsCandidate(node), theme, exclude_oid=oid)
+    return sum(rec["weight"] for rec in scores.values()
+               if rec["weight"] >= min_weight)
 
 
 # --------------------------------------------------------------------------
@@ -655,9 +835,14 @@ def extract(cfg: Config) -> dict:
     theme_meta: list[dict] = []
     contaminated_total = 0
 
+    theme_by_name: dict[str, ThemeIndex] = {}
     for engine, path in themes:
         G = sg.load_graph(path)
         theme = build_theme_index(G, engine, exclude)
+        # Keep the index (not the nx graph) resident: the baseline stage
+        # re-scores candidate nodes against these same neutralised indices.
+        theme_by_name[engine.name] = theme
+        del G
         contaminated_total += theme.excluded
         theme_meta.append({
             "theme": engine.name,
@@ -682,8 +867,13 @@ def extract(cfg: Config) -> dict:
             for oid, rec in score_new_card(cls, theme).items():
                 if rec["weight"] < cfg.min_weight:
                     continue
-                slot = agg.setdefault(oid, {"weight": 0.0, "themes": {}, "sources": {}})
+                slot = agg.setdefault(
+                    oid, {"weight": 0.0, "themes": {}, "sources": {}, "edges": []})
                 slot["weight"] += rec["weight"]
+                # Bounded top-k of INDIVIDUAL (new_card -> Y) edge weights, for
+                # the concentration metric. One entry per (new card, theme) —
+                # i.e. a real edge, not a per-card sum across themes.
+                _push_top_k(slot["edges"], rec["weight"], MAX_CONCENTRATION_K)
                 slot["themes"][engine.name] = round(
                     slot["themes"].get(engine.name, 0.0) + rec["weight"], 6)
                 key = card.get("name", "")
@@ -726,7 +916,12 @@ def extract(cfg: Config) -> dict:
         rows.append({
             "oracle_id": oid,
             "name": bulk.names.get(oid, ""),
+            # Placeholder: set by the metric stage below. Always accompanied by
+            # raw_sum_diagnostic so a ranking shift is auditable (Brief C §6).
             "revival_strength": round(slot["weight"], 6),
+            "raw_sum_diagnostic": round(slot["weight"], 6),
+            "strongest_edge": round(slot["edges"][0], 6) if slot["edges"] else 0.0,
+            "top_k_edges": [round(e, 6) for e in slot["edges"]],
             "themes_strengthened": [
                 {"theme": t, "weight": w}
                 for t, w in sorted(slot["themes"].items(), key=lambda kv: (-kv[1], kv[0]))
@@ -738,6 +933,9 @@ def extract(cfg: Config) -> dict:
             "formats": formats,
         })
 
+    # --- Metric stage (Brief C §3) ---------------------------------------
+    rows, metric_meta = _apply_metric(rows, cfg, theme_by_name)
+
     # Deterministic: descending strength, ties broken by oracle_id.
     rows.sort(key=lambda r: (-r["revival_strength"], r["oracle_id"]))
 
@@ -747,6 +945,7 @@ def extract(cfg: Config) -> dict:
         "target_set": cfg.target_set,
         "price_snapshot_date": snapshot_date,
         "price_snapshot_pinned": bool(cfg.price_snapshot_date),
+        "metric": metric_meta,
         "price_ceiling_usd": cfg.price_ceiling,
         "min_edge_weight": cfg.min_weight,
         "min_tier": cfg.min_tier,
@@ -861,6 +1060,17 @@ def main(argv=None) -> int:
     ap.add_argument("--data-root", default=".", type=Path,
                     help="directory holding synergy_graph_*.pkl, default-cards.json, "
                          "price_history.sqlite (default: cwd)")
+    ap.add_argument("--metric", default="sum", choices=METRICS,
+                    help="ranking metric: sum (raw, v1), lift (baseline-relative), "
+                         "concentration (strongest enabler). Default sum.")
+    ap.add_argument("--prior", type=float, default=1.0,
+                    help="lift: baseline floor in the denominator (ratio guardrail)")
+    ap.add_argument("--min-new-support", type=float, default=5.0,
+                    help="lift: minimum absolute new support to qualify")
+    ap.add_argument("--baseline-top-n", type=int, default=500,
+                    help="lift: compute baseline for the top N by raw sum; 0 = all")
+    ap.add_argument("--concentration-k", type=int, default=1,
+                    help="concentration: mean of the top-k strongest edges (default 1)")
     ap.add_argument("--price-ceiling", type=float, default=3.0)
     ap.add_argument("--price-snapshot-date", default=None,
                     help="pin the price snapshot (YYYY-MM-DD) so byte-identical "
@@ -885,6 +1095,11 @@ def main(argv=None) -> int:
         data_root=args.data_root,
         price_ceiling=args.price_ceiling,
         price_snapshot_date=args.price_snapshot_date,
+        metric=args.metric,
+        prior=args.prior,
+        min_new_support=args.min_new_support,
+        baseline_top_n=args.baseline_top_n,
+        concentration_k=args.concentration_k,
         min_weight=args.min_weight,
         min_tier=args.min_tier,
         top_k=args.top_k,
