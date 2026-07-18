@@ -709,6 +709,34 @@ def test_header_limitations_match_behaviour():
               "header discloses the deferred defect (b) inflation caveat")
 
 
+@with_engine
+def test_header_strength_limitation_is_metric_aware():
+    """
+    Regression: the emitted strength limitation described the RAW SUM. Under
+    --metric lift/concentration that shipped a false self-description into the
+    artifact header — the same defect class as the stale cap disclaimer.
+    """
+    print("\n[C] emitted strength limitation matches the active metric")
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_fixture(root)
+        text = {}
+        for metric in rx.METRICS:
+            h = rx.extract(rx.Config(target_set="new", data_root=root,
+                                     min_tier="noise", metric=metric,
+                                     min_new_support=0.0))["header"]
+            text[metric] = " ".join(h["limitations"])
+        check("unscaled aggregate" in text["sum"], "sum: describes the raw sum")
+        check("baseline-relative lift" in text["lift"]
+              and "unscaled aggregate" not in text["lift"],
+              "lift: describes lift, and does NOT claim to be the raw sum")
+        check("QUANTIZED" in text["lift"],
+              "lift: discloses the measured quantization caveat")
+        check("strongest individual" in text["concentration"]
+              and "unscaled aggregate" not in text["concentration"],
+              "concentration: describes the strongest-edge metric")
+
+
 def test_price_snapshot_pin():
     """Brief A §4 — pinning makes byte-identity a standing gate."""
     print("\n[4] --price-snapshot-date pin")
@@ -942,11 +970,17 @@ def test_set_invariance_harness():
 @with_engine
 def test_direction_a_cut_is_exclusive():
     """
-    Brief C §9 housekeeping — the Direction-A exact cut uses strict `>` (cap
-    only when there are MORE than 100 eligible producers), mirroring
-    synergy_graph.py:678. Its Direction-B counterpart's `>=` is pinned by
-    test_saturation_boundary_is_inclusive; this pins the other side, which the
-    auditor flagged as unpinned.
+    Brief C §9 housekeeping — pins the Direction-A cap CONSTANT at 100.
+
+    HONEST SCOPE (corrected after audit): this does NOT pin the `>` vs `>=`
+    operator at synergy_graph.py:679, and no test can. At exactly 100 eligible
+    producers the two are a semantic no-op — `>` skips truncation, `>=` sorts
+    and takes [:100], yielding the same set. Mutating the operator leaves this
+    test green, by construction. The asymmetry with Direction-B is real: there
+    `>=` IS observable (saturated vs not at exactly 100), which is why
+    test_saturation_boundary_is_inclusive has teeth and this one cannot.
+    What this test does pin, usefully, is that the cap fires at 100 and keeps
+    exactly 100.
     """
     print("\n[C/§9] Direction-A exact cut is exclusive (>, not >=)")
     for n_producers, expect_linked in ((100, 100), (101, 100)):
@@ -963,7 +997,7 @@ def test_direction_a_cut_is_exclusive():
                      if "implicit:creature_death" in s[oid]["reasons"])
         check(linked == expect_linked,
               f"{n_producers} producers -> {expect_linked} implicit links "
-              f"(got {linked}); at exactly 100 the cap must NOT fire")
+              f"(got {linked}); the cap keeps exactly 100")
 
 
 def test_dfc_helpers():
@@ -994,6 +1028,7 @@ def main():
     test_implicit_cap_and_saturation()
     test_saturation_boundary_is_inclusive()
     test_header_limitations_match_behaviour()
+    test_header_strength_limitation_is_metric_aware()
     test_price_snapshot_pin()
     test_pinned_determinism()
     test_exclusion_end_to_end()

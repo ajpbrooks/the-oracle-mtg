@@ -215,7 +215,7 @@ class Config:
     metric: str = "sum"
     prior: float = 1.0            # lift denominator floor (ratio guardrail)
     min_new_support: float = 5.0  # lift: minimum absolute new support to qualify
-    baseline_top_n: int = 500     # lift: two-stage budget; 0 = no truncation
+    baseline_top_n: int = 0       # lift: two-stage budget; 0 = no truncation (default)
     concentration_k: int = 1      # concentration: mean of the top-k edges
 
 
@@ -647,6 +647,33 @@ def score_new_card(cls, theme: ThemeIndex,
     return scores
 
 
+def _strength_limitation(metric: str) -> str:
+    """
+    The strength caveat is metric-specific. Emitting the raw-sum text under
+    --metric lift/concentration would ship a false self-description in the
+    artifact header — the same defect class as the stale cap disclaimer fixed
+    in 74de233, so it is pinned by a test.
+    """
+    if metric == "lift":
+        return ("Revival strength is baseline-relative lift, new_support / "
+                "(baseline_support + PRIOR). MEASURED CAVEAT: lift is heavily "
+                "QUANTIZED — numerator and denominator collapse onto a small set "
+                "of role/complement configurations, so scores form discrete "
+                "plateaus and top-20 membership can be decided by the oracle_id "
+                "tie-break rather than by the metric. Inspect top_k_edges and "
+                "raw_sum_diagnostic before trusting a lift ordering.")
+    if metric == "concentration":
+        return ("Revival strength is the mean of the top-k strongest individual "
+                "(new card -> this card) edges. It deliberately ignores how MANY "
+                "new cards contribute, so it rewards one specific strong enabler "
+                "over many diffuse touches. Measured correlation with contributing"
+                "-card count is ~0.58 over the full candidate set.")
+    return ("Revival strength is unscaled aggregate new-edge weight, and is ~0.95 "
+            "correlated with the number of contributing new cards — it substantially "
+            "measures connectivity, not revival. Complement is ~98.6% of emitted "
+            "evidence, so the ranking is complement-driven.")
+
+
 def _apply_metric(rows: list[dict], cfg: "Config",
                   theme_by_name: dict[str, ThemeIndex]) -> tuple[list[dict], dict]:
     """
@@ -673,9 +700,12 @@ def _apply_metric(rows: list[dict], cfg: "Config",
         return rows, meta
 
     # --- lift ------------------------------------------------------------
-    # Two-stage (§7): baseline is O(nodes) per candidate per theme, far too
-    # heavy for all ~17K. Rank by raw sum, keep the top N, and compute baseline
-    # only for those. The N-truncation is disclosed in the header.
+    # Optional two-stage (§7). MEASURED, correcting this comment's original
+    # claim that full-population baseline was "far too heavy": it costs ~15ms
+    # per card, ~80s for the whole gated population. Truncation is therefore
+    # NOT needed and is off by default, because it cuts by raw sum — the very
+    # quantity lift exists to correct for. At the previously-shipped N=500,
+    # 0 of the true full-population lift top-20 survived the window.
     #
     # The min-new-support gate is applied BEFORE truncation so the N budget is
     # spent on cards that could actually qualify.
@@ -991,10 +1021,7 @@ def extract(cfg: Config) -> dict:
             "pair is counted twice (tags 'complement:A+B' and 'complement:B+A' both "
             "pass the dedupe guard). Reproduced from neighbors() rather than fixed, "
             "so pipeline and module stay consistent; scoped to Brief B.",
-            "Revival strength is unscaled aggregate new-edge weight, and is ~0.95 "
-            "correlated with the number of contributing new cards — it substantially "
-            "measures connectivity, not revival. Complement is ~98.6% of emitted "
-            "evidence, so the ranking is complement-driven.",
+            _strength_limitation(cfg.metric),
         ],
         "candidates_before_filter": len(agg),
         "candidates_after_filter": len(rows),
@@ -1067,8 +1094,11 @@ def main(argv=None) -> int:
                     help="lift: baseline floor in the denominator (ratio guardrail)")
     ap.add_argument("--min-new-support", type=float, default=5.0,
                     help="lift: minimum absolute new support to qualify")
-    ap.add_argument("--baseline-top-n", type=int, default=500,
-                    help="lift: compute baseline for the top N by raw sum; 0 = all")
+    ap.add_argument("--baseline-top-n", type=int, default=0,
+                    help="lift: compute baseline for only the top N by raw sum "
+                         "(0 = all, the default). Truncating is NOT recommended: "
+                         "it cuts by raw sum, the very quantity lift corrects for, "
+                         "and at N=500 it removed 20/20 of the true lift top-20.")
     ap.add_argument("--concentration-k", type=int, default=1,
                     help="concentration: mean of the top-k strongest edges (default 1)")
     ap.add_argument("--price-ceiling", type=float, default=3.0)

@@ -83,7 +83,7 @@ def main() -> int:
         print(f"=== extracting {set_code} ===", file=sys.stderr)
         runs[set_code] = rx.extract(rx.Config(
             target_set=set_code, data_root=data_root, price_snapshot_date=snapshot,
-            metric="lift", limit=0, baseline_top_n=500,
+            metric="lift", limit=0, baseline_top_n=0,  # NO truncation
         ))
 
     current_overlap = rx.top_k_jaccard(
@@ -93,6 +93,20 @@ def main() -> int:
     report = {
         "frozen_bars": BARS,
         "price_snapshot_date": snapshot,
+        "metric_parameters": {
+            set_code: runs[set_code]["header"]["metric"] for set_code in runs
+        },
+        "candidate_pool_sizes": {
+            set_code: runs[set_code]["header"]["candidates_after_filter"]
+            for set_code in runs
+        },
+        "population_note": (
+            "Baseline is computed for EVERY candidate (baseline_top_n=0), so all "
+            "three metrics are ranked and correlated over the identical, complete "
+            "population. An earlier run truncated to the top 500 by raw sum; that "
+            "window excluded 20 of 20 of the true lift top-20 and made the "
+            "reported correlations range-restriction artifacts."
+        ),
         "current_metric_overlap": round(current_overlap, 4),
         "derived_bar_half_of_current": round(current_overlap / 2, 4),
         "candidates": {},
@@ -124,6 +138,13 @@ def main() -> int:
                 "gap_rank20_to_rank21": round(vals[19] - vals[20], 6),
                 "tied_at_top20_boundary": (vals[19] - vals[20]) < 1e-6,
                 "within_5pct_of_top": sum(1 for v in vals if v >= vals[0] * 0.95),
+                # QUANTIZATION: how many DISTINCT values does the top-20 span?
+                # 1 means the whole top-20 is a single tied plateau and its
+                # membership is decided entirely by the oracle_id tie-break.
+                "distinct_values_in_top20": len({round(v, 9) for v in vals[:20]}),
+                "largest_tied_run_in_top50": max(
+                    (sum(1 for x in vals[:50] if abs(x - v) < 1e-9)
+                     for v in vals[:50]), default=0),
             }
         corr = correlation(runs["msh"]["watchlist"], metric)
         # POPULATION CONTROL. `lift` only exists for the top-N by raw sum, so
@@ -188,6 +209,11 @@ def main() -> int:
     for metric, c in report["candidates"].items():
         if metric == "sum":
             continue
+        # Baseline is now computed for EVERY candidate, so native and common
+        # populations coincide and the verdict is population-consistent. The
+        # earlier version keyed off the native correlation while lift and
+        # concentration had different native populations — apples-to-oranges
+        # inside the machine verdict itself.
         c["VERDICT"] = ("PASS (both machine legs; face-validity still Anthony's)"
                         if (c["passes_overlap_ratio_bar"]
                             and c["passes_overlap_absolute_bar"]
