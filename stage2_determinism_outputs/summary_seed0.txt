@@ -1,0 +1,7 @@
+PYTHONHASHSEED=0  python=3.14.4
+  Pool_1: exp[BW SOS Silverquill Repartee]  #1[BW+G SOS Silverquill Repartee]  HIT   viab=9.86
+  Pool_2: exp[BW SOS Silverquill Repartee]  #1[BW+R SOS Silverquill Repartee]  HIT   viab=8.21
+  Pool_3: exp[BG SOS Witherbloom Lifegain]  #1[RW+U SOS Lorehold Flashback]  miss  viab=8.63
+  Pool_4: exp[RW SOS Lorehold Flashback]  #1[RW+U SOS Lorehold Flashback]  HIT   viab=9.26
+  Pool_5: exp[RU SOS Prismari Opus]  #1[RU+W SOS Prismari Opus]  HIT   viab=9.5
+  Pool_6: exp[RW SOS Lorehold Flashback]  #1[RW+B SOS Lorehold Flashback]  HIT   viab=9.11
