@@ -28,10 +28,13 @@ What it checks (all HARD -- any failure sets the exit code):
   T14 §4F reprint sanity check incl. the inverted-signal flag
   T15 §5 pool builder rejects representative-printing dates (the §3.5 bias)
 
-Two ordering guarantees (the pool sort, the movers tiebreak) are REDUNDANT
-through every public path and so cannot be falsified by mutation. They are
-labelled as such at the point of assertion, and what IS asserted is the
-premise each redundancy rests on -- see the HONESTY NOTEs in T13/T15.
+ONE ordering guarantee -- movers_report's oracle_id tiebreak -- is genuinely
+unfalsifiable: the function iterates `sorted(set(oracle_ids))` internally and
+Python's sort is stable, so no caller input can reach the tiebreak. It is
+labelled as such at the point of assertion (T13), and what IS asserted is the
+premise the redundancy rests on. The pool sort is NOT in that category: it is
+unfalsifiable only through the PRODUCTION schema (whose composite PK already
+yields oracle_id order), and T15 pins it directly on a non-PK fixture.
 """
 
 from __future__ import annotations
@@ -190,6 +193,21 @@ def t4_beyond_tolerance(tmp: Path) -> None:
     check("T4 drop appears in census",
           rep["n_measurable"] == 0 and rep["n_dropped"] == 1
           and rep["drop_census"] == {pb.REASON_NO_T1: 1}, str(rep["drop_census"]))
+    # F19 GAP: a single-drop fixture cannot distinguish a real count from a
+    # census hard-coded to 1. movers_report has its OWN census loop (separate
+    # from score_watchlist's and score_pool's), so it needs its own multiplicity
+    # check. HAND: 3 ghosts, none present at any date -> {no_t0: 3}.
+    rep2 = pb.movers_report(conn, ["G1", "G2", "G3"], "2026-01-01",
+                            window_days=3, tolerance_days=3)
+    check("T4 movers census counts multiplicity (3 drops, not 1)",
+          rep2["n_dropped"] == 3 and rep2["drop_census"] == {pb.REASON_NO_T0: 3},
+          str(rep2["drop_census"]))
+    # And mixed reasons must be counted per-reason, not collapsed.
+    rep3 = pb.movers_report(conn, ["G1", "G2", "A"], "2026-01-01",
+                            window_days=10, tolerance_days=3)
+    check("T4 movers census separates reasons",
+          rep3["drop_census"] == {pb.REASON_NO_T0: 2, pb.REASON_NO_T1: 1},
+          str(rep3["drop_census"]))
     conn.close()
 
 
@@ -438,17 +456,50 @@ def t11_watchlist(tmp: Path) -> None:
     # card so the two diverge -- the drop census exists precisely to stop
     # denominators shrinking silently, so this must be pinned.
     wl_drop = list(wl) + [{"oracle_id": "GHOST", "name": "Ghost",
-                           "signal_strength": 5.0}]
-    res_d = pb.score_watchlist(conn, wl_drop, "2026-01-01", window_days=3, k=5,
+                           "signal_strength": 5.0},
+                          {"oracle_id": "GHOST2", "name": "Ghost2",
+                           "signal_strength": 4.0}]
+    res_d = pb.score_watchlist(conn, wl_drop, "2026-01-01", window_days=3, k=6,
                                rel_threshold=0.50, abs_floor=1.00, tolerance_days=0)
-    check("T11 unmeasurable card is dropped and censused",
-          res_d["n_watchlist"] == 5 and res_d["n_measurable"] == 4
-          and res_d["n_dropped"] == 1
-          and res_d["drop_census"] == {pb.REASON_NO_T0: 1}, str(res_d["drop_census"]))
+    # TWO ghosts, not one: a single drop cannot distinguish a real count from a
+    # census hard-coded to 1 (score_watchlist has its own census loop).
+    check("T11 unmeasurable cards dropped and censused with multiplicity",
+          res_d["n_watchlist"] == 6 and res_d["n_measurable"] == 4
+          and res_d["n_dropped"] == 2
+          and res_d["drop_census"] == {pb.REASON_NO_T0: 2}, str(res_d["drop_census"]))
     # HAND: 2 hits over 4 MEASURABLE cards = 0.50. Over 5 requested it would be
     # 0.40 -- silently penalising the watchlist for a card that was never measured.
     check("T11 hit_rate denominator is MEASURABLE, not requested (kills M32)",
           abs(res_d["hit_rate"] - 0.50) < 1e-12, str(res_d["hit_rate"]))
+
+    # F12 GAP (validator 3rd pass): the drop fixture above pinned hit_rate's
+    # denominator but NOT precision@K's. HAND: over the 4 MEASURABLE cards the
+    # top-4 are W1(hit),W2(hit),W3,W4 -> 2/4 = 0.50. Counting the dropped GHOST
+    # in the denominator would give 2/5 = 0.40.
+    check("T11 precision@K denominator excludes dropped cards",
+          abs(res_d["precision_at_k"] - 0.50) < 1e-12, str(res_d["precision_at_k"]))
+
+    # F2 / F13 GAP (validator 3rd pass): M32 pinned the measurable-vs-requested
+    # denominator in score_watchlist, but score_pool has the IDENTICAL construct
+    # and was left unpinned. That matters MORE, not less: score_pool produces the
+    # B-random and B-reprint baselines the null is built from, so a silently
+    # shrunken denominator there propagates straight into the edge claim.
+    # HAND: 4 real cards (2 hits) + 2 ghosts. measurable=4, hit_rate=2/4=0.50.
+    # Against n_requested=6 it would read 2/6=0.3333.
+    pool_res = pb.score_pool(conn, ["W1", "W2", "W3", "W4", "GHOST1", "GHOST2"],
+                             "2026-01-01", window_days=3, rel_threshold=0.50,
+                             abs_floor=1.00, tolerance_days=0)
+    check("T11 score_pool n_measurable excludes drops (kills F13)",
+          pool_res["n_requested"] == 6 and pool_res["n_measurable"] == 4
+          and pool_res["n_dropped"] == 2,
+          f"{pool_res['n_requested']}/{pool_res['n_measurable']}/{pool_res['n_dropped']}")
+    check("T11 score_pool hit_rate denominator is MEASURABLE (kills F2)",
+          abs(pool_res["hit_rate"] - 0.50) < 1e-12, str(pool_res["hit_rate"]))
+    # F19 GAP: the census must count MULTIPLICITY, not just carry the right key.
+    # A census that always reported 1 would look correct on a single-drop fixture.
+    check("T11 drop census counts multiplicity, not just the reason key",
+          pool_res["drop_census"] == {pb.REASON_NO_T0: 2},
+          str(pool_res["drop_census"]))
 
     # A row with no signal field must RAISE, not default to 0.0.
     bad = tmp / "bad.json"
@@ -496,6 +547,14 @@ def t12_power_table(tmp: Path) -> None:
           cells[(0.50, 0.25)]["structurally_eligible"] == 20
           and abs(cells[(0.50, 0.25)]["structurally_eligible_share"] - 0.5) < 1e-12,
           str(cells[(0.50, 0.25)]["structurally_eligible"]))
+    # power_table has a FOURTH, separate census loop; pin its multiplicity too.
+    pt_d = pb.power_table(conn, pool + ["GH1", "GH2", "GH3"], "2026-01-01",
+                          window_days=3, ks=(10,), rels=(0.50,), abss=(0.25,),
+                          r=10, seed=7, tolerance_days=0)
+    check("T12 power_table census counts drops with multiplicity",
+          pt_d["pool_requested"] == 43 and pt_d["pool_measurable"] == 40
+          and pt_d["pool_dropped"] == 3
+          and pt_d["drop_census"] == {pb.REASON_NO_T0: 3}, str(pt_d["drop_census"]))
     # Determinism of the whole table.
     pt2 = pb.power_table(conn, pool, "2026-01-01", window_days=3, ks=(10,),
                          rels=(0.50,), abss=(0.25, 0.50), r=50, seed=7,
@@ -639,6 +698,23 @@ def t14_reprint(tmp: Path) -> None:
     sc2 = pb.reprint_sanity_check(conn, ["R1", "R2"], wres2, "2026-01-01", 3,
                                   0.50, 1.00, 0)
     check("T14 inverted signal flagged", sc2["inverted_signal_flag"] is True)
+    # F20 GAP (validator 3rd pass): the flag fires on `w_up <= r_up`, and the
+    # EXACT TIE is the documented common case -- ppr_backtest.py's own note says
+    # most cards move exactly 0.00% so ties are expected. It was untested, so
+    # flipping <= to < survived. Pin the tie: both sides flat at 0.00 -> FLAG.
+    db2 = tmp / "t14_tie.sqlite"
+    make_db(db2, [("2026-01-01", "F1", "F1", 1.00), ("2026-01-04", "F1", "F1", 1.00),
+                  ("2026-01-01", "F2", "F2", 2.00), ("2026-01-04", "F2", "F2", 2.00)])
+    ct = pb.connect_readonly(db2)
+    wt = [{"oracle_id": "F1", "name": "F1", "signal_strength": 1.0}]
+    wrt = pb.score_watchlist(ct, wt, "2026-01-01", 3, 1, 0.50, 1.00, 0)
+    st = pb.reprint_sanity_check(ct, ["F2"], wrt, "2026-01-01", 3, 0.50, 1.00, 0)
+    check("T14 exact tie (both 0.00%) RAISES the flag (kills F20)",
+          st["watchlist_median_uplift"] == 0.0 and st["reprint_median_uplift"] == 0.0
+          and st["inverted_signal_flag"] is True,
+          f"{st['watchlist_median_uplift']}/{st['reprint_median_uplift']}/"
+          f"{st['inverted_signal_flag']}")
+    ct.close()
     conn.close()
 
 
@@ -700,9 +776,9 @@ def t15_pool_builder(tmp: Path) -> None:
     # oracle_id-ascending -- the explicit sort is REDUNDANT through every public
     # path. It is kept as defense-in-depth for a future query change (a JOIN, a
     # different index, a non-PK scan) that would silently drop that ordering.
-    # Rather than assert a guarantee we cannot falsify, we assert the PREMISE
-    # the redundancy rests on: if the scan ever stops being ordered, THIS fails
-    # and the explicit sort stops being redundant.
+    # We assert the PREMISE the redundancy rests on -- if the scan ever stops
+    # being ordered, THIS fails and the explicit sort stops being redundant --
+    # and then pin the sort contract directly on a non-PK fixture below.
     raw = [r[0] for r in conn.execute(
         "SELECT oracle_id FROM price_history WHERE snapshot_date = ? "
         "AND usd IS NOT NULL", ("2026-01-10",))]
