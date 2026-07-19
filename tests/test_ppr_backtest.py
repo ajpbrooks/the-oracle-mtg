@@ -29,6 +29,8 @@ What it checks (all HARD -- any failure sets the exit code):
   T15 §5 pool builder rejects representative-printing dates (the §3.5 bias)
   T16 §4D/§4E composition -- observed-vs-null percentile + baseline deltas
   T17 §4E required_uplift_margin depends on K alone, not on (REL, ABS)
+  T18 WIRING -- renderers, loaders, CLI mode=edge (the part that had none)
+  T19 ppr_power_table_run.py -- pool threading with NON-default values
 
 ONE ordering guarantee -- movers_report's oracle_id tiebreak -- is genuinely
 unfalsifiable: the function iterates `sorted(set(oracle_ids))` internally and
@@ -1265,6 +1267,265 @@ def t17_margin_k_only(tmp: Path) -> None:
     conn.close()
 
 
+# --------------------------------------------------------------------------
+# T18 -- WIRING: renderers, loaders, CLI, and the runner's pool threading
+# --------------------------------------------------------------------------
+def t18_wiring(tmp: Path) -> None:
+    """
+    The auditor found every symbol added by the composition commit was
+    UNPINNED -- format_edge_claim, load_oracle_id_list, --mode edge, and the
+    runner's pool parameters. That matters more than usual here: the one defect
+    that reached a commit message unverified in this workstream was a WIRING
+    failure (F6/F9 claimed but never applied), and wiring was exactly the part
+    with no test. These checks exist so a revert cannot pass silently.
+    """
+    print("\nT18 -- wiring: renderers, loaders, CLI, runner threading")
+    db = tmp / "t18.sqlite"
+    rows = []
+    for i in range(4):
+        rows += [("2026-01-01", f"W{i}", f"W{i}", 1.00),
+                 ("2026-01-04", f"W{i}", f"W{i}", 2.20)]
+    for i in range(6):
+        rows += [("2026-01-01", f"R{i:02d}", f"R{i}", 1.00),
+                 ("2026-01-04", f"R{i:02d}", f"R{i}", 2.00)]
+    for i in range(6, 30):
+        rows += [("2026-01-01", f"R{i:02d}", f"R{i}", 1.00),
+                 ("2026-01-04", f"R{i:02d}", f"R{i}", 1.00)]
+    for i in range(3):
+        rows += [("2026-01-01", f"O{i}", f"O{i}", 1.00),
+                 ("2026-01-04", f"O{i}", f"O{i}", 1.40)]
+    make_db(db, rows)
+
+    # --- load_oracle_id_list: all four accepted shapes, and the REFUSALS ---
+    bare = tmp / "bare.json"
+    bare.write_text(json.dumps(["a", "b"]), encoding="utf-8")
+    objs = tmp / "objs.json"
+    objs.write_text(json.dumps([{"oracle_id": "a"}, {"oracle_id": "b"}]),
+                    encoding="utf-8")
+    wrapped = tmp / "wrapped.json"
+    wrapped.write_text(json.dumps({"oracle_ids": ["a", "b"]}), encoding="utf-8")
+    cards = tmp / "cards.json"
+    cards.write_text(json.dumps({"cards": [{"oracle_id": "a"},
+                                           {"oracle_id": "b"}]}), encoding="utf-8")
+    for lbl, f_ in (("bare list", bare), ("list of objects", objs),
+                    ("{oracle_ids}", wrapped), ("{cards}", cards)):
+        check(f"T18 load_oracle_id_list accepts {lbl}",
+              pb.load_oracle_id_list(f_) == ["a", "b"],
+              str(pb.load_oracle_id_list(f_)))
+    # An unrecognized dict shape must RAISE, not silently yield [] -- an empty
+    # list would surface downstream as "no measurable B-random cards", blaming
+    # the archive for what is actually a malformed input.
+    badkey = tmp / "badkey.json"
+    badkey.write_text(json.dumps({"ids": ["a", "b"]}), encoding="utf-8")
+    check("T18 unrecognized dict key RAISES (never a silent empty list)",
+          _raises(pb.load_oracle_id_list, badkey))
+    singular = tmp / "singular.json"
+    singular.write_text(json.dumps({"oracle_id": "a"}), encoding="utf-8")
+    check("T18 singular 'oracle_id' key RAISES (a near-miss shape)",
+          _raises(pb.load_oracle_id_list, singular))
+    badrow = tmp / "badrow.json"
+    badrow.write_text(json.dumps([{"name": "no id"}]), encoding="utf-8")
+    check("T18 row without oracle_id RAISES", _raises(pb.load_oracle_id_list, badrow))
+
+    # --- format_edge_claim renders on BOTH paths ---
+    conn = pb.connect_readonly(db)
+    wl = [{"oracle_id": f"W{i}", "name": f"W{i}", "signal_strength": 10.0 - i}
+          for i in range(4)]
+    wres = pb.score_watchlist(conn, wl, "2026-01-01", 3, 4, 0.50, 1.00, 0)
+    res = pb.compare_to_null(conn, wres, [f"R{i:02d}" for i in range(30)],
+                             "2026-01-01", b_obvious=[f"O{i}" for i in range(3)],
+                             window_days=3, r=200, seed=7, tolerance_days=0)
+    txt = pb.format_edge_claim(res)
+    for frag in ("EDGE CLAIM", "precision@k", "median uplift",
+                 "vs B-random", "vs B-obvious", "percentile"):
+        check(f"T18 edge render contains {frag!r}", frag in txt)
+    # The NULL-UNAVAILABLE path must still render the deltas and the note --
+    # they are computed before the null is attempted, so an early return that
+    # dropped them would be the same exists-but-does-not-bind-on-all-paths
+    # defect the composition fix was for.
+    res_u = pb.compare_to_null(conn, wres, ["R00"], "2026-01-01", b_obvious=[],
+                               window_days=3, r=10, seed=7, tolerance_days=0)
+    txt_u = pb.format_edge_claim(res_u)
+    check("T18 unavailable-null path still renders the B-random delta",
+          "NULL UNAVAILABLE" in txt_u and "vs B-random" in txt_u, txt_u[:120])
+    check("T18 unavailable-null path still renders the b_obvious note",
+          "b_obvious supplied but empty" in txt_u, txt_u[:200])
+
+    # --- CLI mode=edge is actually wired ---
+    wl_f = tmp / "cli_wl.json"
+    wl_f.write_text(json.dumps({"watchlist": [
+        {"oracle_id": f"W{i}", "name": f"W{i}", "revival_strength": 10.0 - i}
+        for i in range(4)]}), encoding="utf-8")
+    br_f = tmp / "cli_br.json"
+    br_f.write_text(json.dumps([f"R{i:02d}" for i in range(30)]), encoding="utf-8")
+    out_f = tmp / "cli_out.json"
+    rc = pb.main(["--db", str(db), "--mode", "edge", "--t0", "2026-01-01",
+                  "--window", "3", "--tolerance", "0", "--k", "4",
+                  "--watchlist", str(wl_f), "--b-random", str(br_f),
+                  "--r", "200", "--json-out", str(out_f)])
+    check("T18 CLI --mode edge exits 0", rc == 0, str(rc))
+    check("T18 CLI edge json-out exists", out_f.exists())
+    payload = json.loads(out_f.read_text(encoding="utf-8"))
+    # json-out must carry BOTH halves -- mode=watchlist persists the per-card
+    # rows and drop census, and edge mode must not lose them.
+    check("T18 CLI edge json-out carries the edge claim AND the watchlist rows",
+          "edge" in payload and "watchlist" in payload
+          and len(payload["watchlist"]["cards"]) == 4,
+          str(sorted(payload)))
+    check("T18 CLI edge percentile is present in the payload",
+          payload["edge"]["percentile_vs_null"]["median_uplift"] is not None)
+    # Missing required args must error, not half-run.
+    # argparse raises SystemExit, which is a BaseException -- `_raises` catches
+    # only Exception, so it would escape and kill the run rather than fail a check.
+    def _exits(fn, *args):
+        try:
+            fn(*args)
+            return False
+        except BaseException:
+            return True
+    check("T18 CLI edge without --b-random errors",
+          _exits(pb.main, ["--db", str(db), "--mode", "edge",
+                           "--t0", "2026-01-01", "--watchlist", str(wl_f)]))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T19 -- ppr_power_table_run.py: pool threading + derived provenance
+# --------------------------------------------------------------------------
+def t19_runner(tmp: Path) -> None:
+    """
+    The runner had NO test at all, so its pool-parameter threading and its
+    derived-provenance logic were unpinned -- and every pool call site in this
+    suite passed values byte-identical to the library defaults, so deleting the
+    parameters entirely would have gone unnoticed. Uses NON-default values
+    throughout, which is the whole point.
+    """
+    print("\nT19 -- runner: pool threading with NON-default values")
+    import ppr_power_table_run as run
+
+    # --- the loaders, on synthetic bulk ---
+    dc = tmp / "default-cards.json"
+    dc.write_text("[\n" + ",\n".join(json.dumps(c) for c in [
+        # Same oracle_id, two printings -- min() must win, and the DIGITAL and
+        # non-paper printings must be ignored as first-printing evidence.
+        {"oracle_id": "x", "released_at": "2010-01-01", "games": ["paper"]},
+        {"oracle_id": "x", "released_at": "2020-01-01", "games": ["paper"]},
+        {"oracle_id": "y", "released_at": "1995-01-01", "games": ["mtgo"]},
+        {"oracle_id": "y", "released_at": "2015-01-01", "games": ["paper"]},
+        {"oracle_id": "z", "released_at": "1990-01-01", "games": ["paper"],
+         "digital": True},
+        {"oracle_id": "z", "released_at": "2018-01-01", "games": ["paper"]},
+    ]) + "\n]\n", encoding="utf-8")
+    first = run.load_first_printing(dc)
+    check("T19 first-printing takes min() over paper printings",
+          first["x"] == "2010-01-01", str(first.get("x")))
+    check("T19 non-paper printings are ignored as first-printing evidence",
+          first["y"] == "2015-01-01", str(first.get("y")))
+    check("T19 digital printings are ignored as first-printing evidence",
+          first["z"] == "2018-01-01", str(first.get("z")))
+
+    oc = tmp / "oracle_cards.json"
+    oc.write_text(json.dumps([
+        {"oracle_id": "x", "legalities": {"commander": "legal"}},
+        {"oracle_id": "y", "legalities": {"modern": "legal"}},
+        {"oracle_id": "z", "legalities": {}}]), encoding="utf-8")
+    legal = run.load_legalities(oc)
+    check("T19 legalities load per oracle_id",
+          legal["x"] == {"commander": "legal"} and legal["z"] == {},
+          str(legal))
+
+    # --- pool threading with NON-DEFAULT values (defaults: 3.00 / 730) ---
+    db = tmp / "t19.sqlite"
+    make_db(db, [("2026-01-10", "x", "X", 4.00),    # over a $3 ceiling, under $5
+                 ("2026-01-10", "y", "Y", 0.50),
+                 ("2026-01-10", "z", "Z", 0.50)])
+    conn = pb.connect_readonly(db)
+    graph = {"x", "y", "z"}
+    # ceiling 5.00 (NOT the 3.00 default) admits x; commander-only excludes y.
+    pool = pb.build_b_random_pool(conn, "2026-01-10", first, legal, graph,
+                                  price_ceiling=5.00, min_age_days=365,
+                                  formats=("commander",))
+    check("T19 non-default price_ceiling binds (x at $4.00 admitted)",
+          "x" in pool, str(pool))
+    check("T19 non-default formats binds (modern-only y excluded under "
+          "commander-only)", "y" not in pool, str(pool))
+    check("T19 empty legalities still fails closed", "z" not in pool, str(pool))
+    # Same call at the DEFAULT ceiling must exclude x -- proving the parameter
+    # is what did the work, not a coincidence of the fixture.
+    pool_default_ceiling = pb.build_b_random_pool(
+        conn, "2026-01-10", first, legal, graph, price_ceiling=3.00,
+        min_age_days=365, formats=("commander",))
+    check("T19 default ceiling EXCLUDES x (so the parameter is load-bearing)",
+          "x" not in pool_default_ceiling, str(pool_default_ceiling))
+    # min_age_days binds: x first-printed 2010, so a 30-year floor excludes it.
+    pool_old = pb.build_b_random_pool(conn, "2026-01-10", first, legal, graph,
+                                      price_ceiling=5.00, min_age_days=365 * 30,
+                                      formats=("commander",))
+    check("T19 non-default min_age_days binds", "x" not in pool_old, str(pool_old))
+    conn.close()
+
+    # --- the RULE-1 disclosure must be present (it was once claimed, not made) ---
+    src = Path(run.__file__).read_text(encoding="utf-8")
+    check("T19 RULE-1 disclosure present in the runner",
+          "RULE-1 DISCLOSURE" in src)
+    check("T19 disclosure names BOTH global mutations it makes",
+          "sys.path" in src and "__main__" in src)
+    # And the CLI must actually expose the pool parameters.
+    for flag in ("--price-ceiling", "--min-age-days", "--formats"):
+        check(f"T19 runner CLI exposes {flag}", flag in src)
+
+    # E6 GAP: exposing a flag and THREADING it are different things -- and
+    # "claimed but never wired" is the one defect that reached a commit message
+    # unverified in this workstream. Testing build_b_random_pool directly cannot
+    # catch an unthreaded main(). So drive main() itself and capture what it
+    # actually passes, stubbing the heavy graph load and the power table.
+    captured = {}
+    real_pool, real_pt, real_graph = (pb.build_b_random_pool, pb.power_table,
+                                      run.load_graph_nodes)
+    try:
+        run.load_graph_nodes = lambda root: {"x", "y", "z"}
+        def _spy(conn, t0, first_, legal_, nodes, **kw):
+            captured.update(kw)
+            return ["x"]
+        pb.build_b_random_pool = _spy
+        pb.power_table = lambda conn, pool, t0, **kw: {
+            "cells": [], "drop_census": {}, "pool_requested": len(pool),
+            "pool_measurable": len(pool), "pool_dropped": 0, "seed": kw.get("seed"),
+            "r": kw.get("r"), "drop_date": t0, "window_days": kw.get("window_days"),
+            "tolerance_days": kw.get("tolerance_days"), "grid_rel": [],
+            "grid_abs": [], "grid_k": [], "uplift_null_by_k": {},
+            "uplift_null_note": "", "seed_note": "", "caveat": ""}
+        rc = run.main(["--root", str(tmp), "--db", "t19.sqlite",
+                       "--t0", "2026-01-10", "--window", "3",
+                       "--price-ceiling", "7.25", "--min-age-days", "111",
+                       "--formats", "legacy,vintage",
+                       "--json-out", str(tmp / "r.json"),
+                       "--txt-out", str(tmp / "r.txt")])
+        check("T19 runner main() exits 0", rc == 0, str(rc))
+        # NON-DEFAULT values throughout, so passing the library defaults instead
+        # would fail -- which is exactly what an unthreaded main() would do.
+        check("T19 main() THREADS --price-ceiling into the pool builder",
+              captured.get("price_ceiling") == 7.25, str(captured.get("price_ceiling")))
+        check("T19 main() THREADS --min-age-days into the pool builder",
+              captured.get("min_age_days") == 111, str(captured.get("min_age_days")))
+        check("T19 main() THREADS --formats into the pool builder",
+              captured.get("formats") == ("legacy", "vintage"),
+              str(captured.get("formats")))
+        # Provenance must be DERIVED from those values, not hardcoded prose.
+        prov = json.loads((tmp / "r.json").read_text(encoding="utf-8"))["provenance"]
+        check("T19 provenance records the ACTUAL pool parameters",
+              prov["price_ceiling"] == 7.25 and prov["min_age_days"] == 111
+              and prov["formats"] == ["legacy", "vintage"], str(prov))
+        check("T19 provenance pool_definition is derived, not hardcoded prose",
+              "$7.25" in prov["pool_definition"]
+              and "111d" in prov["pool_definition"]
+              and "legacy|vintage" in prov["pool_definition"],
+              prov["pool_definition"])
+    finally:
+        pb.build_b_random_pool, pb.power_table = real_pool, real_pt
+        run.load_graph_nodes = real_graph
+
+
 # T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
 # live archive filename may appear below it (in the CLI default and this note)
 # without tripping the abstention check. The live DB is named
@@ -1294,6 +1555,8 @@ def main() -> int:
         t15_pool_builder(tmp)
         t16_compare_to_null(tmp)
         t17_margin_k_only(tmp)
+        t18_wiring(tmp)
+        t19_runner(tmp)
 
     print("\n" + "=" * 70)
     if FAILURES:

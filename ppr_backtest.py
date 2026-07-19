@@ -373,7 +373,19 @@ def load_oracle_id_list(path: str | Path) -> list[str]:
     """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict):
-        data = data.get("oracle_ids", data.get("cards", []))
+        # RAISE on an unrecognized shape rather than defaulting to []. A silent
+        # empty list surfaces downstream as "no measurable B-random cards",
+        # misattributing a malformed-input error to an empty archive -- the same
+        # silent-empty conflation this module fixes elsewhere.
+        for key in ("oracle_ids", "cards"):
+            if key in data:
+                data = data[key]
+                break
+        else:
+            raise ValueError(
+                f"{path}: object has no 'oracle_ids' or 'cards' key (found "
+                f"{sorted(data)[:6]}); pass a list, or an object with one of "
+                f"those keys")
     out = []
     for i, row in enumerate(data):
         if isinstance(row, str):
@@ -524,7 +536,9 @@ def _pctl(sorted_xs: Sequence[float], p: float) -> float:
     (`ceil(p/100 * n)`). They diverge by one at even n: at p50, n=20 this
     returns 0-indexed position 10, while textbook nearest-rank gives 1-indexed
     rank 10 == 0-indexed position 9. Named accurately so nobody assumes the
-    textbook definition when reconciling against another tool.
+    textbook definition when reconciling against another tool. Note also that
+    Python's `round` is banker's rounding, so a .5 index ties to even: at n=22,
+    p50 gives index 10, not 11.
     """
     if not sorted_xs:
         raise ValueError("_pctl: empty")
@@ -940,9 +954,22 @@ def format_edge_claim(res: dict[str, Any]) -> str:
          f"  watchlist: measurable={o['n_measurable']} dropped={o['n_dropped']}"
          f"  k_requested={res['k_requested']} k_effective={res['k_effective']}",
          ""]
+    def _tail(lines):
+        # Baseline deltas and the b_obvious note are valid on EVERY path,
+        # including the null-unavailable one -- they are computed before the
+        # null is attempted. Rendering them only on the happy path would repeat
+        # the exists-but-does-not-bind-on-all-paths shape this fix was for.
+        lines += [f"  median uplift vs B-random: "
+                  f"{f(res['median_uplift_vs_b_random'], '+.4f')}",
+                  f"  median uplift vs B-obvious: "
+                  f"{f(res['median_uplift_vs_b_obvious'], '+.4f')}"]
+        if res.get("b_obvious_note"):
+            lines.append(f"  !! {res['b_obvious_note']}")
+        return lines
+
     if res.get("null") is None:
         L.append(f"  NULL UNAVAILABLE: {res.get('unavailable_reason')}")
-        return "\n".join(L)
+        return "\n".join(_tail(L))
     n = res["null"]
     p = res["percentile_vs_null"]
     L += [f"  {'statistic':<22} {'observed':>10} {'null p50':>10} "
@@ -959,14 +986,9 @@ def format_edge_claim(res: dict[str, Any]) -> str:
           f"  null hit rate: {f(n['null_hit_rate'])}   "
           f"pool: {n['pool_size']}   "
           f"draws: precision@{n['k_for_precision']}, uplift@{n['n_for_uplift']}",
-          f"  median uplift vs B-random: "
-          f"{f(res['median_uplift_vs_b_random'], '+.4f')}",
-          f"  median uplift vs B-obvious: "
-          f"{f(res['median_uplift_vs_b_obvious'], '+.4f')}",
-          "",
-          f"  !! {res['note']}"]
-    if res.get("b_obvious_note"):
-        L.append(f"  !! {res['b_obvious_note']}")
+          ]
+    L = _tail(L)
+    L += ["", f"  !! {res['note']}"]
     return "\n".join(L)
 
 
@@ -1044,6 +1066,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(format_watchlist_table(wres, a.limit))
             print()
             print(format_edge_claim(res))
+            # Persist the per-card rows and drop census too -- mode=watchlist
+            # captures them via --json-out, and edge mode must not lose them.
+            res = {"edge": res, "watchlist": wres}
         elif a.mode == "watchlist":
             if not a.watchlist:
                 p.error("--watchlist is required for mode=watchlist")
