@@ -165,7 +165,9 @@ Giant Growth     set=msh  released_at=2026-06-26  reprint=True
 
 Filtering on that field excludes a card *because it was reprinted* — and frequently-reprinted eternal staples are exactly the revival-candidate class the thesis is about. The bias ran against the hypothesis's own target population, so the null would have been estimated on a systematically wrong universe.
 
-**Corrected method:** stream all 115,724 printings in `default-cards.json` and take `min(released_at)` per `oracle_id` over **paper, non-digital** printings only (excluding digital-only and non-paper releases from first-printing evidence). 37,100 of 38,178 oracle_ids resolve a paper first-printing date; the 1,078 that do not are digital-only cards, correctly ineligible for a paper-price pool anyway.
+**Corrected method:** stream `default-cards.json` and take `min(released_at)` per `oracle_id` over **paper, non-digital** printings only (excluding digital-only and non-paper releases from first-printing evidence). 37,100 of 38,178 oracle_ids resolve a paper first-printing date; the 1,078 that do not are digital-only cards, correctly ineligible for a paper-price pool anyway.
+
+*Counting note for §4:* 115,724 printings carry a top-level `oracle_id`; a further 81 (split / reversible cards) carry it on `card_faces` instead, for 115,805 inclusive. Verified immaterial here — the inclusive variant yields identical pool counts at every layer, since those 81 shift no `min(released_at)`. §4 should pick one convention explicitly rather than inherit it. Likewise the age cutoff is a fixed calendar date (2024-07-19), *not* anchor-relative; the @07-16 pool is 15,793 under either convention, so §4 must choose deliberately.
 
 **Effect of the correction — strictly additive:** the 2-year in-graph pool goes **14,745 → 15,793**. **1,048 cards recovered, 0 dropped.** The recovered set is precisely the predicted class — ranked by printing count: Swords to Plowshares (88 printings), Terramorphic Expanse (64), Giant Growth (57), Solemn Simulacrum (54), Cultivate (51), Path to Exile (50), Rampant Growth (49), Mind Stone (43), Swiftfoot Boots (43), Commander's Sphere (43).
 
@@ -189,7 +191,7 @@ Sensitivity to the age cutoff (all other filters held, in-graph): @07-16 — 1y 
 
 Within the 2-year @07-16 pool: 14,493 under $1, 1,300 in $1–3.
 
-**B-reprint pool (for §4F), Marvel edition:** **65 of the 314** `msh`/`mar` cards have a true earlier paper printing. (An earlier revision said 45, computed from the same faulty representative-printing date; it silently missed 19–20 real reprints including Path to Exile, Chaos Warp, Beast Within and Giant Growth. The four cards previously cited as examples all happened to have old representative printings, which concealed the failure.) Ample for a sanity check *if* the Marvel path proceeds. Note the same 90-day-history dependency applies.
+**B-reprint pool (for §4F), Marvel edition:** **65 of the 314** `msh`/`mar` cards have a true earlier paper printing. (An earlier revision said 45, computed from the same faulty representative-printing date; it silently missed exactly 20 real reprints, including Path to Exile, Chaos Warp, Beast Within and Giant Growth. The four cards previously cited as examples all happened to have old representative printings, which concealed the failure.) Ample for a sanity check *if* the Marvel path proceeds. Note the same 90-day-history dependency applies.
 
 **Null base rate, measured (the §0 payload, first estimate).** Over the corrected 15,793-card pool (all 4/4 measurable — **zero drops**), at the §8.2 provisional thresholds:
 
