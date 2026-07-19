@@ -143,19 +143,25 @@ Caveat 1 is exactly the "silently biased base rate" §8.4 says to stop for: it i
 
 ## §3.5 Baseline pool sizing
 
-B-random pool built deterministically from the archive + bulk, filtered as §5 describes. Eligibility layered (all measured at `t0 = 2026-07-16`; "eternal-playable" = legal in any of commander / legacy / vintage / modern; "old" = `released_at` ≤ 2024-07-19, i.e. ≥ 2 years):
+B-random pool built deterministically from the archive + bulk, filtered as §5 describes. "Eternal-playable" = legal in any of commander / legacy / vintage / modern; "old" = `released_at` ≤ 2024-07-19, i.e. ≥ 2 years.
 
-| filter stage | cards |
-|---|---|
-| priced (non-NULL `usd`) | 31,982 |
-| + cheap (`usd` < $3.00) | 28,611 |
-| + eternal-playable | 26,667 |
-| + old (≥ 2 years) | 21,982 |
-| + present in a synergy graph | **14,741** |
+**The pool is date-parameterised** — eligibility is evaluated against a chosen `t0`, and membership shifts day to day as prices move and new cards enter. Both anchor dates are therefore reported explicitly:
 
-**The B-random pool is ~14.7k cards.** That is comfortably large for the §4E bootstrap — drawing R=2000 size-20 watchlists from 14.7k is nowhere near exhausting the pool, so the resampled null will be well-behaved. Sensitivity to the age cutoff (all other filters held, in-graph): 1y → 16,715; 2y → 14,741; 3y → 12,536; 5y → 9,464. Every setting leaves an ample pool, so the age cutoff can be chosen on domain grounds rather than statistical ones.
+| filter stage | @ 2026-07-19 (latest) | @ 2026-07-16 (null-probe `t0`) |
+|---|---|---|
+| priced (non-NULL `usd`) | 31,982 | 31,986 |
+| + cheap (`usd` < $3.00) | 28,611 | 28,624 |
+| + eternal-playable | 26,667 | 26,684 |
+| + old (≥ 2 years) | 21,982 | 21,993 |
+| + present in a synergy graph | **14,741** | **14,745** |
 
-Within the 2-year pool: 13,522 cards under $1, 1,219 in $1–3.
+**The B-random pool is ~14.7k cards at either anchor.** That is comfortably large for the §4E bootstrap — drawing R=2000 size-20 watchlists from 14.7k is nowhere near exhausting the pool, so the resampled null will be well-behaved.
+
+**The two pools are not interchangeable at card level.** The net difference is only 4 cards, but the *symmetric* difference is **30** (17 leave, 13 enter) — a card-level result computed at one anchor does not transfer to the other. §4 must take `t0` as an argument and rebuild the pool per run; it must never cache "the" pool. Everything below in §3.5 and all of §3.6 is computed on the **14,745-card 2026-07-16 pool**, since that is the `t0` of the movement probe.
+
+Sensitivity to the age cutoff (all other filters held, in-graph): @07-19 — 1y → 16,715; 2y → 14,741; 3y → 12,536; 5y → 9,464. @07-16 — 1y → 16,720; 2y → 14,745; 3y → 12,538; 5y → 9,468. Every setting leaves an ample pool, so the age cutoff can be chosen on domain grounds rather than statistical ones.
+
+Within the 2-year pool: 13,522 under $1 / 1,219 in $1–3 @07-19; 13,537 under $1 / 1,208 in $1–3 @07-16.
 
 **B-reprint pool (for §4F), Marvel edition:** of the 314 `msh`/`mar` cards, **45 have an earlier printing** (bulk `released_at` < 2026-06-26) — Counterspell, Archangel of Thune, Dauthi Voidwalker, Aurelia, and so on. Ample for a sanity check *if* the Marvel path proceeds. Note the same 90-day-history dependency applies.
 
@@ -176,7 +182,7 @@ Percent-move distribution over 3 days: median +0.0000, p90 +0.067, p95 +0.111, p
 
 Not asked for by §3, but it falls directly out of §3.1 + §3.5 and bears on §8.2, so it is reported rather than silently encoded.
 
-`hit = (pct ≥ 50%) AND (abs ≥ $1.00)` on a universe capped at $3.00 is a **much** harder test than it reads. A card must be at **$2.00 or more at `t0`** for a bare +50% move to clear a $1.00 floor. In the B-random pool:
+`hit = (pct ≥ 50%) AND (abs ≥ $1.00)` on a universe capped at $3.00 is a **much** harder test than it reads. A card must be at **$2.00 or more at `t0`** for a bare +50% move to clear a $1.00 floor. In the B-random pool (14,745 cards, `t0` = 2026-07-16):
 
 | ABS_FLOOR | implied min `t0` at REL=50% | pool cards eligible to hit on a bare-threshold move |
 |---|---|---|
