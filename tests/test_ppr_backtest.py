@@ -1034,8 +1034,16 @@ def t16_compare_to_null(tmp: Path) -> None:
     check("T16 k_effective is min(k, n_measurable) == 3",
           cmp_["k_requested"] == 20 and cmp_["k_effective"] == 3,
           f"{cmp_['k_requested']}/{cmp_['k_effective']}")
-    check("T16 null is drawn at k_effective, not k_requested",
-          cmp_["null"]["k"] == 3, str(cmp_["null"]["k"]))
+    # TWO nulls at TWO sizes. precision@K is a top-k statistic so its null is
+    # drawn at k_effective; median uplift is computed over ALL n measurable
+    # cards, so its null must be drawn at n. Here both are 3, so the sizes
+    # coincide -- the divergent case is pinned separately below.
+    check("T16 precision null is drawn at k_effective, not k_requested",
+          cmp_["null"]["k_for_precision"] == 3,
+          str(cmp_["null"]["k_for_precision"]))
+    check("T16 uplift null is drawn at n_measurable",
+          cmp_["null"]["n_for_uplift"] == 3 and cmp_["n_for_uplift_null"] == 3,
+          str(cmp_["null"]["n_for_uplift"]))
     # HAND: 6 of 30 B-random cards hit -> 0.20.
     check("T16 null hit rate == 0.20",
           abs(cmp_["null"]["null_hit_rate"] - 0.20) < 1e-12,
@@ -1087,7 +1095,18 @@ def t16_compare_to_null(tmp: Path) -> None:
           str(cmp_f["percentile_vs_null"]))
     check("T16 b_obvious omitted -> delta is None, never a silent 0.0",
           cmp_f["median_uplift_vs_b_obvious"] is None
-          and "b_obvious" not in cmp_f["baselines"])
+          and "b_obvious" not in cmp_f["baselines"]
+          and "b_obvious_note" not in cmp_f)
+    # "not supplied" and "supplied but empty" both yield a None delta, so they
+    # must be DISTINGUISHABLE some other way -- otherwise a caller who passed an
+    # empty list gets the same silent None as one who passed nothing.
+    cmp_e = pb.compare_to_null(conn, wres, [f"R{i:02d}" for i in range(30)],
+                               "2026-01-01", b_obvious=[], window_days=3,
+                               r=50, seed=7, tolerance_days=0)
+    check("T16 b_obvious=[] is distinguishable from b_obvious omitted",
+          cmp_e["median_uplift_vs_b_obvious"] is None
+          and cmp_e.get("b_obvious_note") == "b_obvious supplied but empty",
+          str(cmp_e.get("b_obvious_note")))
     # Determinism of the assembled claim.
     cmp_2 = pb.compare_to_null(
         conn, wres, [f"R{i:02d}" for i in range(30)], "2026-01-01",
@@ -1095,6 +1114,77 @@ def t16_compare_to_null(tmp: Path) -> None:
         tolerance_days=0)
     check("T16 comparison is byte-identical under the same seed",
           json.dumps(cmp_, sort_keys=True) == json.dumps(cmp_2, sort_keys=True))
+    # THE DIVERGENT CASE (auditor finding): when n_measurable > k, the two
+    # statistics need DIFFERENT null sizes, and getting this half-right is worse
+    # than not doing it -- an n-sample median compared against a distribution of
+    # k-sample medians has the wrong spread, so the percentile is wrong in a way
+    # that looks entirely reasonable. Watchlist of 12 measurable, k=5.
+    db2 = tmp / "t16_diverge.sqlite"
+    rows2 = []
+    for i in range(4):
+        rows2 += [("2026-01-01", f"V{i:02d}", f"V{i}", 1.00),
+                  ("2026-01-04", f"V{i:02d}", f"V{i}", 2.00)]
+    for i in range(4, 12):
+        rows2 += [("2026-01-01", f"V{i:02d}", f"V{i}", 1.00),
+                  ("2026-01-04", f"V{i:02d}", f"V{i}", 1.00)]
+    for i in range(6):
+        rows2 += [("2026-01-01", f"S{i:02d}", f"S{i}", 1.00),
+                  ("2026-01-04", f"S{i:02d}", f"S{i}", 2.00)]
+    for i in range(6, 10):
+        rows2 += [("2026-01-01", f"S{i:02d}", f"S{i}", 0.20),
+                  ("2026-01-04", f"S{i:02d}", f"S{i}", 0.60)]
+    for i in range(10, 30):
+        rows2 += [("2026-01-01", f"S{i:02d}", f"S{i}", 1.00),
+                  ("2026-01-04", f"S{i:02d}", f"S{i}", 1.00)]
+    make_db(db2, rows2)
+    c2 = pb.connect_readonly(db2)
+    wl2 = [{"oracle_id": f"V{i:02d}", "name": f"V{i}", "signal_strength": 100.0 - i}
+           for i in range(12)]
+    w2 = pb.score_watchlist(c2, wl2, "2026-01-01", 3, 5, 0.50, 1.00, 0)
+    cmp_d = pb.compare_to_null(c2, w2, [f"S{i:02d}" for i in range(30)],
+                               "2026-01-01", window_days=3, r=500, seed=7,
+                               tolerance_days=0)
+    check("T16 DIVERGENT: n_measurable(12) > k(5), so the sizes must differ",
+          cmp_d["k_effective"] == 5 and cmp_d["n_for_uplift_null"] == 12,
+          f"k_eff={cmp_d['k_effective']} n_uplift={cmp_d['n_for_uplift_null']}")
+    check("T16 DIVERGENT: precision null at 5, uplift null at 12",
+          cmp_d["null"]["k_for_precision"] == 5
+          and cmp_d["null"]["n_for_uplift"] == 12,
+          f"{cmp_d['null']['k_for_precision']}/{cmp_d['null']['n_for_uplift']}")
+    # HAND (seed 7, R=500): observed precision@5 = 4/5 = 0.80 -> 99.8th
+    # percentile of the 5-draw null; observed uplift 0.00 (8 of 12 flat) ->
+    # 87.6th of the 12-draw null. Drawing the uplift null at 5 instead would
+    # move this number.
+    check("T16 DIVERGENT: precision@5 == 0.80 at the 99.8th percentile",
+          abs(w2["precision_at_k"] - 0.80) < 1e-12
+          and abs(cmp_d["percentile_vs_null"]["precision_at_k"] - 99.8) < 1e-9,
+          str(cmp_d["percentile_vs_null"]["precision_at_k"]))
+    check("T16 DIVERGENT: uplift percentile == 87.6 (read off the 12-draw null)",
+          abs(cmp_d["percentile_vs_null"]["median_uplift"] - 87.6) < 1e-9,
+          str(cmp_d["percentile_vs_null"]["median_uplift"]))
+    # D3: the REPORTED median_uplift_null block must also come from the 12-draw,
+    # not the 5-draw. HAND: the two distributions are clearly distinguishable --
+    # 12-draw p95 = 0.50, 5-draw p95 = 1.00. Asserting only the percentile would
+    # leave the reported distribution free to be the wrong one.
+    mun = cmp_d["null"]["median_uplift_null"]
+    check("T16 DIVERGENT: reported median_uplift_null is the 12-draw (p95 0.50)",
+          abs(mun["p95"] - 0.50) < 1e-12 and abs(mun["p90"] - 0.50) < 1e-12,
+          str(mun))
+    check("T16 DIVERGENT: reported uplift null is NOT the 5-draw (whose p95 is 1.00)",
+          mun["p95"] != 1.00)
+    # D2: the refusal must guard BOTH draws. A pool big enough for k_effective
+    # but too small for the uplift draw must still refuse -- otherwise the
+    # uplift null would be drawn from a pool that cannot support it.
+    cmp_r = pb.compare_to_null(c2, w2, [f"S{i:02d}" for i in range(8)],
+                               "2026-01-01", window_days=3, r=50, seed=7,
+                               tolerance_days=0)
+    check("T16 refuses when the pool is too small for the UPLIFT draw "
+          "even though k_effective would fit",
+          cmp_r["null"] is None
+          and "n_for_uplift_null=12" in cmp_r["unavailable_reason"],
+          str(cmp_r.get("unavailable_reason")))
+    c2.close()
+
     # Degenerate: a B-random pool too small for k_effective must REFUSE, not
     # quietly emit a null it cannot support.
     cmp_small = pb.compare_to_null(conn, wres, ["R00"], "2026-01-01",

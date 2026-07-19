@@ -362,6 +362,29 @@ def load_watchlist(path: str | Path,
     return out
 
 
+def load_oracle_id_list(path: str | Path) -> list[str]:
+    """
+    Load a human-supplied baseline list (B-obvious per §5, or B-reprint).
+
+    Accepts a bare JSON list of oracle_id strings, a list of objects carrying
+    `oracle_id`, or {"oracle_ids": [...]} / {"cards": [...]}. §5 is explicit
+    that the module SCORES B-obvious and must not try to infer what is
+    "obvious" -- so this is a loader with no selection logic of any kind.
+    """
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        data = data.get("oracle_ids", data.get("cards", []))
+    out = []
+    for i, row in enumerate(data):
+        if isinstance(row, str):
+            out.append(row)
+        elif isinstance(row, dict) and "oracle_id" in row:
+            out.append(row["oracle_id"])
+        else:
+            raise ValueError(f"row {i} has no oracle_id: {row!r}")
+    return out
+
+
 def score_watchlist(conn: sqlite3.Connection,
                     watchlist: Sequence[dict[str, Any]],
                     drop_date: str,
@@ -498,9 +521,10 @@ def _pctl(sorted_xs: Sequence[float], p: float) -> float:
     percentile is always an OBSERVED value, never a synthetic average.
 
     This is numpy's `method="nearest"`, NOT textbook nearest-rank
-    (`ceil(p/100 * n)`). They diverge by one index at even n -- p50 at n=20
-    gives index 11 here vs 10 for nearest-rank. Named accurately so nobody
-    assumes the textbook definition when reconciling against another tool.
+    (`ceil(p/100 * n)`). They diverge by one at even n: at p50, n=20 this
+    returns 0-indexed position 10, while textbook nearest-rank gives 1-indexed
+    rank 10 == 0-indexed position 9. Named accurately so nobody assumes the
+    textbook definition when reconciling against another tool.
     """
     if not sorted_xs:
         raise ValueError("_pctl: empty")
@@ -552,7 +576,11 @@ def power_table(conn: sqlite3.Connection,
         K, and a reader must not select a threshold cell by comparing it.
     It is therefore computed ONCE PER K and reported both in a separate
     `uplift_null_by_k` block and (for convenience) on each cell, flagged as
-    K-only. This also removes what used to be 38 of 40 identical bootstrap runs.
+    K-only. NOTE this does not reduce the number of bootstrap runs -- the
+    per-cell precision null still runs once per cell, and the by-K loop ADDS
+    one run per K (40 -> 42 on the committed grid). What it removes is the
+    redundant CONSUMPTION of a distribution, and the false impression that
+    the margin varies by threshold.
 
     Price deltas are computed ONCE per card and reused across all cells; only
     the classification changes per cell. Every cell uses the SAME seed, so the
@@ -665,13 +693,19 @@ def compare_to_null(conn: sqlite3.Connection,
       - the null distributions, and the observed values' PERCENTILE against
         them, which is the pre-registered form of the claim.
 
-    K-MATCHING (correctness trap): the null is drawn at `effective_k`, the k
-    `precision_at_k` actually used, NOT the requested k. A watchlist with 12
-    measurable cards scored "precision@20" is really precision@12; comparing
-    that to a 20-card null compares two different statistics. The drop census
-    makes short watchlists routine, so this is not a corner case.
+    SAMPLE-SIZE MATCHING (correctness trap, and it bites the two statistics at
+    DIFFERENT sizes -- getting this half-right is worse than not doing it):
+      * precision@K is computed over the top `effective_k` = min(k, n) rows, so
+        its null must be drawn at `effective_k`. A watchlist with 12 measurable
+        cards scored "precision@20" is really precision@12, and comparing that
+        to a 20-card null compares two different statistics.
+      * median uplift is computed over ALL n measurable cards, not the top k.
+        Its null must therefore be drawn at `n_measurable`. Drawing it at k
+        would compare an n-sample median against a distribution of k-sample
+        medians -- different spread, so the percentile would be wrong in a way
+        that looks perfectly reasonable.
+    The drop census makes short watchlists routine, so neither is a corner case.
     """
-    obs_pct = [c["pct_change"] for c in watchlist_result["cards"]]
     obs_hits = [c["hit"] for c in watchlist_result["cards"]]
     k_req = watchlist_result["k"]
     k_eff = effective_k(len(obs_hits), k_req)
@@ -679,8 +713,14 @@ def compare_to_null(conn: sqlite3.Connection,
     absf = watchlist_result["abs_floor"]
 
     rnd = score_pool(conn, b_random, drop_date, window_days, rel, absf, tolerance_days)
+    # `None` means "not supplied"; an EMPTY list means "supplied but empty",
+    # which is a different situation and must not silently read the same.
     obv = (score_pool(conn, b_obvious, drop_date, window_days, rel, absf,
                       tolerance_days) if b_obvious else None)
+    if b_obvious is not None and len(b_obvious) == 0:
+        out_b_obvious_note = "b_obvious supplied but empty"
+    else:
+        out_b_obvious_note = None
 
     out: dict[str, Any] = {
         "drop_date": drop_date, "window_days": window_days,
@@ -700,6 +740,8 @@ def compare_to_null(conn: sqlite3.Connection,
                          "n_dropped": rnd["n_dropped"]},
         },
     }
+    if out_b_obvious_note:
+        out["b_obvious_note"] = out_b_obvious_note
     if obv is not None:
         out["baselines"]["b_obvious"] = {
             "median_uplift": obv["median_uplift"], "hit_rate": obv["hit_rate"],
@@ -715,33 +757,42 @@ def compare_to_null(conn: sqlite3.Connection,
         None if (obv is None or w_up is None or obv["median_uplift"] is None)
         else w_up - obv["median_uplift"])
 
-    # The null, drawn at the MATCHED k.
+    # Two nulls at two sample sizes -- see the SAMPLE-SIZE MATCHING note above.
+    n_obs = len(obs_hits)
+    out["n_for_uplift_null"] = n_obs
     if rnd["n_measurable"] == 0 or k_eff == 0:
         out["null"] = None
         out["unavailable_reason"] = "no measurable B-random cards, or k_effective == 0"
         return out
-    if k_eff > rnd["n_measurable"]:
+    if k_eff > rnd["n_measurable"] or n_obs > rnd["n_measurable"]:
         out["null"] = None
         out["unavailable_reason"] = (
-            f"k_effective {k_eff} exceeds measurable B-random pool "
-            f"{rnd['n_measurable']}")
+            f"B-random pool ({rnd['n_measurable']} measurable) is smaller than "
+            f"the draw needed: k_effective={k_eff}, n_for_uplift_null={n_obs}")
         return out
 
     pool_hits = [is_hit(p, a, rel, absf)
                  for p, a in zip(rnd["pct_changes"], rnd["abs_changes"])]
-    nb = bootstrap_null(rnd["pct_changes"], pool_hits, k=k_eff, r=r, seed=seed)
+    # Precision null at k_effective.
+    nb_p = bootstrap_null(rnd["pct_changes"], pool_hits, k=k_eff, r=r, seed=seed)
+    # Uplift null at n_measurable. Reuses the same draw when the two sizes
+    # coincide, so nothing is recomputed in the common short-watchlist case.
+    nb_u = (nb_p if n_obs == k_eff
+            else bootstrap_null(rnd["pct_changes"], pool_hits, k=n_obs, r=r,
+                                seed=seed))
     out["null"] = {
-        "k": k_eff, "r": r, "seed": seed, "pool_size": nb["pool_size"],
-        "null_hit_rate": nb["null_hit_rate"],
-        "precision_at_k_null": nb["precision_at_k_null"],
-        "median_uplift_null": nb["median_uplift_null"],
+        "k_for_precision": k_eff, "n_for_uplift": n_obs,
+        "r": r, "seed": seed, "pool_size": nb_p["pool_size"],
+        "null_hit_rate": nb_p["null_hit_rate"],
+        "precision_at_k_null": nb_p["precision_at_k_null"],
+        "median_uplift_null": nb_u["median_uplift_null"],
     }
     out["percentile_vs_null"] = {
         "precision_at_k": (None if watchlist_result["precision_at_k"] is None
-                           else percentile_of(nb["_precisions"],
+                           else percentile_of(nb_p["_precisions"],
                                               watchlist_result["precision_at_k"])),
         "median_uplift": (None if w_up is None
-                          else percentile_of(nb["_uplifts"], w_up)),
+                          else percentile_of(nb_u["_uplifts"], w_up)),
     }
     out["note"] = ("Percentiles are the share of the resampled null at or below "
                    "the observed value. An edge claim is a percentile, not a "
@@ -877,6 +928,48 @@ def format_watchlist_table(res: dict[str, Any], limit: int = 30) -> str:
     return "\n".join(L)
 
 
+def format_edge_claim(res: dict[str, Any]) -> str:
+    """Render the composed §4D/§4E claim. Percentiles first -- they ARE the
+    claim; the raw observed numbers alone are what §0 warns against."""
+    def f(x, spec=".4f"):
+        return "n/a" if x is None else format(x, spec)
+    o = res["observed"]
+    L = [f"EDGE CLAIM  drop={res['drop_date']}  window={res['window_days']}d",
+         f"  thresholds: pct>={res['rel_threshold']:.0%} AND "
+         f"abs>=${res['abs_floor']:.2f}   seed={res['seed']}  R={res['r']}",
+         f"  watchlist: measurable={o['n_measurable']} dropped={o['n_dropped']}"
+         f"  k_requested={res['k_requested']} k_effective={res['k_effective']}",
+         ""]
+    if res.get("null") is None:
+        L.append(f"  NULL UNAVAILABLE: {res.get('unavailable_reason')}")
+        return "\n".join(L)
+    n = res["null"]
+    p = res["percentile_vs_null"]
+    L += [f"  {'statistic':<22} {'observed':>10} {'null p50':>10} "
+          f"{'null p95':>10} {'percentile':>11}",
+          f"  {'precision@k':<22} {f(o['precision_at_k']):>10} "
+          f"{f(n['precision_at_k_null']['p50']):>10} "
+          f"{f(n['precision_at_k_null']['p95']):>10} "
+          f"{f(p['precision_at_k'], '.1f'):>10}%",
+          f"  {'median uplift':<22} {f(o['median_uplift']):>10} "
+          f"{f(n['median_uplift_null']['p50']):>10} "
+          f"{f(n['median_uplift_null']['p95']):>10} "
+          f"{f(p['median_uplift'], '.1f'):>10}%",
+          "",
+          f"  null hit rate: {f(n['null_hit_rate'])}   "
+          f"pool: {n['pool_size']}   "
+          f"draws: precision@{n['k_for_precision']}, uplift@{n['n_for_uplift']}",
+          f"  median uplift vs B-random: "
+          f"{f(res['median_uplift_vs_b_random'], '+.4f')}",
+          f"  median uplift vs B-obvious: "
+          f"{f(res['median_uplift_vs_b_obvious'], '+.4f')}",
+          "",
+          f"  !! {res['note']}"]
+    if res.get("b_obvious_note"):
+        L.append(f"  !! {res['b_obvious_note']}")
+    return "\n".join(L)
+
+
 def format_power_table(pt: dict[str, Any]) -> str:
     L = [f"POWER TABLE  drop={pt['drop_date']}  window={pt['window_days']}d  "
          f"seed={pt['seed']}  R={pt['r']}",
@@ -913,7 +1006,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         epilog="The live archive holds 4 days. This calibrates the instrument; "
                "it supports no thesis verdict.")
     p.add_argument("--db", default="price_history.sqlite")
-    p.add_argument("--mode", choices=("movers", "watchlist"), default="movers")
+    p.add_argument("--mode", choices=("movers", "watchlist", "edge"),
+                   default="movers",
+                   help="edge = the composed §4D/§4E claim (watchlist scored "
+                        "AND its percentile against the resampled null)")
     p.add_argument("--t0", required=True, help="start date / drop date YYYY-MM-DD")
     p.add_argument("--window", type=int, default=DEFAULT_SETTLE_DAYS)
     p.add_argument("--tolerance", type=int, default=DEFAULT_TOLERANCE_DAYS)
@@ -922,12 +1018,33 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--rel", type=float, default=DEFAULT_REL_THRESHOLD)
     p.add_argument("--abs-floor", type=float, default=DEFAULT_ABS_FLOOR)
     p.add_argument("--limit", type=int, default=25)
+    p.add_argument("--b-random", help="JSON list of B-random oracle_ids "
+                                      "(mode=edge)")
+    p.add_argument("--b-obvious", help="JSON list of B-obvious oracle_ids "
+                                       "(mode=edge, optional)")
+    p.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    p.add_argument("--r", type=int, default=DEFAULT_BOOTSTRAP_R)
     p.add_argument("--json-out", help="write the machine-readable result here")
     a = p.parse_args(argv)
 
     conn = connect_readonly(a.db)
     try:
-        if a.mode == "watchlist":
+        if a.mode == "edge":
+            if not (a.watchlist and a.b_random):
+                p.error("--watchlist and --b-random are required for mode=edge")
+            wl = load_watchlist(a.watchlist)
+            wres = score_watchlist(conn, wl, a.t0, a.window, a.k,
+                                   a.rel, a.abs_floor, a.tolerance)
+            res = compare_to_null(
+                conn, wres, load_oracle_id_list(a.b_random), a.t0,
+                b_obvious=(load_oracle_id_list(a.b_obvious) if a.b_obvious
+                           else None),
+                window_days=a.window, r=a.r, seed=a.seed,
+                tolerance_days=a.tolerance)
+            print(format_watchlist_table(wres, a.limit))
+            print()
+            print(format_edge_claim(res))
+        elif a.mode == "watchlist":
             if not a.watchlist:
                 p.error("--watchlist is required for mode=watchlist")
             wl = load_watchlist(a.watchlist)

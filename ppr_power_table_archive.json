@@ -552,9 +552,18 @@
   "provenance": {
     "archive_span_days": 4,
     "first_printing_source": "default-cards.json min(released_at), paper non-digital",
+    "formats": [
+      "commander",
+      "legacy",
+      "vintage",
+      "modern"
+    ],
     "generator": "ppr_power_table_run.py",
     "legality_source": "oracle_cards.json",
-    "pool_definition": "cheap<$3.00 AND eternal-playable (commander|legacy|vintage|modern) AND first paper printing >= 2y old AND present in a synergy graph"
+    "min_age_days": 730,
+    "pool_definition": "usd < $3.00 AND legal in ANY of (commander|legacy|vintage|modern) AND first paper printing >= 730d old AND present in a synergy graph",
+    "pool_size": 15793,
+    "price_ceiling": 3.0
   },
   "r": 2000,
   "seed": 20260719,

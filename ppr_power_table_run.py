@@ -17,6 +17,20 @@ as plain data, so it stays pure, fast and unit-testable. All the heavy, messy I/
   !! demonstrates the pipeline end to end. It is NOT a null estimate for a
   !! 21-day metric and supports NO thesis verdict (brief §2).
 
+  !! RULE-1 DISCLOSURE (brief §2) -- FLAGGED FOR ANTHONY, NOT DECIDED HERE.
+  !! `load_graph_nodes` below IMPORTS the sealed module `synergy_graph`, and
+  !! mutates two pieces of global interpreter state to do it: it inserts the
+  !! repo root on `sys.path` and binds `synergy_graph.NodeData` into the
+  !! `__main__` namespace. That second mutation is the ACTUAL reason the import
+  !! is needed -- the committed `synergy_graph_*.pkl` files reference `NodeData`
+  !! as a `__main__` attribute and are otherwise unloadable.
+  !! No synergy_graph code is invoked and no synergy_graph file is modified, but
+  !! brief §2 says to stop-and-flag before depending on something only a sealed
+  !! module exposes, rather than to judge the coupling acceptable unilaterally.
+  !! ALTERNATIVE if the coupling is unwanted: export a one-off oracle_id-only
+  !! node manifest (a plain JSON list) and read that instead, which removes the
+  !! import and the two global mutations entirely.
+
 Usage:
     python ppr_power_table_run.py --t0 2026-07-16 --window 3
 """
@@ -97,6 +111,18 @@ def main(argv=None) -> int:
     ap.add_argument("--r", type=int, default=pb.DEFAULT_BOOTSTRAP_R)
     ap.add_argument("--seed", type=int, default=pb.DEFAULT_SEED)
     ap.add_argument("--ks", default="10,20")
+    # Pool-definition parameters. Exposed so the committed artifact's pool is
+    # not silently fixed at whatever the library defaults happen to be, and so
+    # provenance can record what was ACTUALLY used rather than a hardcoded
+    # sentence that would keep reading "$3.00 / 2y" after a default changed.
+    ap.add_argument("--price-ceiling", type=float, default=3.00,
+                    help="B-random pool: exclusive max t0 usd (default 3.00)")
+    ap.add_argument("--min-age-days", type=int, default=730,
+                    help="B-random pool: min age of the FIRST paper printing "
+                         "(default 730 = 2y)")
+    ap.add_argument("--formats", default="commander,legacy,vintage,modern",
+                    help="B-random pool: 'eternal-playable' means legal in ANY "
+                         "of these")
     ap.add_argument("--json-out", default="ppr_power_table_archive.json")
     ap.add_argument("--txt-out", default="ppr_power_table_archive.txt")
     a = ap.parse_args(argv)
@@ -113,7 +139,11 @@ def main(argv=None) -> int:
 
     conn = pb.connect_readonly(root / a.db)
     try:
-        pool = pb.build_b_random_pool(conn, a.t0, first, legal, nodes)
+        formats = tuple(f.strip() for f in a.formats.split(",") if f.strip())
+        pool = pb.build_b_random_pool(conn, a.t0, first, legal, nodes,
+                                      price_ceiling=a.price_ceiling,
+                                      min_age_days=a.min_age_days,
+                                      formats=formats)
         print(f"B-random pool @ {a.t0}: {len(pool)} cards", flush=True)
         pt = pb.power_table(conn, pool, a.t0, window_days=a.window,
                             ks=tuple(int(x) for x in a.ks.split(",")),
@@ -123,9 +153,18 @@ def main(argv=None) -> int:
 
     pt["provenance"] = {
         "generator": "ppr_power_table_run.py",
-        "pool_definition": ("cheap<$3.00 AND eternal-playable "
-                            "(commander|legacy|vintage|modern) AND first paper "
-                            "printing >= 2y old AND present in a synergy graph"),
+        # DERIVED from the values actually used, never hardcoded prose -- a
+        # provenance string that restates defaults would keep reading "$3.00 /
+        # 2y" after a default changed, i.e. it would lie precisely when it
+        # mattered most.
+        "pool_definition": (f"usd < ${a.price_ceiling:.2f} AND legal in ANY of "
+                            f"({'|'.join(formats)}) AND first paper printing "
+                            f">= {a.min_age_days}d old AND present in a "
+                            f"synergy graph"),
+        "price_ceiling": a.price_ceiling,
+        "min_age_days": a.min_age_days,
+        "formats": list(formats),
+        "pool_size": len(pool),
         "first_printing_source": "default-cards.json min(released_at), paper non-digital",
         "legality_source": "oracle_cards.json",
         "archive_span_days": 4,
