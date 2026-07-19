@@ -205,6 +205,11 @@ def t4_beyond_tolerance(tmp: Path) -> None:
     # And mixed reasons must be counted per-reason, not collapsed.
     rep3 = pb.movers_report(conn, ["G1", "G2", "A"], "2026-01-01",
                             window_days=10, tolerance_days=3)
+    # V14 GAP: price_at guards negative tolerance, but only the window_days<=0
+    # guard was tested (T6) -- an asymmetry that let the mutant silently return
+    # unresolved instead of raising.
+    check("T4 negative tolerance raises (not silently unresolved)",
+          _raises(pb.price_at, conn, "A", "2026-01-01", -1))
     check("T4 movers census separates reasons",
           rep3["drop_census"] == {pb.REASON_NO_T0: 2, pb.REASON_NO_T1: 1},
           str(rep3["drop_census"]))
@@ -374,6 +379,22 @@ def t10_bootstrap() -> None:
     xs = sorted(pcts)
     check("T10 p50 of 0..0.99 == 0.50", abs(pb._pctl(xs, 50) - 0.50) < 1e-12,
           str(pb._pctl(xs, 50)))
+    # V2/V12/V17-V20 GAP (validator 3rd pass): _dist's percentile SURFACE was
+    # entirely unasserted -- only p50 was pinned via _pctl. p90/p95/p99/mean/max
+    # are each separately reachable and separately wrong-able, and p95 is the one
+    # with consequences (it IS the edge bar). HAND, on the ramp 0.00..0.99 with
+    # nearest-rank over 100 points (index = round(p/100 * 99)):
+    #   p50 -> idx 50 -> 0.50 ; p90 -> idx 89 -> 0.89 ; p95 -> idx 94 -> 0.94
+    #   p99 -> idx 98 -> 0.98 ; max -> 0.99 ; mean -> 0.495
+    # Note p90 is 0.89 NOT 0.90 -- an off-by-one in the rank span is visible here.
+    dist = pb._dist(xs)
+    for lbl, got, want in (("mean", dist["mean"], 0.495), ("p50", dist["p50"], 0.50),
+                           ("p90", dist["p90"], 0.89), ("p95", dist["p95"], 0.94),
+                           ("p99", dist["p99"], 0.98), ("max", dist["max"], 0.99)):
+        check(f"T10 _dist {lbl} == {want}", abs(got - want) < 1e-12, str(got))
+    # All six must be DISTINCT on this fixture, or a swap between them would hide.
+    check("T10 _dist fields are mutually distinct (no swap can hide)",
+          len({round(v, 6) for v in dist.values()}) == 6, str(dist))
     check("T10 percentile_of(0.49) == 50%",
           abs(pb.percentile_of(xs, 0.49) - 50.0) < 1e-9,
           str(pb.percentile_of(xs, 0.49)))
@@ -489,6 +510,15 @@ def t11_watchlist(tmp: Path) -> None:
     pool_res = pb.score_pool(conn, ["W1", "W2", "W3", "W4", "GHOST1", "GHOST2"],
                              "2026-01-01", window_days=3, rel_threshold=0.50,
                              abs_floor=1.00, tolerance_days=0)
+    # V25 GAP: score_pool's n_requested de-duplication was unpinned, though the
+    # identical construct in movers_report IS pinned. Same asymmetry pattern as
+    # F2/F13 -- an identical construct pinned in one function, missed in a sibling.
+    dup_pool = pb.score_pool(conn, ["W1", "W2", "W1", "W2"], "2026-01-01",
+                             window_days=3, rel_threshold=0.50, abs_floor=1.00,
+                             tolerance_days=0)
+    check("T11 score_pool de-duplicates n_requested (kills V25)",
+          dup_pool["n_requested"] == 2 and dup_pool["n_measurable"] == 2,
+          f"{dup_pool['n_requested']}/{dup_pool['n_measurable']}")
     check("T11 score_pool n_measurable excludes drops (kills F13)",
           pool_res["n_requested"] == 6 and pool_res["n_measurable"] == 4
           and pool_res["n_dropped"] == 2,
@@ -547,6 +577,46 @@ def t12_power_table(tmp: Path) -> None:
           cells[(0.50, 0.25)]["structurally_eligible"] == 20
           and abs(cells[(0.50, 0.25)]["structurally_eligible_share"] - 0.5) < 1e-12,
           str(cells[(0.50, 0.25)]["structurally_eligible"]))
+    # V21/V22/V23 GAP (validator 3rd pass): T12 asserted null_hit_rate, min_t0,
+    # eligibility, census, grids and determinism -- but NOT a single percentile
+    # VALUE from either null distribution. So swapping required_uplift_margin
+    # from the p95 bar to the p50 bar (i.e. HALVING the edge bar the whole module
+    # exists to compute) passed the entire suite. Pin the actual numbers on a
+    # fixture with real spread: 20 cards doubling (+100%) and 20 flat (0%).
+    db_sp = tmp / "t12_spread.sqlite"
+    rows_sp = []
+    for i in range(20):
+        rows_sp += [("2026-01-01", f"U{i:02d}", f"U{i}", 1.00),
+                    ("2026-01-04", f"U{i:02d}", f"U{i}", 2.00)]
+    for i in range(20):
+        rows_sp += [("2026-01-01", f"Z{i:02d}", f"Z{i}", 1.00),
+                    ("2026-01-04", f"Z{i:02d}", f"Z{i}", 1.00)]
+    make_db(db_sp, rows_sp)
+    c_sp = pb.connect_readonly(db_sp)
+    pool_sp = [f"U{i:02d}" for i in range(20)] + [f"Z{i:02d}" for i in range(20)]
+    pt_sp = pb.power_table(c_sp, pool_sp, "2026-01-01", window_days=3, ks=(10,),
+                           rels=(0.50,), abss=(0.50,), r=500, seed=7,
+                           tolerance_days=0)
+    cell = pt_sp["cells"][0]
+    # HAND: 20 of 40 hit -> null hit rate 0.50. Bootstrap (seed 7, R=500, k=10):
+    # precision p50 = 0.5 but p95 = 0.7 ; uplift p50 = 0.5 but p95 = 1.0.
+    # The p50/p95 values DIFFER, so a p95->p50 swap is now observable.
+    check("T12 cell null_hit_rate == 0.50", abs(cell["null_hit_rate"] - 0.50) < 1e-12,
+          str(cell["null_hit_rate"]))
+    check("T12 null_precision_at_k_p95 == 0.70 (p50 is 0.50 -- kills V23)",
+          abs(cell["null_precision_at_k_p95"] - 0.70) < 1e-12,
+          str(cell["null_precision_at_k_p95"]))
+    check("T12 required_uplift_margin is the p95 bar == 1.00 "
+          "(p50 is 0.50 -- kills V22)",
+          abs(cell["required_uplift_margin"] - 1.00) < 1e-12,
+          str(cell["required_uplift_margin"]))
+    check("T12 null_median_uplift_p50 == 0.50 (mean is 0.539 -- kills V21)",
+          abs(cell["null_median_uplift_p50"] - 0.50) < 1e-12,
+          str(cell["null_median_uplift_p50"]))
+    check("T12 the p95 bar is STRICTLY ABOVE the p50 bar on this fixture",
+          cell["required_uplift_margin"] > cell["null_median_uplift_p50"])
+    c_sp.close()
+
     # power_table has a FOURTH, separate census loop; pin its multiplicity too.
     pt_d = pb.power_table(conn, pool + ["GH1", "GH2", "GH3"], "2026-01-01",
                           window_days=3, ks=(10,), rels=(0.50,), abss=(0.25,),
@@ -555,6 +625,21 @@ def t12_power_table(tmp: Path) -> None:
           pt_d["pool_requested"] == 43 and pt_d["pool_measurable"] == 40
           and pt_d["pool_dropped"] == 3
           and pt_d["drop_census"] == {pb.REASON_NO_T0: 3}, str(pt_d["drop_census"]))
+    # V28: power_table's pool_requested de-duplication, unpinned like V25 was.
+    pt_dup = pb.power_table(conn, pool + pool, "2026-01-01", window_days=3,
+                            ks=(10,), rels=(0.50,), abss=(0.25,), r=10, seed=7,
+                            tolerance_days=0)
+    check("T12 power_table de-duplicates pool_requested (kills V28)",
+          pt_dup["pool_requested"] == 40 and pt_dup["pool_measurable"] == 40,
+          f"{pt_dup['pool_requested']}/{pt_dup['pool_measurable']}")
+    # V29b: structurally_eligible_share's denominator must be MEASURABLE cards,
+    # not requested -- the same denominator trap as F2/F13/M32, one level down.
+    # HAND: 40 measurable, 20 of them ($4.00 flat) clear min_t0 0.50 -> 0.50.
+    # Against 43 requested it would read 0.4651.
+    cell_d = pt_d["cells"][0]
+    check("T12 structurally_eligible_share denominator is MEASURABLE (kills V29b)",
+          abs(cell_d["structurally_eligible_share"] - 0.50) < 1e-12,
+          str(cell_d["structurally_eligible_share"]))
     # Determinism of the whole table.
     pt2 = pb.power_table(conn, pool, "2026-01-01", window_days=3, ks=(10,),
                          rels=(0.50,), abss=(0.25, 0.50), r=50, seed=7,
