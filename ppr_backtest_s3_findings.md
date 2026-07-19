@@ -105,7 +105,7 @@ Every card the scorer could ever be asked about from the graph side is present i
 
 > **OPERATIONAL FLAG (not blocking §4):** `hob` (Hobbit) cards are *already in the archive but absent from the local bulk*. The Hobbit drop is one of the pre-registered forward tests. **`oracle_cards.json` / `default-cards.json` must be refreshed before the Hobbit run**, or its B-reprint set and legality filters will be built from a stale universe. Flagging rather than acting: refreshing bulk is outside this brief's scope (and the refresh tooling lives in already-merged code).
 
-**Name-based fallback mapping is viable but not clean:** of 37,685 distinct card names in the bulk, **216 are ambiguous** (map to >1 oracle_id). Name+set narrows most of these, but oracle_id-first with a name fallback should count and report every fallback use rather than resolving silently.
+**Name-based fallback mapping is viable but not clean:** of 37,685 distinct card names in `oracle_cards.json`, **216 are ambiguous** (map to >1 oracle_id). Measured on the oracle-level artifact; `default-cards.json` will show additional name collisions across printings, so §4 must state which artifact its fallback resolves against. Name+set narrows most of these, but oracle_id-first with a name fallback should count and report every fallback use rather than resolving silently.
 
 ---
 
@@ -136,7 +136,9 @@ MTGJSON `AllPrices` retains **the past 90 days** (confirmed from MTGJSON's downl
 
 > **Note on §8.4's literal trigger.** §8.4 says to stop only if the *mapping* is degenerate. It is not — this investigation proved it clean (314/314). So §8.4's stated trigger is **not** met, and I am not claiming it is. The stop is requested on different grounds than the brief anticipated: a missing data source and a regime mismatch, neither of which §8.4 could have foreseen. That is precisely why it needs your call rather than my defaulting.
 
-**The options are deliberately not labelled (a)/(b)** — §8.4 already uses those letters with the opposite sense ("default (a)" there means *ship it lossy*), and a letter-keyed ratification would invert on a cross-reading.
+**The options are deliberately not labelled (a)/(b), because §8.4's "(a)" is a dangling reference.** §8.4 reads "DEFERRED to Code's §3 findings, **default (a)**" but **the brief never enumerates an (a) or (b) for the Marvel path** — its only lettered list is §1's null-estimator outputs, which is unrelated. From context "(a)" most likely means *ship it labeled-lossy* (that is the sentence immediately following, and it matches your recorded leaning), **but that is my inference, not something the brief states.** Any letter-keyed ratification would therefore be resolving a reference that has no antecedent — which is why the options below are named, not lettered.
+
+> **Minor brief defect for the record:** §8.4's "default (a)" should be given an explicit antecedent when the brief is next touched.
 
 - **Option DEFER — recommended.** Build §4 A–F now against the archive + synthetic fixtures (which is where correctness is proven anyway, per §7), and treat the Marvel retrospective as a separately-scoped follow-on that includes the AllPrices ingest and a regime-reconciliation check. Nothing in §4 depends on Marvel; the §4E null estimator can be exercised on the archive's own pool.
 - **Option SHIP-LOSSY — the brief's standing default.** Accept the download, pin one collapse rule, and stamp every output with the regime mismatch. Defensible, and closer to your recorded leaning; it front-loads an ingest project onto a harness brief and produces a number whose transferability is unproven.
@@ -174,6 +176,8 @@ Filtering on that field excludes a card *because it was reprinted* — and frequ
 All figures below are the corrected, first-printing-based numbers.
 
 **The pool is date-parameterised** — eligibility is evaluated against a chosen `t0`, and membership shifts day to day as prices move and new cards enter. Both anchor dates are therefore reported explicitly:
+
+**Basis note:** the first two rows are archive-wide (38,312 / 38,261 oracle_ids); from "+ eternal-playable" onward the funnel is necessarily restricted to the 38,178 bulk-matched ids, since legality and first-printing date come from the bulk. The 134 bulk-unmatched cards (§3.3) are thus absorbed at the eternal-playable step rather than shown as their own exclusion. Numerically harmless — an unmatched card has no legalities to pass — but the basis does change mid-table, so §4 should either report the join loss as an explicit funnel row or restrict to the joined universe up front.
 
 | filter stage | @ 2026-07-19 (latest) | @ 2026-07-16 (null-probe `t0`) |
 |---|---|---|
