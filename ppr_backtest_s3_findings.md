@@ -105,7 +105,7 @@ Every card the scorer could ever be asked about from the graph side is present i
 
 > **OPERATIONAL FLAG (not blocking §4):** `hob` (Hobbit) cards are *already in the archive but absent from the local bulk*. The Hobbit drop is one of the pre-registered forward tests. **`oracle_cards.json` / `default-cards.json` must be refreshed before the Hobbit run**, or its B-reprint set and legality filters will be built from a stale universe. Flagging rather than acting: refreshing bulk is outside this brief's scope (and the refresh tooling lives in already-merged code).
 
-**Name-based fallback mapping is viable but not clean:** of 37,685 distinct card names in `oracle_cards.json`, **216 are ambiguous** (map to >1 oracle_id). Measured on the oracle-level artifact; `default-cards.json` will show additional name collisions across printings, so §4 must state which artifact its fallback resolves against. Name+set narrows most of these, but oracle_id-first with a name fallback should count and report every fallback use rather than resolving silently.
+**Name-based fallback mapping is viable but not clean:** of 37,685 distinct card names in `oracle_cards.json`, **216 are ambiguous** (map to >1 oracle_id). Measured on the oracle-level artifact; `default-cards.json` shows more (37,743 names, **229 ambiguous**), so §4 must state which artifact its fallback resolves against. Name+set narrows most of these, but oracle_id-first with a name fallback should count and report every fallback use rather than resolving silently.
 
 ---
 
