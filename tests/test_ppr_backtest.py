@@ -143,6 +143,14 @@ def t2_null_and_landmine(tmp: Path) -> None:
                      if not l.strip().startswith("#"))
     bad = [tok for tok in ("== 0.5", "== 0.50", "!= 0.5", "is 0.5") if tok in code]
     check("T2 LANDMINE no 0.5 special-case in code", not bad, str(bad))
+    # N11 (validator follow-up): price_series' docstring promises "NULLs preserved
+    # as None -- callers must not read them as zero", and nothing tested it.
+    # Unused by the ppr path today, but an untested docstring claim is how the
+    # NULL-as-zero error gets reintroduced by a future caller.
+    ser = pb.price_series(conn, "N")
+    check("T2 price_series preserves NULL as None (never 0.0)",
+          ser == [("2026-01-01", 1.00), ("2026-01-02", None), ("2026-01-03", 4.00)],
+          str(ser))
     conn.close()
 
 
@@ -615,6 +623,27 @@ def t12_power_table(tmp: Path) -> None:
           str(cell["null_median_uplift_p50"]))
     check("T12 the p95 bar is STRICTLY ABOVE the p50 bar on this fixture",
           cell["required_uplift_margin"] > cell["null_median_uplift_p50"])
+    # N14 (validator sign-off follow-up): structural eligibility uses `p >= need_t0`,
+    # and the boundary was unpinned. It is LIVE-REACHABLE -- prices and grid
+    # need_t0 values are both exact 2-decimals, so on the real archive up to 803
+    # cards sit exactly on a boundary, moving structurally_eligible_share by ~4%
+    # relative in the committed artifact. HAND: REL 0.50 / ABS 0.50 -> need_t0
+    # exactly 1.00, and ALL 40 cards in this fixture start at exactly $1.00 --
+    # so every one sits precisely on the boundary and all 40 must count. Under
+    # a strict `>` the count would be 0, so this is a maximally sharp test.
+    check("T12 eligibility boundary is INCLUSIVE (t0 exactly at need_t0 counts)",
+          cell["structurally_eligible"] == 40
+          and abs(cell["structurally_eligible_share"] - 1.0) < 1e-12
+          and abs(cell["min_t0_for_bare_threshold_hit"] - 1.00) < 1e-12,
+          f"{cell['structurally_eligible']} @ {cell['min_t0_for_bare_threshold_hit']}")
+    # A hair below the boundary must NOT count -- pins the direction, not just
+    # the inclusivity. need_t0 = 0.50/0.25 = 2.00; the $1.00 cards fall out.
+    pt_hi = pb.power_table(c_sp, pool_sp, "2026-01-01", window_days=3, ks=(10,),
+                           rels=(0.25,), abss=(0.50,), r=10, seed=7,
+                           tolerance_days=0)
+    check("T12 cards below need_t0 are excluded (boundary direction pinned)",
+          pt_hi["cells"][0]["structurally_eligible"] == 0,
+          str(pt_hi["cells"][0]["structurally_eligible"]))
     c_sp.close()
 
     # power_table has a FOURTH, separate census loop; pin its multiplicity too.
@@ -783,6 +812,12 @@ def t14_reprint(tmp: Path) -> None:
     sc2 = pb.reprint_sanity_check(conn, ["R1", "R2"], wres2, "2026-01-01", 3,
                                   0.50, 1.00, 0)
     check("T14 inverted signal flagged", sc2["inverted_signal_flag"] is True)
+    # N20 (validator follow-up): `reprints_fell_as_predicted` is `r_up < 0`, and
+    # the exactly-0.00 tie was pinned for inverted_signal_flag (F20) but not for
+    # this sibling predicate -- the same asymmetry pattern as F2/F13 and V25/V28.
+    # HAND: a reprint median of exactly 0.00 is NOT a fall.
+    check("T14 a genuine fall IS 'fell as predicted'",
+          sc["reprints_fell_as_predicted"] is True)
     # F20 GAP (validator 3rd pass): the flag fires on `w_up <= r_up`, and the
     # EXACT TIE is the documented common case -- ppr_backtest.py's own note says
     # most cards move exactly 0.00% so ties are expected. It was untested, so
@@ -794,6 +829,14 @@ def t14_reprint(tmp: Path) -> None:
     wt = [{"oracle_id": "F1", "name": "F1", "signal_strength": 1.0}]
     wrt = pb.score_watchlist(ct, wt, "2026-01-01", 3, 1, 0.50, 1.00, 0)
     st = pb.reprint_sanity_check(ct, ["F2"], wrt, "2026-01-01", 3, 0.50, 1.00, 0)
+    # N20: `reprints_fell_as_predicted` is `r_up < 0`, so a reprint median of
+    # EXACTLY 0.00 is not a fall. Must be asserted on a genuinely flat fixture --
+    # a RISING reprint set gives False under both `< 0` and `<= 0` and so cannot
+    # distinguish them. F2 here is flat at 0.00%, which does.
+    check("T14 reprint median of exactly 0.00 is NOT a fall (kills N20)",
+          st["reprint_median_uplift"] == 0.0
+          and st["reprints_fell_as_predicted"] is False,
+          f"{st['reprint_median_uplift']}/{st['reprints_fell_as_predicted']}")
     check("T14 exact tie (both 0.00%) RAISES the flag (kills F20)",
           st["watchlist_median_uplift"] == 0.0 and st["reprint_median_uplift"] == 0.0
           and st["inverted_signal_flag"] is True,
@@ -837,6 +880,14 @@ def t15_pool_builder(tmp: Path) -> None:
                                   price_ceiling=3.00, min_age_days=730)
     # HAND: exactly the three old staples, in ASCENDING oracle_id order --
     # which is NOT their insertion order, so this pins the sort, not luck.
+    # N18 (validator follow-up): a card with NO legalities entry must FAIL CLOSED
+    # (excluded), not be admitted. The guard is `not leg or not any(...)`; without
+    # the `not leg` arm an unknown card would silently enter the null pool.
+    legal_missing = {k: v for k, v in legal.items() if k != "mOLD"}
+    pool_fc = pb.build_b_random_pool(conn, "2026-01-10", first_true, legal_missing,
+                                     graph, price_ceiling=3.00, min_age_days=730)
+    check("T15 card with NO legalities entry fails CLOSED (excluded)",
+          "mOLD" not in pool_fc and pool_fc == ["aOLD", "zOLD"], str(pool_fc))
     check("T15 pool is exactly the 3 eligible cards, sorted",
           pool == ["aOLD", "mOLD", "zOLD"], str(pool))
     check("T15 sortedness check is non-vacuous (>1 element, unsorted input)",
