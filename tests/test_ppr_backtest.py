@@ -1105,6 +1105,20 @@ def t16_compare_to_null(tmp: Path) -> None:
     cmp_e = pb.compare_to_null(conn, wres, [f"R{i:02d}" for i in range(30)],
                                "2026-01-01", b_obvious=[], window_days=3,
                                r=50, seed=7, tolerance_days=0)
+    # M5 GAP: compare_to_null's comment claims the deltas are "None-safe ...
+    # never a silent 0.0", but T16 pinned that for b_obvious ONLY -- a
+    # self-declared invariant tested on one of two symmetric fields. A watchlist
+    # with nothing measurable has median_uplift None, so the b_random delta must
+    # be None too; 0.0 would read as "measured, and they matched".
+    wl_none = [{"oracle_id": "GHOST9", "name": "Ghost", "signal_strength": 1.0}]
+    wres_n = pb.score_watchlist(conn, wl_none, "2026-01-01", 3, 1, 0.50, 1.00, 0)
+    cmp_n = pb.compare_to_null(conn, wres_n, [f"R{i:02d}" for i in range(30)],
+                               "2026-01-01", window_days=3, r=50, seed=7,
+                               tolerance_days=0)
+    check("T16 b_random delta is None when the watchlist has nothing measurable",
+          wres_n["median_uplift"] is None
+          and cmp_n["median_uplift_vs_b_random"] is None,
+          str(cmp_n["median_uplift_vs_b_random"]))
     check("T16 b_obvious=[] is distinguishable from b_obvious omitted",
           cmp_e["median_uplift_vs_b_obvious"] is None
           and cmp_e.get("b_obvious_note") == "b_obvious supplied but empty",
@@ -1339,6 +1353,17 @@ def t18_wiring(tmp: Path) -> None:
     for frag in ("EDGE CLAIM", "precision@k", "median uplift",
                  "vs B-random", "vs B-obvious", "percentile"):
         check(f"T18 edge render contains {frag!r}", frag in txt)
+    # M15 GAP: the p50/p95 columns could be swapped in the rendered text while
+    # the JSON stayed correct. p95 is the BAR, so mislabeling it in the
+    # human-read output is exactly the number a reader would act on.
+    n = res["null"]["median_uplift_null"]
+    if n["p50"] != n["p95"]:
+        row = [l for l in txt.splitlines() if "median uplift  " in l][0]
+        i50, i95 = row.find(f"{n['p50']:.4f}"), row.find(f"{n['p95']:.4f}")
+        check("T18 render puts null p50 BEFORE null p95 on the uplift row",
+              i50 != -1 and i95 != -1 and i50 < i95, row.strip())
+    else:
+        check("T18 render p50/p95 order (skipped: equal on this fixture)", True)
     # The NULL-UNAVAILABLE path must still render the deltas and the note --
     # they are computed before the null is attempted, so an early return that
     # dropped them would be the same exists-but-does-not-bind-on-all-paths
@@ -1374,6 +1399,27 @@ def t18_wiring(tmp: Path) -> None:
           str(sorted(payload)))
     check("T18 CLI edge percentile is present in the payload",
           payload["edge"]["percentile_vs_null"]["median_uplift"] is not None)
+    # M16 GAP: --b-obvious was the one CLI path with no end-to-end test, so the
+    # whole §5 B-obvious baseline could vanish from the artifact with rc=0. This
+    # is the THIRD recurrence of the same shape (claimed-but-unwired), so it is
+    # pinned at the CLI level, not just at compare_to_null.
+    bo_f = tmp / "cli_bo.json"
+    bo_f.write_text(json.dumps([f"O{i}" for i in range(3)]), encoding="utf-8")
+    out2 = tmp / "cli_out2.json"
+    rc2 = pb.main(["--db", str(db), "--mode", "edge", "--t0", "2026-01-01",
+                   "--window", "3", "--tolerance", "0", "--k", "4",
+                   "--watchlist", str(wl_f), "--b-random", str(br_f),
+                   "--b-obvious", str(bo_f), "--r", "200",
+                   "--json-out", str(out2)])
+    pay2 = json.loads(out2.read_text(encoding="utf-8"))["edge"]
+    check("T18 CLI --b-obvious is actually LOADED and scored", rc2 == 0
+          and "b_obvious" in pay2["baselines"]
+          and pay2["baselines"]["b_obvious"]["n_measurable"] == 3,
+          str(sorted(pay2["baselines"])))
+    # HAND: watchlist +120%, B-obvious +40% -> delta +0.80.
+    check("T18 CLI --b-obvious produces the delta (not a silent None)",
+          abs(pay2["median_uplift_vs_b_obvious"] - 0.80) < 1e-12,
+          str(pay2["median_uplift_vs_b_obvious"]))
     # Missing required args must error, not half-run.
     # argparse raises SystemExit, which is a BaseException -- `_raises` catches
     # only Exception, so it would escape and kill the run rather than fail a check.
@@ -1509,6 +1555,16 @@ def t19_runner(tmp: Path) -> None:
         check("T19 main() THREADS --min-age-days into the pool builder",
               captured.get("min_age_days") == 111, str(captured.get("min_age_days")))
         check("T19 main() THREADS --formats into the pool builder",
+              captured.get("formats") == ("legacy", "vintage"),
+              str(captured.get("formats")))
+        # M28: whitespace and empty entries must be stripped -- " vintage"
+        # matches no format name and would silently shrink the pool.
+        captured.clear()
+        run.main(["--root", str(tmp), "--db", "t19.sqlite", "--t0", "2026-01-10",
+                  "--window", "3", "--formats", "legacy, vintage ,,",
+                  "--json-out", str(tmp / "r2.json"),
+                  "--txt-out", str(tmp / "r2.txt")])
+        check("T19 --formats strips whitespace and drops empty entries",
               captured.get("formats") == ("legacy", "vintage"),
               str(captured.get("formats")))
         # Provenance must be DERIVED from those values, not hardcoded prose.
