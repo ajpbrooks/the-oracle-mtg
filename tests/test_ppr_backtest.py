@@ -1,0 +1,627 @@
+#!/usr/bin/env python3
+"""
+tests/test_ppr_backtest.py -- §7 acceptance gate for ppr_backtest.py
+(brief: ppr_price_instrumentation_code_kickoff_2026-07-19.md §7;
+ contract: ppr_backtest_s3_findings.md §3.2, Anthony-ratified 2026-07-19).
+
+CORRECTNESS IS PROVEN ON SYNTHETIC TEMP-SQLITE FIXTURES WITH HAND-COMPUTED
+ANSWERS. Per §7 this suite must NOT validate metrics against the live 4-day
+archive -- it has no signal, so a test written against it would assert noise.
+Test T13 enforces that rule structurally: it fails if this file names the live
+archive. Every series below is hand-authored and every expected value is
+arithmetic done by hand in the comment above the assertion.
+
+What it checks (all HARD -- any failure sets the exit code):
+  T1  §3.2 window-delta: happy path, exact abs/pct, gap disclosure
+  T2  §3.2 NULL day is a GAP, not a zero -- and 0.5 is a REAL price (LANDMINE)
+  T3  §3.2 missing day resolves backward within tolerance
+  T4  §3.2 gap beyond tolerance -> measurable=False, reason=no_t0/no_t1
+  T5  §3.2 backward-only: a future price is NEVER used to resolve t0
+  T6  §3.2 degenerate window + non-positive t0 guards
+  T7  §4C hit classification exactly at both boundaries, joint AND semantics
+  T8  precision@K, median uplift, and the empty-vs-zero distinction
+  T9  Spearman on known-monotone, known-flat, and known-inverse series
+  T10 §4E bootstrap reproducibility under a fixed seed + null hit rate
+  T11 §4D watchlist scorer end-to-end on a hand-computed fixture
+  T12 §4E power table: joint REL^ABS per cell + structural-eligibility math
+  T13 read-only guard, live-archive abstention, and determinism of outputs
+  T14 §4F reprint sanity check incl. the inverted-signal flag
+  T15 §5 pool builder rejects representative-printing dates (the §3.5 bias)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import ppr_backtest as pb  # noqa: E402
+
+FAILURES: list[str] = []
+
+
+def check(label: str, ok: bool, detail: str = "") -> None:
+    print(f"  [{'PASS' if ok else 'FAIL'}] {label}" + (f" -- {detail}" if detail else ""))
+    if not ok:
+        FAILURES.append(label)
+
+
+def make_db(path: Path, rows) -> None:
+    """rows: iterable of (snapshot_date, oracle_id, name, usd)."""
+    con = sqlite3.connect(path)
+    con.execute("""CREATE TABLE price_history (
+        snapshot_date TEXT NOT NULL, oracle_id TEXT NOT NULL, name TEXT,
+        usd REAL, usd_foil REAL, usd_etched REAL, set_code TEXT,
+        scryfall_updated_at TEXT, PRIMARY KEY (snapshot_date, oracle_id))""")
+    con.execute("CREATE INDEX idx_price_history_oracle "
+                "ON price_history(oracle_id, snapshot_date)")
+    con.executemany(
+        "INSERT INTO price_history (snapshot_date, oracle_id, name, usd) "
+        "VALUES (?,?,?,?)", list(rows))
+    con.commit()
+    con.close()
+
+
+# --------------------------------------------------------------------------
+# T1 -- window-delta happy path
+# --------------------------------------------------------------------------
+def t1_window_delta(tmp: Path) -> None:
+    print("\nT1 -- §3.2 window-delta happy path")
+    db = tmp / "t1.sqlite"
+    # HAND-COMPUTED: 2.00 -> 3.50 over 3 days. abs = +1.50; pct = 1.50/2.00 = +0.75
+    make_db(db, [("2026-01-01", "A", "Alpha", 2.00),
+                 ("2026-01-02", "A", "Alpha", 2.50),
+                 ("2026-01-03", "A", "Alpha", 3.00),
+                 ("2026-01-04", "A", "Alpha", 3.50)])
+    conn = pb.connect_readonly(db)
+    d = pb.delta(conn, "A", "2026-01-01", window_days=3, tolerance_days=3)
+    check("T1 measurable", d["measurable"] is True, str(d["reason"]))
+    check("T1 t0_price == 2.00", d["t0_price"] == 2.00, str(d["t0_price"]))
+    check("T1 t1_price == 3.50", d["t1_price"] == 3.50, str(d["t1_price"]))
+    check("T1 abs == +1.50", abs(d["abs_change"] - 1.50) < 1e-9, str(d["abs_change"]))
+    check("T1 pct == +0.75", abs(d["pct_change"] - 0.75) < 1e-9, str(d["pct_change"]))
+    # Gap disclosure (§3.2 clause 6): exact hits mean zero staleness.
+    check("T1 gaps both 0 (exact hits)",
+          d["t0_gap_days"] == 0 and d["t1_gap_days"] == 0,
+          f"{d['t0_gap_days']}/{d['t1_gap_days']}")
+    check("T1 resolved dates disclosed",
+          d["t0_resolved"] == "2026-01-01" and d["t1_resolved"] == "2026-01-04")
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T2 -- NULL is a gap, not a zero; and 0.5 is a REAL price (LANDMINE)
+# --------------------------------------------------------------------------
+def t2_null_and_landmine(tmp: Path) -> None:
+    print("\nT2 -- §3.2 NULL is a gap + LANDMINE: 0.5 is a real price")
+    db = tmp / "t2.sqlite"
+    make_db(db, [
+        # NULLCARD: priced 1.00, then NULL on the target day, priced again later.
+        ("2026-01-01", "N", "NullCard", 1.00),
+        ("2026-01-02", "N", "NullCard", None),
+        ("2026-01-03", "N", "NullCard", 4.00),
+        # HALF: sits at exactly 0.50 then doubles. 0.50 -> 1.00 is +0.50 / +100%.
+        ("2026-01-01", "H", "HalfCard", 0.50),
+        ("2026-01-03", "H", "HalfCard", 1.00),
+    ])
+    conn = pb.connect_readonly(db)
+
+    # The NULL day must NOT be read as 0.00. If it were, pct would be -100%.
+    r = pb.price_at(conn, "N", "2026-01-02", tolerance_days=0)
+    check("T2 NULL day does not resolve at tolerance 0", r["resolved"] is False, str(r))
+    r2 = pb.price_at(conn, "N", "2026-01-02", tolerance_days=1)
+    # Backward snap skips the NULL row and lands on 01-01 -> 1.00, gap 1.
+    check("T2 NULL skipped, backward snap finds 1.00",
+          r2["resolved"] and r2["price"] == 1.00 and r2["gap_days"] == 1, str(r2))
+    d = pb.delta(conn, "N", "2026-01-02", window_days=1, tolerance_days=1)
+    check("T2 NULL never becomes 0.0 (pct is not -100%)",
+          d["measurable"] and abs(d["pct_change"] - 3.0) < 1e-9,
+          f"pct={d['pct_change']}")
+
+    # LANDMINE: 0.5 must behave as an ordinary price. HAND: (1.00-0.50)/0.50 = +1.00
+    dh = pb.delta(conn, "H", "2026-01-01", window_days=2, tolerance_days=0)
+    check("T2 LANDMINE 0.5 measurable as a real price", dh["measurable"] is True)
+    check("T2 LANDMINE t0 == 0.50 exactly", dh["t0_price"] == 0.50, str(dh["t0_price"]))
+    check("T2 LANDMINE pct == +100%", abs(dh["pct_change"] - 1.0) < 1e-9,
+          str(dh["pct_change"]))
+    # And 0.5 must not be special-cased anywhere in the module source.
+    src = Path(pb.__file__).read_text(encoding="utf-8")
+    code = "\n".join(l for l in src.splitlines()
+                     if not l.strip().startswith("#"))
+    bad = [tok for tok in ("== 0.5", "== 0.50", "!= 0.5", "is 0.5") if tok in code]
+    check("T2 LANDMINE no 0.5 special-case in code", not bad, str(bad))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T3 -- missing day resolves backward within tolerance
+# --------------------------------------------------------------------------
+def t3_missing_day(tmp: Path) -> None:
+    print("\nT3 -- §3.2 missing snapshot day, within tolerance")
+    db = tmp / "t3.sqlite"
+    # 01-03 and 01-04 are MISSING entirely (snapshotter outage).
+    make_db(db, [("2026-01-01", "A", "A", 2.00),
+                 ("2026-01-02", "A", "A", 2.20),
+                 ("2026-01-05", "A", "A", 4.40)])
+    conn = pb.connect_readonly(db)
+    # Ask for t1 = 01-04, which does not exist; tolerance 3 snaps back to 01-02.
+    # HAND: t0 01-01 = 2.00, t1 resolves 01-02 = 2.20 -> abs +0.20, pct +0.10
+    d = pb.delta(conn, "A", "2026-01-01", window_days=3, tolerance_days=3)
+    check("T3 measurable via backward snap", d["measurable"] is True, str(d["reason"]))
+    check("T3 t1 resolved to 2026-01-02", d["t1_resolved"] == "2026-01-02",
+          str(d["t1_resolved"]))
+    check("T3 t1 gap disclosed as 2 days", d["t1_gap_days"] == 2, str(d["t1_gap_days"]))
+    check("T3 pct == +0.10", abs(d["pct_change"] - 0.10) < 1e-9, str(d["pct_change"]))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T4 -- gap beyond tolerance -> dropped, not mis-measured
+# --------------------------------------------------------------------------
+def t4_beyond_tolerance(tmp: Path) -> None:
+    print("\nT4 -- §3.2 gap beyond tolerance -> measurable=False")
+    db = tmp / "t4.sqlite"
+    make_db(db, [("2026-01-01", "A", "A", 2.00),
+                 ("2026-01-20", "A", "A", 9.00)])
+    conn = pb.connect_readonly(db)
+    # t1 = 01-11; nearest prior priced day is 01-01, a 10-day gap > tolerance 3.
+    d = pb.delta(conn, "A", "2026-01-01", window_days=10, tolerance_days=3)
+    check("T4 dropped, not measured", d["measurable"] is False)
+    check("T4 reason == no_t1", d["reason"] == pb.REASON_NO_T1, str(d["reason"]))
+    # The critical property: NO NUMBER is emitted for a dropped card.
+    check("T4 emits no pct/abs number",
+          d["pct_change"] is None and d["abs_change"] is None)
+    # t0 unresolvable -> no_t0
+    d0 = pb.delta(conn, "A", "2025-12-01", window_days=3, tolerance_days=3)
+    check("T4 reason == no_t0 when t0 unresolvable",
+          d0["measurable"] is False and d0["reason"] == pb.REASON_NO_T0, str(d0["reason"]))
+    # Census must COUNT drops rather than shrink the denominator silently.
+    rep = pb.movers_report(conn, ["A"], "2026-01-01", window_days=10, tolerance_days=3)
+    check("T4 drop appears in census",
+          rep["n_measurable"] == 0 and rep["n_dropped"] == 1
+          and rep["drop_census"] == {pb.REASON_NO_T1: 1}, str(rep["drop_census"]))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T5 -- backward-only: never resolve forward
+# --------------------------------------------------------------------------
+def t5_backward_only(tmp: Path) -> None:
+    print("\nT5 -- §3.2 backward-only snap (no lookahead leakage)")
+    db = tmp / "t5.sqlite"
+    # Nothing on or before 01-05; a price exists on 01-06. Forward-snapping would
+    # resolve it -- and would leak post-drop information into the pre-drop baseline.
+    make_db(db, [("2026-01-06", "A", "A", 5.00),
+                 ("2026-01-09", "A", "A", 9.00)])
+    conn = pb.connect_readonly(db)
+    r = pb.price_at(conn, "A", "2026-01-05", tolerance_days=3)
+    check("T5 future price NOT used for t0", r["resolved"] is False, str(r))
+    d = pb.delta(conn, "A", "2026-01-05", window_days=4, tolerance_days=3)
+    check("T5 delta drops rather than leaking forward",
+          d["measurable"] is False and d["reason"] == pb.REASON_NO_T0, str(d["reason"]))
+    # Sanity: asking on/after the row date resolves normally (gap 0).
+    r2 = pb.price_at(conn, "A", "2026-01-06", tolerance_days=3)
+    check("T5 same-day resolves with gap 0",
+          r2["resolved"] and r2["gap_days"] == 0 and r2["price"] == 5.00, str(r2))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T6 -- degenerate window + non-positive t0
+# --------------------------------------------------------------------------
+def t6_guards(tmp: Path) -> None:
+    print("\nT6 -- §3.2 degenerate-window + non-positive-t0 guards")
+    db = tmp / "t6.sqlite"
+    make_db(db, [("2026-01-01", "A", "A", 2.00),     # then a long silence
+                 ("2026-01-01", "Z", "Zero", 0.00),
+                 ("2026-01-03", "Z", "Zero", 1.00)])
+    conn = pb.connect_readonly(db)
+    # t0=01-02 snaps back to 01-01; t1=01-03 also snaps back to 01-01. Same row ->
+    # a guaranteed 0.00% "move" that was never measured. Must be refused.
+    d = pb.delta(conn, "A", "2026-01-02", window_days=1, tolerance_days=3)
+    check("T6 degenerate window refused",
+          d["measurable"] is False and d["reason"] == pb.REASON_DEGENERATE,
+          str(d["reason"]))
+    check("T6 degenerate emits no 0.0 pct", d["pct_change"] is None)
+    # t0 == 0.00 -> pct undefined; must not divide.
+    dz = pb.delta(conn, "Z", "2026-01-01", window_days=2, tolerance_days=0)
+    check("T6 non-positive t0 refused",
+          dz["measurable"] is False and dz["reason"] == pb.REASON_NONPOSITIVE_T0,
+          str(dz["reason"]))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T7 -- hit classification at the boundaries, joint AND
+# --------------------------------------------------------------------------
+def t7_hit_boundaries() -> None:
+    print("\nT7 -- §4C hit classification at boundaries (joint REL AND ABS)")
+    REL, ABS = 0.50, 1.00
+    # Exactly on both thresholds -> HIT (inclusive >=).
+    check("T7 exactly at both thresholds hits", pb.is_hit(0.50, 1.00, REL, ABS) is True)
+    # A hair under either arm -> MISS.
+    check("T7 pct just under misses", pb.is_hit(0.4999, 5.00, REL, ABS) is False)
+    check("T7 abs just under misses", pb.is_hit(5.00, 0.9999, REL, ABS) is False)
+    # THE §3.6 CASE: a $0.20 card tripling. pct = +200% (clears REL) but abs =
+    # +$0.40 (fails the $1.00 floor). This is why the two arms are NOT
+    # independent axes -- the ABS floor does the work on a sub-$3 universe.
+    check("T7 §3.6 case: +200% but only +$0.40 -> MISS",
+          pb.is_hit(2.00, 0.40, REL, ABS) is False)
+    # Same card under a $0.25 floor -> HIT. Same move, different grid cell.
+    check("T7 same move hits at ABS $0.25", pb.is_hit(2.00, 0.40, REL, 0.25) is True)
+    # A big dollar move that is a small percentage -> MISS on REL.
+    check("T7 +$5 but only +10% -> MISS", pb.is_hit(0.10, 5.00, REL, ABS) is False)
+    # Unmeasurable is never a hit.
+    check("T7 None is never a hit",
+          pb.is_hit(None, None, REL, ABS) is False
+          and pb.is_hit(2.0, None, REL, ABS) is False)
+    # Negative moves never hit.
+    check("T7 a fall never hits", pb.is_hit(-0.90, -3.00, REL, ABS) is False)
+
+
+# --------------------------------------------------------------------------
+# T8 -- precision@K, median uplift, empty-vs-zero
+# --------------------------------------------------------------------------
+def t8_aggregates() -> None:
+    print("\nT8 -- precision@K and median uplift (incl. empty != zero)")
+    hits = [True, True, False, True, False, False, True]   # 4 hits of 7
+    # HAND: top-3 = T,T,F -> 2/3; top-5 = T,T,F,T,F -> 3/5; k>len -> 4/7
+    check("T8 precision@3 == 2/3", abs(pb.precision_at_k(hits, 3) - 2 / 3) < 1e-12)
+    check("T8 precision@5 == 3/5", abs(pb.precision_at_k(hits, 5) - 0.6) < 1e-12)
+    check("T8 k>n uses full list (4/7)",
+          abs(pb.precision_at_k(hits, 99) - 4 / 7) < 1e-12)
+    # Empty must be None, NOT 0.0 -- "no data" and "measured zero" are different
+    # claims, and conflating them is how a null result reads as a real one.
+    check("T8 empty precision is None (not 0.0)", pb.precision_at_k([], 5) is None)
+    check("T8 empty median is None (not 0.0)", pb.median_uplift([]) is None)
+    # HAND: median of [0.1,0.2,0.3,0.4,0.5] = 0.3 ; even-length averages middles
+    check("T8 median odd == 0.3",
+          abs(pb.median_uplift([0.1, 0.2, 0.3, 0.4, 0.5]) - 0.3) < 1e-12)
+    check("T8 median even == 0.25",
+          abs(pb.median_uplift([0.1, 0.2, 0.3, 0.4]) - 0.25) < 1e-12)
+
+
+# --------------------------------------------------------------------------
+# T9 -- Spearman: monotone, flat, inverse
+# --------------------------------------------------------------------------
+def t9_spearman() -> None:
+    print("\nT9 -- Spearman on known-monotone / known-flat / known-inverse")
+    # Perfectly monotone (non-linear on purpose: Spearman is rank-based) -> +1
+    xs = [1, 2, 3, 4, 5]
+    check("T9 monotone == +1.0",
+          abs(pb.spearman(xs, [1, 4, 9, 16, 25]) - 1.0) < 1e-12)
+    # Perfect inverse -> -1
+    check("T9 inverse == -1.0",
+          abs(pb.spearman(xs, [5, 4, 3, 2, 1]) + 1.0) < 1e-12)
+    # Flat y: zero rank variance -> UNDEFINED (None), not 0.0. Reporting 0.0
+    # would assert "we measured no relationship" when nothing was measurable.
+    check("T9 flat series is None (not 0.0)",
+          pb.spearman(xs, [7, 7, 7, 7, 7]) is None)
+    check("T9 flat x is None", pb.spearman([3, 3, 3], [1, 2, 3]) is None)
+    # Fewer than 2 points -> None
+    check("T9 n<2 is None", pb.spearman([1], [1]) is None)
+    # Tie-corrected: known textbook value. xs=[1,2,3,4], ys=[1,2,2,3]
+    # ranks x = 1,2,3,4 ; ranks y = 1,2.5,2.5,4 -> rho = 0.9486832980505138
+    got = pb.spearman([1, 2, 3, 4], [1, 2, 2, 3])
+    check("T9 tie-corrected == 0.94868329805",
+          abs(got - 0.9486832980505138) < 1e-12, str(got))
+    check("T9 length mismatch raises", _raises(pb.spearman, [1, 2], [1]))
+
+
+def _raises(fn, *a, **k) -> bool:
+    try:
+        fn(*a, **k)
+        return False
+    except Exception:
+        return True
+
+
+# --------------------------------------------------------------------------
+# T10 -- bootstrap reproducibility + null hit rate
+# --------------------------------------------------------------------------
+def t10_bootstrap() -> None:
+    print("\nT10 -- §4E bootstrap: seeded reproducibility + null hit rate")
+    pcts = [i / 100.0 for i in range(100)]
+    hits = [i >= 90 for i in range(100)]      # exactly 10 of 100 are hits
+    a = pb.bootstrap_null(pcts, hits, k=10, r=200, seed=42)
+    b = pb.bootstrap_null(pcts, hits, k=10, r=200, seed=42)
+    c = pb.bootstrap_null(pcts, hits, k=10, r=200, seed=43)
+    check("T10 same seed -> identical distributions",
+          a["_precisions"] == b["_precisions"] and a["_uplifts"] == b["_uplifts"])
+    check("T10 same seed -> byte-identical JSON",
+          json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True))
+    check("T10 different seed -> different draw",
+          a["_precisions"] != c["_precisions"])
+    # HAND: 10 hits / 100 pool = 0.10 exactly.
+    check("T10 null hit rate == 0.10", abs(a["null_hit_rate"] - 0.10) < 1e-12,
+          str(a["null_hit_rate"]))
+    # Sampling is WITHOUT replacement within a draw: a size-100 draw from a
+    # 100-card pool must reproduce the pool exactly, so precision == hit rate.
+    full = pb.bootstrap_null(pcts, hits, k=100, r=5, seed=1)
+    check("T10 k==n draw reproduces the pool exactly",
+          all(p == 0.10 for p in full["_precisions"]), str(set(full["_precisions"])))
+    check("T10 k>n raises", _raises(pb.bootstrap_null, pcts, hits, 101, 5, 1))
+    check("T10 empty pool raises", _raises(pb.bootstrap_null, [], [], 1, 5, 1))
+    # Percentile helpers: nearest-rank on a known ramp.
+    xs = sorted(pcts)
+    check("T10 p50 of 0..0.99 == 0.50", abs(pb._pctl(xs, 50) - 0.50) < 1e-12,
+          str(pb._pctl(xs, 50)))
+    check("T10 percentile_of(0.49) == 50%",
+          abs(pb.percentile_of(xs, 0.49) - 50.0) < 1e-9,
+          str(pb.percentile_of(xs, 0.49)))
+
+
+# --------------------------------------------------------------------------
+# T11 -- watchlist scorer end-to-end
+# --------------------------------------------------------------------------
+def t11_watchlist(tmp: Path) -> None:
+    print("\nT11 -- §4D watchlist scorer end-to-end (hand-computed)")
+    db = tmp / "t11.sqlite"
+    # Four cards over 01-01 -> 01-04. HAND-COMPUTED:
+    #  W1 2.00 -> 4.00 : abs +2.00, pct +1.00  -> HIT (>=50% and >=$1)
+    #  W2 3.00 -> 5.00 : abs +2.00, pct +0.6667-> HIT
+    #  W3 0.20 -> 0.60 : abs +0.40, pct +2.00  -> MISS (ABS floor) [§3.6 case]
+    #  W4 1.00 -> 1.00 : abs  0.00, pct  0.00  -> MISS
+    make_db(db, [("2026-01-01", "W1", "W1", 2.00), ("2026-01-04", "W1", "W1", 4.00),
+                 ("2026-01-01", "W2", "W2", 3.00), ("2026-01-04", "W2", "W2", 5.00),
+                 ("2026-01-01", "W3", "W3", 0.20), ("2026-01-04", "W3", "W3", 0.60),
+                 ("2026-01-01", "W4", "W4", 1.00), ("2026-01-04", "W4", "W4", 1.00)])
+    wl_path = tmp / "wl.json"
+    wl_path.write_text(json.dumps({"watchlist": [
+        {"oracle_id": "W1", "name": "W1", "revival_strength": 40.0},
+        {"oracle_id": "W2", "name": "W2", "revival_strength": 30.0},
+        {"oracle_id": "W3", "name": "W3", "revival_strength": 20.0},
+        {"oracle_id": "W4", "name": "W4", "revival_strength": 10.0}]}), encoding="utf-8")
+    wl = pb.load_watchlist(wl_path)
+    check("T11 loader accepts revival_strength", len(wl) == 4
+          and wl[0]["signal_strength"] == 40.0)
+
+    conn = pb.connect_readonly(db)
+    res = pb.score_watchlist(conn, wl, "2026-01-01", window_days=3, k=4,
+                             rel_threshold=0.50, abs_floor=1.00, tolerance_days=0)
+    check("T11 all 4 measurable", res["n_measurable"] == 4 and res["n_dropped"] == 0)
+    check("T11 hits are exactly W1,W2",
+          [c["hit"] for c in res["cards"]] == [True, True, False, False],
+          str([c["hit"] for c in res["cards"]]))
+    # HAND: precision@4 = 2/4 = 0.50
+    check("T11 precision@4 == 0.50", abs(res["precision_at_k"] - 0.50) < 1e-12,
+          str(res["precision_at_k"]))
+    # HAND: pcts = [1.0, 0.666..., 2.0, 0.0]; sorted [0, 0.6667, 1.0, 2.0]
+    #       median = (0.666666... + 1.0)/2 = 0.8333333333333333
+    check("T11 median uplift == 0.8333333",
+          abs(res["median_uplift"] - 0.8333333333333333) < 1e-9,
+          str(res["median_uplift"]))
+    # HAND: signal ranks 4,3,2,1 vs move ranks 3,2,4,1 -> rho = 0.4
+    check("T11 spearman == 0.4",
+          abs(res["spearman_signal_vs_move"] - 0.4) < 1e-12,
+          str(res["spearman_signal_vs_move"]))
+    # Order preservation: a pre-registered ranking must not be re-sorted.
+    check("T11 watchlist order preserved",
+          [c["oracle_id"] for c in res["cards"]] == ["W1", "W2", "W3", "W4"])
+    # A row with no signal field must RAISE, not default to 0.0.
+    bad = tmp / "bad.json"
+    bad.write_text(json.dumps([{"oracle_id": "X", "name": "X"}]), encoding="utf-8")
+    check("T11 missing signal field raises", _raises(pb.load_watchlist, bad))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T12 -- power table: joint constraint + structural eligibility
+# --------------------------------------------------------------------------
+def t12_power_table(tmp: Path) -> None:
+    print("\nT12 -- §4E power table: joint REL^ABS per cell")
+    db = tmp / "t12.sqlite"
+    rows = []
+    # 20 cards at $0.20 that all triple (+200%, +$0.40) and 20 at $4.00 flat.
+    # HAND: under REL=50% the $0.20 movers clear REL but only clear an ABS floor
+    # of <= $0.40. So ABS 0.25 -> 20 hits; ABS 0.50 -> 0 hits. That is the
+    # joint constraint doing work no independent sweep would show.
+    for i in range(20):
+        rows += [("2026-01-01", f"C{i}", f"C{i}", 0.20),
+                 ("2026-01-04", f"C{i}", f"C{i}", 0.60)]
+    for i in range(20):
+        rows += [("2026-01-01", f"F{i}", f"F{i}", 4.00),
+                 ("2026-01-04", f"F{i}", f"F{i}", 4.00)]
+    make_db(db, rows)
+    conn = pb.connect_readonly(db)
+    pool = [f"C{i}" for i in range(20)] + [f"F{i}" for i in range(20)]
+    pt = pb.power_table(conn, pool, "2026-01-01", window_days=3, ks=(10,),
+                        rels=(0.50,), abss=(0.25, 0.50), r=50, seed=7,
+                        tolerance_days=0)
+    cells = {(c["rel_threshold"], c["abs_floor"]): c for c in pt["cells"]}
+    # HAND: 20 hits / 40 measurable = 0.50 at ABS 0.25 ; 0 / 40 = 0.0 at ABS 0.50
+    check("T12 ABS 0.25 -> null hit rate 0.50",
+          abs(cells[(0.50, 0.25)]["null_hit_rate"] - 0.50) < 1e-12,
+          str(cells[(0.50, 0.25)]["null_hit_rate"]))
+    check("T12 ABS 0.50 -> null hit rate 0.00 (joint constraint bites)",
+          cells[(0.50, 0.50)]["null_hit_rate"] == 0.0,
+          str(cells[(0.50, 0.50)]["null_hit_rate"]))
+    # HAND: min t0 for a bare-threshold hit = ABS/REL. 0.25/0.50 = 0.50;
+    # only the twenty $4.00 cards clear it -> 20/40 = 50%.
+    check("T12 min_t0 == ABS/REL == 0.50",
+          abs(cells[(0.50, 0.25)]["min_t0_for_bare_threshold_hit"] - 0.50) < 1e-12)
+    check("T12 structurally eligible == 20 of 40",
+          cells[(0.50, 0.25)]["structurally_eligible"] == 20
+          and abs(cells[(0.50, 0.25)]["structurally_eligible_share"] - 0.5) < 1e-12,
+          str(cells[(0.50, 0.25)]["structurally_eligible"]))
+    # Determinism of the whole table.
+    pt2 = pb.power_table(conn, pool, "2026-01-01", window_days=3, ks=(10,),
+                         rels=(0.50,), abss=(0.25, 0.50), r=50, seed=7,
+                         tolerance_days=0)
+    check("T12 power table byte-identical under same seed",
+          json.dumps(pt, sort_keys=True) == json.dumps(pt2, sort_keys=True))
+    # Default grid must reach well below $1.00 (brief §4E amendment).
+    check("T12 default ABS grid spans below $1.00",
+          min(pb.POWER_GRID_ABS) <= 0.10 and 0.25 in pb.POWER_GRID_ABS,
+          str(pb.POWER_GRID_ABS))
+    check("T12 default REL grid spans 25%..200%",
+          min(pb.POWER_GRID_REL) <= 0.25 and max(pb.POWER_GRID_REL) >= 2.00,
+          str(pb.POWER_GRID_REL))
+    check("T12 renders without error", "POWER TABLE" in pb.format_power_table(pt))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T13 -- read-only guard, live-archive abstention, determinism
+# --------------------------------------------------------------------------
+def t13_guards(tmp: Path) -> None:
+    print("\nT13 -- read-only guard, live-archive abstention, determinism")
+    db = tmp / "t13.sqlite"
+    make_db(db, [("2026-01-01", "A", "A", 1.00), ("2026-01-02", "A", "A", 2.00)])
+    conn = pb.connect_readonly(db)
+    # The connection must be genuinely read-only, not read-only by convention.
+    try:
+        conn.execute("UPDATE price_history SET usd = 99 WHERE oracle_id = 'A'")
+        conn.commit()
+        wrote = True
+    except sqlite3.OperationalError:
+        wrote = False
+    check("T13 archive connection refuses writes", wrote is False)
+    conn.close()
+
+    # §7: this suite must NOT validate metrics against the live archive.
+    me = Path(__file__).read_text(encoding="utf-8")
+    body = me.split("# T13 STRING GUARD SENTINEL", 1)[0]
+    check("T13 suite does not read the live archive",
+          "price_history.sqlite" not in body)
+    # And the module must never import sealed-pipeline code.
+    src = Path(pb.__file__).read_text(encoding="utf-8")
+    code = "\n".join(l for l in src.splitlines() if not l.strip().startswith("#"))
+    bad = [m for m in ("import price_snapshotter", "import revival_extractor",
+                       "import synergy_graph") if m in code]
+    check("T13 no sealed-pipeline imports", not bad, str(bad))
+    # Determinism of a report's serialized form.
+    conn2 = pb.connect_readonly(db)
+    r1 = pb.movers_report(conn2, ["A"], "2026-01-01", 1, 0)
+    r2 = pb.movers_report(conn2, ["A"], "2026-01-01", 1, 0)
+    check("T13 movers report byte-identical across runs",
+          json.dumps(r1, sort_keys=True) == json.dumps(r2, sort_keys=True))
+    conn2.close()
+    # Ranking tiebreak is by oracle_id, not iteration accident.
+    db2 = tmp / "t13b.sqlite"
+    make_db(db2, [("2026-01-01", "B", "B", 1.00), ("2026-01-02", "B", "B", 2.00),
+                  ("2026-01-01", "A", "A", 1.00), ("2026-01-02", "A", "A", 2.00)])
+    c3 = pb.connect_readonly(db2)
+    rep = pb.movers_report(c3, ["B", "A"], "2026-01-01", 1, 0)
+    check("T13 equal-pct ties break on oracle_id",
+          [m["oracle_id"] for m in rep["movers"]] == ["A", "B"])
+    c3.close()
+
+
+# --------------------------------------------------------------------------
+# T14 -- reprint sanity check
+# --------------------------------------------------------------------------
+def t14_reprint(tmp: Path) -> None:
+    print("\nT14 -- §4F B-reprint sanity check")
+    db = tmp / "t14.sqlite"
+    # Reprints fall (5.00 -> 3.00 = -40%); watchlist rises (2.00 -> 4.00 = +100%).
+    make_db(db, [("2026-01-01", "R1", "R1", 5.00), ("2026-01-04", "R1", "R1", 3.00),
+                 ("2026-01-01", "R2", "R2", 4.00), ("2026-01-04", "R2", "R2", 2.00),
+                 ("2026-01-01", "W1", "W1", 2.00), ("2026-01-04", "W1", "W1", 4.00)])
+    conn = pb.connect_readonly(db)
+    wl = [{"oracle_id": "W1", "name": "W1", "signal_strength": 1.0}]
+    wres = pb.score_watchlist(conn, wl, "2026-01-01", 3, 1, 0.50, 1.00, 0)
+    sc = pb.reprint_sanity_check(conn, ["R1", "R2"], wres, "2026-01-01", 3,
+                                 0.50, 1.00, 0)
+    # HAND: R1 -40%, R2 -50% -> median = -0.45
+    check("T14 reprint median == -0.45",
+          abs(sc["reprint_median_uplift"] + 0.45) < 1e-12,
+          str(sc["reprint_median_uplift"]))
+    check("T14 reprints fell as predicted", sc["reprints_fell_as_predicted"] is True)
+    check("T14 no inverted-signal flag when watchlist beats reprints",
+          sc["inverted_signal_flag"] is False)
+    # Inverted case: watchlist that behaves like the reprints must raise the flag.
+    # Uses R2 (-50%), not R1: R1's -40% is ABOVE the -45% reprint median, so a
+    # watchlist of R1 correctly does NOT flag. HAND: -0.50 <= -0.45 -> flagged.
+    wl2 = [{"oracle_id": "R2", "name": "R2", "signal_strength": 1.0}]
+    wres2 = pb.score_watchlist(conn, wl2, "2026-01-01", 3, 1, 0.50, 1.00, 0)
+    sc2 = pb.reprint_sanity_check(conn, ["R1", "R2"], wres2, "2026-01-01", 3,
+                                  0.50, 1.00, 0)
+    check("T14 inverted signal flagged", sc2["inverted_signal_flag"] is True)
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T15 -- pool builder + the §3.5 representative-printing bias
+# --------------------------------------------------------------------------
+def t15_pool_builder(tmp: Path) -> None:
+    print("\nT15 -- §5 pool builder (and the §3.5 age-date bias it must avoid)")
+    db = tmp / "t15.sqlite"
+    make_db(db, [
+        ("2026-01-10", "OLD", "OldStaple", 0.50),    # cheap, old, in graph -> IN
+        ("2026-01-10", "NEW", "NewCard", 0.50),      # cheap, but recent      -> OUT
+        ("2026-01-10", "EXP", "Expensive", 9.00),    # too expensive          -> OUT
+        ("2026-01-10", "STD", "StandardOnly", 0.50), # not eternal-legal      -> OUT
+        ("2026-01-10", "OFF", "OffGraph", 0.50),     # not in the graph       -> OUT
+        ("2026-01-10", "NUL", "NoPrice", None),      # NULL price             -> OUT
+    ])
+    conn = pb.connect_readonly(db)
+    legal = {k: {"commander": "legal"} for k in ("OLD", "NEW", "EXP", "OFF", "NUL")}
+    legal["STD"] = {"standard": "legal", "commander": "not_legal"}
+    graph = {"OLD", "NEW", "EXP", "STD", "NUL"}          # OFF deliberately absent
+    # TRUE first-printing dates (what default-cards.json min(released_at) gives).
+    first_true = {"OLD": "1993-08-05", "NEW": "2025-12-01", "EXP": "1994-01-01",
+                  "STD": "2020-01-01", "OFF": "1995-01-01", "NUL": "1995-01-01"}
+    pool = pb.build_b_random_pool(conn, "2026-01-10", first_true, legal, graph,
+                                  price_ceiling=3.00, min_age_days=730)
+    check("T15 pool is exactly ['OLD']", pool == ["OLD"], str(pool))
+
+    # THE §3.5 BIAS, reproduced: oracle_cards.json would report OLD's date as its
+    # REPRESENTATIVE printing (a 2026 reprint), so the age filter would drop the
+    # very card the thesis is about. This asserts the failure mode is real, so a
+    # future change that reintroduces the wrong source cannot pass silently.
+    first_rep = dict(first_true)
+    first_rep["OLD"] = "2026-01-01"      # a recent reprint's date
+    biased = pb.build_b_random_pool(conn, "2026-01-10", first_rep, legal, graph,
+                                    price_ceiling=3.00, min_age_days=730)
+    check("T15 representative-printing dates WOULD drop the old staple",
+          biased == [], str(biased))
+    check("T15 pool is sorted (deterministic)", pool == sorted(pool))
+    conn.close()
+
+
+# T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
+# live archive filename may appear below it (in the CLI default and this note)
+# without tripping the abstention check. The live DB is named
+# "price_history.sqlite"; no test above opens it.
+
+
+def main() -> int:
+    print("=" * 70)
+    print("tests/test_ppr_backtest.py -- §7 gate (synthetic fixtures only)")
+    print("=" * 70)
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        t1_window_delta(tmp)
+        t2_null_and_landmine(tmp)
+        t3_missing_day(tmp)
+        t4_beyond_tolerance(tmp)
+        t5_backward_only(tmp)
+        t6_guards(tmp)
+        t7_hit_boundaries()
+        t8_aggregates()
+        t9_spearman()
+        t10_bootstrap()
+        t11_watchlist(tmp)
+        t12_power_table(tmp)
+        t13_guards(tmp)
+        t14_reprint(tmp)
+        t15_pool_builder(tmp)
+
+    print("\n" + "=" * 70)
+    if FAILURES:
+        print(f"OVERALL: FAIL — {len(FAILURES)} check(s) failed:")
+        for f in FAILURES:
+            print(f"  - {f}")
+        return 1
+    print("OVERALL: PASS — §3.2 contract, §4A–F metrics, landmine, determinism.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
