@@ -10,6 +10,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 3178,
       "structurally_eligible_share": 0.20122839232571393
     },
@@ -22,6 +23,7 @@
       "null_precision_at_k_p95": 0.05,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 3178,
       "structurally_eligible_share": 0.20122839232571393
     },
@@ -34,6 +36,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1300,
       "structurally_eligible_share": 0.08231494966124232
     },
@@ -46,6 +49,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1300,
       "structurally_eligible_share": 0.08231494966124232
     },
@@ -58,6 +62,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 483,
       "structurally_eligible_share": 0.03058316975875388
     },
@@ -70,6 +75,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 483,
       "structurally_eligible_share": 0.03058316975875388
     },
@@ -82,6 +88,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 0,
       "structurally_eligible_share": 0.0
     },
@@ -94,6 +101,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 0,
       "structurally_eligible_share": 0.0
     },
@@ -106,6 +114,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 0,
       "structurally_eligible_share": 0.0
     },
@@ -118,6 +127,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.25,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 0,
       "structurally_eligible_share": 0.0
     },
@@ -130,6 +140,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 9450,
       "structurally_eligible_share": 0.5983663648451846
     },
@@ -142,6 +153,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 9450,
       "structurally_eligible_share": 0.5983663648451846
     },
@@ -154,6 +166,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 2453,
       "structurally_eligible_share": 0.15532197809155956
     },
@@ -166,6 +179,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 2453,
       "structurally_eligible_share": 0.15532197809155956
     },
@@ -178,6 +192,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1300,
       "structurally_eligible_share": 0.08231494966124232
     },
@@ -190,6 +205,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1300,
       "structurally_eligible_share": 0.08231494966124232
     },
@@ -202,6 +218,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 804,
       "structurally_eligible_share": 0.050908630405876024
     },
@@ -214,6 +231,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 804,
       "structurally_eligible_share": 0.050908630405876024
     },
@@ -226,6 +244,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 483,
       "structurally_eligible_share": 0.03058316975875388
     },
@@ -238,6 +257,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 0.5,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 483,
       "structurally_eligible_share": 0.03058316975875388
     },
@@ -250,6 +270,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 13702,
       "structurally_eligible_share": 0.8675995694294941
     },
@@ -262,6 +283,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 13702,
       "structurally_eligible_share": 0.8675995694294941
     },
@@ -274,6 +296,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 7272,
       "structurally_eligible_share": 0.46045716456658015
     },
@@ -286,6 +309,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 7272,
       "structurally_eligible_share": 0.46045716456658015
     },
@@ -298,6 +322,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 2453,
       "structurally_eligible_share": 0.15532197809155956
     },
@@ -310,6 +335,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 2453,
       "structurally_eligible_share": 0.15532197809155956
     },
@@ -322,6 +348,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1718,
       "structurally_eligible_share": 0.10878237193693409
     },
@@ -334,6 +361,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1718,
       "structurally_eligible_share": 0.10878237193693409
     },
@@ -346,6 +374,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1300,
       "structurally_eligible_share": 0.08231494966124232
     },
@@ -358,6 +387,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 1.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 1300,
       "structurally_eligible_share": 0.08231494966124232
     },
@@ -370,6 +400,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 15404,
       "structurally_eligible_share": 0.9753688342936744
     },
@@ -382,6 +413,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 15404,
       "structurally_eligible_share": 0.9753688342936744
     },
@@ -394,6 +426,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 12486,
       "structurally_eligible_share": 0.790603431900209
     },
@@ -406,6 +439,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 12486,
       "structurally_eligible_share": 0.790603431900209
     },
@@ -418,6 +452,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 7272,
       "structurally_eligible_share": 0.46045716456658015
     },
@@ -430,6 +465,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 7272,
       "structurally_eligible_share": 0.46045716456658015
     },
@@ -442,6 +478,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 3495,
       "structurally_eligible_share": 0.22130057620464763
     },
@@ -454,6 +491,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 3495,
       "structurally_eligible_share": 0.22130057620464763
     },
@@ -466,6 +504,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.009433962264150952,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 2453,
       "structurally_eligible_share": 0.15532197809155956
     },
@@ -478,6 +517,7 @@
       "null_precision_at_k_p95": 0.0,
       "rel_threshold": 2.0,
       "required_uplift_margin": 0.0,
+      "required_uplift_margin_depends_on": "k_only",
       "structurally_eligible": 2453,
       "structurally_eligible_share": 0.15532197809155956
     }
@@ -518,6 +558,26 @@
   },
   "r": 2000,
   "seed": 20260719,
+  "seed_note": "The same seed is used for every cell, so all cells resample identical index sets -- a deliberate paired comparison across the grid.",
   "tolerance_days": 3,
+  "uplift_null_by_k": {
+    "10": {
+      "max": 0.06363636363636362,
+      "mean": 0.0007382765443797157,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.009433962264150952,
+      "p99": 0.029411764705882297
+    },
+    "20": {
+      "max": 0.032196969696969724,
+      "mean": 0.00014031346519370196,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.004065040650406508
+    }
+  },
+  "uplift_null_note": "The median-uplift null depends on K ALONE -- no threshold enters it. required_uplift_margin is therefore identical across every (REL, ABS) at a given K; do not choose a threshold cell by it.",
   "window_days": 3
 }

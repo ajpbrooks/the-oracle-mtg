@@ -27,6 +27,8 @@ What it checks (all HARD -- any failure sets the exit code):
   T13 read-only guard, live-archive abstention, and determinism of outputs
   T14 §4F reprint sanity check incl. the inverted-signal flag
   T15 §5 pool builder rejects representative-printing dates (the §3.5 bias)
+  T16 §4D/§4E composition -- observed-vs-null percentile + baseline deltas
+  T17 §4E required_uplift_margin depends on K alone, not on (REL, ABS)
 
 ONE ordering guarantee -- movers_report's oracle_id tiebreak -- is genuinely
 unfalsifiable: the function iterates `sorted(set(oracle_ids))` internally and
@@ -982,6 +984,197 @@ def t15_pool_builder(tmp: Path) -> None:
     conn.close()
 
 
+# --------------------------------------------------------------------------
+# T16 -- §4D/§4E composition: the edge claim, assembled
+# --------------------------------------------------------------------------
+def t16_compare_to_null(tmp: Path) -> None:
+    print("\nT16 -- §4D/§4E composition (observed vs null, baseline deltas)")
+    db = tmp / "t16.sqlite"
+    rows = []
+    # Watchlist: 3 cards, all doubling (+100%, +$1.00) -> all hits.
+    for i in range(3):
+        rows += [("2026-01-01", f"W{i}", f"W{i}", 1.00),
+                 ("2026-01-04", f"W{i}", f"W{i}", 2.00)]
+    # B-random: 30 cards -- and the pct and abs series must DIFFER, or a bug
+    # that classified using pct in place of abs would be invisible:
+    #   6 doubling      $1.00 -> $2.00  (pct 1.00, abs $1.00) -> HIT
+    #   4 penny-movers  $0.20 -> $0.60  (pct 2.00, abs $0.40) -> MISS on the
+    #                                     $1.00 floor, though pct alone clears
+    #  20 flat          $1.00 -> $1.00  (pct 0.00, abs $0.00)
+    # HAND: null hit rate 6/30 = 0.20; pool median uplift 0.00 (20 of 30 flat).
+    # Substituting pct for abs would score the 4 penny-movers as hits -> 0.3333.
+    for i in range(6):
+        rows += [("2026-01-01", f"R{i:02d}", f"R{i}", 1.00),
+                 ("2026-01-04", f"R{i:02d}", f"R{i}", 2.00)]
+    for i in range(6, 10):
+        rows += [("2026-01-01", f"R{i:02d}", f"R{i}", 0.20),
+                 ("2026-01-04", f"R{i:02d}", f"R{i}", 0.60)]
+    for i in range(10, 30):
+        rows += [("2026-01-01", f"R{i:02d}", f"R{i}", 1.00),
+                 ("2026-01-04", f"R{i:02d}", f"R{i}", 1.00)]
+    # B-obvious: 4 cards up 50% (+$0.50 -> MISS on the $1.00 floor), median 0.50.
+    for i in range(4):
+        rows += [("2026-01-01", f"O{i}", f"O{i}", 1.00),
+                 ("2026-01-04", f"O{i}", f"O{i}", 1.50)]
+    make_db(db, rows)
+    conn = pb.connect_readonly(db)
+    wl = [{"oracle_id": f"W{i}", "name": f"W{i}", "signal_strength": 10.0 - i}
+          for i in range(3)]
+    wres = pb.score_watchlist(conn, wl, "2026-01-01", window_days=3, k=20,
+                              rel_threshold=0.50, abs_floor=1.00, tolerance_days=0)
+    cmp_ = pb.compare_to_null(
+        conn, wres, [f"R{i:02d}" for i in range(30)], "2026-01-01",
+        b_obvious=[f"O{i}" for i in range(4)], window_days=3, r=500, seed=7,
+        tolerance_days=0)
+
+    # K-MATCHING: requested k=20 but only 3 measurable, so the null must be drawn
+    # at k=3. Comparing a 3-card observation to a 20-card null would be comparing
+    # two different statistics -- and short watchlists are ROUTINE by design,
+    # since the drop census exists precisely to shrink them.
+    check("T16 k_effective is min(k, n_measurable) == 3",
+          cmp_["k_requested"] == 20 and cmp_["k_effective"] == 3,
+          f"{cmp_['k_requested']}/{cmp_['k_effective']}")
+    check("T16 null is drawn at k_effective, not k_requested",
+          cmp_["null"]["k"] == 3, str(cmp_["null"]["k"]))
+    # HAND: 6 of 30 B-random cards hit -> 0.20.
+    check("T16 null hit rate == 0.20",
+          abs(cmp_["null"]["null_hit_rate"] - 0.20) < 1e-12,
+          str(cmp_["null"]["null_hit_rate"]))
+    # HAND: watchlist median uplift 1.00; B-random median 0.00 (24 of 30 flat);
+    # B-obvious median 0.50. Deltas: +1.00 and +0.50.
+    check("T16 median_uplift_vs_b_random == +1.00",
+          abs(cmp_["median_uplift_vs_b_random"] - 1.00) < 1e-12,
+          str(cmp_["median_uplift_vs_b_random"]))
+    check("T16 median_uplift_vs_b_obvious == +0.50",
+          abs(cmp_["median_uplift_vs_b_obvious"] - 0.50) < 1e-12,
+          str(cmp_["median_uplift_vs_b_obvious"]))
+    # C9: the null's hit vector must be built from the JOINT (pct, abs)
+    # constraint. HAND: 6 of 30 -- substituting pct for abs would give 10/30.
+    check("T16 null hits use abs_changes, not pct twice (joint constraint)",
+          abs(cmp_["null"]["null_hit_rate"] - 0.20) < 1e-12
+          and cmp_["null"]["pool_size"] == 30,
+          str(cmp_["null"]["null_hit_rate"]))
+    check("T16 baselines reported with their own drop accounting",
+          cmp_["baselines"]["b_random"]["n_measurable"] == 30
+          and cmp_["baselines"]["b_obvious"]["n_measurable"] == 4)
+    # The percentile IS the edge claim. HAND (seed 7, R=500, k=3): a perfect
+    # watchlist tops the precision null at 100.0 and the uplift null at 94.8.
+    # The two values DIFFER, which is what makes this pin the right distribution
+    # for each statistic -- reading precision off the uplift null (or vice
+    # versa) would otherwise be invisible.
+    check("T16 observed precision percentile == 100.0",
+          cmp_["percentile_vs_null"]["precision_at_k"] == 100.0,
+          str(cmp_["percentile_vs_null"]["precision_at_k"]))
+    check("T16 observed uplift percentile == 94.8 (its OWN null, not precision's)",
+          abs(cmp_["percentile_vs_null"]["median_uplift"] - 94.8) < 1e-9,
+          str(cmp_["percentile_vs_null"]["median_uplift"]))
+    check("T16 the two percentiles are distinct (each reads its own null)",
+          cmp_["percentile_vs_null"]["precision_at_k"]
+          != cmp_["percentile_vs_null"]["median_uplift"])
+    # A watchlist that behaves exactly like the pool must NOT top the null --
+    # otherwise the percentile would be a rubber stamp rather than a test.
+    wl_flat = [{"oracle_id": f"R{i:02d}", "name": f"R{i}", "signal_strength": 1.0}
+               for i in range(10, 13)]          # three FLAT pool members
+    wres_f = pb.score_watchlist(conn, wl_flat, "2026-01-01", 3, 20, 0.50, 1.00, 0)
+    cmp_f = pb.compare_to_null(conn, wres_f, [f"R{i:02d}" for i in range(30)],
+                               "2026-01-01", window_days=3, r=500, seed=7,
+                               tolerance_days=0)
+    # HAND: precision 0.0 -> 48.2nd percentile; uplift 0.0 -> 71.6th. Neither
+    # tops the null, and again the two differ.
+    check("T16 a null-like watchlist does NOT reach the top percentile",
+          abs(cmp_f["percentile_vs_null"]["precision_at_k"] - 48.2) < 1e-9
+          and abs(cmp_f["percentile_vs_null"]["median_uplift"] - 71.6) < 1e-9,
+          str(cmp_f["percentile_vs_null"]))
+    check("T16 b_obvious omitted -> delta is None, never a silent 0.0",
+          cmp_f["median_uplift_vs_b_obvious"] is None
+          and "b_obvious" not in cmp_f["baselines"])
+    # Determinism of the assembled claim.
+    cmp_2 = pb.compare_to_null(
+        conn, wres, [f"R{i:02d}" for i in range(30)], "2026-01-01",
+        b_obvious=[f"O{i}" for i in range(4)], window_days=3, r=500, seed=7,
+        tolerance_days=0)
+    check("T16 comparison is byte-identical under the same seed",
+          json.dumps(cmp_, sort_keys=True) == json.dumps(cmp_2, sort_keys=True))
+    # Degenerate: a B-random pool too small for k_effective must REFUSE, not
+    # quietly emit a null it cannot support.
+    cmp_small = pb.compare_to_null(conn, wres, ["R00"], "2026-01-01",
+                                   window_days=3, r=10, seed=7, tolerance_days=0)
+    check("T16 refuses when k_effective exceeds the B-random pool",
+          cmp_small["null"] is None and "unavailable_reason" in cmp_small,
+          str(cmp_small.get("unavailable_reason")))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T17 -- §4E: required_uplift_margin depends on K ALONE
+# --------------------------------------------------------------------------
+def t17_margin_k_only(tmp: Path) -> None:
+    print("\nT17 -- §4E required_uplift_margin is K-only, not per-(REL,ABS)")
+    db = tmp / "t17.sqlite"
+    # The fixture must be HETEROGENEOUS in both pct and abs, or neither column
+    # can vary and both checks below pass vacuously:
+    #   10 cards $0.20 -> $0.60  (+200%, +$0.40)  clear high REL, low ABS
+    #   10 cards $2.00 -> $3.00  (+50%,  +$1.00)  clear low REL, high ABS
+    #   20 cards flat            ( 0%,   $0.00)
+    # HAND, at K=10: (REL 0.25, ABS 0.10) both groups hit -> 20/40 = 0.50;
+    # (REL 0.25, ABS 0.50) only the B group -> 10/40 = 0.25; (REL 1.00,
+    # ABS 0.10) only the A group -> 0.25; (REL 1.00, ABS 1.00) neither -> 0.00.
+    rows = []
+    for i in range(10):
+        rows += [("2026-01-01", f"A{i:02d}", f"A{i}", 0.20),
+                 ("2026-01-04", f"A{i:02d}", f"A{i}", 0.60)]
+    for i in range(10):
+        rows += [("2026-01-01", f"B{i:02d}", f"B{i}", 2.00),
+                 ("2026-01-04", f"B{i:02d}", f"B{i}", 3.00)]
+    for i in range(20):
+        rows += [("2026-01-01", f"C{i:02d}", f"C{i}", 1.00),
+                 ("2026-01-04", f"C{i:02d}", f"C{i}", 1.00)]
+    make_db(db, rows)
+    conn = pb.connect_readonly(db)
+    pool = ([f"A{i:02d}" for i in range(10)] + [f"B{i:02d}" for i in range(10)]
+            + [f"C{i:02d}" for i in range(20)])
+    pt = pb.power_table(conn, pool, "2026-01-01", window_days=3, ks=(10, 20),
+                        rels=(0.25, 0.50, 1.00), abss=(0.10, 0.50, 1.00),
+                        r=200, seed=7, tolerance_days=0)
+    cells = [c for c in pt["cells"] if "skipped" not in c]
+    # The median-uplift null comes from realized pct moves, which no threshold
+    # touches -- so within a K it MUST be constant across the whole grid. It was
+    # previously presented per-cell, inviting a threshold choice on a number that
+    # carries no threshold information.
+    for k in (10, 20):
+        margins = {c["required_uplift_margin"] for c in cells if c["k"] == k}
+        check(f"T17 required_uplift_margin constant across (REL,ABS) at K={k}",
+              len(margins) == 1, str(margins))
+    # ...but it MUST differ between Ks here, or the constancy check above would
+    # pass vacuously on a column that is identical everywhere.
+    m10 = {c["required_uplift_margin"] for c in cells if c["k"] == 10}.pop()
+    m20 = {c["required_uplift_margin"] for c in cells if c["k"] == 20}.pop()
+    # HAND: p95 of resampled medians is 1.25 at K=10 and 0.50 at K=20 -- the
+    # margin genuinely moves with K, so "constant across (REL,ABS)" above is a
+    # real constraint and not an artifact of an all-identical column.
+    check("T17 margin DOES vary with K (constancy check is non-vacuous)",
+          m10 != m20 and abs(m10 - 1.25) < 1e-12 and abs(m20 - 0.50) < 1e-12,
+          f"K10={m10} K20={m20}")
+    # null_hit_rate is the threshold-DEPENDENT statistic and must vary, or the
+    # grid would be measuring nothing.
+    # HAND: the grid yields exactly {0.00, 0.25, 0.50} at K=10 (see the fixture
+    # note). This is the pairing that carries the finding: on the SAME cells the
+    # threshold-dependent column moves while the margin column does not.
+    rates = {c["null_hit_rate"] for c in cells if c["k"] == 10}
+    check("T17 null_hit_rate DOES vary across (REL,ABS) at fixed K",
+          sorted(rates) == [0.0, 0.25, 0.5], str(sorted(rates)))
+    check("T17 cells are labelled with the K-only dependency",
+          all(c["required_uplift_margin_depends_on"] == "k_only" for c in cells))
+    # The separate by-K block must agree with the per-cell copies.
+    for k in (10, 20):
+        blk = pt["uplift_null_by_k"][str(k)]
+        cell = next(c for c in cells if c["k"] == k)
+        check(f"T17 uplift_null_by_k[{k}] agrees with the per-cell copy",
+              blk["p95"] == cell["required_uplift_margin"]
+              and blk["p50"] == cell["null_median_uplift_p50"])
+    conn.close()
+
+
 # T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
 # live archive filename may appear below it (in the CLI default and this note)
 # without tripping the abstention check. The live DB is named
@@ -1009,6 +1202,8 @@ def main() -> int:
         t13_guards(tmp)
         t14_reprint(tmp)
         t15_pool_builder(tmp)
+        t16_compare_to_null(tmp)
+        t17_margin_k_only(tmp)
 
     print("\n" + "=" * 70)
     if FAILURES:

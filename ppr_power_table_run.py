@@ -156,7 +156,24 @@ def main(argv=None) -> int:
     Path(a.json_out).write_text(
         json.dumps(pt, indent=2, sort_keys=True), encoding="utf-8")
     txt = pb.format_power_table(pt)
-    txt += ("\n\n  INTERPRETATION -- READ BEFORE USING ANY CELL\n"
+    txt += ("\n\n  COLUMN LEGEND\n"
+            "  nullHit    share of the B-random pool that HITS at this "
+            "(REL AND ABS) -- the base rate.\n"
+            "  minT0      ABS/REL: the t0 price a card needs to clear ABS on a "
+            "BARE-threshold move.\n"
+            "  elig%      share of the pool at or above minT0. NOT an upper "
+            "bound on nullHit -- a\n"
+            "             card moving far past REL can hit from below minT0, "
+            "which is why elig%\n"
+            "             can read 0.0% while nullHit is non-zero.\n"
+            "  reqMargin  the p95 median-uplift bar. DEPENDS ON K ALONE -- no "
+            "threshold enters\n"
+            "             it, so it is identical across every (REL, ABS) at a "
+            "given K. Do NOT\n"
+            "             pick a threshold cell by comparing this column.\n"
+            "\n  All cells share one RNG seed, so every cell resamples identical "
+            "index sets\n  (a deliberate paired comparison).\n"
+            "\n\n  INTERPRETATION -- READ BEFORE USING ANY CELL\n"
             f"  {pt['interpretation']['warning']}\n\n"
             f"  {pt['interpretation']['null_precision_p95_mostly_zero']}\n")
     Path(a.txt_out).write_text(txt + "\n", encoding="utf-8")
