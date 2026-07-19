@@ -27,6 +27,11 @@ What it checks (all HARD -- any failure sets the exit code):
   T13 read-only guard, live-archive abstention, and determinism of outputs
   T14 §4F reprint sanity check incl. the inverted-signal flag
   T15 §5 pool builder rejects representative-printing dates (the §3.5 bias)
+
+Two ordering guarantees (the pool sort, the movers tiebreak) are REDUNDANT
+through every public path and so cannot be falsified by mutation. They are
+labelled as such at the point of assertion, and what IS asserted is the
+premise each redundancy rests on -- see the HONESTY NOTEs in T13/T15.
 """
 
 from __future__ import annotations
@@ -510,6 +515,26 @@ def t13_guards(tmp: Path) -> None:
     rep = pb.movers_report(c3, ["B", "A"], "2026-01-01", 1, 0)
     check("T13 equal-pct ties break on oracle_id",
           [m["oracle_id"] for m in rep["movers"]] == ["A", "B"])
+    # HONESTY NOTE (mutation-tested): dropping the `oracle_id` tiebreak from
+    # movers_report does NOT fail this suite either. movers_report iterates
+    # `sorted(set(oracle_ids))` and Python's sort is stable, so tie order is
+    # already deterministic without the explicit tiebreak. Same shape as T15:
+    # the guarantee is real but doubly held, so assert the PREMISE instead.
+    import inspect
+    mv_src = inspect.getsource(pb.movers_report)
+    check("T13 PREMISE: movers_report itself iterates a sorted, de-duplicated "
+          "input (what makes the tiebreak redundant)",
+          "sorted(set(oracle_ids))" in mv_src)
+    # Behavioural teeth, not a grep: feed the SAME ids in two different orders
+    # and require identical output. This holds under either mechanism, and
+    # fails if BOTH the input sort and the tiebreak are ever removed.
+    fwd = pb.movers_report(c3, ["A", "B"], "2026-01-01", 1, 0)
+    rev = pb.movers_report(c3, ["B", "A"], "2026-01-01", 1, 0)
+    check("T13 movers output is input-order-independent",
+          json.dumps(fwd, sort_keys=True) == json.dumps(rev, sort_keys=True))
+    dup = pb.movers_report(c3, ["A", "B", "A"], "2026-01-01", 1, 0)
+    check("T13 duplicate ids are de-duplicated, not double-counted",
+          dup["n_requested"] == 2 and len(dup["movers"]) == 2)
     c3.close()
 
 
@@ -552,8 +577,15 @@ def t14_reprint(tmp: Path) -> None:
 def t15_pool_builder(tmp: Path) -> None:
     print("\nT15 -- §5 pool builder (and the §3.5 age-date bias it must avoid)")
     db = tmp / "t15.sqlite"
+    # THREE eligible cards, inserted in DELIBERATELY REVERSE order (zOLD, mOLD,
+    # aOLD). A single-element pool would make the sortedness check below vacuous
+    # -- it would pass under every possible ordering -- so the fixture must have
+    # >1 eligible card AND a natural insertion order that differs from sorted
+    # order, or the determinism guarantee is untested.
     make_db(db, [
-        ("2026-01-10", "OLD", "OldStaple", 0.50),    # cheap, old, in graph -> IN
+        ("2026-01-10", "zOLD", "ZOldStaple", 0.50),  # cheap, old, in graph -> IN
+        ("2026-01-10", "mOLD", "MOldStaple", 0.50),  # cheap, old, in graph -> IN
+        ("2026-01-10", "aOLD", "AOldStaple", 0.50),  # cheap, old, in graph -> IN
         ("2026-01-10", "NEW", "NewCard", 0.50),      # cheap, but recent      -> OUT
         ("2026-01-10", "EXP", "Expensive", 9.00),    # too expensive          -> OUT
         ("2026-01-10", "STD", "StandardOnly", 0.50), # not eternal-legal      -> OUT
@@ -561,27 +593,58 @@ def t15_pool_builder(tmp: Path) -> None:
         ("2026-01-10", "NUL", "NoPrice", None),      # NULL price             -> OUT
     ])
     conn = pb.connect_readonly(db)
-    legal = {k: {"commander": "legal"} for k in ("OLD", "NEW", "EXP", "OFF", "NUL")}
+    olds = ("zOLD", "mOLD", "aOLD")
+    legal = {k: {"commander": "legal"} for k in olds + ("NEW", "EXP", "OFF", "NUL")}
     legal["STD"] = {"standard": "legal", "commander": "not_legal"}
-    graph = {"OLD", "NEW", "EXP", "STD", "NUL"}          # OFF deliberately absent
+    graph = set(olds) | {"NEW", "EXP", "STD", "NUL"}     # OFF deliberately absent
     # TRUE first-printing dates (what default-cards.json min(released_at) gives).
-    first_true = {"OLD": "1993-08-05", "NEW": "2025-12-01", "EXP": "1994-01-01",
+    first_true = {"zOLD": "1993-08-05", "mOLD": "1994-04-01", "aOLD": "1995-10-01",
+                  "NEW": "2025-12-01", "EXP": "1994-01-01",
                   "STD": "2020-01-01", "OFF": "1995-01-01", "NUL": "1995-01-01"}
     pool = pb.build_b_random_pool(conn, "2026-01-10", first_true, legal, graph,
                                   price_ceiling=3.00, min_age_days=730)
-    check("T15 pool is exactly ['OLD']", pool == ["OLD"], str(pool))
+    # HAND: exactly the three old staples, in ASCENDING oracle_id order --
+    # which is NOT their insertion order, so this pins the sort, not luck.
+    check("T15 pool is exactly the 3 eligible cards, sorted",
+          pool == ["aOLD", "mOLD", "zOLD"], str(pool))
+    check("T15 sortedness check is non-vacuous (>1 element, unsorted input)",
+          len(pool) > 1 and pool != ["zOLD", "mOLD", "aOLD"], str(pool))
 
     # THE §3.5 BIAS, reproduced: oracle_cards.json would report OLD's date as its
     # REPRESENTATIVE printing (a 2026 reprint), so the age filter would drop the
     # very card the thesis is about. This asserts the failure mode is real, so a
     # future change that reintroduces the wrong source cannot pass silently.
     first_rep = dict(first_true)
-    first_rep["OLD"] = "2026-01-01"      # a recent reprint's date
+    for k in olds:
+        first_rep[k] = "2026-01-01"      # a recent reprint's date
     biased = pb.build_b_random_pool(conn, "2026-01-10", first_rep, legal, graph,
                                     price_ceiling=3.00, min_age_days=730)
     check("T15 representative-printing dates WOULD drop the old staple",
           biased == [], str(biased))
-    check("T15 pool is sorted (deterministic)", pool == sorted(pool))
+    check("T15 pool membership is a set-like dedup of eligible ids",
+          len(pool) == len(set(pool)))
+    # HONESTY NOTE (mutation-tested): deleting `sorted()` from the pool builder
+    # does NOT fail this suite, and cannot be made to. `price_history`'s PK is
+    # (snapshot_date, oracle_id), so a fixed-date scan already returns
+    # oracle_id-ascending -- the explicit sort is REDUNDANT through every public
+    # path. It is kept as defense-in-depth for a future query change (a JOIN, a
+    # different index, a non-PK scan) that would silently drop that ordering.
+    # Rather than assert a guarantee we cannot falsify, we assert the PREMISE
+    # the redundancy rests on: if the scan ever stops being ordered, THIS fails
+    # and the explicit sort stops being redundant.
+    raw = [r[0] for r in conn.execute(
+        "SELECT oracle_id FROM price_history WHERE snapshot_date = ? "
+        "AND usd IS NOT NULL", ("2026-01-10",))]
+    # NOTE this asserts an ENVIRONMENT assumption (SQLite's PK scan order), not
+    # module code -- it cannot catch a mutation inside ppr_backtest.py, and is
+    # not claimed to. It fails if SQLite or the schema ever stops delivering the
+    # ordering that makes the explicit sort redundant.
+    check("T15 PREMISE (environment): PK scan is already oracle_id-ordered",
+          raw == sorted(raw), str(raw))
+    # Behavioural teeth for the pool builder: repeated calls must agree exactly.
+    again = pb.build_b_random_pool(conn, "2026-01-10", first_true, legal, graph,
+                                   price_ceiling=3.00, min_age_days=730)
+    check("T15 pool builder is stable across repeated calls", pool == again)
     conn.close()
 
 
