@@ -408,6 +408,48 @@ def t11_watchlist(tmp: Path) -> None:
     # Order preservation: a pre-registered ranking must not be re-sorted.
     check("T11 watchlist order preserved",
           [c["oracle_id"] for c in res["cards"]] == ["W1", "W2", "W3", "W4"])
+    # M25 GAP (found by oracle-validator): the fixture above is already strictly
+    # descending in signal (40/30/20/10), so re-sorting by -signal_strength is a
+    # NO-OP on it and the mutation survived -- in the FLATTERING direction, which
+    # is exactly the one score_watchlist's docstring warns about. A pre-registered
+    # ranking that gets re-sorted silently redefines precision@K. Pin it with a
+    # watchlist whose given order is deliberately NOT signal-sorted.
+    wl_unsorted = [
+        {"oracle_id": "W3", "name": "W3", "signal_strength": 20.0},   # weakest-but-first
+        {"oracle_id": "W1", "name": "W1", "signal_strength": 40.0},
+        {"oracle_id": "W4", "name": "W4", "signal_strength": 10.0},
+        {"oracle_id": "W2", "name": "W2", "signal_strength": 30.0},
+    ]
+    res_u = pb.score_watchlist(conn, wl_unsorted, "2026-01-01", window_days=3, k=4,
+                               rel_threshold=0.50, abs_floor=1.00, tolerance_days=0)
+    check("T11 given order preserved even when NOT signal-sorted (kills M25)",
+          [c["oracle_id"] for c in res_u["cards"]] == ["W3", "W1", "W4", "W2"],
+          str([c["oracle_id"] for c in res_u["cards"]]))
+    # HAND: the given order is W3(miss), W1(hit), W4(miss), W2(hit).
+    # precision@2 over the GIVEN order = 1/2 = 0.50. If the scorer re-sorted by
+    # signal it would be W1,W2 -> 2/2 = 1.00 -- the flattering answer.
+    res_u2 = pb.score_watchlist(conn, wl_unsorted, "2026-01-01", window_days=3, k=2,
+                                rel_threshold=0.50, abs_floor=1.00, tolerance_days=0)
+    check("T11 precision@2 == 0.50 on given order (1.00 would mean re-sorted)",
+          abs(res_u2["precision_at_k"] - 0.50) < 1e-12, str(res_u2["precision_at_k"]))
+
+    # M32 GAP: T11's fixture has zero drops, so hit_rate's denominator
+    # (len(scored)) is indistinguishable from len(watchlist). Add an unmeasurable
+    # card so the two diverge -- the drop census exists precisely to stop
+    # denominators shrinking silently, so this must be pinned.
+    wl_drop = list(wl) + [{"oracle_id": "GHOST", "name": "Ghost",
+                           "signal_strength": 5.0}]
+    res_d = pb.score_watchlist(conn, wl_drop, "2026-01-01", window_days=3, k=5,
+                               rel_threshold=0.50, abs_floor=1.00, tolerance_days=0)
+    check("T11 unmeasurable card is dropped and censused",
+          res_d["n_watchlist"] == 5 and res_d["n_measurable"] == 4
+          and res_d["n_dropped"] == 1
+          and res_d["drop_census"] == {pb.REASON_NO_T0: 1}, str(res_d["drop_census"]))
+    # HAND: 2 hits over 4 MEASURABLE cards = 0.50. Over 5 requested it would be
+    # 0.40 -- silently penalising the watchlist for a card that was never measured.
+    check("T11 hit_rate denominator is MEASURABLE, not requested (kills M32)",
+          abs(res_d["hit_rate"] - 0.50) < 1e-12, str(res_d["hit_rate"]))
+
     # A row with no signal field must RAISE, not default to 0.0.
     bad = tmp / "bad.json"
     bad.write_text(json.dumps([{"oracle_id": "X", "name": "X"}]), encoding="utf-8")
@@ -513,6 +555,35 @@ def t13_guards(tmp: Path) -> None:
                   ("2026-01-01", "A", "A", 1.00), ("2026-01-02", "A", "A", 2.00)])
     c3 = pb.connect_readonly(db2)
     rep = pb.movers_report(c3, ["B", "A"], "2026-01-01", 1, 0)
+    # M15 GAP (found by oracle-validator): every movers_report fixture above
+    # used one card, or two with EQUAL pct, so the DESC rank direction -- the
+    # entire point of a movers report, and what the table's top-N truncation
+    # rests on -- was never asserted. Flipping DESC->ASC passed the suite.
+    db3 = tmp / "t13c.sqlite"
+    # HAND: LOW 1.00->1.10 = +10%; MID 1.00->1.50 = +50%; HIGH 1.00->3.00 = +200%
+    make_db(db3, [("2026-01-01", "LOW", "Low", 1.00), ("2026-01-02", "LOW", "Low", 1.10),
+                  ("2026-01-01", "HIGH", "High", 1.00), ("2026-01-02", "HIGH", "High", 3.00),
+                  ("2026-01-01", "MID", "Mid", 1.00), ("2026-01-02", "MID", "Mid", 1.50)])
+    c4 = pb.connect_readonly(db3)
+    rk = pb.movers_report(c4, ["LOW", "HIGH", "MID"], "2026-01-01", 1, 0)
+    check("T13 movers ranked by pct DESCENDING (biggest riser first)",
+          [m["oracle_id"] for m in rk["movers"]] == ["HIGH", "MID", "LOW"],
+          str([m["oracle_id"] for m in rk["movers"]]))
+    check("T13 movers pct values are monotonically non-increasing",
+          all(rk["movers"][i]["pct_change"] >= rk["movers"][i + 1]["pct_change"]
+              for i in range(len(rk["movers"]) - 1)))
+    # A faller must rank below every riser, not be ordered by magnitude.
+    db4 = tmp / "t13d.sqlite"
+    make_db(db4, [("2026-01-01", "UP", "Up", 1.00), ("2026-01-02", "UP", "Up", 1.20),
+                  ("2026-01-01", "DOWN", "Down", 10.00), ("2026-01-02", "DOWN", "Down", 1.00)])
+    c5 = pb.connect_readonly(db4)
+    rk2 = pb.movers_report(c5, ["UP", "DOWN"], "2026-01-01", 1, 0)
+    check("T13 a large faller ranks BELOW a small riser",
+          [m["oracle_id"] for m in rk2["movers"]] == ["UP", "DOWN"],
+          str([m["oracle_id"] for m in rk2["movers"]]))
+    c4.close()
+    c5.close()
+
     check("T13 equal-pct ties break on oracle_id",
           [m["oracle_id"] for m in rep["movers"]] == ["A", "B"])
     # HONESTY NOTE (mutation-tested): dropping the `oracle_id` tiebreak from
@@ -624,7 +695,7 @@ def t15_pool_builder(tmp: Path) -> None:
     check("T15 pool membership is a set-like dedup of eligible ids",
           len(pool) == len(set(pool)))
     # HONESTY NOTE (mutation-tested): deleting `sorted()` from the pool builder
-    # does NOT fail this suite, and cannot be made to. `price_history`'s PK is
+    # does NOT fail this suite THROUGH THE PRODUCTION SCHEMA. `price_history`'s PK is
     # (snapshot_date, oracle_id), so a fixed-date scan already returns
     # oracle_id-ascending -- the explicit sort is REDUNDANT through every public
     # path. It is kept as defense-in-depth for a future query change (a JOIN, a
@@ -641,6 +712,57 @@ def t15_pool_builder(tmp: Path) -> None:
     # ordering that makes the explicit sort redundant.
     check("T15 PREMISE (environment): PK scan is already oracle_id-ordered",
           raw == sorted(raw), str(raw))
+    # ...and pin the sort CONTRACT directly on a fixture WITHOUT the composite
+    # PK, where the scan returns insertion order and the explicit sorted()
+    # becomes observable. oracle-validator was right that "cannot be made to
+    # fail" was too strong: this is exactly the non-PK scan the redundancy is
+    # defending against, so it is a legitimate fixture, not a contrived one.
+    nopk = tmp / "t15_nopk.sqlite"
+    con = sqlite3.connect(nopk)
+    con.execute("CREATE TABLE price_history (snapshot_date TEXT, oracle_id TEXT, "
+                "name TEXT, usd REAL)")          # deliberately NO primary key
+    con.executemany("INSERT INTO price_history VALUES (?,?,?,?)",
+                    [("2026-01-10", "zOLD", "z", 0.50),
+                     ("2026-01-10", "mOLD", "m", 0.50),
+                     ("2026-01-10", "aOLD", "a", 0.50)])
+    con.commit()
+    con.close()
+    c_nopk = pb.connect_readonly(nopk)
+    scan = [r[0] for r in c_nopk.execute(
+        "SELECT oracle_id FROM price_history WHERE snapshot_date = ? "
+        "AND usd IS NOT NULL", ("2026-01-10",))]
+    check("T15 non-PK fixture really does scan UNSORTED (fixture is valid)",
+          scan == ["zOLD", "mOLD", "aOLD"], str(scan))
+    pool_nopk = pb.build_b_random_pool(
+        c_nopk, "2026-01-10", first_true, legal, graph,
+        price_ceiling=3.00, min_age_days=730)
+    check("T15 pool builder sorts even when the scan does not (kills M5)",
+          pool_nopk == ["aOLD", "mOLD", "zOLD"], str(pool_nopk))
+    c_nopk.close()
+    # --- M9/M10: filter boundaries. No fixture card previously sat exactly on
+    # the price ceiling or the age cutoff, so both comparisons were unpinned.
+    edge = tmp / "t15_edge.sqlite"
+    make_db(edge, [("2026-01-10", "AT_CEIL", "AtCeiling", 3.00),   # exactly at ceiling
+                   ("2026-01-10", "UNDER", "JustUnder", 2.99),
+                   ("2026-01-10", "AT_AGE", "AtCutoff", 1.00)])
+    ce = pb.connect_readonly(edge)
+    leg_e = {k: {"commander": "legal"} for k in ("AT_CEIL", "UNDER", "AT_AGE")}
+    gr_e = {"AT_CEIL", "UNDER", "AT_AGE"}
+    # HAND: t0 2026-01-10 minus 730 days = 2024-01-11. AT_AGE first-printed
+    # EXACTLY on the cutoff must be INCLUDED (cutoff is inclusive: fp <= cutoff).
+    fp_e = {"AT_CEIL": "2000-01-01", "UNDER": "2000-01-01", "AT_AGE": "2024-01-11"}
+    pe = pb.build_b_random_pool(ce, "2026-01-10", fp_e, leg_e, gr_e,
+                                price_ceiling=3.00, min_age_days=730)
+    check("T15 price ceiling is EXCLUSIVE ($3.00 excluded, $2.99 kept)",
+          "AT_CEIL" not in pe and "UNDER" in pe, str(pe))
+    check("T15 age cutoff is INCLUSIVE (first printing exactly on cutoff kept)",
+          "AT_AGE" in pe, str(pe))
+    # One day younger than the cutoff must fall out -- pins the direction.
+    pe2 = pb.build_b_random_pool(ce, "2026-01-10", dict(fp_e, AT_AGE="2024-01-12"),
+                                 leg_e, gr_e, price_ceiling=3.00, min_age_days=730)
+    check("T15 one day inside the cutoff is excluded",
+          "AT_AGE" not in pe2, str(pe2))
+    ce.close()
     # Behavioural teeth for the pool builder: repeated calls must agree exactly.
     again = pb.build_b_random_pool(conn, "2026-01-10", first_true, legal, graph,
                                    price_ceiling=3.00, min_age_days=730)
