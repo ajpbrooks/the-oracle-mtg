@@ -2,7 +2,7 @@
 
 **Brief:** `ppr_price_instrumentation_code_kickoff_2026-07-19.md` §3 (investigation-first, mandatory before §4 code).
 **Produced:** 2026-07-19, branch `ppr-price-instrumentation`, main checkout.
-**Method:** read-only probes against `price_history.sqlite` (`mode=ro` URI), `oracle_cards.json`, `synergy_graph_*.pkl`, `marvel_msh_card_data.json`. No file in the repo was written by the probes; scratch scripts live outside the repo. No §4 code written yet.
+**Method:** read-only probes against `price_history.sqlite` (`mode=ro` URI), `oracle_cards.json`, `default-cards.json` (streamed), `synergy_graph_*.pkl`, `marvel_msh_card_data.json`. No file in the repo was written by the probes; scratch scripts live outside the repo. No §4 code written yet.
 
 **Two decisions need Anthony's ratification before §4 starts:** §3.2 (missing-day tolerance) and §3.4 (Marvel go/no-go). §3.4 carries a **premise correction** — see the FLAG.
 
@@ -48,7 +48,9 @@ So 6,272 cards (16.4%) simply have no non-foil market data at all — a permanen
 
 The `< $3` cheap band the candidate universe lives in holds **28,611 cards (89.5% of all priced cards)** and is overwhelmingly sub-dollar. This is the single most design-relevant number in this document — see §3.6.
 
-**LANDMINE honoured.** `usd = 0.5` appears on 86 rows on 2026-07-19 and is treated as an ordinary price throughout. It sits inside a smooth distribution (2,153 cards in the $0.50–1.00 band; min of that band is exactly 0.50, max 0.99) with no spike — consistent with the 2026-07-16 snapshotter audit's finding that these are real fifty-cent cards. **Only `NULL` means "no data."** No code in this workstream will special-case 0.5, and a test asserts that a synthetic 0.5 series is scored as a real price.
+**LANDMINE honoured.** `usd = 0.5` is treated as an ordinary price throughout. It sits inside a smooth distribution (2,153 cards in the $0.50–1.00 band on 2026-07-19; min of that band is exactly 0.50, max 0.99) with no spike.
+
+Reconciling with the 2026-07-16 snapshotter audit's count of **84**: that figure is exact for its date, and the count **drifts daily** — 84 / 90 / 81 / 86 across 07-16 → 07-19. The drift is itself the strongest available evidence that 0.5 is a real market price and not a sentinel: **a fallback constant would be stable or monotonic, not fluctuating by ±9 cards a day** as individual cards cross the fifty-cent line in both directions. **Only `NULL` means "no data."** No code in this workstream will special-case 0.5, and a test asserts that a synthetic 0.5 series is scored as a real price.
 
 ---
 
@@ -82,12 +84,14 @@ Rationale: the snapshotter runs daily and has missed nothing in 4/4 observed day
 
 ## §3.3 Join-key coverage
 
+**Two bulk artifacts, and they are not interchangeable.** Both are on disk, both dated 2026-06-13: `oracle_cards.json` (176 MB, one representative printing per oracle_id — this is what `price_snapshotter.py` runs on by default) and `default-cards.json` (547 MB, *all* printings — the artifact the brief names). Coverage below is identical between them (both index the same 38,178 oracle_ids), **but their `released_at` semantics differ, and that difference is load-bearing — see the correction in §3.5.**
+
 `oracle_id` joins cleanly. Measured overlaps:
 
 | relation | count |
 |---|---|
 | archive oracle_ids (2026-07-19) | 38,312 |
-| `oracle_cards.json` oracle_ids | 38,178 |
+| bulk oracle_ids (identical in both artifacts) | 38,178 |
 | archive ∩ bulk | **38,178** |
 | archive **not** in bulk | **134** |
 | bulk not in archive | **0** |
@@ -95,7 +99,7 @@ Rationale: the snapshotter runs daily and has missed nothing in 4/4 observed day
 | graph nodes ∩ archive | **20,757 (100%)** |
 | graph nodes **not** in archive | **0** |
 
-Every card the scorer could ever be asked about from the graph side is present in the archive. Of the 38,178 archive cards matched to bulk, **100% carry `legalities`, `released_at`, and a `reprint` flag** — so the legality/age filters §5's B-random pool needs are fully available, and no separate Scryfall call is required.
+Every card the scorer could ever be asked about from the graph side is present in the archive. Of the 38,178 archive cards matched to bulk, **100% carry `legalities`, `released_at`, and a `reprint` flag**, so no separate Scryfall call is required. **The legality filter is directly available. The age filter is not** — `released_at` in `oracle_cards.json` is the *representative printing's* date, not the card's first printing, so it cannot be used as an age proxy. §3.5 documents the correction and the true source.
 
 **The 134 unmatched are all newer than the bulk file, not data errors.** By set: `amsh` 54, `hob` 18, `fra` 16, `trk` 16, `hoc` 12, `trc` 10, plus a scatter. `oracle_cards.json` is dated **2026-06-13**; the archive is current to 2026-07-19, so cards printed in the intervening five weeks have prices but no bulk metadata.
 
@@ -130,20 +134,42 @@ MTGJSON `AllPrices` retains **the past 90 days** (confirmed from MTGJSON's downl
 
 ### Recommendation
 
-Caveat 1 is exactly the "silently biased base rate" §8.4 says to stop for: it is not a labeling problem that a loud caveat fixes, it is a different measurement instrument. My read is that the honest options are:
+> **Note on §8.4's literal trigger.** §8.4 says to stop only if the *mapping* is degenerate. It is not — this investigation proved it clean (314/314). So §8.4's stated trigger is **not** met, and I am not claiming it is. The stop is requested on different grounds than the brief anticipated: a missing data source and a regime mismatch, neither of which §8.4 could have foreseen. That is precisely why it needs your call rather than my defaulting.
 
-- **(a) Defer Marvel.** Build §4 A–F now against the archive + synthetic fixtures (which is where correctness is proven anyway, per §7), and treat the Marvel retrospective as a separately-scoped follow-on that includes the AllPrices ingest and a regime-reconciliation check. **Recommended.** Nothing in §4 depends on Marvel; the §4E null estimator can be exercised on the archive's own pool.
-- **(b) Do it now as labeled-lossy** — accept the download, pin one collapse rule, and stamp every output with the regime mismatch. Defensible, but it front-loads an ingest project onto a harness brief and produces a number whose transferability is unproven.
+**The options are deliberately not labelled (a)/(b)** — §8.4 already uses those letters with the opposite sense ("default (a)" there means *ship it lossy*), and a letter-keyed ratification would invert on a cross-reading.
 
-> **RATIFICATION NEEDED (§8.4):** (a) defer Marvel to a separate scoped task, or (b) authorize the AllPrices download + a collapse rule now. **Flag-and-stop per Rule 1: this is a scope expansion (new external dependency) the brief did not authorize, and it rests on a premise the data has corrected.**
+- **Option DEFER — recommended.** Build §4 A–F now against the archive + synthetic fixtures (which is where correctness is proven anyway, per §7), and treat the Marvel retrospective as a separately-scoped follow-on that includes the AllPrices ingest and a regime-reconciliation check. Nothing in §4 depends on Marvel; the §4E null estimator can be exercised on the archive's own pool.
+- **Option SHIP-LOSSY — the brief's standing default.** Accept the download, pin one collapse rule, and stamp every output with the regime mismatch. Defensible, and closer to your recorded leaning; it front-loads an ingest project onto a harness brief and produces a number whose transferability is unproven.
 
-**Consequence for §7's Definition of Done:** the "Marvel smoke run committed as a caveated example output" item is *not achievable within this brief's scope as written*. Under option (a) it moves to the follow-on task; the §4E null/power table can still be produced and committed, using the archive's own B-random pool (§3.5) as the smoke exercise.
+The case for DEFER over the standing default rests entirely on the regime mismatch (caveat 1). That is not a labeling problem a loud caveat fixes — it is a different measurement instrument, so the resulting base rate may not transfer to the forward runs it is meant to calibrate. If you judge a non-transferable weak prior still worth having before the September expiry, SHIP-LOSSY is a reasonable call and I will take it.
+
+> **RATIFICATION NEEDED (§8.4):** **DEFER** Marvel to a separate scoped task, or **SHIP-LOSSY** — authorize the AllPrices download + a collapse rule now. **Flag-and-stop per Rule 1: this is a scope expansion (new external dependency) the brief did not authorize, and it rests on a premise the data has corrected.**
+
+**Consequence for §7's Definition of Done:** the "Marvel smoke run committed as a caveated example output" item is *not achievable within this brief's scope as written*. Under Option DEFER it moves to the follow-on task; the §4E null/power table can still be produced and committed, using the archive's own B-random pool (§3.5) as the smoke exercise.
 
 ---
 
 ## §3.5 Baseline pool sizing
 
-B-random pool built deterministically from the archive + bulk, filtered as §5 describes. "Eternal-playable" = legal in any of commander / legacy / vintage / modern; "old" = `released_at` ≤ 2024-07-19, i.e. ≥ 2 years.
+B-random pool built deterministically from the archive + bulk, filtered as §5 describes. "Eternal-playable" = legal in any of commander / legacy / vintage / modern; "old" = **first paper printing** ≤ 2024-07-19, i.e. ≥ 2 years.
+
+### CORRECTION — the age filter needs `default-cards.json`, not `oracle_cards.json`
+
+An earlier revision of this section computed "old" from `oracle_cards.json`'s `released_at`. **That was wrong**, and wrong in a direction that mattered. Scryfall's oracle-cards bulk carries the *representative printing's* release date, so recently-reprinted cards report a recent date:
+
+```
+Lightning Bolt   set=msc  released_at=2026-06-26  reprint=True
+Path to Exile    set=msc  released_at=2026-06-26  reprint=True
+Giant Growth     set=msh  released_at=2026-06-26  reprint=True
+```
+
+Filtering on that field excludes a card *because it was reprinted* — and frequently-reprinted eternal staples are exactly the revival-candidate class the thesis is about. The bias ran against the hypothesis's own target population, so the null would have been estimated on a systematically wrong universe.
+
+**Corrected method:** stream all 115,724 printings in `default-cards.json` and take `min(released_at)` per `oracle_id` over **paper, non-digital** printings only (excluding digital-only and non-paper releases from first-printing evidence). 37,100 of 38,178 oracle_ids resolve a paper first-printing date; the 1,078 that do not are digital-only cards, correctly ineligible for a paper-price pool anyway.
+
+**Effect of the correction — strictly additive:** the 2-year in-graph pool goes **14,745 → 15,793**. **1,048 cards recovered, 0 dropped.** The recovered set is precisely the predicted class — ranked by printing count: Swords to Plowshares (88 printings), Terramorphic Expanse (64), Giant Growth (57), Solemn Simulacrum (54), Cultivate (51), Path to Exile (50), Rampant Growth (49), Mind Stone (43), Swiftfoot Boots (43), Commander's Sphere (43).
+
+All figures below are the corrected, first-printing-based numbers.
 
 **The pool is date-parameterised** — eligibility is evaluated against a chosen `t0`, and membership shifts day to day as prices move and new cards enter. Both anchor dates are therefore reported explicitly:
 
@@ -152,27 +178,27 @@ B-random pool built deterministically from the archive + bulk, filtered as §5 d
 | priced (non-NULL `usd`) | 31,982 | 31,986 |
 | + cheap (`usd` < $3.00) | 28,611 | 28,624 |
 | + eternal-playable | 26,667 | 26,684 |
-| + old (≥ 2 years) | 21,982 | 21,993 |
-| + present in a synergy graph | **14,741** | **14,745** |
+| + old (first printing ≥ 2 years) | 23,440 | 23,453 |
+| + present in a synergy graph | **15,788** | **15,793** |
 
-**The B-random pool is ~14.7k cards at either anchor.** That is comfortably large for the §4E bootstrap — drawing R=2000 size-20 watchlists from 14.7k is nowhere near exhausting the pool, so the resampled null will be well-behaved.
+**The B-random pool is ~15.8k cards at either anchor.** That is comfortably large for the §4E bootstrap — drawing R=2000 size-20 watchlists from 15.8k is nowhere near exhausting the pool, so the resampled null will be well-behaved.
 
-**The two pools are not interchangeable at card level.** The net difference is only 4 cards, but the *symmetric* difference is **30** (17 leave, 13 enter) — a card-level result computed at one anchor does not transfer to the other. §4 must take `t0` as an argument and rebuild the pool per run; it must never cache "the" pool. Everything below in §3.5 and all of §3.6 is computed on the **14,745-card 2026-07-16 pool**, since that is the `t0` of the movement probe.
+**The two anchors are not interchangeable at card level.** Membership shifts as prices move and new cards enter, so a net difference of a few cards understates the churn. §4 must take `t0` as an argument and rebuild the pool per run; it must never cache "the" pool. The null probe below and all of §3.6 are computed on the **15,793-card 2026-07-16 pool**, since that is the `t0` of the movement probe. (The age sweep immediately below reports both anchors; the B-reprint pool is a different regime again — see its own note.)
 
-Sensitivity to the age cutoff (all other filters held, in-graph): @07-19 — 1y → 16,715; 2y → 14,741; 3y → 12,536; 5y → 9,464. @07-16 — 1y → 16,720; 2y → 14,745; 3y → 12,538; 5y → 9,468. Every setting leaves an ample pool, so the age cutoff can be chosen on domain grounds rather than statistical ones.
+Sensitivity to the age cutoff (all other filters held, in-graph): @07-16 — 1y → 17,157; 2y → 15,793; 3y → 14,274; 5y → 11,633. @07-19 — 1y → 17,152; 2y → 15,788; 3y → 14,272; 5y → 11,629. Every setting leaves an ample pool, so the age cutoff can be chosen on domain grounds rather than statistical ones.
 
-Within the 2-year pool: 13,522 under $1 / 1,219 in $1–3 @07-19; 13,537 under $1 / 1,208 in $1–3 @07-16.
+Within the 2-year @07-16 pool: 14,493 under $1, 1,300 in $1–3.
 
-**B-reprint pool (for §4F), Marvel edition:** of the 314 `msh`/`mar` cards, **45 have an earlier printing** (bulk `released_at` < 2026-06-26) — Counterspell, Archangel of Thune, Dauthi Voidwalker, Aurelia, and so on. Ample for a sanity check *if* the Marvel path proceeds. Note the same 90-day-history dependency applies.
+**B-reprint pool (for §4F), Marvel edition:** **65 of the 314** `msh`/`mar` cards have a true earlier paper printing. (An earlier revision said 45, computed from the same faulty representative-printing date; it silently missed 19–20 real reprints including Path to Exile, Chaos Warp, Beast Within and Giant Growth. The four cards previously cited as examples all happened to have old representative printings, which concealed the failure.) Ample for a sanity check *if* the Marvel path proceeds. Note the same 90-day-history dependency applies.
 
-**Null base rate, measured (the §0 payload, first estimate).** Over the 14,745-card pool (all 4/4 measurable — zero drops), at the §8.2 provisional thresholds:
+**Null base rate, measured (the §0 payload, first estimate).** Over the corrected 15,793-card pool (all 4/4 measurable — **zero drops**), at the §8.2 provisional thresholds:
 
 | window | REL ≥ 50% ∧ ABS ≥ $1.00 | REL ≥ 50% (no floor) | REL ≥ 25% ∧ $0.50 | REL ≥ 10% ∧ $0.25 |
 |---|---|---|---|---|
-| 1 day (07-16→17) | 0 (0.000%) | 8 (0.054%) | 2 (0.014%) | 4 (0.027%) |
-| 3 days (07-16→19) | 1 (0.007%) | 43 (0.292%) | 8 (0.054%) | 48 (0.326%) |
+| 1 day (07-16→17) | 0 (0.000%) | 8 (0.051%) | 2 (0.013%) | 4 (0.025%) |
+| 3 days (07-16→19) | 1 (0.006%) | 47 (0.298%) | 10 (0.063%) | 60 (0.380%) |
 
-Percent-move distribution over 3 days: median +0.0000, p90 +0.067, p95 +0.111, p99 +0.273, max +5.06; **59% of cards moved exactly 0.00%** over three days (77% over one day). Cheap-card prices are extremely sticky at this horizon.
+Percent-move distribution over 3 days: median +0.0000, p90 +0.070, p95 +0.115, p99 +0.278, max +5.06; **57.2% of cards moved exactly 0.00%** over three days (75.4% over one day). Cheap-card prices are extremely sticky at this horizon.
 
 **These are 1–3 day numbers on a 21-day metric and are NOT a null estimate for the real test** — they are a first calibration and a demonstration that the instrument reads. Per §2, no thesis verdict comes out of a 4-day archive.
 
@@ -182,15 +208,15 @@ Percent-move distribution over 3 days: median +0.0000, p90 +0.067, p95 +0.111, p
 
 Not asked for by §3, but it falls directly out of §3.1 + §3.5 and bears on §8.2, so it is reported rather than silently encoded.
 
-`hit = (pct ≥ 50%) AND (abs ≥ $1.00)` on a universe capped at $3.00 is a **much** harder test than it reads. A card must be at **$2.00 or more at `t0`** for a bare +50% move to clear a $1.00 floor. In the B-random pool (14,745 cards, `t0` = 2026-07-16):
+`hit = (pct ≥ 50%) AND (abs ≥ $1.00)` on a universe capped at $3.00 is a **much** harder test than it reads. A card must be at **$2.00 or more at `t0`** for a bare +50% move to clear a $1.00 floor. In the corrected B-random pool (15,793 cards, `t0` = 2026-07-16):
 
 | ABS_FLOOR | implied min `t0` at REL=50% | pool cards eligible to hit on a bare-threshold move |
 |---|---|---|
-| $1.00 | $2.00 | **445 / 14,745 = 3.0%** |
-| $0.50 | $1.00 | 1,208 / 14,745 = 8.2% |
-| $0.25 | $0.50 | 2,285 / 14,745 = 15.5% |
+| $1.00 | $2.00 | **483 / 15,793 = 3.1%** |
+| $0.50 | $1.00 | 1,300 / 15,793 = 8.2% |
+| $0.25 | $0.50 | 2,453 / 15,793 = 15.5% |
 
-**91.8% of the pool is under $1.00** (t0 median $0.22; p90 $0.82). For those cards the ABS floor, not the REL threshold, is doing all the work — a $0.20 card tripling to $0.60 is a 200% move and scores as a miss. Under the current defaults the metric is close to *"did a $2+ card move,"* which is a different question from the thesis.
+**91.8% of the pool is under $1.00** (t0 median $0.23; p90 $0.82). This conclusion is robust to the §3.5 age correction — the corrected pool is 7% larger yet the percentages are unchanged to within 0.1pp. For those cards the ABS floor, not the REL threshold, is doing all the work — a $0.20 card tripling to $0.60 is a 200% move and scores as a miss. Under the current defaults the metric is close to *"did a $2+ card move,"* which is a different question from the thesis.
 
 This is not a request to change the thresholds — §8.2 correctly says the §4E power table is what revises them, and this finding is precisely the kind of input that table exists to formalize. It is flagged now because (a) it changes what the power-table grid should span (the grid must include ABS floors well below $1.00, and should treat REL∧ABS as a joint constraint rather than sweeping them independently), and (b) if it were discovered after the pre-registered numbers were frozen it would be expensive. No threshold is hard-coded; all are parameters.
 
@@ -203,6 +229,6 @@ This is not a request to change the thresholds — §8.2 correctly says the §4E
 Blocked on two ratifications:
 
 1. **§3.2 missing-day tolerance** — proposed: 3 days, backward-only snap, drop-not-impute, gap disclosure (§3.2 above).
-2. **§3.4 Marvel go/no-go** — recommended: **(a) defer**, on a corrected premise (our archive post-dates the drop by 20 days; the blocker is a missing external data source and a per-printing/per-oracle regime mismatch, not mapping lossiness).
+2. **§3.4 Marvel go/no-go** — recommended: **Option DEFER**, on a corrected premise (our archive post-dates the drop by 20 days; the blocker is a missing external data source and a per-printing/per-oracle regime mismatch, not mapping lossiness).
 
 On ratification, §4 A–F plus its unit-test suite ship in a single commit (pipeline-integrity DoD), proven on synthetic temp-SQLite fixtures with known answers — never against the live 4-day archive.
