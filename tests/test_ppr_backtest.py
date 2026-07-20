@@ -1813,10 +1813,89 @@ def t20_node_manifest(tmp: Path) -> None:
           any("g2.pkl 7->2" in x for x in probs_chg), str(probs_chg))
     changed = json.loads(json.dumps(live))
     changed["source_graph_node_counts"] = {"g1.pkl": 99, "g2.pkl": 2}
+    # NOTE the assertion is on the ARROW form, not on the bare substring "99":
+    # "99" appears in the message via the echoed committed value regardless of
+    # whether the changed-detail branch works, so a bare-substring check would
+    # be self-satisfying.
     check("T20 compare_manifests catches a changed per-graph node count",
-          any("1->99" in x or "99" in x
-              for x in ex.compare_manifests(changed, live)),
+          any("g1.pkl 99->1" in x for x in ex.compare_manifests(changed, live)),
           str(ex.compare_manifests(changed, live)))
+
+    # D2: node_count must participate in the comparison, or --check prints
+    # "provenance consistent" for a document load_manifest hard-fails on.
+    nc_stale = json.loads(json.dumps(live))
+    nc_stale["node_count"] = 99999
+    check("T20 compare_manifests catches a stale node_count",
+          any("node_count" in x
+              for x in ex.compare_manifests(nc_stale, live)),
+          str(ex.compare_manifests(nc_stale, live)))
+
+    # D3: the checksum must count DISTINCT ids -- the loader returns a set, so a
+    # duplicate-bearing manifest would otherwise pass and deliver a smaller
+    # pool than it declares. Hand-editing is how duplicates arrive.
+    dup = tmp / "dup.json"
+    dup.write_text(json.dumps({"oracle_ids": ["a", "a", "b"], "node_count": 3}),
+                   encoding="utf-8")
+    check("T20 duplicate oracle_ids fail the node_count checksum",
+          _raises(ex.load_manifest, dup))
+
+    # D1: --check must validate the COMMITTED manifest through the same guards
+    # as the runner. Extracting compare_manifests originally replaced that with
+    # a raw json.loads, silently undoing the fail-loud fix ON THIS PATH ONLY --
+    # a regression introduced while closing a different finding.
+    # Drive main(--check) ITSELF, not just the reader -- the regression was
+    # precisely that --check stopped routing through the guards while the
+    # reader kept them. build_manifest is stubbed so this needs no .pkl.
+    import io as _io, contextlib
+    real_build = ex.build_manifest
+    try:
+        ex.build_manifest = lambda root: ex.assemble_manifest(
+            {"a", "b"}, {"g1.pkl": 1, "g2.pkl": 2})
+        for bad_name, raw in (("corrupt", '{"oracle_ids": ['),
+                              ("rootlist", '["a","b"]'),
+                              ("strcount", '{"oracle_ids":["a"],"node_count":"9"}')):
+            d = tmp / f"chkdir_{bad_name}"
+            d.mkdir(exist_ok=True)
+            (d / ex.MANIFEST_NAME).write_text(raw, encoding="utf-8")
+            buf = _io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc = ex.main(["--root", str(d), "--check"])
+                crashed = None
+            except Exception as e:                      # must NOT escape bare
+                rc, crashed = None, f"{type(e).__name__}: {e}"
+            out = buf.getvalue()
+            check(f"T20 --check FAILS CLEANLY on a malformed manifest ({bad_name})",
+                  crashed is None and rc == 1 and "CHECK FAIL" in out,
+                  str(crashed or f"rc={rc}"))
+            check(f"T20 --check names the generator ({bad_name})",
+                  "export_synergy_node_manifest.py" in out, out.strip()[:90])
+            # The DIAGNOSIS must be specific. Swallowing the parse failure and
+            # falling through to the comparison also yields rc=1, but reports
+            # "node set differs" for what is actually an unreadable file --
+            # a correct verdict reached by a misleading route, which is the
+            # misdiagnosis pattern already flagged on this module.
+            check(f"T20 --check diagnoses it as UNUSABLE, not as drift "
+                  f"({bad_name})",
+                  "unusable" in out.lower() and "node set differs" not in out,
+                  out.strip()[:90])
+        # ...and a CONSISTENT manifest must still pass, or the guard would be
+        # trivially satisfiable by failing everything.
+        good = tmp / "chkdir_good"
+        good.mkdir(exist_ok=True)
+        ex.write_manifest(ex.assemble_manifest({"a", "b"},
+                                               {"g1.pkl": 1, "g2.pkl": 2}),
+                          good / ex.MANIFEST_NAME)
+        buf = _io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc_ok = ex.main(["--root", str(good), "--check"])
+        check("T20 --check PASSES on a consistent manifest (guard not trivial)",
+              rc_ok == 0 and "CHECK PASS" in buf.getvalue(),
+              buf.getvalue().strip()[:90])
+    finally:
+        ex.build_manifest = real_build
+    check("T20 load_manifest is a thin wrapper over the validated doc loader",
+          ex.load_manifest(rt) == set(ex.load_manifest_doc(rt)["oracle_ids"]))
 
     # The live-data parity gate is a SEPARATE file, so nothing in this suite
     # would notice it being deleted -- and it is the only automated tripwire for

@@ -121,7 +121,7 @@ def write_manifest(manifest: dict, path: Path) -> None:
                     encoding="utf-8")
 
 
-def load_manifest(path: str | Path) -> set[str]:
+def load_manifest_doc(path: str | Path) -> dict:
     """
     Read the committed manifest and return the node oracle_id set.
 
@@ -188,11 +188,23 @@ def load_manifest(path: str | Path) -> set[str]:
             raise ValueError(
                 f"{p} has a non-integer node_count ({declared!r}); it is a "
                 f"checksum, not decoration. {_FIX}")
-        if declared != len(ids):
+        # Compare against the DISTINCT count: this function returns a set, so a
+        # duplicate-bearing manifest would pass a plain len() check and then
+        # deliver a smaller pool than it declares. Hand-editing is exactly how
+        # duplicates arrive, and catching that is this guard's stated purpose.
+        if declared != len(set(ids)):
             raise ValueError(
-                f"{p} declares node_count={declared} but carries {len(ids)} "
-                f"oracle_ids -- the manifest is internally inconsistent. {_FIX}")
-    return set(ids)
+                f"{p} declares node_count={declared} but carries "
+                f"{len(set(ids))} distinct oracle_ids "
+                f"({len(ids)} entries, {len(ids) - len(set(ids))} duplicate) "
+                f"-- the manifest is internally inconsistent. {_FIX}")
+    return data
+
+
+def load_manifest(path: str | Path) -> set[str]:
+    """The node set. Thin wrapper over `load_manifest_doc`, which holds the
+    validation -- so every reader, including `--check`, gets the same guards."""
+    return set(load_manifest_doc(path)["oracle_ids"])
 
 
 def compare_manifests(committed: dict, live: dict) -> list[str]:
@@ -206,7 +218,12 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
     failing. "The feature works but nothing pins it" is the same class of gap as
     the wiring misses already on this branch's record.
 
-    Compares the NODE SET and the PROVENANCE. Node-set equality alone is not
+    Compares the NODE SET and every PROVENANCE field that can go stale
+    (`node_count`, `source_graph_count`, `source_graph_node_counts`). Note it
+    assumes both documents already passed `load_manifest_doc` validation --
+    `--check` routes the committed one through it first.
+
+    Node-set equality alone is not
     enough: adding a 25th graph whose nodes are a subset of the existing union
     leaves the set identical while `source_graph_count` silently goes stale --
     a manifest whose provenance lies, which this artifact has been burned by.
@@ -219,6 +236,16 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
             f"node set differs. committed={len(c_ids)} live={len(l_ids)} "
             f"only_in_committed={len(c_ids - l_ids)} "
             f"only_in_live={len(l_ids - c_ids)}")
+
+    # node_count is provenance AND a load-blocking checksum. Omitting it let
+    # --check print "provenance consistent" for a manifest load_manifest hard-
+    # fails on -- F3's own failure mode (provenance that lies passes the check)
+    # left open for one field.
+    c_nc, l_nc = committed.get("node_count"), live["node_count"]
+    if c_nc != l_nc:
+        problems.append(
+            f"provenance 'node_count' is stale: committed={c_nc!r} "
+            f"live={l_nc!r}")
 
     c_n, l_n = committed.get("source_graph_count"), live["source_graph_count"]
     if c_n != l_n:
@@ -269,7 +296,16 @@ def main(argv=None) -> int:
         if not out.exists():
             print(f"CHECK FAIL: {out} does not exist")
             return 1
-        committed_doc = json.loads(out.read_text(encoding="utf-8"))
+        # Validate the committed doc through the SAME guards the runner uses.
+        # Extracting compare_manifests originally replaced this with a raw
+        # json.loads, which silently undid the fail-loud fix on this path:
+        # corrupt JSON raised a bare JSONDecodeError and a non-object root an
+        # AttributeError, neither naming the generator.
+        try:
+            committed_doc = load_manifest_doc(out)
+        except (ValueError, OSError) as e:
+            print(f"CHECK FAIL: committed manifest is unusable -- {e}")
+            return 1
         problems = compare_manifests(committed_doc, manifest)
         if not problems:
             print(f"CHECK PASS: committed manifest matches the live graphs "
