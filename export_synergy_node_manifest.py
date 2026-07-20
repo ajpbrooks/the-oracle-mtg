@@ -140,14 +140,50 @@ def load_manifest(path: str | Path) -> set[str]:
             f"(requires a checkout containing the gitignored "
             f"{GRAPH_GLOB} files), or pass --no-graph-filter to build the "
             f"pool without the graph restriction.")
-    data = json.loads(p.read_text(encoding="utf-8"))
+    _FIX = ("Regenerate with:  python export_synergy_node_manifest.py  "
+            "(or pass --no-graph-filter to build the pool without the graph "
+            "restriction).")
+    # The brief says MISSING *or UNREADABLE* must fail loud naming the
+    # generator. Unguarded, `json.loads` raises a bare JSONDecodeError and a
+    # non-object root raises AttributeError on `.get` -- crashes, but with no
+    # hint what file matters or how to fix it. Those are exactly the
+    # "unreadable" half of the clause, so they are wrapped.
+    try:
+        raw = p.read_text(encoding="utf-8")
+    except OSError as e:
+        raise ValueError(f"{p} could not be read ({e}). {_FIX}") from e
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{p} is not valid JSON ({e}). {_FIX}") from e
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"{p} root is a {type(data).__name__}, expected an object with an "
+            f"'oracle_ids' key. {_FIX}")
     ids = data.get("oracle_ids")
     if not isinstance(ids, list) or not ids:
         raise ValueError(
             f"{p} has no non-empty 'oracle_ids' list (found "
             f"{type(ids).__name__}). Refusing to build a pool from an empty "
-            f"or malformed manifest; regenerate with "
-            f"export_synergy_node_manifest.py")
+            f"or malformed manifest. {_FIX}")
+    # Element types matter: a list of ints is a well-formed non-empty list that
+    # matches NO oracle_id, so the filter would silently yield an EMPTY pool --
+    # the precise failure this loader claims to prevent, reached through the
+    # guarded path. Caught downstream by power_table's empty-pool guard, but
+    # with an error that misdiagnoses the cause.
+    bad = [x for x in ids if not isinstance(x, str)][:3]
+    if bad:
+        raise ValueError(
+            f"{p} 'oracle_ids' contains non-string entries (e.g. {bad!r}); "
+            f"oracle_ids must be strings or the pool filter matches nothing. "
+            f"{_FIX}")
+    # node_count is written as provenance; use it as a CHECKSUM rather than
+    # decoration, so a hand-edited or truncated manifest is caught here.
+    declared = data.get("node_count")
+    if isinstance(declared, int) and declared != len(ids):
+        raise ValueError(
+            f"{p} declares node_count={declared} but carries {len(ids)} "
+            f"oracle_ids -- the manifest is internally inconsistent. {_FIX}")
     return set(ids)
 
 
@@ -173,17 +209,38 @@ def main(argv=None) -> int:
         if not out.exists():
             print(f"CHECK FAIL: {out} does not exist")
             return 1
+        committed_doc = json.loads(out.read_text(encoding="utf-8"))
         committed = load_manifest(out)
         live = set(manifest["oracle_ids"])
-        if committed == live:
+        ok = True
+        if committed != live:
+            # Report BOTH directions -- "counts match" is not "sets match".
+            print(f"CHECK FAIL: node set differs. "
+                  f"committed={len(committed)} live={len(live)} "
+                  f"only_in_committed={len(committed - live)} "
+                  f"only_in_live={len(live - committed)}")
+            ok = False
+        # The node set can match while PROVENANCE has gone stale -- e.g. a 25th
+        # graph is added whose nodes are a subset of the existing union. Node-set
+        # comparison alone would report PASS on a manifest whose provenance block
+        # is false, which is the "provenance that lies" failure this artifact has
+        # already been burned by once. So compare provenance too.
+        for key in ("source_graph_count", "source_graph_node_counts"):
+            if committed_doc.get(key) != manifest[key]:
+                print(f"CHECK FAIL: provenance '{key}' is stale. "
+                      f"committed={committed_doc.get(key)!r} "
+                      f"live={manifest[key]!r}"
+                      if key == "source_graph_count" else
+                      f"CHECK FAIL: provenance '{key}' is stale "
+                      f"(committed {len(committed_doc.get(key) or {})} graphs, "
+                      f"live {len(manifest[key])}).")
+                ok = False
+        if ok:
             print(f"CHECK PASS: committed manifest matches the live graphs "
-                  f"({len(live)} nodes)")
+                  f"({len(live)} nodes, {manifest['source_graph_count']} graphs, "
+                  f"provenance consistent)")
             return 0
-        # Report BOTH directions -- "counts match" is not "sets match".
-        print(f"CHECK FAIL: manifest != live graphs. "
-              f"committed={len(committed)} live={len(live)} "
-              f"only_in_committed={len(committed - live)} "
-              f"only_in_live={len(live - committed)}")
+        print("Regenerate with: python export_synergy_node_manifest.py")
         return 1
 
     write_manifest(manifest, out)

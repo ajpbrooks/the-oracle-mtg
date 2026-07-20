@@ -33,6 +33,13 @@ What it checks (all HARD -- any failure sets the exit code):
   T19 ppr_power_table_run.py -- pool threading with NON-default values
   T20 node manifest -- decoupling (AST), toggle, fail-loud, committed
 
+COMPANION GATE: tests/test_ppr_manifest_parity.py holds the LIVE-DATA manifest
+parity checks (manifest set == live .pkl set; pool 15,793 on / 23,453 off).
+They live there, not here, because this suite must never touch the live archive
+(T13 verifies that at runtime) -- but they are part of the same DoD, so RUN BOTH:
+    python tests/test_ppr_backtest.py && python tests/test_ppr_manifest_parity.py
+T20 asserts that companion file exists, so it cannot be quietly deleted.
+
 ONE ordering guarantee -- movers_report's oracle_id tiebreak -- is genuinely
 unfalsifiable: the function iterates `sorted(set(oracle_ids))` internally and
 Python's sort is stable, so no caller input can reach the tiebreak. It is
@@ -1752,6 +1759,18 @@ def t20_node_manifest(tmp: Path) -> None:
     check("T20 same node set -> BYTE-IDENTICAL manifest (iteration order moot)",
           rt.read_bytes() == rt2.read_bytes())
 
+    # The live-data parity gate is a SEPARATE file, so nothing in this suite
+    # would notice it being deleted -- and it is the only automated tripwire for
+    # a stale manifest. Assert it exists and still targets the DoD numbers.
+    parity = Path(__file__).resolve().parent / "test_ppr_manifest_parity.py"
+    check("T20 the companion live-parity gate still exists", parity.exists(),
+          str(parity))
+    ptxt = parity.read_text(encoding="utf-8") if parity.exists() else ""
+    check("T20 the parity gate still pins the DoD pool numbers",
+          "15793" in ptxt and "23453" in ptxt and "20757" in ptxt)
+    check("T20 the parity gate distinguishes SKIPPED from verified",
+          "PASS (INCOMPLETE)" in ptxt)
+
     # --- MANIFEST HYGIENE ---------------------------------------------------
     man_path = root / ex.MANIFEST_NAME
     check("T20 manifest exists at the repo root", man_path.exists(), str(man_path))
@@ -1790,11 +1809,32 @@ def t20_node_manifest(tmp: Path) -> None:
               "export_synergy_node_manifest.py" in str(e), str(e)[:100])
     for bad_name, payload in (("empty.json", {"oracle_ids": []}),
                               ("nolist.json", {"oracle_ids": "abc"}),
-                              ("nokey.json", {"nodes": ["a"]})):
+                              ("nokey.json", {"nodes": ["a"]}),
+                              # Non-string ids: a well-formed NON-EMPTY list that
+                              # matches no oracle_id, so the filter would yield a
+                              # silent EMPTY pool through the guarded path.
+                              ("intids.json", {"oracle_ids": [1, 2, 3]}),
+                              # node_count used as a checksum, not decoration.
+                              ("badcount.json", {"oracle_ids": ["a"],
+                                                 "node_count": 99999})):
         bad = tmp / bad_name
         bad.write_text(json.dumps(payload), encoding="utf-8")
         check(f"T20 malformed manifest RAISES ({bad_name})",
               _raises(ex.load_manifest, bad))
+    # The brief says MISSING *or UNREADABLE* must fail loud NAMING the
+    # generator. Unwrapped, these raise bare JSONDecodeError/AttributeError --
+    # crashes with no hint which file matters or how to fix it.
+    for bad_name, raw in (("corrupt.json", '{"oracle_ids": ['),
+                          ("rootlist.json", '["a","b"]')):
+        bad = tmp / bad_name
+        bad.write_text(raw, encoding="utf-8")
+        check(f"T20 unreadable manifest RAISES ({bad_name})",
+              _raises(ex.load_manifest, bad))
+        try:
+            ex.load_manifest(bad)
+        except Exception as e:
+            check(f"T20 ...and the error names the generator ({bad_name})",
+                  "export_synergy_node_manifest.py" in str(e), str(e)[:90])
 
     # --- TOGGLE, on synthetic fixtures --------------------------------------
     db = tmp / "t20.sqlite"

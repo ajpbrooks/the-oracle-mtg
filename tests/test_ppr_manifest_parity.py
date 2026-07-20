@@ -138,8 +138,22 @@ def main() -> int:
         for f in FAILURES:
             print(f"  - {f}")
         return 1
-    print(f"OVERALL: PASS — manifest parity holds"
-          + (f" ({len(SKIPS)} skipped: no local .pkl)" if SKIPS else ""))
+    # A gate that prints "PASS — parity holds" when the parity checks did not
+    # RUN is a reporting hazard: deleting or renaming the .pkl would turn the
+    # refactor's central claim into a green PASS, and that line could be pasted
+    # into a sign-off. Skips get their own verdict word, and the exit code stays
+    # 0 only because skipping is legitimate on a clean clone (§3's
+    # reproducibility item REQUIRES the manifest to work without the graphs).
+    if SKIPS:
+        print(f"OVERALL: PASS (INCOMPLETE) — {len(SKIPS)} check(s) SKIPPED, "
+              f"membership parity NOT verified in this environment:")
+        for k in SKIPS:
+            print(f"  - {k}")
+        print("  The .pkl are gitignored, so this is expected on a clean clone "
+              "— but do NOT report this run as parity-verified. Run it in a "
+              "checkout containing the graphs to verify parity.")
+        return 0
+    print("OVERALL: PASS — manifest parity holds (all checks executed)")
     return 0
 
 
