@@ -1813,10 +1813,13 @@ def t20_node_manifest(tmp: Path) -> None:
           any("g2.pkl 7->2" in x for x in probs_chg), str(probs_chg))
     changed = json.loads(json.dumps(live))
     changed["source_graph_node_counts"] = {"g1.pkl": 99, "g2.pkl": 2}
-    # NOTE the assertion is on the ARROW form, not on the bare substring "99":
-    # "99" appears in the message via the echoed committed value regardless of
-    # whether the changed-detail branch works, so a bare-substring check would
-    # be self-satisfying.
+    # NOTE the assertion is on the ARROW form with a FIXED direction. The
+    # earlier `"1->99" or "99"` version was not self-satisfying as I first
+    # described it (neutering the branch yields "contents differ", which
+    # contains no "99", so it would have been caught) -- its real weakness was
+    # DIRECTION-BLINDNESS: reversing the arrow to "1->99" satisfied the old
+    # disjunct and survived. Correcting the record here since the fix was right
+    # for the wrong stated reason.
     check("T20 compare_manifests catches a changed per-graph node count",
           any("g1.pkl 99->1" in x for x in ex.compare_manifests(changed, live)),
           str(ex.compare_manifests(changed, live)))
@@ -1829,6 +1832,27 @@ def t20_node_manifest(tmp: Path) -> None:
           any("node_count" in x
               for x in ex.compare_manifests(nc_stale, live)),
           str(ex.compare_manifests(nc_stale, live)))
+    # ...but that input is REJECTED BY THE LOADER first, so it is not reachable
+    # through --check. The reachable case is an ABSENT node_count, which the
+    # loader tolerates (the checksum is optional) and only this comparison
+    # catches. Testing only the unreachable one would leave the live branch
+    # unexercised.
+    nc_absent = json.loads(json.dumps(live))
+    del nc_absent["node_count"]
+    check("T20 compare_manifests catches an ABSENT node_count "
+          "(the case actually reachable through --check)",
+          any("node_count" in x
+              for x in ex.compare_manifests(nc_absent, live)),
+          str(ex.compare_manifests(nc_absent, live)))
+    check("T20 an absent node_count still LOADS (checksum is optional)",
+          isinstance(ex.compare_manifests(nc_absent, live), list))
+    # schema drift must be caught too -- a v1 manifest against a v2 generator
+    # would otherwise report "provenance consistent".
+    sch = json.loads(json.dumps(live))
+    sch["schema"] = "synergy_node_manifest/v0"
+    check("T20 compare_manifests catches SCHEMA drift",
+          any("schema" in x for x in ex.compare_manifests(sch, live)),
+          str(ex.compare_manifests(sch, live)))
 
     # D3: the checksum must count DISTINCT ids -- the loader returns a set, so a
     # duplicate-bearing manifest would otherwise pass and deliver a smaller
@@ -1879,6 +1903,29 @@ def t20_node_manifest(tmp: Path) -> None:
                   f"({bad_name})",
                   "unusable" in out.lower() and "node set differs" not in out,
                   out.strip()[:90])
+        # A MISSING manifest must be reported without doing the sealed read at
+        # all -- unpickling 24 graphs just to say "file not found" makes --check
+        # unusable in exactly the clean-clone case the manifest exists for.
+        # build_manifest is stubbed to RAISE, so reaching it fails the test.
+        empty_dir = tmp / "chkdir_missing"
+        empty_dir.mkdir(exist_ok=True)
+        def _boom(root):
+            raise AssertionError("build_manifest must NOT run for a missing "
+                                 "manifest (that is the sealed read)")
+        ex.build_manifest = _boom
+        buf = _io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_missing = ex.main(["--root", str(empty_dir), "--check"])
+            ok_missing = rc_missing == 1 and "does not exist" in buf.getvalue()
+        except AssertionError as e:
+            ok_missing = False
+            buf.write(str(e))
+        check("T20 --check reports a missing manifest WITHOUT the sealed read",
+              ok_missing, buf.getvalue().strip()[:100])
+        ex.build_manifest = lambda root: ex.assemble_manifest(
+            {"a", "b"}, {"g1.pkl": 1, "g2.pkl": 2})
+
         # ...and a CONSISTENT manifest must still pass, or the guard would be
         # trivially satisfiable by failing everything.
         good = tmp / "chkdir_good"

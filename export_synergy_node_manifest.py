@@ -123,14 +123,19 @@ def write_manifest(manifest: dict, path: Path) -> None:
 
 def load_manifest_doc(path: str | Path) -> dict:
     """
-    Read the committed manifest and return the node oracle_id set.
+    Read and VALIDATE the committed manifest; return the whole document.
+
+    This is the single validation path. `load_manifest` (the node set) and
+    `--check` (the staleness comparison) both route through it, so no reader
+    can bypass the guards -- which is exactly what `--check` did do until
+    2026-07-20, having been switched to a raw `json.loads` during a refactor.
 
     FAILS LOUD on a missing or malformed manifest, naming the generator to run.
     A silent empty set here would quietly empty the B-random pool and every
     downstream null would be computed over nothing -- the exact silent-wrong-
     number failure the §3.2 contract exists to prevent, one layer up.
 
-    This function is imported by the runner; it does NOT import synergy_graph.
+    Imports nothing sealed; safe for the runner to reach transitively.
     """
     p = Path(path)
     if not p.exists():
@@ -218,10 +223,18 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
     failing. "The feature works but nothing pins it" is the same class of gap as
     the wiring misses already on this branch's record.
 
-    Compares the NODE SET and every PROVENANCE field that can go stale
-    (`node_count`, `source_graph_count`, `source_graph_node_counts`). Note it
-    assumes both documents already passed `load_manifest_doc` validation --
-    `--check` routes the committed one through it first.
+    Compares the NODE SET plus `schema`, `node_count`, `source_graph_count`
+    and `source_graph_node_counts`. `generated_by` and `source_glob` are module
+    constants and cannot realistically drift, so they are not compared.
+
+    Asymmetric by design: only the COMMITTED document has passed
+    `load_manifest_doc` (`--check` routes it through first), so it is read
+    defensively with `.get`; `live` comes straight from `build_manifest` and is
+    indexed directly.
+
+    NOTE `node_count` can only differ ALONE when the committed value is absent
+    -- the loader already enforces `node_count == len(set(oracle_ids))`, so a
+    present-but-stale count is rejected upstream and never reaches here.
 
     Node-set equality alone is not
     enough: adding a 25th graph whose nodes are a subset of the existing union
@@ -241,6 +254,12 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
     # --check print "provenance consistent" for a manifest load_manifest hard-
     # fails on -- F3's own failure mode (provenance that lies passes the check)
     # left open for one field.
+    c_schema, l_schema = committed.get("schema"), live["schema"]
+    if c_schema != l_schema:
+        problems.append(
+            f"'schema' differs: committed={c_schema!r} live={l_schema!r} -- "
+            f"the manifest format changed; regenerate rather than trusting it")
+
     c_nc, l_nc = committed.get("node_count"), live["node_count"]
     if c_nc != l_nc:
         problems.append(
@@ -288,14 +307,19 @@ def main(argv=None) -> int:
     root = Path(a.root).resolve()
     out = Path(a.out) if a.out else root / MANIFEST_NAME
 
+    # Check the cheap precondition BEFORE the expensive sealed read: unpickling
+    # 24 graphs merely to report a missing manifest makes --check unusable in
+    # precisely the clean-clone scenario the manifest exists for.
+    if a.check and not out.exists():
+        print(f"CHECK FAIL: {out} does not exist. "
+              f"Regenerate with: python export_synergy_node_manifest.py")
+        return 1
+
     manifest = build_manifest(root)
     print(f"graphs: {manifest['source_graph_count']}   "
           f"distinct nodes: {manifest['node_count']}")
 
     if a.check:
-        if not out.exists():
-            print(f"CHECK FAIL: {out} does not exist")
-            return 1
         # Validate the committed doc through the SAME guards the runner uses.
         # Extracting compare_manifests originally replaced this with a raw
         # json.loads, which silently undid the fail-loud fix on this path:
