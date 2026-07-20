@@ -180,11 +180,71 @@ def load_manifest(path: str | Path) -> set[str]:
     # node_count is written as provenance; use it as a CHECKSUM rather than
     # decoration, so a hand-edited or truncated manifest is caught here.
     declared = data.get("node_count")
-    if isinstance(declared, int) and declared != len(ids):
-        raise ValueError(
-            f"{p} declares node_count={declared} but carries {len(ids)} "
-            f"oracle_ids -- the manifest is internally inconsistent. {_FIX}")
+    if declared is not None:
+        # `isinstance(declared, int)` alone would FAIL OPEN on a string "99" --
+        # a type-drifted manifest would skip the checksum entirely. A present
+        # node_count must be a usable int AND agree.
+        if isinstance(declared, bool) or not isinstance(declared, int):
+            raise ValueError(
+                f"{p} has a non-integer node_count ({declared!r}); it is a "
+                f"checksum, not decoration. {_FIX}")
+        if declared != len(ids):
+            raise ValueError(
+                f"{p} declares node_count={declared} but carries {len(ids)} "
+                f"oracle_ids -- the manifest is internally inconsistent. {_FIX}")
     return set(ids)
+
+
+def compare_manifests(committed: dict, live: dict) -> list[str]:
+    """
+    Compare a committed manifest against a freshly-built one; return a list of
+    human-readable staleness problems (empty == consistent).
+
+    Split out of `main` so `--check` has regression coverage WITHOUT needing the
+    gitignored `.pkl`. It previously lived inline, which meant the provenance
+    comparison -- the whole point of the check -- could be deleted with no test
+    failing. "The feature works but nothing pins it" is the same class of gap as
+    the wiring misses already on this branch's record.
+
+    Compares the NODE SET and the PROVENANCE. Node-set equality alone is not
+    enough: adding a 25th graph whose nodes are a subset of the existing union
+    leaves the set identical while `source_graph_count` silently goes stale --
+    a manifest whose provenance lies, which this artifact has been burned by.
+    """
+    problems: list[str] = []
+    c_ids, l_ids = set(committed.get("oracle_ids") or []), set(live["oracle_ids"])
+    if c_ids != l_ids:
+        # Report BOTH directions -- "counts match" is not "sets match".
+        problems.append(
+            f"node set differs. committed={len(c_ids)} live={len(l_ids)} "
+            f"only_in_committed={len(c_ids - l_ids)} "
+            f"only_in_live={len(l_ids - c_ids)}")
+
+    c_n, l_n = committed.get("source_graph_count"), live["source_graph_count"]
+    if c_n != l_n:
+        problems.append(
+            f"provenance 'source_graph_count' is stale: committed={c_n!r} "
+            f"live={l_n!r}")
+
+    c_pg = committed.get("source_graph_node_counts") or {}
+    l_pg = live["source_graph_node_counts"]
+    if c_pg != l_pg:
+        # Say WHAT differs, not just THAT it differs -- a message reading
+        # "committed 24 graphs, live 24" is true and useless.
+        added = sorted(set(l_pg) - set(c_pg))
+        removed = sorted(set(c_pg) - set(l_pg))
+        changed = sorted(k for k in set(c_pg) & set(l_pg) if c_pg[k] != l_pg[k])
+        detail = []
+        if added:
+            detail.append(f"graphs added: {added}")
+        if removed:
+            detail.append(f"graphs removed: {removed}")
+        if changed:
+            detail.append("node counts changed: " + ", ".join(
+                f"{k} {c_pg[k]}->{l_pg[k]}" for k in changed))
+        problems.append("provenance 'source_graph_node_counts' is stale ("
+                        + "; ".join(detail or ["contents differ"]) + ")")
+    return problems
 
 
 def main(argv=None) -> int:
@@ -210,36 +270,15 @@ def main(argv=None) -> int:
             print(f"CHECK FAIL: {out} does not exist")
             return 1
         committed_doc = json.loads(out.read_text(encoding="utf-8"))
-        committed = load_manifest(out)
-        live = set(manifest["oracle_ids"])
-        ok = True
-        if committed != live:
-            # Report BOTH directions -- "counts match" is not "sets match".
-            print(f"CHECK FAIL: node set differs. "
-                  f"committed={len(committed)} live={len(live)} "
-                  f"only_in_committed={len(committed - live)} "
-                  f"only_in_live={len(live - committed)}")
-            ok = False
-        # The node set can match while PROVENANCE has gone stale -- e.g. a 25th
-        # graph is added whose nodes are a subset of the existing union. Node-set
-        # comparison alone would report PASS on a manifest whose provenance block
-        # is false, which is the "provenance that lies" failure this artifact has
-        # already been burned by once. So compare provenance too.
-        for key in ("source_graph_count", "source_graph_node_counts"):
-            if committed_doc.get(key) != manifest[key]:
-                print(f"CHECK FAIL: provenance '{key}' is stale. "
-                      f"committed={committed_doc.get(key)!r} "
-                      f"live={manifest[key]!r}"
-                      if key == "source_graph_count" else
-                      f"CHECK FAIL: provenance '{key}' is stale "
-                      f"(committed {len(committed_doc.get(key) or {})} graphs, "
-                      f"live {len(manifest[key])}).")
-                ok = False
-        if ok:
+        problems = compare_manifests(committed_doc, manifest)
+        if not problems:
             print(f"CHECK PASS: committed manifest matches the live graphs "
-                  f"({len(live)} nodes, {manifest['source_graph_count']} graphs, "
+                  f"({manifest['node_count']} nodes, "
+                  f"{manifest['source_graph_count']} graphs, "
                   f"provenance consistent)")
             return 0
+        for line in problems:
+            print(f"CHECK FAIL: {line}")
         print("Regenerate with: python export_synergy_node_manifest.py")
         return 1
 

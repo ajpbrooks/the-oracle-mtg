@@ -1759,6 +1759,65 @@ def t20_node_manifest(tmp: Path) -> None:
     check("T20 same node set -> BYTE-IDENTICAL manifest (iteration order moot)",
           rt.read_bytes() == rt2.read_bytes())
 
+    # --- --check STALENESS LOGIC -------------------------------------------
+    # `main(--check)` needs the gitignored .pkl, so the comparison it performs
+    # had ZERO regression coverage while it lived inline -- the provenance
+    # comparison could have been deleted with nothing failing. It is now a pure
+    # function, pinned here. ("The feature works but nothing pins it" is the
+    # same class of gap as the wiring misses earlier on this branch.)
+    live = ex.assemble_manifest({"a", "b"}, {"g1.pkl": 1, "g2.pkl": 2})
+    check("T20 compare_manifests: identical -> no problems",
+          ex.compare_manifests(json.loads(json.dumps(live)), live) == [])
+    stale_nodes = json.loads(json.dumps(live))
+    stale_nodes["oracle_ids"] = ["a"]
+    check("T20 compare_manifests catches a stale NODE SET",
+          any("node set differs" in x
+              for x in ex.compare_manifests(stale_nodes, live)))
+    # SAME SIZE, different members -- the case a len()-based comparison misses
+    # entirely. Without this, swapping set-equality for a count check passes.
+    swapped = json.loads(json.dumps(live))
+    swapped["oracle_ids"] = ["a", "zzz"]        # same length as live's {"a","b"}
+    sw = ex.compare_manifests(swapped, live)
+    check("T20 compare_manifests catches SAME-SIZE membership drift "
+          "(a count check would miss it)",
+          any("node set differs" in x and "only_in_committed=1" in x
+              for x in sw), str(sw))
+    # THE case node-set comparison alone misses: a graph is added whose nodes
+    # are already in the union, so the set is unchanged but provenance is stale.
+    stale_prov = json.loads(json.dumps(live))
+    stale_prov["source_graph_count"] = 3
+    stale_prov["source_graph_node_counts"] = {"g1.pkl": 1, "g2.pkl": 2,
+                                              "g3.pkl": 1}
+    probs = ex.compare_manifests(stale_prov, live)
+    check("T20 compare_manifests catches stale PROVENANCE with an identical "
+          "node set (the case a set-only check misses)",
+          any("source_graph_count" in x for x in probs)
+          and any("source_graph_node_counts" in x for x in probs), str(probs))
+    check("T20 the staleness message says WHAT differs, not just THAT it does",
+          any("g3.pkl" in x for x in probs), str(probs))
+    # ...in BOTH directions. The fixture above puts the extra graph in the
+    # COMMITTED doc, so it exercises only the "removed" branch; the "added"
+    # branch (a graph present live but not in the manifest -- i.e. the manifest
+    # is stale because a graph was ADDED) needs its own case.
+    live_more = ex.assemble_manifest({"a", "b"},
+                                     {"g1.pkl": 1, "g2.pkl": 2, "g4.pkl": 1})
+    probs_added = ex.compare_manifests(json.loads(json.dumps(live)), live_more)
+    check("T20 staleness message names a graph ADDED live (not just removed)",
+          any("added" in x and "g4.pkl" in x for x in probs_added),
+          str(probs_added))
+    # And a count change must be reported with both values.
+    probs_chg = ex.compare_manifests(
+        {**json.loads(json.dumps(live)),
+         "source_graph_node_counts": {"g1.pkl": 1, "g2.pkl": 7}}, live)
+    check("T20 staleness message reports a count change as old->new",
+          any("g2.pkl 7->2" in x for x in probs_chg), str(probs_chg))
+    changed = json.loads(json.dumps(live))
+    changed["source_graph_node_counts"] = {"g1.pkl": 99, "g2.pkl": 2}
+    check("T20 compare_manifests catches a changed per-graph node count",
+          any("1->99" in x or "99" in x
+              for x in ex.compare_manifests(changed, live)),
+          str(ex.compare_manifests(changed, live)))
+
     # The live-data parity gate is a SEPARATE file, so nothing in this suite
     # would notice it being deleted -- and it is the only automated tripwire for
     # a stale manifest. Assert it exists and still targets the DoD numbers.
@@ -1816,7 +1875,13 @@ def t20_node_manifest(tmp: Path) -> None:
                               ("intids.json", {"oracle_ids": [1, 2, 3]}),
                               # node_count used as a checksum, not decoration.
                               ("badcount.json", {"oracle_ids": ["a"],
-                                                 "node_count": 99999})):
+                                                 "node_count": 99999}),
+                              # A STRING node_count must not FAIL OPEN --
+                              # isinstance(x, int) alone would skip the checksum.
+                              ("strcount.json", {"oracle_ids": ["a"],
+                                                 "node_count": "99"}),
+                              ("boolcount.json", {"oracle_ids": ["a"],
+                                                  "node_count": True})):
         bad = tmp / bad_name
         bad.write_text(json.dumps(payload), encoding="utf-8")
         check(f"T20 malformed manifest RAISES ({bad_name})",
@@ -1934,6 +1999,13 @@ def t20_node_manifest(tmp: Path) -> None:
               prov_b["graph_filter"] is False
               and "no graph-node filter" in prov_b["pool_definition"].lower(),
               str(prov_b["pool_definition"]))
+        # M13: node_source was unasserted on the OFF path, so a hardcoded value
+        # would falsely name the manifest on a run that never loaded it --
+        # leaving the artifact self-contradictory about its own provenance.
+        check("T20 provenance does NOT claim the manifest when the filter is OFF",
+              prov_b["node_source"] != "synergy_node_manifest.json"
+              and "none" in prov_b["node_source"].lower(),
+              str(prov_b["node_source"]))
     finally:
         pb.build_b_random_pool, pb.power_table = real_pool, real_pt
         run.load_graph_nodes = real_nodes
