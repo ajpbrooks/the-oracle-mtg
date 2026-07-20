@@ -559,9 +559,11 @@
       "modern"
     ],
     "generator": "ppr_power_table_run.py",
+    "graph_filter": true,
     "legality_source": "oracle_cards.json",
     "min_age_days": 730,
-    "pool_definition": "usd < $3.00 AND legal in ANY of (commander|legacy|vintage|modern) AND first paper printing >= 730d old AND present in a synergy graph",
+    "node_source": "synergy_node_manifest.json",
+    "pool_definition": "usd < $3.00 AND legal in ANY of (commander|legacy|vintage|modern) AND first paper printing >= 730d old AND present in the synergy node manifest",
     "pool_size": 15793,
     "price_ceiling": 3.0
   },

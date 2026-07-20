@@ -862,13 +862,14 @@ def build_b_random_pool(conn: sqlite3.Connection,
                         t0: str,
                         first_printing: dict[str, str],
                         legalities: dict[str, dict[str, str]],
-                        graph_nodes: set[str],
+                        graph_nodes: set[str] | None,
                         price_ceiling: float = 3.00,
                         min_age_days: int = 730,
                         formats: Sequence[str] = ("commander", "legacy", "vintage", "modern"),
+                        graph_filter: bool = True,
                         ) -> list[str]:
     """
-    Deterministic B-random pool: cheap + eternal-playable + old + in-graph, at `t0`.
+    Deterministic B-random pool: cheap + eternal-playable + old (+ in-graph), at `t0`.
 
     `first_printing` MUST come from `min(released_at)` over paper printings in
     `default-cards.json`. Do NOT pass `oracle_cards.json`'s `released_at`: that
@@ -877,15 +878,38 @@ def build_b_random_pool(conn: sqlite3.Connection,
     biasing the pool away from the frequently-reprinted eternal staples that are
     the revival-candidate class itself (findings §3.5).
 
+    `graph_nodes` is a plain set of oracle_ids -- since 2026-07-20 it comes from
+    the committed `synergy_node_manifest.json`, NOT from unpickling sealed
+    graphs. This module imports nothing from the sealed substrate.
+
+    `graph_filter` (default True = the historical behaviour) toggles the
+    in-graph restriction. Turning it OFF matters going forward: the watchlist is
+    now human/Grok-curated rather than graph-derived, so when a real watchlist
+    is scored the null must be drawn from the watchlist's ACTUAL universe. A
+    graph-restricted null against a non-graph-derived watchlist would compare
+    two different populations. Default-on preserves today's numbers.
+
+    With `graph_filter=True`, `graph_nodes` MUST be a non-empty set -- passing
+    None or an empty set raises rather than silently yielding an empty pool,
+    which would make every downstream null a null over nothing.
+
     The pool is rebuilt per `t0` by design -- membership shifts day to day, so
     caching "the" pool across dates would silently mix universes.
     """
+    if graph_filter and not graph_nodes:
+        raise ValueError(
+            "build_b_random_pool: graph_filter=True requires a non-empty "
+            "graph_nodes set (load it from synergy_node_manifest.json via "
+            "export_synergy_node_manifest.load_manifest), or pass "
+            "graph_filter=False to build the pool without the graph restriction")
     cutoff = (_parse_date(t0) - _dt.timedelta(days=min_age_days)).isoformat()
     out = []
     for oid, usd in conn.execute(
             "SELECT oracle_id, usd FROM price_history WHERE snapshot_date = ? "
             "AND usd IS NOT NULL", (t0,)):
-        if usd >= price_ceiling or oid not in graph_nodes:
+        if usd >= price_ceiling:
+            continue
+        if graph_filter and oid not in graph_nodes:
             continue
         leg = legalities.get(oid)
         if not leg or not any(leg.get(f) == "legal" for f in formats):

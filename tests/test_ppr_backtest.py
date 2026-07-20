@@ -31,6 +31,7 @@ What it checks (all HARD -- any failure sets the exit code):
   T17 §4E required_uplift_margin depends on K alone, not on (REL, ABS)
   T18 WIRING -- renderers, loaders, CLI mode=edge (the part that had none)
   T19 ppr_power_table_run.py -- pool threading with NON-default values
+  T20 node manifest -- decoupling (AST), toggle, fail-loud, committed
 
 ONE ordering guarantee -- movers_report's oracle_id tiebreak -- is genuinely
 unfalsifiable: the function iterates `sorted(set(oracle_ids))` internally and
@@ -1510,12 +1511,16 @@ def t19_runner(tmp: Path) -> None:
     check("T19 non-default min_age_days binds", "x" not in pool_old, str(pool_old))
     conn.close()
 
-    # --- the RULE-1 disclosure must be present (it was once claimed, not made) ---
+    # --- the RULE-1 flag is now RESOLVED, not merely disclosed -------------
+    # Was: assert the disclosure text is present. Anthony ratified the manifest
+    # on 2026-07-20, so the coupling is GONE and the runner must say so. The
+    # actual decoupling is asserted structurally (by AST) in T20 -- this only
+    # pins that the resolution is recorded where a reader will find it.
     src = Path(run.__file__).read_text(encoding="utf-8")
-    check("T19 RULE-1 disclosure present in the runner",
-          "RULE-1 DISCLOSURE" in src)
-    check("T19 disclosure names BOTH global mutations it makes",
-          "sys.path" in src and "__main__" in src)
+    check("T19 runner records the RULE-1 flag as RESOLVED",
+          "RULE-1 FLAG RESOLVED" in src)
+    check("T19 runner points at the manifest as the node source",
+          "synergy_node_manifest.json" in src)
     # And the CLI must actually expose the pool parameters.
     for flag in ("--price-ceiling", "--min-age-days", "--formats"):
         check(f"T19 runner CLI exposes {flag}", flag in src)
@@ -1582,6 +1587,285 @@ def t19_runner(tmp: Path) -> None:
         run.load_graph_nodes = real_graph
 
 
+# --------------------------------------------------------------------------
+# T20 -- synergy node manifest refactor (Rule-1 resolution, 2026-07-20)
+# --------------------------------------------------------------------------
+def t20_node_manifest(tmp: Path) -> None:
+    """
+    The B-random pool's graph-node filter used to come from unpickling 24
+    sealed, gitignored `synergy_graph_*.pkl` -- which coupled the price track to
+    the sealed substrate, broke if `NodeData` changed shape, and could not work
+    from a clean clone at all. It now reads a committed manifest.
+
+    These checks are SYNTHETIC-ONLY (no live archive, per §7). The live-data
+    parity numbers (15,793 / 23,453) live in tests/test_ppr_manifest_parity.py,
+    which is a separate gate precisely so this suite keeps its no-live-archive
+    property -- verified at runtime by T13.
+    """
+    print("\nT20 -- node manifest: decoupling, toggle, fail-loud, hygiene")
+    import ast as _ast
+    import export_synergy_node_manifest as ex
+
+    root = Path(pb.__file__).resolve().parent
+
+    # --- DECOUPLING, by AST rather than string-grep -------------------------
+    # A grep would be fooled by prose (the runner's docstring legitimately
+    # DESCRIBES the removed coupling) and by a rename. Parsing means we assert
+    # about executable code only.
+    def _coupling(path: Path) -> dict:
+        tree = _ast.parse(path.read_text(encoding="utf-8"))
+        found = {"import_synergy": False, "sys_path_mutation": False,
+                 "main_ns_mutation": False, "pickle_load": False}
+        # Resolve aliases FIRST: `import sys as _s` then `_s.path.insert(...)`
+        # is the same mutation, and a check keyed on the literal name `sys`
+        # misses it -- N15 survived the first sweep for exactly this reason.
+        sys_aliases, pickle_aliases = {"sys"}, {"pickle"}
+        for node in _ast.walk(tree):
+            if isinstance(node, _ast.Import):
+                for al in node.names:
+                    if al.name == "sys":
+                        sys_aliases.add(al.asname or "sys")
+                    if al.name == "pickle":
+                        pickle_aliases.add(al.asname or "pickle")
+        for node in _ast.walk(tree):
+            if isinstance(node, _ast.Import):
+                if any(al.name.split(".")[0] == "synergy_graph"
+                       for al in node.names):
+                    found["import_synergy"] = True
+            if isinstance(node, _ast.ImportFrom):
+                if (node.module or "").split(".")[0] == "synergy_graph":
+                    found["import_synergy"] = True
+            # sys.path.insert/append(...)
+            if isinstance(node, _ast.Call) and isinstance(node.func, _ast.Attribute):
+                f = node.func
+                if (f.attr in ("insert", "append", "extend")
+                        and isinstance(f.value, _ast.Attribute)
+                        and f.value.attr == "path"
+                        and isinstance(f.value.value, _ast.Name)
+                        and f.value.value.id in sys_aliases):
+                    found["sys_path_mutation"] = True
+                if f.attr in ("load", "loads") and isinstance(f.value, _ast.Name) \
+                        and f.value.id in pickle_aliases:
+                    found["pickle_load"] = True
+            # Whole-slot rebinding: `sys.path = [...]` / `sys.path += [...]`
+            if isinstance(node, (_ast.Assign, _ast.AugAssign)):
+                _tg = (node.targets if isinstance(node, _ast.Assign)
+                       else [node.target])
+                for _t in _tg:
+                    if (isinstance(_t, _ast.Attribute) and _t.attr == "path"
+                            and isinstance(_t.value, _ast.Name)
+                            and _t.value.id in sys_aliases):
+                        found["sys_path_mutation"] = True
+            # sys.modules["__main__"].X = ...
+            if isinstance(node, _ast.Assign):
+                for t in node.targets:
+                    if isinstance(t, _ast.Attribute) and isinstance(t.value, _ast.Subscript):
+                        sub = t.value
+                        if (isinstance(sub.value, _ast.Attribute)
+                                and sub.value.attr == "modules"):
+                            found["main_ns_mutation"] = True
+        return found
+
+    for name in ("ppr_power_table_run.py", "ppr_backtest.py"):
+        c = _coupling(root / name)
+        check(f"T20 {name} does NOT import synergy_graph", not c["import_synergy"])
+        check(f"T20 {name} does NOT mutate sys.path", not c["sys_path_mutation"])
+        check(f"T20 {name} does NOT mutate the __main__ namespace",
+              not c["main_ns_mutation"])
+        check(f"T20 {name} does NOT unpickle", not c["pickle_load"])
+    # The generator is the ONE place the sealed read is allowed -- assert it is
+    # actually there, so the exemption stays deliberate rather than drifting.
+    gen = _coupling(root / "export_synergy_node_manifest.py")
+    check("T20 the generator DOES hold the sanctioned sealed import",
+          gen["import_synergy"] and gen["pickle_load"])
+
+    # The detector must itself be non-vacuous: hand it a file that DOES couple,
+    # including via an ALIAS, and confirm every arm fires. A broken detector
+    # would otherwise pass every decoupling assertion above for free.
+    probe = tmp / "coupled_probe.py"
+    probe.write_text(
+        "import sys as _s\n"
+        "import pickle as _pk\n"
+        "import synergy_graph\n"
+        "_s.path.insert(0, '.')\n"
+        "_s.modules['__main__'].NodeData = synergy_graph.NodeData\n"
+        "_pk.load(open('x','rb'))\n", encoding="utf-8")
+    pc = _coupling(probe)
+    check("T20 the AST detector fires on ALL four couplings, even aliased",
+          all(pc.values()), str(pc))
+
+    # --- GENERATOR ASSEMBLY (unit-testable without the gitignored .pkl) ------
+    # A well-formed COMMITTED manifest cannot catch a generator that would emit
+    # a bad one on the next run, so assemble_manifest is tested directly.
+    asm = ex.assemble_manifest({"zzz", "aaa", "mmm"},
+                               {"g_b.pkl": 2, "g_a.pkl": 3})
+    check("T20 assemble_manifest SORTS the oracle_ids",
+          asm["oracle_ids"] == ["aaa", "mmm", "zzz"], str(asm["oracle_ids"]))
+    check("T20 assemble_manifest node_count matches the list",
+          asm["node_count"] == 3, str(asm["node_count"]))
+    check("T20 assemble_manifest sorts the per-graph provenance too",
+          list(asm["source_graph_node_counts"]) == ["g_a.pkl", "g_b.pkl"],
+          str(list(asm["source_graph_node_counts"])))
+    check("T20 assemble_manifest records the graph count",
+          asm["source_graph_count"] == 2, str(asm["source_graph_count"]))
+    rt, rt2 = tmp / "rt.json", tmp / "rt2.json"
+    ex.write_manifest(asm, rt)
+    check("T20 manifest round-trips through write/load unchanged",
+          ex.load_manifest(rt) == {"aaa", "mmm", "zzz"})
+    # Byte-stability: the same node set must serialize identically regardless
+    # of the set's iteration order -- that is what makes the manifest diffable.
+    ex.write_manifest(ex.assemble_manifest({"mmm", "aaa", "zzz"},
+                                           {"g_a.pkl": 3, "g_b.pkl": 2}), rt2)
+    check("T20 same node set -> BYTE-IDENTICAL manifest (iteration order moot)",
+          rt.read_bytes() == rt2.read_bytes())
+
+    # --- MANIFEST HYGIENE ---------------------------------------------------
+    man_path = root / ex.MANIFEST_NAME
+    check("T20 manifest exists at the repo root", man_path.exists(), str(man_path))
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    ids = man["oracle_ids"]
+    check("T20 manifest oracle_ids are SORTED (diffable, byte-stable)",
+          ids == sorted(ids))
+    check("T20 manifest oracle_ids are unique", len(ids) == len(set(ids)))
+    check("T20 manifest node_count matches the list length",
+          man["node_count"] == len(ids), f"{man['node_count']} vs {len(ids)}")
+    check("T20 manifest carries provenance (graph count + per-graph counts)",
+          man["source_graph_count"] == len(man["source_graph_node_counts"])
+          and man["source_graph_count"] > 0,
+          str(man["source_graph_count"]))
+    # Per-graph counts must be consistent with the union: the union cannot be
+    # larger than the sum, nor smaller than the biggest single graph.
+    counts = list(man["source_graph_node_counts"].values())
+    check("T20 union size is bounded by the per-graph counts (max <= n <= sum)",
+          max(counts) <= man["node_count"] <= sum(counts),
+          f"max={max(counts)} n={man['node_count']} sum={sum(counts)}")
+    # The manifest MUST be committed -- the whole point is a clean-clone rebuild.
+    tracked = os.popen(
+        f'git -C "{root}" ls-files --error-unmatch {ex.MANIFEST_NAME} 2>&1').read()
+    check("T20 manifest is COMMITTED (not gitignored) so a clean clone rebuilds",
+          ex.MANIFEST_NAME in tracked and "did not match" not in tracked,
+          tracked.strip()[:120])
+
+    # --- FAIL LOUD ----------------------------------------------------------
+    missing = tmp / "nope.json"
+    check("T20 missing manifest RAISES (never a silent empty pool)",
+          _raises(ex.load_manifest, missing))
+    try:
+        ex.load_manifest(missing)
+    except FileNotFoundError as e:
+        check("T20 the error names the generator to run",
+              "export_synergy_node_manifest.py" in str(e), str(e)[:100])
+    for bad_name, payload in (("empty.json", {"oracle_ids": []}),
+                              ("nolist.json", {"oracle_ids": "abc"}),
+                              ("nokey.json", {"nodes": ["a"]})):
+        bad = tmp / bad_name
+        bad.write_text(json.dumps(payload), encoding="utf-8")
+        check(f"T20 malformed manifest RAISES ({bad_name})",
+              _raises(ex.load_manifest, bad))
+
+    # --- TOGGLE, on synthetic fixtures --------------------------------------
+    db = tmp / "t20.sqlite"
+    make_db(db, [("2026-01-10", "IN1", "In1", 0.50),
+                 ("2026-01-10", "IN2", "In2", 0.50),
+                 ("2026-01-10", "OUT", "OffGraph", 0.50),   # eligible but off-graph
+                 ("2026-01-10", "EXP", "Expensive", 9.00)])
+    conn = pb.connect_readonly(db)
+    legal = {k: {"commander": "legal"} for k in ("IN1", "IN2", "OUT", "EXP")}
+    first = {k: "1995-01-01" for k in ("IN1", "IN2", "OUT", "EXP")}
+    nodes = {"IN1", "IN2", "EXP"}          # OUT deliberately absent
+    on = pb.build_b_random_pool(conn, "2026-01-10", first, legal, nodes,
+                                price_ceiling=3.00, min_age_days=730,
+                                graph_filter=True)
+    off = pb.build_b_random_pool(conn, "2026-01-10", first, legal, nodes,
+                                 price_ceiling=3.00, min_age_days=730,
+                                 graph_filter=False)
+    # HAND: EXP is excluded by price either way. With the filter ON, OUT is
+    # excluded too; with it OFF, OUT joins -- so OFF is a strict superset.
+    check("T20 graph_filter=True excludes the off-graph card",
+          on == ["IN1", "IN2"], str(on))
+    check("T20 graph_filter=False admits it (strict superset)",
+          off == ["IN1", "IN2", "OUT"] and set(on) < set(off), str(off))
+    check("T20 the toggle is the ONLY difference (price filter still applies)",
+          "EXP" not in off)
+    # With the filter OFF the node set is irrelevant -- passing None must work,
+    # so a caller without a manifest can still build the unrestricted pool.
+    off_none = pb.build_b_random_pool(conn, "2026-01-10", first, legal, None,
+                                      price_ceiling=3.00, min_age_days=730,
+                                      graph_filter=False)
+    check("T20 graph_filter=False works with graph_nodes=None (no manifest needed)",
+          off_none == off, str(off_none))
+    # ...but with the filter ON an absent/empty node set must RAISE rather than
+    # silently yield an empty pool, which would make every null a null over
+    # nothing.
+    check("T20 graph_filter=True with None RAISES",
+          _raises(pb.build_b_random_pool, conn, "2026-01-10", first, legal, None))
+    check("T20 graph_filter=True with an EMPTY set RAISES",
+          _raises(pb.build_b_random_pool, conn, "2026-01-10", first, legal, set()))
+    conn.close()
+
+    # --- RUNNER THREADS THE TOGGLE (caller level, not just the function) ----
+    import ppr_power_table_run as run
+    src = (root / "ppr_power_table_run.py").read_text(encoding="utf-8")
+    for flag in ("--graph-filter", "--no-graph-filter"):
+        check(f"T20 runner CLI exposes {flag}", flag in src)
+    captured = {}
+    real_pool, real_pt, real_nodes = (pb.build_b_random_pool, pb.power_table,
+                                      run.load_graph_nodes)
+    try:
+        def _spy(conn_, t0, first_, legal_, nodes_, **kw):
+            captured["nodes"] = nodes_
+            captured.update(kw)
+            return ["IN1"]
+        pb.build_b_random_pool = _spy
+        pb.power_table = lambda conn_, pool, t0, **kw: {
+            "cells": [], "drop_census": {}, "pool_requested": len(pool),
+            "pool_measurable": len(pool), "pool_dropped": 0, "seed": kw.get("seed"),
+            "r": kw.get("r"), "drop_date": t0, "window_days": kw.get("window_days"),
+            "tolerance_days": kw.get("tolerance_days"), "grid_rel": [],
+            "grid_abs": [], "grid_k": [], "uplift_null_by_k": {},
+            "uplift_null_note": "", "seed_note": "", "caveat": ""}
+        # Synthetic bulk so the runner's loaders have something to read.
+        (tmp / "default-cards.json").write_text(
+            "[\n" + json.dumps({"oracle_id": "IN1", "released_at": "1995-01-01",
+                                "games": ["paper"]}) + "\n]\n", encoding="utf-8")
+        (tmp / "oracle_cards.json").write_text(
+            json.dumps([{"oracle_id": "IN1",
+                         "legalities": {"commander": "legal"}}]), encoding="utf-8")
+        (tmp / "synergy_node_manifest.json").write_text(
+            json.dumps({"oracle_ids": ["IN1", "IN2"]}), encoding="utf-8")
+        run.main(["--root", str(tmp), "--db", "t20.sqlite", "--t0", "2026-01-10",
+                  "--window", "3", "--json-out", str(tmp / "a.json"),
+                  "--txt-out", str(tmp / "a.txt")])
+        check("T20 runner default loads the manifest and passes graph_filter=True",
+              captured.get("graph_filter") is True
+              and captured.get("nodes") == {"IN1", "IN2"},
+              f"{captured.get('graph_filter')} {captured.get('nodes')}")
+        prov = json.loads((tmp / "a.json").read_text(encoding="utf-8"))["provenance"]
+        check("T20 provenance records graph_filter + node_source",
+              prov["graph_filter"] is True
+              and prov["node_source"] == "synergy_node_manifest.json", str(prov))
+        # --no-graph-filter must not even LOAD the manifest -- delete it first,
+        # so a run that still required it would fail rather than pass quietly.
+        (tmp / "synergy_node_manifest.json").unlink()
+        captured.clear()
+        run.main(["--root", str(tmp), "--db", "t20.sqlite", "--t0", "2026-01-10",
+                  "--window", "3", "--no-graph-filter",
+                  "--json-out", str(tmp / "b.json"),
+                  "--txt-out", str(tmp / "b.txt")])
+        check("T20 --no-graph-filter runs with the manifest ABSENT",
+              captured.get("graph_filter") is False
+              and captured.get("nodes") is None,
+              f"{captured.get('graph_filter')} {captured.get('nodes')}")
+        prov_b = json.loads((tmp / "b.json").read_text(encoding="utf-8"))["provenance"]
+        check("T20 provenance records the filter being OFF",
+              prov_b["graph_filter"] is False
+              and "no graph-node filter" in prov_b["pool_definition"].lower(),
+              str(prov_b["pool_definition"]))
+    finally:
+        pb.build_b_random_pool, pb.power_table = real_pool, real_pt
+        run.load_graph_nodes = real_nodes
+
+
 # T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
 # live archive filename may appear below it (in the CLI default and this note)
 # without tripping the abstention check. The live DB is named
@@ -1613,6 +1897,7 @@ def main() -> int:
         t17_margin_k_only(tmp)
         t18_wiring(tmp)
         t19_runner(tmp)
+        t20_node_manifest(tmp)
 
     print("\n" + "=" * 70)
     if FAILURES:

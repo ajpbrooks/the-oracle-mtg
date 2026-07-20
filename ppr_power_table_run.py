@@ -6,30 +6,26 @@ B-random pool.
 This is the §7 DoD artifact that REPLACED the Marvel smoke run (brief amended
 2026-07-19: Marvel deferred to a separately-scoped follow-on).
 
-READ-ONLY. Reads `price_history.sqlite` via a mode=ro URI, plus Scryfall bulk and
-the synergy graphs as data. Writes only its own output artifacts.
+READ-ONLY. Reads `price_history.sqlite` via a mode=ro URI, Scryfall bulk, and the
+committed `synergy_node_manifest.json`. Writes only its own output artifacts.
 
 Kept SEPARATE from `ppr_backtest.py` on purpose: the metric module takes the pool
-as plain data, so it stays pure, fast and unit-testable. All the heavy, messy I/O
-(streaming a 547MB bulk file, unpickling graphs) lives here.
+as plain data, so it stays pure, fast and unit-testable. The heavy I/O (streaming
+a 547MB bulk file) lives here.
 
   !! THE ARCHIVE HOLDS FOUR DAYS. This output calibrates the INSTRUMENT and
   !! demonstrates the pipeline end to end. It is NOT a null estimate for a
   !! 21-day metric and supports NO thesis verdict (brief §2).
 
-  !! RULE-1 DISCLOSURE (brief §2) -- FLAGGED FOR ANTHONY, NOT DECIDED HERE.
-  !! `load_graph_nodes` below IMPORTS the sealed module `synergy_graph`, and
-  !! mutates two pieces of global interpreter state to do it: it inserts the
-  !! repo root on `sys.path` and binds `synergy_graph.NodeData` into the
-  !! `__main__` namespace. That second mutation is the ACTUAL reason the import
-  !! is needed -- the committed `synergy_graph_*.pkl` files reference `NodeData`
-  !! as a `__main__` attribute and are otherwise unloadable.
-  !! No synergy_graph code is invoked and no synergy_graph file is modified, but
-  !! brief §2 says to stop-and-flag before depending on something only a sealed
-  !! module exposes, rather than to judge the coupling acceptable unilaterally.
-  !! ALTERNATIVE if the coupling is unwanted: export a one-off oracle_id-only
-  !! node manifest (a plain JSON list) and read that instead, which removes the
-  !! import and the two global mutations entirely.
+RULE-1 FLAG RESOLVED 2026-07-20 (Anthony ratified the manifest option).
+This file previously imported the sealed `synergy_graph` module and mutated
+`sys.path` + the `__main__` namespace, purely to unpickle 24 gitignored graphs
+for a SET OF ORACLE_IDs. That coupling is GONE: the node set now comes from the
+committed `synergy_node_manifest.json`. The sealed read survives only in
+`export_synergy_node_manifest.py`, which is run once and is the only file in the
+price track permitted that import -- and `tests/test_ppr_backtest.py` asserts
+this file never reacquires it. A side benefit: the pool now rebuilds from a
+clean clone, which was impossible while it depended on gitignored `.pkl`.
 
 Usage:
     python ppr_power_table_run.py --t0 2026-07-16 --window 3
@@ -38,9 +34,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import glob as _glob
 import json
-import pickle
 import sys
 from pathlib import Path
 
@@ -87,16 +81,17 @@ def load_legalities(oracle_cards: Path) -> dict[str, dict[str, str]]:
 
 
 def load_graph_nodes(root: Path) -> set[str]:
-    """Union of synergy-graph node ids. The pickles reference `NodeData` as a
-    `__main__` attribute, so it must be resolvable before `pickle.load`."""
-    sys.path.insert(0, str(root))
-    import synergy_graph  # read as a data schema; never mutated
-    sys.modules["__main__"].NodeData = synergy_graph.NodeData
-    nodes: set[str] = set()
-    for p in sorted(_glob.glob(str(root / "synergy_graph_*.pkl"))):
-        with open(p, "rb") as fh:
-            nodes |= set(pickle.load(fh).nodes())
-    return nodes
+    """
+    Node oracle_ids, read from the COMMITTED manifest -- no sealed import, no
+    `sys.path` mutation, no `__main__` hack, no unpickling.
+
+    Delegates to `export_synergy_node_manifest.load_manifest`, which fails loud
+    (naming the generator to run) rather than returning an empty set. An empty
+    set here would silently empty the B-random pool and every downstream null
+    would be computed over nothing.
+    """
+    from export_synergy_node_manifest import load_manifest, MANIFEST_NAME
+    return load_manifest(root / MANIFEST_NAME)
 
 
 def main(argv=None) -> int:
@@ -123,6 +118,16 @@ def main(argv=None) -> int:
     ap.add_argument("--formats", default="commander,legacy,vintage,modern",
                     help="B-random pool: 'eternal-playable' means legal in ANY "
                          "of these")
+    # Default ON preserves the historical pool exactly. OFF matters going
+    # forward: the watchlist is now human/Grok-curated rather than
+    # graph-derived, so a real watchlist's null must be drawn from the
+    # watchlist's ACTUAL universe, not a graph-restricted one.
+    ap.add_argument("--graph-filter", dest="graph_filter",
+                    action="store_true", default=True,
+                    help="restrict the pool to synergy-graph nodes (DEFAULT)")
+    ap.add_argument("--no-graph-filter", dest="graph_filter",
+                    action="store_false",
+                    help="build the pool WITHOUT the graph restriction")
     ap.add_argument("--json-out", default="ppr_power_table_archive.json")
     ap.add_argument("--txt-out", default="ppr_power_table_archive.txt")
     a = ap.parse_args(argv)
@@ -133,9 +138,15 @@ def main(argv=None) -> int:
     print(f"  {len(first)} oracle_ids with a paper first-printing date", flush=True)
     print("loading legalities...", flush=True)
     legal = load_legalities(root / "oracle_cards.json")
-    print("loading synergy graphs...", flush=True)
-    nodes = load_graph_nodes(root)
-    print(f"  {len(nodes)} graph nodes", flush=True)
+    if a.graph_filter:
+        print("loading node manifest...", flush=True)
+        nodes = load_graph_nodes(root)
+        print(f"  {len(nodes)} manifest nodes", flush=True)
+    else:
+        # Not merely unused -- not LOADED. With the filter off the manifest is
+        # irrelevant, so the run must not require it to exist.
+        nodes = None
+        print("graph filter OFF -- manifest not loaded", flush=True)
 
     conn = pb.connect_readonly(root / a.db)
     try:
@@ -143,7 +154,8 @@ def main(argv=None) -> int:
         pool = pb.build_b_random_pool(conn, a.t0, first, legal, nodes,
                                       price_ceiling=a.price_ceiling,
                                       min_age_days=a.min_age_days,
-                                      formats=formats)
+                                      formats=formats,
+                                      graph_filter=a.graph_filter)
         print(f"B-random pool @ {a.t0}: {len(pool)} cards", flush=True)
         pt = pb.power_table(conn, pool, a.t0, window_days=a.window,
                             ks=tuple(int(x) for x in a.ks.split(",")),
@@ -159,11 +171,16 @@ def main(argv=None) -> int:
         # mattered most.
         "pool_definition": (f"usd < ${a.price_ceiling:.2f} AND legal in ANY of "
                             f"({'|'.join(formats)}) AND first paper printing "
-                            f">= {a.min_age_days}d old AND present in a "
-                            f"synergy graph"),
+                            f">= {a.min_age_days}d old"
+                            + (" AND present in the synergy node manifest"
+                               if a.graph_filter else
+                               " (NO graph-node filter)")),
         "price_ceiling": a.price_ceiling,
         "min_age_days": a.min_age_days,
         "formats": list(formats),
+        "graph_filter": a.graph_filter,
+        "node_source": ("synergy_node_manifest.json" if a.graph_filter
+                        else "none (graph filter off)"),
         "pool_size": len(pool),
         "first_printing_source": "default-cards.json min(released_at), paper non-digital",
         "legality_source": "oracle_cards.json",
