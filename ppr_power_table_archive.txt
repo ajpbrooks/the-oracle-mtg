@@ -1,0 +1,65 @@
+POWER TABLE  drop=2026-07-16  window=3d  seed=20260719  R=2000
+  pool: requested=15793 measurable=15793 dropped=0  census={}
+  !! Null estimated on the archive's own B-random pool. With a 4-day archive this calibrates the INSTRUMENT; it is not a null estimate for a 21-day metric and supports no verdict.
+
+     REL     ABS    K   nullHit   minT0   elig%  nullP@K.p95   reqMargin
+    25%    0.10   10   0.2849%    0.40   20.1%       0.0000     +0.0094
+    25%    0.10   20   0.2849%    0.40   20.1%       0.0500     +0.0000
+    25%    0.25   10   0.1710%    1.00    8.2%       0.0000     +0.0094
+    25%    0.25   20   0.1710%    1.00    8.2%       0.0000     +0.0000
+    25%    0.50   10   0.0633%    2.00    3.1%       0.0000     +0.0094
+    25%    0.50   20   0.0633%    2.00    3.1%       0.0000     +0.0000
+    25%    0.75   10   0.0253%    3.00    0.0%       0.0000     +0.0094
+    25%    0.75   20   0.0253%    3.00    0.0%       0.0000     +0.0000
+    25%    1.00   10   0.0063%    4.00    0.0%       0.0000     +0.0094
+    25%    1.00   20   0.0063%    4.00    0.0%       0.0000     +0.0000
+    50%    0.10   10   0.1330%    0.20   59.8%       0.0000     +0.0094
+    50%    0.10   20   0.1330%    0.20   59.8%       0.0000     +0.0000
+    50%    0.25   10   0.1013%    0.50   15.5%       0.0000     +0.0094
+    50%    0.25   20   0.1013%    0.50   15.5%       0.0000     +0.0000
+    50%    0.50   10   0.0507%    1.00    8.2%       0.0000     +0.0094
+    50%    0.50   20   0.0507%    1.00    8.2%       0.0000     +0.0000
+    50%    0.75   10   0.0253%    1.50    5.1%       0.0000     +0.0094
+    50%    0.75   20   0.0253%    1.50    5.1%       0.0000     +0.0000
+    50%    1.00   10   0.0063%    2.00    3.1%       0.0000     +0.0094
+    50%    1.00   20   0.0063%    2.00    3.1%       0.0000     +0.0000
+   100%    0.10   10   0.0443%    0.10   86.8%       0.0000     +0.0094
+   100%    0.10   20   0.0443%    0.10   86.8%       0.0000     +0.0000
+   100%    0.25   10   0.0253%    0.25   46.0%       0.0000     +0.0094
+   100%    0.25   20   0.0253%    0.25   46.0%       0.0000     +0.0000
+   100%    0.50   10   0.0190%    0.50   15.5%       0.0000     +0.0094
+   100%    0.50   20   0.0190%    0.50   15.5%       0.0000     +0.0000
+   100%    0.75   10   0.0190%    0.75   10.9%       0.0000     +0.0094
+   100%    0.75   20   0.0190%    0.75   10.9%       0.0000     +0.0000
+   100%    1.00   10   0.0063%    1.00    8.2%       0.0000     +0.0094
+   100%    1.00   20   0.0063%    1.00    8.2%       0.0000     +0.0000
+   200%    0.10   10   0.0190%    0.05   97.5%       0.0000     +0.0094
+   200%    0.10   20   0.0190%    0.05   97.5%       0.0000     +0.0000
+   200%    0.25   10   0.0190%    0.12   79.1%       0.0000     +0.0094
+   200%    0.25   20   0.0190%    0.12   79.1%       0.0000     +0.0000
+   200%    0.50   10   0.0190%    0.25   46.0%       0.0000     +0.0094
+   200%    0.50   20   0.0190%    0.25   46.0%       0.0000     +0.0000
+   200%    0.75   10   0.0190%    0.38   22.1%       0.0000     +0.0094
+   200%    0.75   20   0.0190%    0.38   22.1%       0.0000     +0.0000
+   200%    1.00   10   0.0063%    0.50   15.5%       0.0000     +0.0094
+   200%    1.00   20   0.0063%    0.50   15.5%       0.0000     +0.0000
+
+  COLUMN LEGEND
+  nullHit    share of the B-random pool that HITS at this (REL AND ABS) -- the base rate.
+  minT0      ABS/REL: the t0 price a card needs to clear ABS on a BARE-threshold move.
+  elig%      share of the pool at or above minT0. NOT an upper bound on nullHit -- a
+             card moving far past REL can hit from below minT0, which is why elig%
+             can read 0.0% while nullHit is non-zero.
+  reqMargin  the p95 median-uplift bar. DEPENDS ON K ALONE -- no threshold enters
+             it, so it is identical across every (REL, ABS) at a given K. Do NOT
+             pick a threshold cell by comparing this column.
+
+  All cells share one RNG seed, so every cell resamples identical index sets
+  (a deliberate paired comparison).
+
+
+  INTERPRETATION -- READ BEFORE USING ANY CELL
+  A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: most cards move exactly 0.00% over 3 days, so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar.
+
+  Likewise null precision@K p95 = 0.0000 in most cells: hits are so rare (<0.3%) that a size-K draw usually contains none. With a real 21-day window these distributions should spread out; if they do not, the metric is not measuring anything at that K.
+
