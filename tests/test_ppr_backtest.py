@@ -1693,6 +1693,39 @@ def t20_node_manifest(tmp: Path) -> None:
     pc = _coupling(probe)
     check("T20 the AST detector fires on ALL four couplings, even aliased",
           all(pc.values()), str(pc))
+    # The detector has TWO sys.path arms -- call-based (.insert/.append) and
+    # whole-slot rebinding (`sys.path = [...]` / `+=`). The probe above only
+    # exercises the first, so the second could be neutered with nothing failing
+    # (the validator found exactly that). Probe each rebinding form separately.
+    for lbl, body in (
+            ("assign", "import sys\nsys.path = ['.']\n"),
+            ("augassign", "import sys\nsys.path += ['.']\n"),
+            ("aliased-assign", "import sys as _q\n_q.path = ['.']\n")):
+        pr = tmp / f"probe_{lbl}.py"
+        pr.write_text(body, encoding="utf-8")
+        check(f"T20 detector catches sys.path whole-slot rebinding ({lbl})",
+              _coupling(pr)["sys_path_mutation"], lbl)
+    # ...and must NOT false-positive on an innocuous READ of sys.path.
+    clean = tmp / "probe_clean.py"
+    clean.write_text("import sys\nprint(len(sys.path))\n", encoding="utf-8")
+    check("T20 detector does NOT fire on a mere sys.path READ",
+          not _coupling(clean)["sys_path_mutation"])
+
+    # The runner imports the GENERATOR module. That is safe only while the
+    # generator's sealed import stays FUNCTION-SCOPED -- hoisted to module
+    # scope, importing the runner would transitively import synergy_graph and
+    # the decoupling would silently regress.
+    gtree = _ast.parse((root / "export_synergy_node_manifest.py")
+                       .read_text(encoding="utf-8"))
+    module_level = set()
+    for n in gtree.body:                      # top level only, NOT walk()
+        if isinstance(n, _ast.Import):
+            module_level |= {al.name.split(".")[0] for al in n.names}
+        if isinstance(n, _ast.ImportFrom):
+            module_level.add((n.module or "").split(".")[0])
+    check("T20 generator's sealed import is FUNCTION-SCOPED, not module-level "
+          "(else importing the runner would re-couple transitively)",
+          "synergy_graph" not in module_level, str(sorted(module_level)))
 
     # --- GENERATOR ASSEMBLY (unit-testable without the gitignored .pkl) ------
     # A well-formed COMMITTED manifest cannot catch a generator that would emit
