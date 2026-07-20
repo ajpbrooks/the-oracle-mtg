@@ -224,8 +224,9 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
     the wiring misses already on this branch's record.
 
     Compares the NODE SET plus `schema`, `node_count`, `source_graph_count`
-    and `source_graph_node_counts`. `generated_by` and `source_glob` are module
-    constants and cannot realistically drift, so they are not compared.
+    and `source_graph_node_counts`. NOT compared: `generated_by`, `source_glob`,
+    `description` and `provenance_note` -- all static prose or module constants
+    that carry no state which can go stale.
 
     Asymmetric by design: only the COMMITTED document has passed
     `load_manifest_doc` (`--check` routes it through first), so it is read
@@ -236,10 +237,10 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
     -- the loader already enforces `node_count == len(set(oracle_ids))`, so a
     present-but-stale count is rejected upstream and never reaches here.
 
-    Node-set equality alone is not
-    enough: adding a 25th graph whose nodes are a subset of the existing union
-    leaves the set identical while `source_graph_count` silently goes stale --
-    a manifest whose provenance lies, which this artifact has been burned by.
+    Node-set equality alone is not enough: adding a 25th graph whose nodes are
+    a subset of the existing union leaves the set identical while
+    `source_graph_count` silently goes stale -- a manifest whose provenance
+    lies, which this artifact has been burned by before.
     """
     problems: list[str] = []
     c_ids, l_ids = set(committed.get("oracle_ids") or []), set(live["oracle_ids"])
@@ -250,16 +251,17 @@ def compare_manifests(committed: dict, live: dict) -> list[str]:
             f"only_in_committed={len(c_ids - l_ids)} "
             f"only_in_live={len(l_ids - c_ids)}")
 
-    # node_count is provenance AND a load-blocking checksum. Omitting it let
-    # --check print "provenance consistent" for a manifest load_manifest hard-
-    # fails on -- F3's own failure mode (provenance that lies passes the check)
-    # left open for one field.
+    # A format change must not be reported as "provenance consistent": a v1
+    # manifest read against a v2 generator is not comparable field-by-field.
     c_schema, l_schema = committed.get("schema"), live["schema"]
     if c_schema != l_schema:
         problems.append(
             f"'schema' differs: committed={c_schema!r} live={l_schema!r} -- "
             f"the manifest format changed; regenerate rather than trusting it")
 
+    # node_count is provenance AND a load-blocking checksum. See the docstring
+    # note: a PRESENT-but-stale count is rejected by load_manifest_doc before
+    # this runs, so this branch is what catches an ABSENT one.
     c_nc, l_nc = committed.get("node_count"), live["node_count"]
     if c_nc != l_nc:
         problems.append(
