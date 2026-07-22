@@ -62,7 +62,7 @@ from pathlib import Path
 # ----------------------------------------------------------------------------------------
 SRC_DB          = Path(r"C:\dev\the-oracle-mtg\price_history.sqlite")
 LOCAL_BACKUP_DIR = Path(r"C:\dev\oracle-backups")        # SYSTEM-writable, NOT cloud-synced, outside the repo
-OFFSITE_DIR      = Path("")                               # e.g. r"G:\My Drive\oracle-backups"; "" disables the off-site leg
+OFFSITE_DIR      = ""                                     # e.g. r"G:\My Drive\oracle-backups"; "" disables the off-site leg
 BACKUP_LOG       = Path(r"C:\dev\oracle-backups\backup.log")
 
 # Tiered retention (how many of each to keep). A silent corruption caught within a week
@@ -88,6 +88,20 @@ def log(msg: str, logfile: Path | None) -> None:
                 fh.write(line + "\n")
         except OSError:
             pass  # never let logging failure abort a backup
+
+
+def offsite_or_none(value) -> Path | None:
+    """Normalize an off-site path. Returns None (== 'disabled') for empty/blank/'.'.
+
+    WHY: Python's Path("") is Path('.') — the current directory, which is truthy and
+    exists. So a naive `if not offsite` disable-check FAILS and the off-site copy lands in
+    the CWD (which, run from the repo dir, drops a backup into the working tree). We
+    normalize the sentinel here so "" / " " / "." all mean 'off-site leg disabled'.
+    """
+    s = str(value).strip() if value is not None else ""
+    if s in ("", "."):
+        return None
+    return Path(s)
 
 
 def source_stats(src: Path) -> tuple[int, str | None]:
@@ -196,9 +210,9 @@ def prune(dir_: Path, logfile: Path | None, dry_run: bool) -> None:
                     log(f"  WARN could not delete {p.name}: {e}", logfile)
 
 
-def mirror_offsite(local_gz: Path, offsite: Path, logfile: Path | None, dry_run: bool) -> bool:
+def mirror_offsite(local_gz: Path, offsite: Path | None, logfile: Path | None, dry_run: bool) -> bool:
     """Copy today's backup to the off-site dir and prune it the same way. Returns success."""
-    if not str(offsite):
+    if offsite is None:
         return True  # off-site leg disabled — not a failure
     if not offsite.exists():
         # Create the target subfolder if its parent (the Drive root) is reachable. If the
@@ -227,7 +241,7 @@ def mirror_only(dest: Path, offsite: Path, logfile: Path | None, dry_run: bool) 
     This is the off-machine leg, split into its own task so it can run under the USER
     account (which can see Google Drive) while the consistent-copy step runs under SYSTEM.
     """
-    if not str(offsite):
+    if offsite is None:
         log("mirror-only: no off-site dir configured (nothing to do).", logfile)
         return 0
     candidates = sorted(
@@ -275,7 +289,7 @@ def verify_only(gz_path: Path) -> int:
         return 0 if ok else 1
 
 
-def run_backup(src: Path, dest: Path, offsite: Path, logfile: Path | None, dry_run: bool) -> int:
+def run_backup(src: Path, dest: Path, offsite: Path | None, logfile: Path | None, dry_run: bool) -> int:
     if not src.exists():
         log(f"FATAL: source DB not found: {src}", logfile)
         return 1
@@ -322,7 +336,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Consistent, verified, rotated backups of the price archive.")
     ap.add_argument("--db", type=Path, default=SRC_DB, help="source SQLite DB (default: config SRC_DB)")
     ap.add_argument("--dest", type=Path, default=LOCAL_BACKUP_DIR, help="local backup dir")
-    ap.add_argument("--offsite", type=Path, default=OFFSITE_DIR, help="off-machine dir (e.g. Google Drive); empty disables")
+    ap.add_argument("--offsite", type=str, default=OFFSITE_DIR, help="off-machine dir (e.g. Google Drive); empty or '.' disables")
     ap.add_argument("--log", type=Path, default=BACKUP_LOG, help="log file")
     ap.add_argument("--dry-run", action="store_true", help="show actions, change nothing")
     ap.add_argument("--verify-only", type=Path, default=None, help="integrity-check an existing .sqlite.gz and exit")
@@ -331,9 +345,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.verify_only is not None:
         return verify_only(args.verify_only)
+    offsite = offsite_or_none(args.offsite)   # "" / "." / blank => disabled (Path("") is ".", so normalize explicitly)
     if args.mirror_only:
-        return mirror_only(args.dest, args.offsite, args.log, args.dry_run)
-    return run_backup(args.db, args.dest, args.offsite, args.log, args.dry_run)
+        return mirror_only(args.dest, offsite, args.log, args.dry_run)
+    return run_backup(args.db, args.dest, offsite, args.log, args.dry_run)
 
 
 if __name__ == "__main__":

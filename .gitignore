@@ -84,3 +84,6 @@ mcps/
 price_history.sqlite
 price_history.sqlite-journal
 price_snapshot.log
+
+# price-archive backups — never commit; they live in C:\dev\oracle-backups (outside the repo)
+*.sqlite.gz
