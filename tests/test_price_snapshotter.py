@@ -602,11 +602,13 @@ def test_daily_happy_path(tmp: Path) -> None:
     original_default, original_argv = ps.DEFAULT_DB, sys.argv
     try:
         # Stub the network only: everything else is the real code path.
+        # 2026-08 JSONL schema: entries carry jsonl_download_uri / compressed_size,
+        # and download_bulk now receives the whole entry (not a bare URI).
         ps.resolve_bulk_entry = lambda bulk_type: {
-            "download_uri": "https://example.invalid/bulk.json",
-            "updated_at": PROV, "size": 123,
+            "jsonl_download_uri": "https://example.invalid/bulk.jsonl.gz",
+            "updated_at": PROV, "compressed_size": 123,
         }
-        ps.download_bulk = lambda uri, dest, **kw: dest.write_bytes(bulk.read_bytes())
+        ps.download_bulk = lambda entry, dest, **kw: dest.write_bytes(bulk.read_bytes())
         ps.DEFAULT_DB = tmp / "elsewhere.sqlite"
 
         sys.argv = ["price_snapshotter.py", "--db", str(db), "--date", DATE]
