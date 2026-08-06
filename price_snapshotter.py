@@ -81,21 +81,19 @@ import time
 import traceback
 from pathlib import Path
 
-import requests
-
 # Scryfall rejects default HTTP-library User-Agents with HTTP 400, so every call must
 # identify the app. Imported rather than re-declared so there is ONE definition to
 # update if Scryfall's requirements change — a silently divergent copy here would mean
 # the daily job starts 400ing while the rest of the project keeps working.
 # (data_manager is stdlib-only at module scope; the import costs ~0.02s.)
 from data_manager import SCRYFALL_HEADERS
+import scryfall_bulk
 
 # --------------------------------------------------------------------------- #
 # Constants — aligned with data_manager.py conventions
 # --------------------------------------------------------------------------- #
 
 DEFAULT_DB = Path("price_history.sqlite")
-BULK_INDEX_URL = "https://api.scryfall.com/bulk-data"
 
 # How long the --limit guard waits for a locked db before giving up and refusing.
 # Short on purpose: the guard only runs for --limit (never the daily job), and a lock
@@ -255,34 +253,25 @@ def _partial_write_refusal(db: Path) -> str | None:
 # --------------------------------------------------------------------------- #
 
 def resolve_bulk_entry(bulk_type: str) -> dict:
-    """Return the bulk-data index entry (download_uri, updated_at, size) for a type."""
-    resp = requests.get(BULK_INDEX_URL, headers=SCRYFALL_HEADERS, timeout=30)
-    resp.raise_for_status()
-    for entry in resp.json()["data"]:
-        if entry["type"] == bulk_type:
-            return entry
-    raise RuntimeError(f"Bulk type {bulk_type!r} not found in Scryfall index")
+    """Return the bulk-data index entry (jsonl_download_uri, updated_at, compressed_size) for a type.
+
+    Thin wrapper over the shared scryfall_bulk fetch layer (2026-08 JSONL schema).
+    Kept as a module-level name so main() and the test suite call it by reference.
+    """
+    return scryfall_bulk.resolve_bulk_entry(bulk_type, SCRYFALL_HEADERS, timeout=30)
 
 
-def download_bulk(download_uri: str, dest: Path, retries: int = 2) -> None:
-    """Stream the bulk file to `dest`, chunked so we never hold it all in memory."""
-    for attempt in range(1, retries + 1):
-        try:
-            with requests.get(download_uri, headers=SCRYFALL_HEADERS, stream=True, timeout=120) as r:
-                r.raise_for_status()
-                total = 0
-                with open(dest, "wb") as fh:
-                    for chunk in r.iter_content(chunk_size=1 << 20):  # 1 MB
-                        if chunk:
-                            fh.write(chunk)
-                            total += len(chunk)
-            log(f"Downloaded {total / 1e6:.1f} MB -> {dest.name}")
-            return
-        except requests.RequestException as e:
-            log(f"Download attempt {attempt}/{retries} failed: {e}")
-            if attempt == retries:
-                raise
-            time.sleep(3 * attempt)
+def download_bulk(entry: dict, dest: Path, retries: int = 2) -> None:
+    """Fetch the bulk payload named by `entry` and materialize the JSON *array* at `dest`.
+
+    Scryfall's payload is now gzipped JSONL; the shared layer streams it down and
+    decompresses it into the same array that rows_from_bulk() already parses, so
+    the parse/aggregate path below is untouched. Takes the whole index `entry`
+    (not a bare URI) so a future schema key rename can never reach main() again.
+    """
+    scryfall_bulk.download_bulk_as_json_array(
+        entry, dest, SCRYFALL_HEADERS, log=log, retries=retries, timeout=120
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -502,12 +491,13 @@ def main() -> int:
         except Exception as e:
             log(f"ERROR resolving bulk index: {e}")
             return 1
-        log(f"Scryfall {args.bulk} updated_at={entry.get('updated_at')} size={entry.get('size', 0)/1e6:.0f}MB")
+        log(f"Scryfall {args.bulk} updated_at={entry.get('updated_at')} "
+            f"size={scryfall_bulk.entry_size_mb(entry):.0f}MB compressed")
 
         tmp_dir = Path(tempfile.gettempdir())
         tmp_json = tmp_dir / f"scryfall_{args.bulk}_{snapshot_date}.json"
         try:
-            download_bulk(entry["download_uri"], tmp_json)
+            download_bulk(entry, tmp_json)
             rows = rows_from_bulk(tmp_json, args.bulk, limit=args.limit)
             written = write_snapshot(conn, snapshot_date, rows, entry.get("updated_at"))
             with_usd = sum(1 for r in rows.values() if r["usd"] is not None)

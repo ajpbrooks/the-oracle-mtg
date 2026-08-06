@@ -134,19 +134,17 @@ def get_scryfall_bulk_info() -> dict:
     """
     Hit https://api.scryfall.com/bulk-data and return metadata for the
     oracle_cards bulk file.  Raises on network or HTTP error.
+
+    Uses the 2026-08 JSONL bulk schema (jsonl_download_uri / compressed_size) via
+    the shared scryfall_bulk fetch layer. The returned 'download_uri' key is kept
+    for return-contract compatibility and now carries the JSONL download URI.
     """
-    import requests
-    resp = requests.get(
-        "https://api.scryfall.com/bulk-data", timeout=15, headers=SCRYFALL_HEADERS
-    )
-    resp.raise_for_status()
-    entry = next(
-        e for e in resp.json()["data"] if e["type"] == BULK_TYPE
-    )
+    import scryfall_bulk
+    entry = scryfall_bulk.resolve_bulk_entry(BULK_TYPE, SCRYFALL_HEADERS, timeout=15)
     return {
         "updated_at":    entry["updated_at"],
-        "download_uri":  entry["download_uri"],
-        "size_mb":       round(entry.get("size", 0) / 1e6, 1),
+        "download_uri":  scryfall_bulk.entry_download_uri(entry),
+        "size_mb":       round(scryfall_bulk.entry_size_mb(entry), 1),
         "name":          entry.get("name", "Oracle Cards"),
     }
 
@@ -209,13 +207,9 @@ def check_freshness() -> dict:
 
 def _fetch_bulk_index(log=print) -> list[dict]:
     """Fetch Scryfall's bulk-data index (the 'data' list), with a proper UA."""
-    import requests
+    import scryfall_bulk
     log("Fetching Scryfall bulk-data index...")
-    resp = requests.get(
-        "https://api.scryfall.com/bulk-data", timeout=30, headers=SCRYFALL_HEADERS
-    )
-    resp.raise_for_status()
-    return resp.json()["data"]
+    return scryfall_bulk.fetch_bulk_index(SCRYFALL_HEADERS, timeout=30)
 
 
 def _download_one_bulk(index: list[dict], bulk_type: str, dest: Path, log=print) -> dict:
@@ -225,7 +219,7 @@ def _download_one_bulk(index: list[dict], bulk_type: str, dest: Path, log=print)
     Backs up any existing dest, streams the download with a proper User-Agent,
     and validates the card count. Returns {updated_at, size_mb, count}.
     """
-    import requests
+    import scryfall_bulk
     entry = next(e for e in index if e["type"] == bulk_type)
 
     if dest.exists():
@@ -236,36 +230,20 @@ def _download_one_bulk(index: list[dict], bulk_type: str, dest: Path, log=print)
         log(f"Backed up existing {dest.name} → backups/{backup.name}")
 
     updated_at = entry["updated_at"]
-    size_mb    = entry.get("size", 0) / 1e6
-    log(f"Downloading {bulk_type}: {size_mb:.0f} MB  "
+    log(f"Downloading {bulk_type}: {scryfall_bulk.entry_size_mb(entry):.0f} MB compressed  "
         f"(Scryfall updated {updated_at[:10]})...")
 
     t0 = time.time()
-    r  = requests.get(
-        entry["download_uri"], stream=True, timeout=300, headers=SCRYFALL_HEADERS
-    )
-    r.raise_for_status()
+    # Fetch the .jsonl.gz and stream-materialize the JSON *array* readers expect.
+    # The streaming count is authoritative — no post-hoc json.load, which would
+    # reload the whole (up to ~547 MB) array into memory just to call len().
+    result = scryfall_bulk.download_bulk_as_json_array(entry, dest, SCRYFALL_HEADERS, log=log)
+    count    = result["count"]
+    final_mb = result["size_mb"]
+    log(f"Materialized: {count:,} cards in {dest.name} "
+        f"({final_mb:.0f} MB) in {time.time() - t0:.1f}s")
 
-    downloaded = 0
-    with open(dest, "wb") as f:
-        for chunk in r.iter_content(chunk_size=65_536):
-            f.write(chunk)
-            downloaded += len(chunk)
-            # Progress tick every 20 MB
-            if downloaded % (20 * 1024 * 1024) < 65_536:
-                log(f"  {downloaded / 1e6:.0f} / {size_mb:.0f} MB...")
-
-    elapsed  = time.time() - t0
-    final_mb = dest.stat().st_size / 1e6
-    log(f"Download complete: {dest.name} {final_mb:.0f} MB in {elapsed:.1f}s")
-
-    # Validate the file parses and count its entries
-    with open(dest, encoding="utf-8") as f:
-        data = json.load(f)
-    count = len(data)
-    log(f"Validated: {count:,} cards in {dest.name}")
-
-    return {"updated_at": updated_at, "size_mb": round(final_mb, 1), "count": count}
+    return {"updated_at": updated_at, "size_mb": final_mb, "count": count}
 
 
 def download_bulk(log=print) -> None:
