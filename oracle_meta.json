@@ -1,8 +1,8 @@
 {
-  "scryfall_updated_at": "2026-04-23T09:02:49.896+00:00",
-  "last_refresh_utc": "2026-04-23T19:14:56.771628+00:00",
-  "card_count": 37236,
-  "oracle_cards_mb": 171.9,
+  "scryfall_updated_at": "2026-08-06T09:02:54.394+00:00",
+  "last_refresh_utc": "2026-08-06T13:18:57.288840+00:00",
+  "card_count": 38623,
+  "oracle_cards_mb": 202.8,
   "engines_swept": [
     "TMNT Mutagen",
     "Landfall",
@@ -54,5 +54,8 @@
     "SOS Witherbloom Infusion",
     "SOS Lorehold Flashback",
     "SOS Quandrix Increment"
-  ]
+  ],
+  "default_cards_mb": 623.8,
+  "default_cards_count": 116687,
+  "default_cards_updated_at": "2026-08-06T09:10:27.724+00:00"
 }
