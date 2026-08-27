@@ -32,6 +32,7 @@ What it checks (all HARD -- any failure sets the exit code):
   T18 WIRING -- renderers, loaders, CLI mode=edge (the part that had none)
   T19 ppr_power_table_run.py -- pool threading with NON-default values
   T20 node manifest -- decoupling (AST), toggle, fail-loud, committed
+  T21 §1a p0-floor grid: hand-computed math, THE INVERSION, wiring, note
   T22 §1b archive span measured from the DB; caveat DERIVED, not literal
 
 COMPANION GATE: tests/test_ppr_manifest_parity.py holds the LIVE-DATA manifest
@@ -2185,6 +2186,183 @@ def t20_node_manifest(tmp: Path) -> None:
 
 
 # --------------------------------------------------------------------------
+# T21 -- §1a the p0-floor grid (R2 reproducibility brief, D-2026-08-27-8)
+# --------------------------------------------------------------------------
+def t21_p0_floor_grid(tmp: Path) -> None:
+    """
+    The floor grid is the block the pre-registration's PRIMARY bar is frozen
+    off, and until now it was computed out-of-band by uncommitted helpers in
+    both R2 runs. Every number below is hand-computed in the comment beside it.
+
+    The load-bearing behaviour is the INVERSION -- a floor RAISES nullHit --
+    because that is the result a reader is most likely to "fix". So it is
+    asserted directionally on a fixture where the arithmetic is visible, not
+    merely smoke-tested.
+    """
+    print("\nT21 -- §1a p0-floor grid: math, inversion, wiring, note")
+
+    # HAND-AUTHORED measurable deltas. p0_floor_grid is PURE -- it takes the
+    # already-computed delta dicts, so no sqlite is needed to pin its math.
+    #   A  0.10 -> 0.40   abs +0.30   pct +300%
+    #   B  1.00 -> 2.00   abs +1.00   pct +100%
+    #   C  0.05 -> 0.05   abs  0.00   pct    0%
+    #   D  0.60 -> 0.60   abs  0.00   pct    0%
+    #   E  0.50 -> 0.80   abs +0.30   pct  +60%   <- sits EXACTLY on the $0.50 floor
+    base = [
+        {"oracle_id": "A", "t0_price": 0.10, "abs_change": 0.30, "pct_change": 3.00},
+        {"oracle_id": "B", "t0_price": 1.00, "abs_change": 1.00, "pct_change": 1.00},
+        {"oracle_id": "C", "t0_price": 0.05, "abs_change": 0.00, "pct_change": 0.00},
+        {"oracle_id": "D", "t0_price": 0.60, "abs_change": 0.00, "pct_change": 0.00},
+        {"oracle_id": "E", "t0_price": 0.50, "abs_change": 0.30, "pct_change": 0.60},
+    ]
+    grid = pb.p0_floor_grid(base)
+    cell = {(c["p0_floor"], c["rel_threshold"], c["abs_floor"]): c for c in grid}
+
+    check("T21 grid is floors x bars, one row each",
+          len(grid) == len(pb.POWER_GRID_P0_FLOORS) * len(pb.POWER_GRID_FLOOR_BARS),
+          f"{len(grid)} rows")
+
+    # --- 100% ^ $0.50, no floor -------------------------------------------
+    # A: pct 300% >= 100% but abs $0.30 < $0.50 -> MISS (the penny-stock trap)
+    # B: pct 100% >= 100% and abs $1.00 >= $0.50 -> HIT
+    # C, D: no move -> MISS.  E: pct 60% < 100% -> MISS
+    # => pool 5, hits 1, nullHit = 1/5 = 0.20
+    c = cell[(None, 1.00, 0.50)]
+    check("T21 unfloored 100%^$0.50: pool 5, hits 1, rate 0.20",
+          c["pool_n"] == 5 and c["hits"] == 1 and abs(c["null_hit_rate"] - 0.20) < 1e-12,
+          str(c))
+
+    # --- THE INVERSION: same bar, $0.50 floor -----------------------------
+    # Sub-pool at t0 >= $0.50 is {B 1.00, D 0.60, E 0.50} = 3 cards. A ($0.10)
+    # and C ($0.05) leave -- and NEITHER could ever have cleared a $0.50 ABS leg
+    # on a bare-threshold move (they needed t0 >= 0.50/1.00 = $0.50). Hits still
+    # 1 (B). nullHit = 1/3 = 0.3333 -- HIGHER than the unfloored 0.20.
+    cf = cell[(0.50, 1.00, 0.50)]
+    check("T21 $0.50-floored 100%^$0.50: pool 3, hits 1, rate 1/3",
+          cf["pool_n"] == 3 and cf["hits"] == 1
+          and abs(cf["null_hit_rate"] - 1 / 3) < 1e-12, str(cf))
+    check("T21 THE INVERSION: a p0 floor RAISES nullHit (0.20 -> 0.3333)",
+          cf["null_hit_rate"] > c["null_hit_rate"],
+          f"{c['null_hit_rate']} -> {cf['null_hit_rate']}")
+
+    # --- floor boundary is INCLUSIVE --------------------------------------
+    # E is priced at EXACTLY $0.50. It must be INSIDE the $0.50 floor, matching
+    # is_hit's inclusive arms and structurally_eligible's `>= need_t0`. An
+    # exclusive `>` would report pool 2 here, and would silently shift every
+    # floored denominator in the committed artifact.
+    check("T21 floor boundary is inclusive (t0 == floor is IN the sub-pool)",
+          cf["pool_n"] == 3, f"pool_n={cf['pool_n']} (exclusive `>` would give 2)")
+
+    # --- 25% ^ $0.10 ------------------------------------------------------
+    # A: 300% / +$0.30 HIT. B: 100% / +$1.00 HIT. E: 60% / +$0.30 HIT.
+    # C, D: no move. => unfloored 3/5 = 0.60; $0.50-floored {B,D,E} 2/3.
+    check("T21 unfloored 25%^$0.10: pool 5, hits 3",
+          cell[(None, 0.25, 0.10)]["pool_n"] == 5
+          and cell[(None, 0.25, 0.10)]["hits"] == 3, str(cell[(None, 0.25, 0.10)]))
+    check("T21 $0.50-floored 25%^$0.10: pool 3, hits 2",
+          cell[(0.50, 0.25, 0.10)]["pool_n"] == 3
+          and cell[(0.50, 0.25, 0.10)]["hits"] == 2, str(cell[(0.50, 0.25, 0.10)]))
+
+    # --- $1.00 floor ------------------------------------------------------
+    # Sub-pool {B} = 1 card, which hits every bar. nullHit = 1.0.
+    check("T21 $1.00-floored sub-pool is {B}, rate 1.0",
+          cell[(1.00, 1.00, 0.50)]["pool_n"] == 1
+          and cell[(1.00, 1.00, 0.50)]["null_hit_rate"] == 1.0,
+          str(cell[(1.00, 1.00, 0.50)]))
+
+    # --- empty sub-pool is None, NOT 0.0 ----------------------------------
+    # "we measured, and nothing hit" and "there was nothing to measure" are
+    # different claims. A $50 floor empties this pool.
+    empty = pb.p0_floor_grid(base, floors=(50.00,))
+    check("T21 a floor that empties the pool reports rate None, not 0.0",
+          all(e["pool_n"] == 0 and e["null_hit_rate"] is None for e in empty),
+          str(empty[0]))
+
+    # --- the bars and floors are PARAMETERS, not a frozen grid -------------
+    # Non-default values throughout, so a hardcoded grid inside the function
+    # would fail here rather than pass by coincidence.
+    custom = pb.p0_floor_grid(base, bars=((2.00, 0.05),), floors=(None, 0.60))
+    check("T21 bars/floors are threaded (custom grid is 1 bar x 2 floors)",
+          len(custom) == 2 and custom[0]["rel_threshold"] == 2.00
+          and custom[0]["abs_floor"] == 0.05, str(custom))
+    # 200% ^ $0.05, no floor: A (300%, +$0.30) HIT; B (100%) MISS; E (60%) MISS
+    # => 1/5. With a $0.60 floor the sub-pool is {B 1.00, D 0.60} -> 0/2.
+    check("T21 custom bar 200%^$0.05 unfloored: 1 hit of 5",
+          custom[0]["hits"] == 1 and custom[0]["pool_n"] == 5, str(custom[0]))
+    check("T21 custom $0.60 floor: sub-pool {B,D}, zero hits (a MEASURED zero)",
+          custom[1]["pool_n"] == 2 and custom[1]["hits"] == 0
+          and custom[1]["null_hit_rate"] == 0.0, str(custom[1]))
+
+    # --- power_table WIRING -----------------------------------------------
+    # Computing the grid correctly and EMITTING it are different things; this
+    # workstream's recurring defect is "the function is tested, the caller never
+    # calls it". Drive power_table end to end on a real fixture archive.
+    db = tmp / "t21.sqlite"
+    make_db(db, [("2026-01-01", "A", "A", 0.10), ("2026-01-11", "A", "A", 0.40),
+                 ("2026-01-01", "B", "B", 1.00), ("2026-01-11", "B", "B", 2.00),
+                 ("2026-01-01", "C", "C", 0.05), ("2026-01-11", "C", "C", 0.05),
+                 ("2026-01-01", "D", "D", 0.60), ("2026-01-11", "D", "D", 0.60),
+                 ("2026-01-01", "E", "E", 0.50), ("2026-01-11", "E", "E", 0.80)])
+    conn = pb.connect_readonly(db)
+    pt = pb.power_table(conn, ["A", "B", "C", "D", "E"], "2026-01-01",
+                        window_days=10, ks=(2,), r=25, tolerance_days=0)
+    check("T21 power_table EMITS p0_floor_grid",
+          isinstance(pt.get("p0_floor_grid"), list) and pt["p0_floor_grid"],
+          str(type(pt.get("p0_floor_grid"))))
+    wired = {(c["p0_floor"], c["rel_threshold"], c["abs_floor"]): c
+             for c in pt["p0_floor_grid"]}
+    check("T21 the wired grid reproduces the hand-computed inversion",
+          wired[(None, 1.00, 0.50)]["null_hit_rate"] == 0.20
+          and abs(wired[(0.50, 1.00, 0.50)]["null_hit_rate"] - 1 / 3) < 1e-12,
+          f"{wired[(None, 1.00, 0.50)]['null_hit_rate']} -> "
+          f"{wired[(0.50, 1.00, 0.50)]['null_hit_rate']}")
+    check("T21 artifact records WHICH bars and floors were crossed",
+          pt["p0_floor_grid_bars"] == [list(b) for b in pb.POWER_GRID_FLOOR_BARS]
+          and pt["p0_floor_grid_floors"] == list(pb.POWER_GRID_P0_FLOORS),
+          str(pt.get("p0_floor_grid_bars")))
+
+    # --- floor params are threaded THROUGH power_table --------------------
+    pt_custom = pb.power_table(conn, ["A", "B", "C", "D", "E"], "2026-01-01",
+                               window_days=10, ks=(2,), r=25, tolerance_days=0,
+                               floor_bars=((2.00, 0.05),), p0_floors=(None, 0.60))
+    check("T21 power_table THREADS floor_bars/p0_floors (not a fixed grid)",
+          len(pt_custom["p0_floor_grid"]) == 2
+          and pt_custom["p0_floor_grid"][0]["rel_threshold"] == 2.00,
+          str(pt_custom["p0_floor_grid_bars"]))
+
+    # --- CELL INVARIANCE: the new block moved NO existing number -----------
+    # The R2 numbers of record must not shift because a floor grid was added.
+    # Same seed, same pool, different floor parameters -> byte-identical cells.
+    check("T21 adding/changing the floor grid leaves every existing cell "
+          "byte-identical",
+          json.dumps(pt["cells"], sort_keys=True)
+          == json.dumps(pt_custom["cells"], sort_keys=True))
+    check("T21 and leaves uplift_null_by_k byte-identical",
+          json.dumps(pt["uplift_null_by_k"], sort_keys=True)
+          == json.dumps(pt_custom["uplift_null_by_k"], sort_keys=True))
+
+    # --- the inversion note TRAVELS WITH THE NUMBERS ----------------------
+    # The brief's actual requirement: a one-line note in the EMITTED .txt, so a
+    # future reader (or Grok on a review pass) does not "correct" the sign.
+    txt = pb.format_power_table(pt)
+    check("T21 rendered table contains the p0-FLOOR GRID block",
+          "p0-FLOOR GRID" in txt)
+    check("T21 rendered table carries the inversion note",
+          pb.P0_FLOOR_INVERSION_NOTE in txt)
+    check("T21 the note says the inversion is arithmetic, not a bug",
+          "not a bug" in pb.P0_FLOOR_INVERSION_NOTE
+          and "Do not 'correct' the sign" in pb.P0_FLOOR_INVERSION_NOTE,
+          pb.P0_FLOOR_INVERSION_NOTE)
+    check("T21 rendered rows show the floored denominators",
+          "$0.50" in txt and "$1.00" in txt and "none" in txt)
+    # A power table serialized BEFORE this block existed must still render.
+    legacy = {k: v for k, v in pt.items() if not k.startswith("p0_floor_grid")}
+    check("T21 renderer degrades cleanly on a pre-2026-08-27 power table",
+          "p0-FLOOR GRID" not in pb.format_power_table(legacy))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
 # T22 -- §1b archive span + DERIVED caveat (D-2026-08-27-9)
 # --------------------------------------------------------------------------
 def t22_archive_span(tmp: Path) -> None:
@@ -2348,6 +2526,7 @@ def main() -> int:
         t18_wiring(tmp)
         t19_runner(tmp)
         t20_node_manifest(tmp)
+        t21_p0_floor_grid(tmp)
         t22_archive_span(tmp)
 
     print("\n" + "=" * 70)

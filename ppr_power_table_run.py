@@ -259,7 +259,11 @@ def main(argv=None) -> int:
     Path(a.json_out).write_text(
         json.dumps(pt, indent=2, sort_keys=True), encoding="utf-8")
     txt = pb.format_power_table(pt)
-    txt += ("\n\n  COLUMN LEGEND\n"
+    # Heading says WHICH grid: `format_power_table` now renders the
+    # p0-floor block (with its own legend) between the main table and
+    # this one, so a bare "COLUMN LEGEND" here would read as the floor
+    # grid's legend.
+    txt += ("\n\n  COLUMN LEGEND -- MAIN (REL x ABS x K) GRID\n"
             "  nullHit    share of the B-random pool that HITS at this "
             "(REL AND ABS) -- the base rate.\n"
             "  minT0      ABS/REL: the t0 price a card needs to clear ABS on a "

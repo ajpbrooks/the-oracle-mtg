@@ -87,6 +87,26 @@ DEFAULT_BOOTSTRAP_R = 2000
 POWER_GRID_ABS = (0.10, 0.25, 0.50, 0.75, 1.00)
 POWER_GRID_REL = (0.25, 0.50, 1.00, 2.00)
 
+# The `p0`-FLOOR dimension (R2 reproducibility brief §1a, 2026-08-27). The same
+# joint bar re-evaluated on the sub-pool priced at or above a floor at t0.
+#
+# WHY IT IS COMMITTED CODE AND NOT A HELPER SCRIPT. Both R2 runs -- Cowork's
+# cross-check and Code's -- computed these columns OUT OF BAND with uncommitted
+# helpers. The pre-registration's primary bar (50% ^ $0.25 with p0 >= $0.50) is
+# frozen off a null that lives in that grid, so as it stood Commit 2 would
+# pre-register a threshold against a figure nobody could regenerate from the
+# repo. On readout day "where did that number come from?" must not answer "a
+# script that no longer exists" (D-2026-08-27-8).
+#
+# `None` = no floor, and it is FIRST on purpose: the unfloored row is what the
+# floored rows have to be read against.
+POWER_GRID_P0_FLOORS: tuple[float | None, ...] = (None, 0.50, 1.00)
+
+# The four bars the pre-registration actually names. A SUBSET of the full
+# REL x ABS grid, deliberately -- crossing the floor dimension with all 20 cells
+# would triple the table and bury the four that carry a decision.
+POWER_GRID_FLOOR_BARS = ((0.25, 0.10), (0.50, 0.25), (1.00, 0.25), (1.00, 0.50))
+
 # Drop reasons (§3.2 clause 3). Stable strings -- tests and reports key on them.
 REASON_NO_T0 = "no_t0"
 REASON_NO_T1 = "no_t1"
@@ -657,6 +677,59 @@ def percentile_of(sorted_xs: Sequence[float], value: float) -> float:
     return sum(1 for x in sorted_xs if x <= value) / len(sorted_xs) * 100.0
 
 
+# The floor inversion, stated once. Referenced by `p0_floor_grid`, carried on
+# the returned dict, and rendered into the emitted .txt -- because the brief is
+# right that a reader meeting it cold reads it as a sign error and reaches for a
+# fix. It has to travel WITH the numbers, not live only in a docstring.
+P0_FLOOR_INVERSION_NOTE = (
+    "A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign."
+)
+
+
+def p0_floor_grid(base: Sequence[dict[str, Any]],
+                  bars: Sequence[tuple[float, float]] = POWER_GRID_FLOOR_BARS,
+                  floors: Sequence[float | None] = POWER_GRID_P0_FLOORS,
+                  ) -> list[dict[str, Any]]:
+    """
+    The `p0`-floor dimension: each joint (REL, ABS) bar re-evaluated on the
+    sub-pool priced at or above a `p0` floor at t0.
+
+    PURE. Takes the ALREADY-COMPUTED measurable deltas as plain data, so it adds
+    no archive I/O to `power_table` (the deltas are computed once per card and
+    reused, exactly as the cell grid does) and is unit-testable with no sqlite
+    at all.
+
+    Per cell: `pool_n` (measurable cards at or above the floor), `hits`, and
+    `null_hit_rate = hits / pool_n`. A floor that empties the pool reports
+    `pool_n = 0` and `null_hit_rate = None` -- never 0.0, which would read as
+    "we measured, and nothing hit" (the same empty-vs-zero distinction
+    `precision_at_k` makes).
+
+    The floor is applied INCLUSIVELY (`t0_price >= floor`), matching `is_hit`'s
+    inclusive boundaries and `structurally_eligible`'s `>= need_t0`, so a card
+    sitting exactly on $0.50 is inside the $0.50 floor.
+
+    !! A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.
+    """
+    out: list[dict[str, Any]] = []
+    for floor in floors:
+        sub = [d for d in base if floor is None or d["t0_price"] >= floor]
+        for rel, absf in bars:
+            hits = sum(1 for d in sub
+                       if is_hit(d["pct_change"], d["abs_change"], rel, absf))
+            out.append({
+                "p0_floor": floor,
+                "rel_threshold": rel,
+                "abs_floor": absf,
+                "pool_n": len(sub),
+                "hits": hits,
+                "null_hit_rate": (hits / len(sub)) if sub else None,
+                "min_t0_for_bare_threshold_hit": (absf / rel) if rel > 0
+                                                 else float("inf"),
+            })
+    return out
+
+
 def power_table(conn: sqlite3.Connection,
                 pool: Sequence[str],
                 drop_date: str,
@@ -666,7 +739,10 @@ def power_table(conn: sqlite3.Connection,
                 abss: Sequence[float] = POWER_GRID_ABS,
                 r: int = DEFAULT_BOOTSTRAP_R,
                 seed: int = DEFAULT_SEED,
-                tolerance_days: int = DEFAULT_TOLERANCE_DAYS) -> dict[str, Any]:
+                tolerance_days: int = DEFAULT_TOLERANCE_DAYS,
+                floor_bars: Sequence[tuple[float, float]] = POWER_GRID_FLOOR_BARS,
+                p0_floors: Sequence[float | None] = POWER_GRID_P0_FLOORS,
+                ) -> dict[str, Any]:
     """
     §4E power table -- the artifact the §6 go/no-go numbers get frozen off.
 
@@ -704,14 +780,18 @@ def power_table(conn: sqlite3.Connection,
     resampled index sets are identical across cells -- a deliberate paired
     comparison, not an oversight.
 
-    ADDED 2026-08-27 (R2 reproducibility brief §1b): an `archive` block and a
-    `caveat` DERIVED from it. The table now states what the archive actually
-    holds instead of the literal `4` written when it held four days.
+    TWO BLOCKS ADDED 2026-08-27 (R2 reproducibility brief §1a/§1b):
 
-    It touches no cell value: `cells`, `uplift_null_by_k` and every number in
-    them are computed exactly as before. That invariance is the point -- the R2
-    numbers of record must not move because a provenance string got fixed -- and
-    it is pinned by the `--window 3` reproduction canary.
+      * `p0_floor_grid` -- the floor dimension the pre-registration's primary
+        bar depends on. It rides on the SAME delta pass, which is why it lives
+        here rather than in a second function that would re-walk the archive.
+      * `archive` + a DERIVED `caveat` -- the table now states what the archive
+        actually holds instead of a literal `4` written when it held four days.
+
+    Neither touches a single existing cell value: `cells`, `uplift_null_by_k`
+    and every number in them are computed exactly as before. That invariance is
+    the point -- the R2 numbers of record must not move because a provenance
+    string got fixed -- and it is pinned by the `--window 3` reproduction canary.
     """
     span = archive_span(conn)
     base, dropped = [], []
@@ -784,6 +864,13 @@ def power_table(conn: sqlite3.Connection,
                       "resample identical index sets -- a deliberate paired "
                       "comparison across the grid."),
         "cells": cells,
+        # The floor dimension, off the same delta pass. `bars` is echoed so the
+        # artifact records WHICH four bars were crossed with the floors rather
+        # than leaving a reader to infer it from the rows present.
+        "p0_floor_grid": p0_floor_grid(base, bars=floor_bars, floors=p0_floors),
+        "p0_floor_grid_bars": [list(b) for b in floor_bars],
+        "p0_floor_grid_floors": list(p0_floors),
+        "p0_floor_grid_note": P0_FLOOR_INVERSION_NOTE,
         # What the archive actually holds, and a caveat DERIVED from it.
         "archive": span,
         "caveat": power_table_caveat(span, drop_date, window_days),
@@ -1162,7 +1249,42 @@ def format_power_table(pt: dict[str, Any]) -> str:
                  f"{c['structurally_eligible_share']:>7.1%} "
                  f"{c['null_precision_at_k_p95']:>12.4f} "
                  f"{c['required_uplift_margin']:>+11.4f}")
+    L += _format_p0_floor_grid(pt)
     return "\n".join(L)
+
+
+def _format_p0_floor_grid(pt: dict[str, Any]) -> list[str]:
+    """
+    Render the `p0`-floor block, one row per (floor, bar), with the inversion
+    note attached BELOW the numbers where a reader meets it in the same glance.
+
+    Returns [] when the block is absent, so a power table serialized before
+    2026-08-27 still renders. Printing a heading over nothing would read as "the
+    grid was computed and came back empty" -- the silent-empty shape this
+    project keeps having to design against.
+    """
+    grid = pt.get("p0_floor_grid")
+    if not grid:
+        return []
+    L = ["", "",
+         "  p0-FLOOR GRID -- the pre-registration's bars x a t0 price floor",
+         f"  {'p0floor':>8} {'REL':>6} {'ABS':>7} {'poolN':>8} {'hits':>6} "
+         f"{'nullHit':>9}"]
+    for c in grid:
+        floor = "none" if c["p0_floor"] is None else f"${c['p0_floor']:.2f}"
+        rate = ("      n/a" if c["null_hit_rate"] is None
+                else f"{c['null_hit_rate']:>9.4%}")
+        L.append(f"  {floor:>8} {c['rel_threshold']:>5.0%} "
+                 f"{c['abs_floor']:>7.2f} {c['pool_n']:>8} {c['hits']:>6} "
+                 f"{rate}")
+    L += ["",
+          "  poolN      measurable cards priced >= the floor at t0 -- the DENOMINATOR.",
+          "  hits       cards in that sub-pool clearing this joint (REL AND ABS).",
+          "  nullHit    hits / poolN. 'n/a' means the floor emptied the pool, which is",
+          "             NOT the same as a measured zero.",
+          "",
+          f"  !! {P0_FLOOR_INVERSION_NOTE}"]
+    return L
 
 
 # ==========================================================================
