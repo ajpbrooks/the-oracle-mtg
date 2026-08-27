@@ -1,5 +1,11 @@
 {
-  "caveat": "Null estimated on the archive's own B-random pool. With a 4-day archive this calibrates the INSTRUMENT; it is not a null estimate for a 21-day metric and supports no verdict.",
+  "archive": {
+    "first_snapshot": "2026-07-16",
+    "last_snapshot": "2026-08-27",
+    "snapshot_count": 33,
+    "span_days": 42
+  },
+  "caveat": "Null estimated on the archive's own B-random pool. The archive spans 42 days (2026-07-16 .. 2026-08-27, 33 snapshots) and the 3-day window 2026-07-16 -> 2026-07-19 lies INSIDE it, so both endpoints are real observations rather than an extrapolation. It remains a null over THIS archive's universe -- a base rate for this pool over this window, not a general market null.",
   "cells": [
     {
       "abs_floor": 0.1,
@@ -546,11 +552,148 @@
     "null_precision_p95_mostly_zero": "Likewise null precision@K p95 = 0.0000 in most cells: hits are so rare (<0.3%) that a size-K draw usually contains none. With a real 21-day window these distributions should spread out; if they do not, the metric is not measuring anything at that K.",
     "warning": "A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: most cards move exactly 0.00% over 3 days, so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar."
   },
+  "p0_floor_grid": [
+    {
+      "abs_floor": 0.1,
+      "hits": 45,
+      "min_t0_for_bare_threshold_hit": 0.4,
+      "null_hit_rate": 0.0028493636421199264,
+      "p0_floor": null,
+      "pool_n": 15793,
+      "rel_threshold": 0.25
+    },
+    {
+      "abs_floor": 0.25,
+      "hits": 16,
+      "min_t0_for_bare_threshold_hit": 0.5,
+      "null_hit_rate": 0.0010131070727537517,
+      "p0_floor": null,
+      "pool_n": 15793,
+      "rel_threshold": 0.5
+    },
+    {
+      "abs_floor": 0.25,
+      "hits": 4,
+      "min_t0_for_bare_threshold_hit": 0.25,
+      "null_hit_rate": 0.0002532767681884379,
+      "p0_floor": null,
+      "pool_n": 15793,
+      "rel_threshold": 1.0
+    },
+    {
+      "abs_floor": 0.5,
+      "hits": 3,
+      "min_t0_for_bare_threshold_hit": 0.5,
+      "null_hit_rate": 0.00018995757614132845,
+      "p0_floor": null,
+      "pool_n": 15793,
+      "rel_threshold": 1.0
+    },
+    {
+      "abs_floor": 0.1,
+      "hits": 19,
+      "min_t0_for_bare_threshold_hit": 0.4,
+      "null_hit_rate": 0.0077456176110884635,
+      "p0_floor": 0.5,
+      "pool_n": 2453,
+      "rel_threshold": 0.25
+    },
+    {
+      "abs_floor": 0.25,
+      "hits": 5,
+      "min_t0_for_bare_threshold_hit": 0.5,
+      "null_hit_rate": 0.0020383204239706482,
+      "p0_floor": 0.5,
+      "pool_n": 2453,
+      "rel_threshold": 0.5
+    },
+    {
+      "abs_floor": 0.25,
+      "hits": 0,
+      "min_t0_for_bare_threshold_hit": 0.25,
+      "null_hit_rate": 0.0,
+      "p0_floor": 0.5,
+      "pool_n": 2453,
+      "rel_threshold": 1.0
+    },
+    {
+      "abs_floor": 0.5,
+      "hits": 0,
+      "min_t0_for_bare_threshold_hit": 0.5,
+      "null_hit_rate": 0.0,
+      "p0_floor": 0.5,
+      "pool_n": 2453,
+      "rel_threshold": 1.0
+    },
+    {
+      "abs_floor": 0.1,
+      "hits": 9,
+      "min_t0_for_bare_threshold_hit": 0.4,
+      "null_hit_rate": 0.006923076923076923,
+      "p0_floor": 1.0,
+      "pool_n": 1300,
+      "rel_threshold": 0.25
+    },
+    {
+      "abs_floor": 0.25,
+      "hits": 2,
+      "min_t0_for_bare_threshold_hit": 0.5,
+      "null_hit_rate": 0.0015384615384615385,
+      "p0_floor": 1.0,
+      "pool_n": 1300,
+      "rel_threshold": 0.5
+    },
+    {
+      "abs_floor": 0.25,
+      "hits": 0,
+      "min_t0_for_bare_threshold_hit": 0.25,
+      "null_hit_rate": 0.0,
+      "p0_floor": 1.0,
+      "pool_n": 1300,
+      "rel_threshold": 1.0
+    },
+    {
+      "abs_floor": 0.5,
+      "hits": 0,
+      "min_t0_for_bare_threshold_hit": 0.5,
+      "null_hit_rate": 0.0,
+      "p0_floor": 1.0,
+      "pool_n": 1300,
+      "rel_threshold": 1.0
+    }
+  ],
+  "p0_floor_grid_bars": [
+    [
+      0.25,
+      0.1
+    ],
+    [
+      0.5,
+      0.25
+    ],
+    [
+      1.0,
+      0.25
+    ],
+    [
+      1.0,
+      0.5
+    ]
+  ],
+  "p0_floor_grid_floors": [
+    null,
+    0.5,
+    1.0
+  ],
+  "p0_floor_grid_note": "A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.",
   "pool_dropped": 0,
   "pool_measurable": 15793,
   "pool_requested": 15793,
   "provenance": {
-    "archive_span_days": 4,
+    "archive_first_snapshot": "2026-07-16",
+    "archive_last_snapshot": "2026-08-27",
+    "archive_snapshot_count": 33,
+    "archive_span_days": 42,
     "first_printing_source": "default-cards.json min(released_at), paper non-digital",
     "formats": [
       "commander",

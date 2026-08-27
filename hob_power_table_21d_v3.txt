@@ -1,0 +1,88 @@
+POWER TABLE  drop=2026-07-16  window=21d  seed=20260719  R=2000
+  pool: requested=15793 measurable=15745 dropped=48  census={'no_t1': 48}
+  !! Null estimated on the archive's own B-random pool. The archive spans 42 days (2026-07-16 .. 2026-08-27, 33 snapshots) and the 21-day window 2026-07-16 -> 2026-08-06 lies INSIDE it, so both endpoints are real observations rather than an extrapolation. It remains a null over THIS archive's universe -- a base rate for this pool over this window, not a general market null.
+
+     REL     ABS    K   nullHit   minT0   elig%  nullP@K.p95   reqMargin
+    25%    0.10   10   2.3690%    0.40   20.1%       0.1000     +0.0962
+    25%    0.10   20   2.3690%    0.40   20.1%       0.1000     +0.0689
+    25%    0.25   10   1.3084%    1.00    8.2%       0.1000     +0.0962
+    25%    0.25   20   1.3084%    1.00    8.2%       0.0500     +0.0689
+    25%    0.50   10   0.7240%    2.00    3.1%       0.1000     +0.0962
+    25%    0.50   20   0.7240%    2.00    3.1%       0.0500     +0.0689
+    25%    0.75   10   0.4636%    3.00    0.0%       0.0000     +0.0962
+    25%    0.75   20   0.4636%    3.00    0.0%       0.0500     +0.0689
+    25%    1.00   10   0.1588%    4.00    0.0%       0.0000     +0.0962
+    25%    1.00   20   0.1588%    4.00    0.0%       0.0000     +0.0689
+    50%    0.10   10   1.1623%    0.20   59.9%       0.1000     +0.0962
+    50%    0.10   20   1.1623%    0.20   59.9%       0.0500     +0.0689
+    50%    0.25   10   0.5843%    0.50   15.5%       0.1000     +0.0962
+    50%    0.25   20   0.5843%    0.50   15.5%       0.0500     +0.0689
+    50%    0.50   10   0.3620%    1.00    8.2%       0.0000     +0.0962
+    50%    0.50   20   0.3620%    1.00    8.2%       0.0500     +0.0689
+    50%    0.75   10   0.2795%    1.50    5.1%       0.0000     +0.0962
+    50%    0.75   20   0.2795%    1.50    5.1%       0.0500     +0.0689
+    50%    1.00   10   0.1334%    2.00    3.1%       0.0000     +0.0962
+    50%    1.00   20   0.1334%    2.00    3.1%       0.0000     +0.0689
+   100%    0.10   10   0.3874%    0.10   86.7%       0.0000     +0.0962
+   100%    0.10   20   0.3874%    0.10   86.7%       0.0500     +0.0689
+   100%    0.25   10   0.1588%    0.25   46.1%       0.0000     +0.0962
+   100%    0.25   20   0.1588%    0.25   46.1%       0.0000     +0.0689
+   100%    0.50   10   0.1080%    0.50   15.5%       0.0000     +0.0962
+   100%    0.50   20   0.1080%    0.50   15.5%       0.0000     +0.0689
+   100%    0.75   10   0.0889%    0.75   10.9%       0.0000     +0.0962
+   100%    0.75   20   0.0889%    0.75   10.9%       0.0000     +0.0689
+   100%    1.00   10   0.0508%    1.00    8.2%       0.0000     +0.0962
+   100%    1.00   20   0.0508%    1.00    8.2%       0.0000     +0.0689
+   200%    0.10   10   0.1207%    0.05   97.5%       0.0000     +0.0962
+   200%    0.10   20   0.1207%    0.05   97.5%       0.0000     +0.0689
+   200%    0.25   10   0.0635%    0.12   79.1%       0.0000     +0.0962
+   200%    0.25   20   0.0635%    0.12   79.1%       0.0000     +0.0689
+   200%    0.50   10   0.0445%    0.25   46.1%       0.0000     +0.0962
+   200%    0.50   20   0.0445%    0.25   46.1%       0.0000     +0.0689
+   200%    0.75   10   0.0381%    0.38   22.1%       0.0000     +0.0962
+   200%    0.75   20   0.0381%    0.38   22.1%       0.0000     +0.0689
+   200%    1.00   10   0.0254%    0.50   15.5%       0.0000     +0.0962
+   200%    1.00   20   0.0254%    0.50   15.5%       0.0000     +0.0689
+
+
+  p0-FLOOR GRID -- the pre-registration's bars x a t0 price floor
+   p0floor    REL     ABS    poolN   hits   nullHit
+      none   25%    0.10    15745    373   2.3690%
+      none   50%    0.25    15745     92   0.5843%
+      none  100%    0.25    15745     25   0.1588%
+      none  100%    0.50    15745     17   0.1080%
+     $0.50   25%    0.10     2447    210   8.5819%
+     $0.50   50%    0.25     2447     68   2.7789%
+     $0.50  100%    0.25     2447     12   0.4904%
+     $0.50  100%    0.50     2447     12   0.4904%
+     $1.00   25%    0.10     1297    123   9.4834%
+     $1.00   50%    0.25     1297     35   2.6985%
+     $1.00  100%    0.25     1297      6   0.4626%
+     $1.00  100%    0.50     1297      6   0.4626%
+
+  poolN      measurable cards priced >= the floor at t0 -- the DENOMINATOR.
+  hits       cards in that sub-pool clearing this joint (REL AND ABS).
+  nullHit    hits / poolN. 'n/a' means the floor emptied the pool, which is
+             NOT the same as a measured zero.
+
+  !! A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.
+
+  COLUMN LEGEND -- MAIN (REL x ABS x K) GRID
+  nullHit    share of the B-random pool that HITS at this (REL AND ABS) -- the base rate.
+  minT0      ABS/REL: the t0 price a card needs to clear ABS on a BARE-threshold move.
+  elig%      share of the pool at or above minT0. NOT an upper bound on nullHit -- a
+             card moving far past REL can hit from below minT0, which is why elig%
+             can read 0.0% while nullHit is non-zero.
+  reqMargin  the p95 median-uplift bar. DEPENDS ON K ALONE -- no threshold enters
+             it, so it is identical across every (REL, ABS) at a given K. Do NOT
+             pick a threshold cell by comparing this column.
+
+  All cells share one RNG seed, so every cell resamples identical index sets
+  (a deliberate paired comparison).
+
+
+  INTERPRETATION -- READ BEFORE USING ANY CELL
+  A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: most cards move exactly 0.00% over 3 days, so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar.
+
+  Likewise null precision@K p95 = 0.0000 in most cells: hits are so rare (<0.3%) that a size-K draw usually contains none. With a real 21-day window these distributions should spread out; if they do not, the metric is not measuring anything at that K.
+

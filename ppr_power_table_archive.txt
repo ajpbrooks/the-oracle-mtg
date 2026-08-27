@@ -1,6 +1,6 @@
 POWER TABLE  drop=2026-07-16  window=3d  seed=20260719  R=2000
   pool: requested=15793 measurable=15793 dropped=0  census={}
-  !! Null estimated on the archive's own B-random pool. With a 4-day archive this calibrates the INSTRUMENT; it is not a null estimate for a 21-day metric and supports no verdict.
+  !! Null estimated on the archive's own B-random pool. The archive spans 42 days (2026-07-16 .. 2026-08-27, 33 snapshots) and the 3-day window 2026-07-16 -> 2026-07-19 lies INSIDE it, so both endpoints are real observations rather than an extrapolation. It remains a null over THIS archive's universe -- a base rate for this pool over this window, not a general market null.
 
      REL     ABS    K   nullHit   minT0   elig%  nullP@K.p95   reqMargin
     25%    0.10   10   0.2849%    0.40   20.1%       0.0000     +0.0094
@@ -44,7 +44,30 @@ POWER TABLE  drop=2026-07-16  window=3d  seed=20260719  R=2000
    200%    1.00   10   0.0063%    0.50   15.5%       0.0000     +0.0094
    200%    1.00   20   0.0063%    0.50   15.5%       0.0000     +0.0000
 
-  COLUMN LEGEND
+
+  p0-FLOOR GRID -- the pre-registration's bars x a t0 price floor
+   p0floor    REL     ABS    poolN   hits   nullHit
+      none   25%    0.10    15793     45   0.2849%
+      none   50%    0.25    15793     16   0.1013%
+      none  100%    0.25    15793      4   0.0253%
+      none  100%    0.50    15793      3   0.0190%
+     $0.50   25%    0.10     2453     19   0.7746%
+     $0.50   50%    0.25     2453      5   0.2038%
+     $0.50  100%    0.25     2453      0   0.0000%
+     $0.50  100%    0.50     2453      0   0.0000%
+     $1.00   25%    0.10     1300      9   0.6923%
+     $1.00   50%    0.25     1300      2   0.1538%
+     $1.00  100%    0.25     1300      0   0.0000%
+     $1.00  100%    0.50     1300      0   0.0000%
+
+  poolN      measurable cards priced >= the floor at t0 -- the DENOMINATOR.
+  hits       cards in that sub-pool clearing this joint (REL AND ABS).
+  nullHit    hits / poolN. 'n/a' means the floor emptied the pool, which is
+             NOT the same as a measured zero.
+
+  !! A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.
+
+  COLUMN LEGEND -- MAIN (REL x ABS x K) GRID
   nullHit    share of the B-random pool that HITS at this (REL AND ABS) -- the base rate.
   minT0      ABS/REL: the t0 price a card needs to clear ABS on a BARE-threshold move.
   elig%      share of the pool at or above minT0. NOT an upper bound on nullHit -- a
