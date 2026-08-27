@@ -34,6 +34,7 @@ What it checks (all HARD -- any failure sets the exit code):
   T20 node manifest -- decoupling (AST), toggle, fail-loud, committed
   T21 §1a p0-floor grid: hand-computed math, THE INVERSION, wiring, note
   T22 §1b archive span measured from the DB; caveat DERIVED, not literal
+  T23 §1b interpretation DERIVED + CONDITIONAL (the 3-day text in a 21-day run)
 
 COMPANION GATE: tests/test_ppr_manifest_parity.py holds the LIVE-DATA manifest
 parity checks (manifest set == live .pkl set; pool 15,793 on / 23,453 off).
@@ -2251,7 +2252,8 @@ def t21_p0_floor_grid(tmp: Path) -> None:
     # exclusive `>` would report pool 2 here, and would silently shift every
     # floored denominator in the committed artifact.
     check("T21 floor boundary is inclusive (t0 == floor is IN the sub-pool)",
-          cf["pool_n"] == 3, f"pool_n={cf['pool_n']} (exclusive `>` would give 2)")
+          cf["pool_n"] == 3,
+          f"pool_n={cf['pool_n']}, expected 3 -- an exclusive `>` gives 2")
 
     # --- 25% ^ $0.10 ------------------------------------------------------
     # A: 300% / +$0.30 HIT. B: 100% / +$1.00 HIT. E: 60% / +$0.30 HIT.
@@ -2467,32 +2469,209 @@ def t22_archive_span(tmp: Path) -> None:
     # reach an artifact. (A non-docstring literal byte-identical to some
     # docstring in the file would slip through; nothing in this module is.)
     import ast as _ast
-    tree = _ast.parse(Path(pb.__file__).read_text(encoding="utf-8"))
-    doc_nodes = set()
-    for node in _ast.walk(tree):
-        body_ = getattr(node, "body", None)
-        if isinstance(node, (_ast.Module, _ast.FunctionDef, _ast.AsyncFunctionDef,
-                             _ast.ClassDef)) and body_:
-            head = body_[0]
-            if (isinstance(head, _ast.Expr)
-                    and isinstance(head.value, _ast.Constant)
-                    and isinstance(head.value.value, str)):
-                doc_nodes.add(id(head.value))
-    emittable = [n.value for n in _ast.walk(tree)
-                 if isinstance(n, _ast.Constant) and isinstance(n.value, str)
-                 and id(n) not in doc_nodes]
-    # Both phrasings the module actually used: "a 4-day archive" in the three
-    # notes, and "the live archive holds 4 days" in the CLI epilog. The epilog
-    # was missed by a "4-day"-only scan on the first pass -- widened here rather
-    # than left to the next reader to find.
-    stale = [v for v in emittable if "4-day" in v or "holds 4 days" in v]
-    check("T22 no EMITTABLE string literal in ppr_backtest asserts a hardcoded "
-          "archive span", not stale, str(stale))
+    import ppr_power_table_run as _run
+
+    def _emittable_literals(module, docstrings_are_emitted: bool):
+        """
+        Every string literal in `module` that can reach a user or an artifact.
+
+        `docstrings_are_emitted` is the whole point of the parameter. In
+        `ppr_backtest` docstrings are NOT emitted -- `main()` passes a literal
+        `description=`, not `__doc__` -- so they are excluded, which is what lets
+        the docstrings there explain the removed sentence by quoting it. In
+        `ppr_power_table_run` they ARE: `main()` passes `description=__doc__`, so
+        the module docstring prints at every --help alongside every `help=`
+        string. Scoping the first pass to ppr_backtest-with-docstrings-excluded
+        left the runner's entire help surface undefended: oracle-validator
+        reintroduced a stale span in the `--window` help text and the module
+        banner, and NOTHING failed (2026-08-27 validation, Note 2).
+        """
+        tree = _ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
+        skip = set()
+        if not docstrings_are_emitted:
+            for node in _ast.walk(tree):
+                body_ = getattr(node, "body", None)
+                if isinstance(node, (_ast.Module, _ast.FunctionDef,
+                                     _ast.AsyncFunctionDef, _ast.ClassDef)) and body_:
+                    head = body_[0]
+                    if (isinstance(head, _ast.Expr)
+                            and isinstance(head.value, _ast.Constant)
+                            and isinstance(head.value.value, str)):
+                        skip.add(id(head.value))
+        return [n.value for n in _ast.walk(tree)
+                if isinstance(n, _ast.Constant) and isinstance(n.value, str)
+                and id(n) not in skip]
+
+    # The premise the ppr_backtest exclusion rests on, asserted rather than
+    # assumed: if that module ever starts passing `description=__doc__`, its
+    # docstrings become emittable and this exclusion silently goes wrong.
+    _pb_src = Path(pb.__file__).read_text(encoding="utf-8")
+    check("T22 ppr_backtest does NOT put its docstring on the --help surface "
+          "(the premise the docstring exclusion rests on)",
+          "description=__doc__" not in _pb_src)
+    _run_src = Path(_run.__file__).read_text(encoding="utf-8")
+    check("T22 ppr_power_table_run DOES put its docstring on --help, so its "
+          "docstrings are scanned too", "description=__doc__" in _run_src)
+
+    # Every phrasing these two modules actually used: "a 4-day archive" in the
+    # three ppr_backtest notes, "the live archive holds 4 days" in its epilog,
+    # and "the archive only spans 4" / "HOLDS FOUR DAYS" in the runner's help
+    # text and banner. Each was missed by the previous pass's narrower scan;
+    # widened here rather than left for the next reader to find.
+    STALE_SPAN_PHRASES = ("4-day", "holds 4 days", "only spans 4", "FOUR DAYS",
+                          "four consecutive days", "FOUR CONSECUTIVE DAYS")
+    for _mod, _docs_emitted in ((pb, False), (_run, True)):
+        _stale = [v for v in _emittable_literals(_mod, _docs_emitted)
+                  if any(ph in v for ph in STALE_SPAN_PHRASES)]
+        check(f"T22 no EMITTABLE string literal in {_mod.__name__} asserts a "
+              "hardcoded archive span", not _stale, str(_stale))
     # ...and no archive we can construct produces that phrasing.
     check("T22 no derived caveat contains a hardcoded span",
           all("4-day archive" not in pb.power_table_caveat(sp, "2026-01-01", w)
               for sp in (span, span4, spane) for w in (3, 21, 90)))
     conn.close(); conn4.close(); conne.close()
+
+# --------------------------------------------------------------------------
+# T23 -- §1b instance 5: the `interpretation` block is DERIVED and CONDITIONAL
+# --------------------------------------------------------------------------
+def t23_interpretation_derived(tmp: Path) -> None:
+    """
+    The fifth and worst instance of D-2026-08-27-9, found while verifying the
+    §1a artifact and independently confirmed by oracle-validator.
+
+    `ppr_power_table_run` emitted two `interpretation` warnings measured on a
+    3-day run, VERBATIM, into `hob_power_table_21d_v2.json` -- the 21-day figure
+    of record for the pre-registration's primary bar. Every clause was false of
+    the artifact carrying it:
+
+      * "most cards move exactly 0.00% over 3 days"  -- the run is 21 days
+      * "hits are so rare (<0.3%)"                   -- worst cell hits at 2.37%
+      * "With a REAL 21-day window these distributions should spread out"
+                                                     -- this IS the 21-day window
+      * and `cells_with_zero_required_margin` was 0, so the zero-margin warning
+        described a condition that did not obtain.
+
+    The test drives `run.main()` end to end at TWO window lengths on ONE fixture,
+    with the real `power_table`. Same archive, same pool, same seed -- so
+    anything that stays identical across the two runs is a constant, and a
+    constant is exactly what the defect was.
+    """
+    print("\nT23 -- §1b interpretation derived from the run, not remembered")
+    import ppr_power_table_run as run
+
+    root = tmp / "t23"
+    root.mkdir()
+    oids = ["FLAT1", "FLAT2", "FLAT3", "MOVER"]
+    (root / "default-cards.json").write_text(
+        "[" + ",".join(json.dumps({"oracle_id": o, "released_at": "2000-01-01",
+                                   "games": ["paper"]}) for o in oids) + "]",
+        encoding="utf-8")
+    (root / "oracle_cards.json").write_text(
+        "[" + ",".join(json.dumps({"oracle_id": o,
+                                   "legalities": {"commander": "legal"}})
+                       for o in oids) + "]", encoding="utf-8")
+    # Snapshots at t0, t0+3 and t0+21 exactly, so both windows resolve without
+    # tolerance slack. HAND: over 3 days ALL FOUR cards are flat (4/4 = 100%);
+    # over 21 days MOVER goes 1.00 -> 3.00, so three of four are flat (75%).
+    # One fixture, two genuinely different horizons.
+    rows = []
+    for o in ("FLAT1", "FLAT2", "FLAT3"):
+        rows += [("2026-01-01", o, o, 1.00), ("2026-01-04", o, o, 1.00),
+                 ("2026-01-22", o, o, 1.00)]
+    rows += [("2026-01-01", "MOVER", "M", 1.00), ("2026-01-04", "MOVER", "M", 1.00),
+             ("2026-01-22", "MOVER", "M", 3.00)]
+    make_db(root / "t23.sqlite", rows)
+
+    real_nodes = run.load_graph_nodes
+    out = {}
+    try:
+        run.load_graph_nodes = lambda r: set(oids)
+        for w in (3, 21):
+            rc = run.main(["--root", str(root), "--db", "t23.sqlite",
+                           "--t0", "2026-01-01", "--window", str(w),
+                           "--ks", "2", "--r", "50", "--tolerance", "0",
+                           "--json-out", str(root / f"w{w}.json"),
+                           "--txt-out", str(root / f"w{w}.txt")])
+            check(f"T23 runner main() exits 0 at window {w}", rc == 0, str(rc))
+            out[w] = json.loads((root / f"w{w}.json").read_text(encoding="utf-8"))
+    finally:
+        run.load_graph_nodes = real_nodes
+
+    i3, i21 = out[3]["interpretation"], out[21]["interpretation"]
+
+    # --- the measured flat share, and the ACTUAL window --------------------
+    # HAND: window 3 -> 4 of 4 flat = 100.0%; window 21 -> 3 of 4 = 75.0%.
+    check("T23 power_table MEASURES the flat share (window 3: 4/4)",
+          out[3]["pool_flat_count"] == 4 and out[3]["pool_flat_share"] == 1.0,
+          f"{out[3].get('pool_flat_count')}/{out[3].get('pool_measurable')}")
+    check("T23 power_table MEASURES the flat share (window 21: 3/4)",
+          out[21]["pool_flat_count"] == 3 and out[21]["pool_flat_share"] == 0.75,
+          f"{out[21].get('pool_flat_count')}/{out[21].get('pool_measurable')}")
+    check("T23 horizon_flatness quotes the MEASURED share and the ACTUAL window",
+          "100.0%" in i3["horizon_flatness"] and "3-day window" in i3["horizon_flatness"]
+          and "75.0%" in i21["horizon_flatness"] and "21-day window" in i21["horizon_flatness"],
+          f"{i3['horizon_flatness']!r} / {i21['horizon_flatness']!r}")
+
+    # --- THE DEFECT: the text was a CONSTANT across every window ------------
+    # This is the assertion the old code fails. Its two warnings were byte-
+    # identical no matter what was run, which is how a 3-day sentence ended up
+    # inside the 21-day artifact of record.
+    check("T23 the warning is NOT a constant across window lengths",
+          i3["warning"] != i21["warning"],
+          "identical text at 3d and 21d would be the original defect")
+    check("T23 no warning asserts a window the run did not use",
+          "over 3 days" not in i21["warning"]
+          and "real 21-day window" not in i3["null_precision_p95_mostly_zero"],
+          f"{i21['warning']!r}")
+
+    # --- the warnings are CONDITIONAL on the state they describe ------------
+    # Stated as a consistency invariant rather than a predicted branch, so it
+    # holds whatever the bootstrap does: the affirmative "do not freeze a
+    # threshold off a zero-margin cell" text may appear IF AND ONLY IF such a
+    # cell exists. Emitting it over zero zero-margin cells is the v2 defect.
+    for w, block in ((3, i3), (21, i21)):
+        warns = "Do not freeze a threshold off a zero-margin cell" in block["warning"]
+        check(f"T23 window {w}: the zero-margin warning appears iff a "
+              f"zero-margin cell exists ({block['cells_with_zero_required_margin']})",
+              warns == (block["cells_with_zero_required_margin"] > 0),
+              f"warns={warns} count={block['cells_with_zero_required_margin']}")
+        rare = "hits are rare enough" in block["null_precision_p95_mostly_zero"]
+        check(f"T23 window {w}: the rare-hits warning appears iff a zero-p95 "
+              f"cell exists ({block['cells_with_zero_null_precision_p95']})",
+              rare == (block["cells_with_zero_null_precision_p95"] > 0),
+              f"rare={rare} count={block['cells_with_zero_null_precision_p95']}")
+
+    # BOTH branches must actually be exercised, or "conditional" is untested:
+    # over 3 days every card is flat, so every median-uplift null is 0.00 and
+    # every cell has a zero margin; over 21 days MOVER gives the null spread.
+    check("T23 window 3 (all flat) HAS zero-margin cells",
+          i3["cells_with_zero_required_margin"] > 0,
+          str(i3["cells_with_zero_required_margin"]))
+    check("T23 window 21 (MOVER present) has NONE -- so both branches of the "
+          "conditional are exercised by this fixture",
+          i21["cells_with_zero_required_margin"] == 0,
+          str(i21["cells_with_zero_required_margin"]))
+    check("T23 the no-zero-margin branch says so explicitly rather than warning "
+          "about a condition that does not obtain",
+          "is NOT" in i21["warning"] and "resolution at every K" in i21["warning"],
+          i21["warning"])
+
+    # --- max_null_hit_rate is measured, not the remembered "<0.3%" ----------
+    # HAND at window 21: MOVER is +200%/+$2.00, so it clears every bar on the
+    # grid -> 1 of 4 = 25.0000%. The old text asserted "<0.3%".
+    check("T23 max_null_hit_rate is measured (window 21: 1 of 4 = 25%)",
+          abs(i21["max_null_hit_rate"] - 0.25) < 1e-12, str(i21["max_null_hit_rate"]))
+    check("T23 the rare-hits text quotes that measured rate, not '<0.3%'",
+          "0.3%" not in i21["null_precision_p95_mostly_zero"]
+          and "25.0000%" in i21["null_precision_p95_mostly_zero"],
+          i21["null_precision_p95_mostly_zero"])
+
+    # --- and it reaches the .txt a reader actually opens --------------------
+    txt21 = (root / "w21.txt").read_text(encoding="utf-8")
+    check("T23 the derived interpretation is rendered into the emitted .txt",
+          i21["warning"] in txt21
+          and i21["null_precision_p95_mostly_zero"] in txt21)
+
 
 # T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
 # live archive filename may appear below it (in the CLI default and this note)
@@ -2528,6 +2707,7 @@ def main() -> int:
         t20_node_manifest(tmp)
         t21_p0_floor_grid(tmp)
         t22_archive_span(tmp)
+        t23_interpretation_derived(tmp)
 
     print("\n" + "=" * 70)
     if FAILURES:

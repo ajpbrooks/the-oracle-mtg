@@ -13,12 +13,18 @@ Kept SEPARATE from `ppr_backtest.py` on purpose: the metric module takes the poo
 as plain data, so it stays pure, fast and unit-testable. The heavy I/O (streaming
 a 547MB bulk file) lives here.
 
-  !! WHAT THE ARCHIVE HOLDS IS MEASURED, NOT ASSERTED. This banner used to read
-  !! "THE ARCHIVE HOLDS FOUR DAYS" and it stayed true for about four days. The
-  !! emitted artifact now derives its own caveat from the archive's actual
-  !! MIN/MAX snapshot range (`ppr_backtest.power_table_caveat`), and says
-  !! whether the requested window fits inside it. Read the caveat in the
-  !! artifact; do not read a date range out of this docstring.
+  !! WHAT THE ARCHIVE HOLDS IS MEASURED, NOT ASSERTED. This banner used to name
+  !! a day count, and it stayed true for about that many days. The emitted
+  !! artifact now derives its own caveat from the archive's actual MIN/MAX
+  !! snapshot range (`ppr_backtest.power_table_caveat`) and says whether the
+  !! requested window fits inside it. Read the caveat in the artifact; do not
+  !! read a date range out of this docstring.
+  !!
+  !! NOTE THIS DOCSTRING IS ITSELF A USER-FACING SURFACE: `main()` passes it as
+  !! `description=__doc__`, so it prints at every --help. That is why the old
+  !! sentence is described here rather than quoted -- a quoted stale literal on
+  !! an emitted surface is still a stale literal on an emitted surface, and
+  !! T22's guard treats it as one.
 
 RULE-1 FLAG RESOLVED 2026-07-20 (Anthony ratified the manifest option).
 This file previously imported the sealed `synergy_graph` module and mutated
@@ -234,27 +240,60 @@ def main(argv=None) -> int:
         "archive_snapshot_count": archive.get("snapshot_count"),
     }
     # A reader must not mistake "required margin +0.0000" for "any positive move
-    # wins". It is an artifact of the horizon: on a 3-day window ~57% of cards
-    # move exactly 0.00%, so the median of a 20-card draw is 0.00 in almost every
+    # wins". It is an artifact of the horizon: when most of the pool moves exactly
+    # 0.00% over the window, the median of a K-card draw is 0.00 in almost every
     # resample and the median-uplift statistic has NO RESOLUTION at that K. That
-    # is a real, reportable property of the instrument at this horizon -- and
-    # exactly what the power table exists to expose before a threshold is frozen.
+    # is a real, reportable property of the instrument -- and exactly what the
+    # power table exists to expose before a threshold is frozen.
+    #
+    # FIFTH INSTANCE of D-2026-08-27-9 (found while verifying the §1a artifact).
+    # These two warnings were measured on a 3-day run and then emitted VERBATIM
+    # -- "most cards move exactly 0.00% over 3 days", "hits are so rare (<0.3%)",
+    # "with a REAL 21-day window these distributions should spread out" -- inside
+    # `hob_power_table_21d_v2.json`, which IS a 21-day run whose worst cell hits
+    # at 2.37%. Every clause was false of the artifact carrying it, and that
+    # artifact was the figure of record for the pre-registration's primary bar.
+    #
+    # Both warnings are now CONDITIONAL on the state they describe and quote
+    # MEASURED values. A run where the condition does not hold says so, instead
+    # of warning about something that is not happening.
     zero_margin = [c for c in pt["cells"]
                    if "skipped" not in c and c["required_uplift_margin"] == 0.0]
+    scored = [c for c in pt["cells"] if "skipped" not in c]
+    max_hit = max((c["null_hit_rate"] for c in scored), default=0.0)
+    zero_p95 = [c for c in scored if c["null_precision_at_k_p95"] == 0.0]
+    flat_share = pt.get("pool_flat_share")
+    horizon = (f"{pt['pool_flat_share']:.1%} of the measurable pool moved exactly "
+               f"0.00% over the {pt['window_days']}-day window "
+               f"({pt['pool_flat_count']:,} of {pt['pool_measurable']:,})"
+               if flat_share is not None else
+               "the flat-share statistic is absent from this power table")
     pt["interpretation"] = {
         "cells_with_zero_required_margin": len(zero_margin),
+        "cells_with_zero_null_precision_p95": len(zero_p95),
+        "scored_cells": len(scored),
+        "max_null_hit_rate": max_hit,
+        "horizon_flatness": horizon,
         "warning": (
             "A required_uplift_margin of 0.0000 does NOT mean 'any positive move "
-            "clears the null'. It means the median-uplift statistic has no "
-            "resolution at that K on this window: most cards move exactly 0.00% "
-            "over 3 days, so most resampled medians are exactly 0.00. Do not "
-            "freeze a threshold off a zero-margin cell -- it is a horizon "
-            "artifact, not a low bar."),
+            f"clears the null'. It means the median-uplift statistic has no "
+            f"resolution at that K on this window: {horizon}, so most resampled "
+            "medians are exactly 0.00. Do not freeze a threshold off a "
+            "zero-margin cell -- it is a horizon artifact, not a low bar."
+            if zero_margin else
+            f"No cell has a required_uplift_margin of 0.0000 ({horizon}), so the "
+            "median-uplift statistic has resolution at every K on this grid. The "
+            "zero-margin horizon artifact this field exists to warn about is NOT "
+            "present in this run."),
         "null_precision_p95_mostly_zero": (
-            "Likewise null precision@K p95 = 0.0000 in most cells: hits are so "
-            "rare (<0.3%) that a size-K draw usually contains none. With a real "
-            "21-day window these distributions should spread out; if they do "
-            "not, the metric is not measuring anything at that K."),
+            f"Null precision@K p95 = 0.0000 in {len(zero_p95)} of {len(scored)} "
+            f"scored cells: hits are rare enough (max nullHit {max_hit:.4%}) that "
+            "a size-K draw usually contains none. If that does not spread out on "
+            "a longer window, the metric is not measuring anything at that K."
+            if zero_p95 else
+            f"Null precision@K p95 is non-zero in every scored cell (max nullHit "
+            f"{max_hit:.4%}), so the precision null has spread at every K on this "
+            "grid."),
     }
     Path(a.json_out).write_text(
         json.dumps(pt, indent=2, sort_keys=True), encoding="utf-8")

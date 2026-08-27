@@ -15,9 +15,19 @@ and no sealed-pipeline module is imported or modified.
 =============================================================================
 WHAT THIS CAN AND CANNOT TELL YOU  (brief §2 -- read before trusting a number)
 =============================================================================
-The live archive currently holds FOUR consecutive days (2026-07-16 .. 07-19).
-**There is no signal in four days.** This module is the instrument; the archive
-is what the instrument was built and sanity-checked against. Real reads come
+THE ARCHIVE'S EXTENT IS MEASURED, NOT STATED HERE. This banner used to name a
+date range and a day count; it was written when the archive held four days and
+was still asserting that when it held forty-two. Every emitted artifact now
+derives its own coverage sentence from the archive's actual MIN/MAX snapshot
+range (`archive_coverage_note`), including whether the requested window fits
+inside it. Read the caveat in the artifact.
+
+Short windows are a separate matter from short archives, and the two were
+conflated by the sentence this replaced: a window can sit entirely inside the
+archive and STILL have no resolution, because most cards move exactly 0.00%
+over a few days. `power_table`'s `interpretation` block measures that
+separately. This module is the instrument; the archive is what the instrument
+was built and sanity-checked against. Real reads come
 from the forward drops (Hobbit, Reality Fracture). Do NOT produce a thesis
 verdict from the current archive -- §4E exists precisely so that any future
 "edge" claim is stated as *"beats the resampled B-random null at the
@@ -808,6 +818,14 @@ def power_table(conn: sqlite3.Connection,
     pcts = [d["pct_change"] for d in base]
     t0s = [d["t0_price"] for d in base]
 
+    # Descriptive only -- neither value enters a cell, a null or a threshold.
+    # They exist because `ppr_power_table_run`'s `interpretation` warnings used
+    # to ASSERT them ("~57% of cards move exactly 0.00% over 3 days"), which was
+    # measured once on a 3-day run and then emitted verbatim into the 21-day R2
+    # artifact of record. Same defect as the archive span: a number that was true
+    # when written, printed long after it stopped being (D-2026-08-27-9).
+    n_flat = sum(1 for p in pcts if p == 0.0)
+
     # Median-uplift null: K-ONLY (see the asymmetry note above). Computed once
     # per K with a threshold-independent hit vector, then reused.
     # The hit vector passed here is a required argument but IRRELEVANT to the
@@ -854,6 +872,9 @@ def power_table(conn: sqlite3.Connection,
         "tolerance_days": tolerance_days, "seed": seed, "r": r,
         "pool_requested": len(set(pool)), "pool_measurable": len(base),
         "pool_dropped": len(dropped), "drop_census": dict(sorted(census.items())),
+        # MEASURED, for the interpretation warnings to quote rather than recall.
+        "pool_flat_count": n_flat,
+        "pool_flat_share": n_flat / len(base),
         "grid_rel": list(rels), "grid_abs": list(abss), "grid_k": list(ks),
         "uplift_null_by_k": {str(k): v for k, v in sorted(uplift_by_k.items())},
         "uplift_null_note": ("The median-uplift null depends on K ALONE -- no "
