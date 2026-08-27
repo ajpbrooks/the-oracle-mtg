@@ -82,7 +82,7 @@ POWER TABLE  drop=2026-07-16  window=3d  seed=20260719  R=2000
 
 
   INTERPRETATION -- READ BEFORE USING ANY CELL
-  A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: most cards move exactly 0.00% over 3 days, so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar.
+  A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: 57.2% of the measurable pool moved exactly 0.00% over the 3-day window (9,028 of 15,793), so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar.
 
-  Likewise null precision@K p95 = 0.0000 in most cells: hits are so rare (<0.3%) that a size-K draw usually contains none. With a real 21-day window these distributions should spread out; if they do not, the metric is not measuring anything at that K.
+  Null precision@K p95 = 0.0000 in 39 of 40 scored cells: hits are rare enough (max nullHit 0.2849%) that a size-K draw usually contains none. If that does not spread out on a longer window, the metric is not measuring anything at that K.
 

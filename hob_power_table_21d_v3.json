@@ -550,9 +550,13 @@
     2.0
   ],
   "interpretation": {
+    "cells_with_zero_null_precision_p95": 26,
     "cells_with_zero_required_margin": 0,
-    "null_precision_p95_mostly_zero": "Likewise null precision@K p95 = 0.0000 in most cells: hits are so rare (<0.3%) that a size-K draw usually contains none. With a real 21-day window these distributions should spread out; if they do not, the metric is not measuring anything at that K.",
-    "warning": "A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: most cards move exactly 0.00% over 3 days, so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar."
+    "horizon_flatness": "21.7% of the measurable pool moved exactly 0.00% over the 21-day window (3,424 of 15,745)",
+    "max_null_hit_rate": 0.023690060336614797,
+    "null_precision_p95_mostly_zero": "Null precision@K p95 = 0.0000 in 26 of 40 scored cells: hits are rare enough (max nullHit 2.3690%) that a size-K draw usually contains none. If that does not spread out on a longer window, the metric is not measuring anything at that K.",
+    "scored_cells": 40,
+    "warning": "No cell has a required_uplift_margin of 0.0000 (21.7% of the measurable pool moved exactly 0.00% over the 21-day window (3,424 of 15,745)), so the median-uplift statistic has resolution at every K on this grid. The zero-margin horizon artifact this field exists to warn about is NOT present in this run."
   },
   "p0_floor_grid": [
     {
@@ -689,6 +693,8 @@
   ],
   "p0_floor_grid_note": "A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.",
   "pool_dropped": 48,
+  "pool_flat_count": 3424,
+  "pool_flat_share": 0.21746586217846936,
   "pool_measurable": 15745,
   "pool_requested": 15793,
   "provenance": {

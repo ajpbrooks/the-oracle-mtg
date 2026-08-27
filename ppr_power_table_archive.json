@@ -548,9 +548,13 @@
     2.0
   ],
   "interpretation": {
+    "cells_with_zero_null_precision_p95": 39,
     "cells_with_zero_required_margin": 20,
-    "null_precision_p95_mostly_zero": "Likewise null precision@K p95 = 0.0000 in most cells: hits are so rare (<0.3%) that a size-K draw usually contains none. With a real 21-day window these distributions should spread out; if they do not, the metric is not measuring anything at that K.",
-    "warning": "A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: most cards move exactly 0.00% over 3 days, so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar."
+    "horizon_flatness": "57.2% of the measurable pool moved exactly 0.00% over the 3-day window (9,028 of 15,793)",
+    "max_null_hit_rate": 0.0028493636421199264,
+    "null_precision_p95_mostly_zero": "Null precision@K p95 = 0.0000 in 39 of 40 scored cells: hits are rare enough (max nullHit 0.2849%) that a size-K draw usually contains none. If that does not spread out on a longer window, the metric is not measuring anything at that K.",
+    "scored_cells": 40,
+    "warning": "A required_uplift_margin of 0.0000 does NOT mean 'any positive move clears the null'. It means the median-uplift statistic has no resolution at that K on this window: 57.2% of the measurable pool moved exactly 0.00% over the 3-day window (9,028 of 15,793), so most resampled medians are exactly 0.00. Do not freeze a threshold off a zero-margin cell -- it is a horizon artifact, not a low bar."
   },
   "p0_floor_grid": [
     {
@@ -687,6 +691,8 @@
   ],
   "p0_floor_grid_note": "A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.",
   "pool_dropped": 0,
+  "pool_flat_count": 9028,
+  "pool_flat_share": 0.5716456658013044,
   "pool_measurable": 15793,
   "pool_requested": 15793,
   "provenance": {
