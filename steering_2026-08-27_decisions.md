@@ -1,7 +1,9 @@
 # Steering Decisions — 2026-08-27
 
 **Session:** Cowork (PM role + Chat-role analysis hat) · **Present:** Anthony (Rule-4)
-**Context:** first working session after ~6 weeks low activity. State assessment → HOB rescue decision → R1/R2/Section-C runs → liveness-monitor kickoff → strategic go/no-go.
+**Context:** first working session after ~6 weeks low activity. State assessment → HOB rescue decision → R1/R2/Section-C runs → liveness-monitor kickoff → strategic go/no-go → commit backlog.
+
+> **AMENDED after the `e849f4b` commit.** D-2026-08-27-3 was materially wrong as first written and is corrected below; D-6 and D-7 were added from Code's commit-backlog report. The original text is preserved in git history at `e849f4b`.
 
 ---
 
@@ -43,15 +45,28 @@
 
 ---
 
-## D-2026-08-27-3 — New defect logged: bulk-iterator OOM (flag, not fix)
+## D-2026-08-27-3 — Bulk-iterator OOM — **AMENDED**, and now on the HOB critical path
 
-`ppr_power_table_run._iter_bulk_cards` **cannot run on the post-JSONL-migration bulk on a memory-constrained machine.** It line-streams first and falls back to a whole-file `json.load`; `default-cards.json` is now a **single 623 MB line**, so the line path yields zero objects and the fallback attempts to allocate the entire document → OOM-killed. `revival_extractor._iter_bulk` shares the idiom and the exposure.
+> **Correction.** As first written this entry described the defect as living in committed code. It does not. Code's commit-backlog triage caught the error and Cowork verified it directly from the file. The corrected finding is worse, not better.
 
-**Second defect from the same migration, same class as the first:** a fallback that silently does the wrong thing instead of failing loudly.
+**What is actually true.** `ppr_power_table_run.py` was sitting **modified and uncommitted** in the working tree (+54/−16). Its `mtime` is **2026-08-06 15:27 UTC** — it is part of the **JSONL migration fix batch** and was written the same afternoon as `9fe6ce8`. Its siblings were committed, gate-verified and merged (`8d8b61c`); **this file's fix was left in the working tree and shipped nowhere for three weeks.**
 
-**Not fixed in this session** — it touches production code and belongs to Code with a unit test in the same commit (P-4). Suggested teeth: assert the iterator yields > 0 objects on a single-line-array fixture, and assert peak RSS stays bounded.
+**So the migration fix was landed incompletely** — and the incompleteness was invisible because the validator gate verifies committed artifacts against acceptance criteria, and nobody had asserted an acceptance criterion covering this file. This is a *new* variant of the standing anti-pattern: not "a quiet signal isn't a live one" but **"a merged fix isn't necessarily a complete one."**
 
-**Workaround used for this session's runs** (field-level regex projection over object blobs, full pass 3.2 s) is **verification-only, not production code**, and is not committed.
+**Both versions are broken, in different ways:**
+
+| Version | Behaviour on the post-migration single-line 623 MB array |
+|---|---|
+| Committed `master` | pre-migration idiom → yields nothing / wrong result |
+| Uncommitted working tree | line-stream yields nothing → falls through to whole-file `json.load` → **OOM-killed** |
+
+Code's independent read is correct and matches Cowork's: the working-tree edit **"converts a silent empty result into a memory blow-up; it does not stream the single-line layout."** `revival_extractor._iter_bulk` — which the orphaned docstring cites as "the ratified migration-robust idiom" — **is committed and carries the same flaw.** The idiom was ratified without being tested against the layout it was written for.
+
+**Critical-path consequence (this is the part that changes scheduling).** `ppr_power_table_run.py` **cannot produce R2 on any current version.** R2 blocks Commit 2 (thresholds), hard-deadlined before `t1` on 2026-09-05. Code would have hit the identical wall Cowork hit. The bar decision itself is *not* blocked — Cowork's read-only verification run produced the numbers by another route — but **the artifact of record under the validator gate is blocked until the iterator is fixed.**
+
+**Ruling: fix the iterator before 09-05.** It moves from queued item #3 to HOB-blocking. Rationale: Reality Fracture needs the tool working regardless, the fix is small (Cowork's field-level regex projection did a full pass in **3.2 s**), and discovering its problems now beats discovering them on Oct 1.
+
+**Do not treat the working-tree edit as a starting point** — re-derive it. P-4 applies: a unit test in the same commit, with teeth on a single-line-array fixture (assert > 0 objects yielded **and** bounded peak RSS). Cowork's verification helper is not production code and is not committed.
 
 ---
 
@@ -76,27 +91,41 @@ Anthony retains Section A's *"what it actually played like"* column and all of S
 - **Sealed** — do not resume. Ceiling mapped, cheap fixes falsified, and no user has yet said they would use it (friend Tier-1 still unanswered since June).
 - **Revival detection** — leave down. Earned negative correctly recorded.
 - **PPR forward test** — continue, conditional on the operating rhythm changing.
-- **Named pattern:** the analytical discipline is excellent; the **operating cadence** is the failure point. Two missed pre-reg deadlines, nine permanently lost days of data to a monitor still unbuilt three weeks after scoping, and 21 days with zero commits. The project's shape (time-boxed forward tests against external release dates) requires continuity; its rhythm (intense bursts separated by weeks) does not supply it.
+- **Named pattern:** the analytical discipline is excellent; the **operating cadence** is the failure point.
 
 **Proposed pre-committed kill criterion (NOT yet ratified — carried to the next steering session):**
 
 > Reality Fracture (Oct 2) is pre-registered on time and properly powered. If the watchlist fails to beat the §A null at `50% ∧ $0.25` (primary bar, N ≈ 50), the price-to-power thesis is put down like sealed was, and the archive continues only as a cheap standing asset.
 
-**The Rule-4 call Cowork flags as most valuable and still unmade:** *what is a validated PPR scanner actually worth to Anthony* — personal tool vs. something others pay for. Nothing in the repo answers it, and every downstream scope decision depends on it.
+**The Rule-4 call Cowork flags as most valuable and still unmade:** *what is a validated PPR scanner actually worth to Anthony* — personal tool vs. something others pay for.
 
 ---
 
-## Artifacts produced this session (all in repo root)
+## D-2026-08-27-6 — Commit backlog landed; four off-list files pending a Rule-4 call
 
-| File | What |
-|---|---|
-| `hob_power_table_and_bar_recommendation_2026-08-27.md` | R2 21-day null on the §A pool; bar re-spec; OOM defect §0 |
-| `hob_already_moved_2026-08-15.{json,md}` | R1 exclusion list, n=97 (reconciles exactly with the kickoff proxy: 97 / 25) |
-| `hob_section_c_candidates_2026-08-27.{json,md}` | 93 filtered watchlist candidates (15,924 → 1,894 → 201 → 93) |
-| `hob_section_a_resolution_2026-08-27.md` | HOB mechanic inventory settled from card data |
-| `hob_section_b_witness_worksheet_2026-08-27.md` | Anthony's remaining fill: Section A play column + Section B |
-| `snapshotter_liveness_monitor_code_kickoff_2026-08-27.md` | Code-ready kickoff (unblocked by D-2026-08-27-2) |
-| `oracle_go_no_go_assessment_2026-08-27.md` | Strategic assessment |
-| `steering_2026-08-27_decisions.md` | This file |
+**Three commits on `master`, pushed:** `cdcca0d` (08-15 package + PROJECT_STATE) → `418e2e6` (08-27 verification runs) → `e849f4b` (steering + assessment). 17 files, ~4,200 lines. Code verified from `git log --name-only` / `git ls-tree -r HEAD`, **not** `git status` (2026-06-19 lesson observed). `git check-ignore -v` returned exit 1 across all 16 targets — no force-add needed, no `.gitignore` bug. `revival_hob.json` **does not exist**, so no ignore call is required for it.
 
-**Provenance caveat carried on all measurement artifacts:** these are **Cowork read-only verification runs**, reconciled against the kickoff's proxy figures. The artifacts of record under the oracle-validator gate are still owed by Code (R1–R4).
+**Flag-and-stop worked.** Code was instructed to hard-stop on any `.py` modification and did, which is the only reason the orphaned migration fix (D-3) surfaced at all rather than being swept into a docs commit.
+
+**Four files left untracked, pending Anthony (Rule-4).** All four are **external-consultation artifacts**, and `ai_tool_governance.md` requires external consultation to produce a durable artifact:
+
+| File | Size | What |
+|---|---|---|
+| `oracle_external_review_summary_2026-07-19.md` | 24 KB | the summary that fed the Fable review → the 4 verified LP/parsing defects |
+| `hob_card_list_for_grok_2026-08-06.md` | 52 KB | exactly what Grok was shown for HOB domain validation |
+| `hob_revival_grok_review_request_2026-08-06.md` | 4.8 KB | the 08-06 review request |
+| `make_hob_list.py` | 1.1 KB | one-shot generator for the Grok list |
+
+**Cowork recommendation: commit all four.** These are the evidence trail for two external consultations whose outputs already changed the plan. Leaving them untracked is the same failure class as the uncommitted pre-registration — the vetting artifact exists but is not durable. `make_hob_list.py` is a `.py` file and so was correctly excluded from a docs-only sweep; it should go in its own small commit with a note that it is a one-shot generator, not pipeline code.
+
+---
+
+## D-2026-08-27-7 — `origin/master` had been stale for five weeks
+
+Code reports `origin/master` was at **`a51e0cb`** (~2026-07-22) while local `HEAD` was at `638bd5d`. The push was a clean fast-forward, and the two are now identical at `e849f4b`.
+
+**This is more serious than the docs backlog it was found alongside.** For five weeks the GitHub remote — designated in `oracle-project` skill as *"the cross-machine source of truth"* — **did not contain the Scryfall JSONL migration fix** (`9fe6ce8` → `8d8b61c`), the bulk-refresh record (`ce4a639`), or the liveness-monitor brief (`f1dd26b`). A local disk failure in that window would have lost the fix for the bug that killed the price snapshotter, on top of the nine days of price history already lost to it.
+
+**Root cause is identical to every other finding today: pushes only happen when a session happens.** The `price_history.sqlite` archive has an automated two-tier backup (local SYSTEM task + Drive mirror). **The code has no equivalent** — its off-site copy depends entirely on a human remembering to push.
+
+**Carried as an open item, not decided:** whether to automate a push (or at least a staleness alarm on `origin/master`). Cowork notes this is a natural second tripwire for the liveness monitor already briefed — same failure shape, same detection pattern, marginal extra cost.
