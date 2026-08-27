@@ -333,6 +333,19 @@ def iter_bulk_records(path, chunk_size: int = 1 << 20):
             record = decode_record()
             if not isinstance(record, dict):
                 raise fail(f"top-level element is {type(record).__name__}, not an object")
+            if count == 0 and isinstance(record.get("data"), list):
+                # A saved Scryfall API RESPONSE, not a bulk payload: the envelope
+                # is `{"object":"list","data":[...]}`. No card object has a
+                # list-valued `data` key, so this is unambiguous. Without the
+                # guard the envelope is yielded as if it were a card, every
+                # `.get("oracle_id")` downstream returns None, and the caller ends
+                # up with an empty table -- the silent-empty shape by another
+                # route. Checked on the first record only.
+                raise fail(
+                    "this looks like a saved Scryfall API response "
+                    "({\"object\":\"list\",\"data\":[...]}), not a bulk payload; "
+                    "pass the bulk file itself"
+                )
             need_separator = True
             count += 1
             yield record

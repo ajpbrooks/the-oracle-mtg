@@ -28,8 +28,11 @@ Claims covered:
       line, brackets + commas), a fully indented array, and bare JSON Lines.
   B3  every unparseable / degenerate layout raises ScryfallBulkLayoutError and
       NEVER returns an empty iterator: empty file, whitespace-only, `[]`,
-      truncated object, unterminated array, garbage, non-object elements,
-      trailing content after `]`, doubled and leading separators.
+      truncated object, unterminated array, garbage, non-object elements, an
+      array of nulls, a top-level scalar, trailing content after `]`, doubled /
+      leading / missing separators, and a saved Scryfall API response envelope
+      (`{"object":"list","data":[...]}`), which before the guard was yielded as
+      if it were a card and degraded into a silent-empty table downstream.
   B4  TEETH — the two shipped legacy idioms, reproduced verbatim, run against the
       SAME single-line fixture the new reader passes. Each is shown to fail there
       and to succeed on the layout it was written for, which pins the regression
@@ -344,6 +347,16 @@ BAD = {
     "trailing content after the close": "[" + one + "] and then some",
     "doubled separator": "[" + one + ",," + two + "]",
     "leading separator": "[," + one + "]",
+    "missing separator": "[" + one + two + "]",
+    "empty array with whitespace": "[   ]",
+    "array of nulls": "[null, null]",
+    "top-level scalar": "42",
+    # A saved Scryfall API RESPONSE rather than a bulk payload. Before the guard
+    # this yielded the envelope AS IF it were a card: every downstream
+    # .get("oracle_id") returned None and the caller got an empty table -- the
+    # silent-empty shape by another route. Found by oracle-validator on ae19544.
+    "saved API response envelope": json.dumps(
+        {"object": "list", "has_more": False, "data": RECORDS[:2]}),
 }
 for label, text in BAD.items():
     bad_path = write("bad_" + label.replace(" ", "_") + ".json", text)
@@ -357,6 +370,17 @@ for label, text in BAD.items():
     except Exception as exc:  # noqa: BLE001 — a bare crash also fails the claim
         check(f"{label} raises ScryfallBulkLayoutError", False,
               f"raised {type(exc).__name__} instead: {exc}")
+
+
+# The envelope guard must reject rather than hand back the wrapper as a card.
+envelope = write("envelope.json", json.dumps(
+    {"object": "list", "has_more": False, "data": RECORDS[:2]}))
+try:
+    yielded = list(iter_bulk_records(envelope))
+    check("API-response envelope is not yielded as if it were a card", False,
+          f"yielded {len(yielded)} record(s), first keys={sorted(yielded[0])[:4]}")
+except ScryfallBulkLayoutError:
+    check("API-response envelope is not yielded as if it were a card", True)
 
 
 # ---------------------------------------------------------------------------
