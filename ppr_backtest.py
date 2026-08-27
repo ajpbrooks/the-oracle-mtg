@@ -150,6 +150,109 @@ def price_series(conn: sqlite3.Connection, oracle_id: str) -> list[tuple[str, fl
         "ORDER BY snapshot_date", (oracle_id,))]
 
 
+def archive_span(conn: sqlite3.Connection) -> dict[str, Any]:
+    """
+    What the archive ACTUALLY holds: first and last `snapshot_date`, the span
+    between them in days, and how many distinct snapshot dates fall inside it.
+
+    EXISTS BECAUSE A HARDCODED `4` OUTLIVED THE FACT IT DESCRIBED. `power_table`'s
+    caveat and `ppr_power_table_run`'s provenance both carried the literal `4`,
+    written when the archive held four days. The archive now spans 42, and the
+    committed R2 artifact -- the one the pre-registration's primary bar is frozen
+    off -- was disclaiming itself into meaninglessness with a false statement,
+    which a reader (future Anthony, the validator, Grok on a review pass) could
+    quote verbatim and correctly conclude the table supports nothing
+    (D-2026-08-27-9).
+
+    `span_days` is MAX - MIN, so a single-snapshot archive reports 0, not 1.
+    `snapshot_count` is reported ALONGSIDE it because the two are different
+    facts: a 42-day span holding 33 snapshots has gaps, and a caveat quoting
+    only the span would hide them.
+
+    Returns None endpoints on an empty archive rather than inventing dates --
+    the caller must be able to tell "no snapshots" from "a zero-length span".
+    """
+    row = conn.execute(
+        "SELECT MIN(snapshot_date), MAX(snapshot_date), "
+        "COUNT(DISTINCT snapshot_date) FROM price_history").fetchone()
+    lo, hi, n = row if row else (None, None, 0)
+    if not lo or not hi:
+        return {"first_snapshot": None, "last_snapshot": None,
+                "span_days": None, "snapshot_count": 0}
+    return {"first_snapshot": lo, "last_snapshot": hi,
+            "span_days": (_parse_date(hi) - _parse_date(lo)).days,
+            "snapshot_count": int(n or 0)}
+
+
+def archive_coverage_note(span: dict[str, Any], drop_date: str,
+                          window_days: int) -> str:
+    """
+    One DERIVED sentence: does the archive actually cover [t0, t0 + window]?
+
+    Shared by every note that describes the archive to a reader. FOUR places in
+    this module asserted a four-day archive: the power table's caveat (the one
+    D-2026-08-27-9 ruled on, and the one that reached the committed R2
+    artifact), `compare_to_null`'s note, `reprint_sanity_check`'s note, and
+    `main`'s --help epilog. All four were written against the same four-day
+    archive and all four were false once it spanned 42 days. Fixing one and
+    leaving three would have left the identical false statement reachable
+    through a different artifact, so the three that CAN be derived now share
+    this function -- one place to go stale instead of three. (The epilog cannot:
+    argparse builds it before any database is open, so it asserts no span at
+    all and points the reader at the artifact.)
+
+    The distinction that matters is COVERAGE, not length: if the requested
+    interval lies inside the snapshot range, both endpoints are real
+    observations. This deliberately says nothing about whether the HORIZON has
+    RESOLUTION -- a separate property, reported separately in the power table's
+    `interpretation` block. Conflating the two is how the old sentence managed
+    to be wrong and reassuring at once.
+    """
+    t1 = (_parse_date(drop_date) + _dt.timedelta(days=window_days)).isoformat()
+    lo, hi = span.get("first_snapshot"), span.get("last_snapshot")
+    if not lo or not hi:
+        return "The archive holds NO snapshots at all, so this describes nothing."
+    where = (f"The archive spans {span['span_days']} days "
+             f"({lo} .. {hi}, {span['snapshot_count']} snapshots)")
+    if lo <= drop_date and t1 <= hi:
+        return (where + f" and the {window_days}-day window {drop_date} -> {t1} "
+                "lies INSIDE it, so both endpoints are real observations rather "
+                "than an extrapolation.")
+    return (where + f", which does NOT cover the {window_days}-day window "
+            f"{drop_date} -> {t1}, so this is instrument calibration and "
+            "supports no verdict.")
+
+
+def power_table_caveat(span: dict[str, Any], drop_date: str,
+                       window_days: int) -> str:
+    """
+    The power table's self-description, DERIVED from what the archive holds.
+
+    Never a hardcoded sentence. The one this replaced ("With a 4-day archive
+    ... supports no verdict") survived the archive growing to 42 days and
+    shipped inside the committed R2 artifact -- the provenance defect ruled in
+    D-2026-08-27-9. `ppr_power_table_run`'s own comment already said a hardcoded
+    provenance string "would lie precisely when it mattered most"; this is what
+    makes that comment true.
+
+    The distinction that matters is COVERAGE, not length: does the requested
+    [t0, t0 + window] interval lie inside the archive's snapshot range? If it
+    does, both endpoints are real observations and the null is a real
+    window-length null. If it does not, the table calibrates the instrument and
+    nothing more. Note this deliberately says nothing about whether the HORIZON
+    has resolution -- that is a separate property, reported separately in
+    `interpretation`, and conflating the two is how the old caveat managed to be
+    both wrong and reassuring at once.
+    """
+    note = archive_coverage_note(span, drop_date, window_days)
+    head = "Null estimated on the archive's own B-random pool. "
+    if "INSIDE" not in note:
+        return head + note
+    return (head + note + " It remains a null over THIS archive's universe -- "
+            "a base rate for this pool over this window, not a general market "
+            "null.")
+
+
 # ==========================================================================
 # §4B -- Movers
 # ==========================================================================
@@ -600,7 +703,17 @@ def power_table(conn: sqlite3.Connection,
     the classification changes per cell. Every cell uses the SAME seed, so the
     resampled index sets are identical across cells -- a deliberate paired
     comparison, not an oversight.
+
+    ADDED 2026-08-27 (R2 reproducibility brief §1b): an `archive` block and a
+    `caveat` DERIVED from it. The table now states what the archive actually
+    holds instead of the literal `4` written when it held four days.
+
+    It touches no cell value: `cells`, `uplift_null_by_k` and every number in
+    them are computed exactly as before. That invariance is the point -- the R2
+    numbers of record must not move because a provenance string got fixed -- and
+    it is pinned by the `--window 3` reproduction canary.
     """
+    span = archive_span(conn)
     base, dropped = [], []
     for oid in sorted(set(pool)):
         d = delta(conn, oid, drop_date, window_days, tolerance_days)
@@ -671,9 +784,9 @@ def power_table(conn: sqlite3.Connection,
                       "resample identical index sets -- a deliberate paired "
                       "comparison across the grid."),
         "cells": cells,
-        "caveat": ("Null estimated on the archive's own B-random pool. With a "
-                   "4-day archive this calibrates the INSTRUMENT; it is not a "
-                   "null estimate for a 21-day metric and supports no verdict."),
+        # What the archive actually holds, and a caveat DERIVED from it.
+        "archive": span,
+        "caveat": power_table_caveat(span, drop_date, window_days),
     }
 
 
@@ -808,10 +921,16 @@ def compare_to_null(conn: sqlite3.Connection,
         "median_uplift": (None if w_up is None
                           else percentile_of(nb_u["_uplifts"], w_up)),
     }
+    # DERIVED, for the same reason power_table's caveat is: this note used to
+    # end "On a 4-day archive this is instrument calibration and supports no
+    # verdict", which stopped being true the moment the archive outgrew four
+    # days -- and it is emitted into the edge-claim artifact, where a reader
+    # would quote it (D-2026-08-27-9, same defect, second instance).
     out["note"] = ("Percentiles are the share of the resampled null at or below "
                    "the observed value. An edge claim is a percentile, not a "
-                   "direction. On a 4-day archive this is instrument "
-                   "calibration and supports no verdict.")
+                   "direction. "
+                   + archive_coverage_note(archive_span(conn), drop_date,
+                                           window_days))
     return out
 
 
@@ -835,8 +954,13 @@ def reprint_sanity_check(conn: sqlite3.Connection,
     drift rather than revival -- a cheap, early red flag.
 
     `inverted_signal_flag` is raised when watchlist median uplift <= reprint
-    median uplift. It is a FLAG, not a verdict: on a 4-day archive with 57% of
-    cards moving exactly 0.00% it will fire on noise. Read it as "look here".
+    median uplift. It is a FLAG, not a verdict: wherever most cards move exactly
+    0.00% over the window -- which is what a short horizon looks like -- ties are
+    the norm and this will fire on noise. Read it as "look here".
+
+    The emitted `note` reports the archive's ACTUAL coverage of the window
+    rather than the hardcoded "on a 4-day archive" it used to carry: the third
+    of four instances of the D-2026-08-27-9 provenance defect in this module.
     """
     rep = score_pool(conn, reprint_ids, drop_date, window_days,
                      rel_threshold, abs_floor, tolerance_days)
@@ -849,8 +973,11 @@ def reprint_sanity_check(conn: sqlite3.Connection,
         "reprint_median_uplift": r_up,
         "reprints_fell_as_predicted": (r_up < 0) if r_up is not None else None,
         "inverted_signal_flag": inverted,
-        "note": ("Flag, not verdict. On a 4-day archive most cards move exactly "
-                 "0.00%, so ties are expected and this can fire on noise."),
+        "note": ("Flag, not verdict. "
+                 + archive_coverage_note(archive_span(conn), drop_date,
+                                         window_days)
+                 + " Ties are the norm wherever most cards move exactly "
+                 "0.00% over the window, so this can fire on noise."),
     }
 
 
@@ -1049,8 +1176,16 @@ def _json_default(o: Any) -> Any:
 def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description="PPR price-instrumentation harness (read-only).",
-        epilog="The live archive holds 4 days. This calibrates the instrument; "
-               "it supports no thesis verdict.")
+        # Fourth and last instance of the stale-span defect: this epilog read
+        # "The live archive holds 4 days" and printed it at every --help long
+        # after the archive spanned 42 (D-2026-08-27-9). It cannot be DERIVED --
+        # argparse builds the epilog before any database is open -- so it now
+        # asserts no span at all and points at the artifact, which measures one.
+        # The old sentence is quoted here in a COMMENT, never in a literal, so
+        # T22's AST guard stays meaningful.
+        epilog="Every emitted artifact states the archive's ACTUAL snapshot "
+               "range and whether it covers the requested window; read the "
+               "caveat there. This help text deliberately asserts no span.")
     p.add_argument("--db", default="price_history.sqlite")
     p.add_argument("--mode", choices=("movers", "watchlist", "edge"),
                    default="movers",

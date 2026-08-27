@@ -13,9 +13,12 @@ Kept SEPARATE from `ppr_backtest.py` on purpose: the metric module takes the poo
 as plain data, so it stays pure, fast and unit-testable. The heavy I/O (streaming
 a 547MB bulk file) lives here.
 
-  !! THE ARCHIVE HOLDS FOUR DAYS. This output calibrates the INSTRUMENT and
-  !! demonstrates the pipeline end to end. It is NOT a null estimate for a
-  !! 21-day metric and supports NO thesis verdict (brief §2).
+  !! WHAT THE ARCHIVE HOLDS IS MEASURED, NOT ASSERTED. This banner used to read
+  !! "THE ARCHIVE HOLDS FOUR DAYS" and it stayed true for about four days. The
+  !! emitted artifact now derives its own caveat from the archive's actual
+  !! MIN/MAX snapshot range (`ppr_backtest.power_table_caveat`), and says
+  !! whether the requested window fits inside it. Read the caveat in the
+  !! artifact; do not read a date range out of this docstring.
 
 RULE-1 FLAG RESOLVED 2026-07-20 (Anthony ratified the manifest option).
 This file previously imported the sealed `synergy_graph` module and mutated
@@ -124,7 +127,13 @@ def main(argv=None) -> int:
     ap.add_argument("--db", default="price_history.sqlite")
     ap.add_argument("--t0", required=True)
     ap.add_argument("--window", type=int, default=3,
-                    help="days; the archive only spans 4, so 3 is the max real window")
+                    # NOT "the archive only spans 4" -- that help text was the
+                    # same stale literal as the provenance field, printed at
+                    # every --help. The emitted caveat reports whether the
+                    # window actually fits; the default stays 3 for continuity
+                    # with the reproduction canary.
+                    help="days in the measurement window. The emitted caveat "
+                         "reports whether the archive actually covers it.")
     ap.add_argument("--tolerance", type=int, default=pb.DEFAULT_TOLERANCE_DAYS)
     ap.add_argument("--r", type=int, default=pb.DEFAULT_BOOTSTRAP_R)
     ap.add_argument("--seed", type=int, default=pb.DEFAULT_SEED)
@@ -186,6 +195,10 @@ def main(argv=None) -> int:
     finally:
         conn.close()
 
+    # Single source of truth for the archive facts: whatever `power_table`
+    # measured and built its caveat from. `.get` with a default keeps the runner
+    # working against a power table that predates the block.
+    archive = pt.get("archive") or {}
     pt["provenance"] = {
         "generator": "ppr_power_table_run.py",
         # DERIVED from the values actually used, never hardcoded prose -- a
@@ -207,7 +220,18 @@ def main(argv=None) -> int:
         "pool_size": len(pool),
         "first_printing_source": "default-cards.json min(released_at), paper non-digital",
         "legality_source": "oracle_cards.json",
-        "archive_span_days": 4,
+        # DERIVED, like every other field above it. This read `4` -- a literal
+        # written when the archive held four days -- and shipped inside the
+        # committed R2 artifact while the archive spanned 42, alongside a
+        # caveat saying the table "supports no verdict". A pre-registration
+        # reader quoting that would have been right to conclude it supports
+        # nothing (D-2026-08-27-9). The value comes off the power table's own
+        # `archive` block rather than a second query, so the provenance line and
+        # the caveat cannot disagree.
+        "archive_span_days": archive.get("span_days"),
+        "archive_first_snapshot": archive.get("first_snapshot"),
+        "archive_last_snapshot": archive.get("last_snapshot"),
+        "archive_snapshot_count": archive.get("snapshot_count"),
     }
     # A reader must not mistake "required margin +0.0000" for "any positive move
     # wins". It is an artifact of the horizon: on a 3-day window ~57% of cards

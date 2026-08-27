@@ -32,6 +32,7 @@ What it checks (all HARD -- any failure sets the exit code):
   T18 WIRING -- renderers, loaders, CLI mode=edge (the part that had none)
   T19 ppr_power_table_run.py -- pool threading with NON-default values
   T20 node manifest -- decoupling (AST), toggle, fail-loud, committed
+  T22 §1b archive span measured from the DB; caveat DERIVED, not literal
 
 COMPANION GATE: tests/test_ppr_manifest_parity.py holds the LIVE-DATA manifest
 parity checks (manifest set == live .pkl set; pool 15,793 on / 23,453 off).
@@ -814,6 +815,14 @@ def t14_reprint(tmp: Path) -> None:
           abs(sc["reprint_median_uplift"] + 0.45) < 1e-12,
           str(sc["reprint_median_uplift"]))
     check("T14 reprints fell as predicted", sc["reprints_fell_as_predicted"] is True)
+    # D-2026-08-27-9, instance 3 of 3. This note used to assert "on a 4-day
+    # archive" no matter what the archive held. The fixture spans
+    # 2026-01-01..01-04 = 3 days, so a DERIVED note says 3 and the old hardcoded
+    # one fails here.
+    check("T14 note reports the MEASURED archive span (fixture: 3 days), not a "
+          "hardcoded '4-day archive'",
+          "The archive spans 3 days" in sc["note"] and "4-day" not in sc["note"],
+          sc["note"])
     check("T14 no inverted-signal flag when watchlist beats reprints",
           sc["inverted_signal_flag"] is False)
     # Inverted case: watchlist that behaves like the reprints must raise the flag.
@@ -1138,6 +1147,15 @@ def t16_compare_to_null(tmp: Path) -> None:
         tolerance_days=0)
     check("T16 comparison is byte-identical under the same seed",
           json.dumps(cmp_, sort_keys=True) == json.dumps(cmp_2, sort_keys=True))
+    # D-2026-08-27-9, instance 2 of 3: the note used to end "On a 4-day archive
+    # this is instrument calibration and supports no verdict" on EVERY archive,
+    # and it is emitted into the edge-claim artifact where a reader would quote
+    # it. This fixture spans 2026-01-01..01-04 = 3 days and the 3-day window fits.
+    check("T16 compare_to_null note reports the MEASURED archive coverage",
+          "The archive spans 3 days" in cmp_["note"] and "4-day" not in cmp_["note"],
+          cmp_["note"])
+    check("T16 and reports the window as covered (it is: 01-01 -> 01-04)",
+          "INSIDE" in cmp_["note"], cmp_["note"])
     # THE DIVERGENT CASE (auditor finding): when n_measurable > k, the two
     # statistics need DIFFERENT null sizes, and getting this half-right is worse
     # than not doing it -- an n-sample median compared against a distribution of
@@ -1552,7 +1570,15 @@ def t19_runner(tmp: Path) -> None:
             "r": kw.get("r"), "drop_date": t0, "window_days": kw.get("window_days"),
             "tolerance_days": kw.get("tolerance_days"), "grid_rel": [],
             "grid_abs": [], "grid_k": [], "uplift_null_by_k": {},
-            "uplift_null_note": "", "seed_note": "", "caveat": ""}
+            "uplift_null_note": "", "seed_note": "", "caveat": "",
+            # SENTINEL span. The runner's provenance must read the archive facts
+            # off the power table's own `archive` block -- the same block the
+            # caveat is derived from -- so the two can never disagree. 4242 is
+            # unreachable from this fixture archive, so a hardcoded literal or an
+            # independent re-query would both fail here (D-2026-08-27-9).
+            "archive": {"first_snapshot": "2020-01-01",
+                        "last_snapshot": "2031-08-09",
+                        "span_days": 4242, "snapshot_count": 77}}
         rc = run.main(["--root", str(tmp), "--db", "t19.sqlite",
                        "--t0", "2026-01-10", "--window", "3",
                        "--price-ceiling", "7.25", "--min-age-days", "111",
@@ -1589,6 +1615,19 @@ def t19_runner(tmp: Path) -> None:
               and "111d" in prov["pool_definition"]
               and "legacy|vintage" in prov["pool_definition"],
               prov["pool_definition"])
+        # §1b. `archive_span_days` was the literal `4` and it shipped inside the
+        # committed R2 artifact while the archive spanned 42 days, next to a
+        # caveat saying the table supports no verdict. It must now be DERIVED --
+        # from the power table's own archive block, so the provenance line and
+        # the caveat cannot disagree about the same archive.
+        check("T19 provenance archive_span_days is DERIVED from the power "
+              "table's archive block (sentinel 4242, not a hardcoded 4)",
+              prov["archive_span_days"] == 4242, str(prov.get("archive_span_days")))
+        check("T19 provenance carries the archive endpoints and snapshot count",
+              prov["archive_first_snapshot"] == "2020-01-01"
+              and prov["archive_last_snapshot"] == "2031-08-09"
+              and prov["archive_snapshot_count"] == 77,
+              str({k: v for k, v in prov.items() if k.startswith("archive")}))
     finally:
         pb.build_b_random_pool, pb.power_table = real_pool, real_pt
         run.load_graph_nodes = real_graph
@@ -2087,7 +2126,15 @@ def t20_node_manifest(tmp: Path) -> None:
             "r": kw.get("r"), "drop_date": t0, "window_days": kw.get("window_days"),
             "tolerance_days": kw.get("tolerance_days"), "grid_rel": [],
             "grid_abs": [], "grid_k": [], "uplift_null_by_k": {},
-            "uplift_null_note": "", "seed_note": "", "caveat": ""}
+            "uplift_null_note": "", "seed_note": "", "caveat": "",
+            # SENTINEL span. The runner's provenance must read the archive facts
+            # off the power table's own `archive` block -- the same block the
+            # caveat is derived from -- so the two can never disagree. 4242 is
+            # unreachable from this fixture archive, so a hardcoded literal or an
+            # independent re-query would both fail here (D-2026-08-27-9).
+            "archive": {"first_snapshot": "2020-01-01",
+                        "last_snapshot": "2031-08-09",
+                        "span_days": 4242, "snapshot_count": 77}}
         # Synthetic bulk so the runner's loaders have something to read.
         (tmp / "default-cards.json").write_text(
             "[\n" + json.dumps({"oracle_id": "IN1", "released_at": "1995-01-01",
@@ -2137,6 +2184,138 @@ def t20_node_manifest(tmp: Path) -> None:
         run.load_graph_nodes = real_nodes
 
 
+# --------------------------------------------------------------------------
+# T22 -- §1b archive span + DERIVED caveat (D-2026-08-27-9)
+# --------------------------------------------------------------------------
+def t22_archive_span(tmp: Path) -> None:
+    """
+    The committed R2 artifact said `archive_span_days: 4` and carried a caveat
+    reading "With a 4-day archive ... supports no verdict", while the archive
+    spanned 42 days and both 21-day endpoints were present. A reader quoting
+    that caveat would correctly conclude the artifact supports nothing.
+
+    So the test is not "does a span get emitted" -- it is "is the emitted span
+    the DB's own MAX - MIN, and is the caveat DERIVED from it". A hardcoded
+    literal that happens to match one fixture is killed by using two fixtures
+    with different spans and asserting the text changes.
+    """
+    print("\nT22 -- §1b archive span measured, caveat derived")
+
+    # Fixture 1: 40-day span, 3 snapshot dates inside it.
+    db40 = tmp / "t22_40.sqlite"
+    make_db(db40, [("2026-01-01", "A", "A", 1.00),
+                   ("2026-01-20", "A", "A", 1.50),
+                   ("2026-02-10", "A", "A", 2.00)])
+    conn = pb.connect_readonly(db40)
+    span = pb.archive_span(conn)
+    # HAND: 2026-01-01 -> 2026-02-10 is 30 (Jan) + 10 = 40 days.
+    check("T22 span_days == MAX - MIN (hand: 40)", span["span_days"] == 40, str(span))
+    check("T22 endpoints are the archive's own MIN/MAX",
+          span["first_snapshot"] == "2026-01-01"
+          and span["last_snapshot"] == "2026-02-10", str(span))
+    check("T22 snapshot_count is distinct dates, reported separately from span",
+          span["snapshot_count"] == 3, str(span))
+
+    # Independent re-derivation: the test computes MAX - MIN itself, from its
+    # OWN query, rather than trusting the value the module reports.
+    lo, hi = conn.execute("SELECT MIN(snapshot_date), MAX(snapshot_date) "
+                          "FROM price_history").fetchone()
+    import datetime as _d
+    expect = (_d.date.fromisoformat(hi) - _d.date.fromisoformat(lo)).days
+    check("T22 emitted span matches an INDEPENDENT MAX-MIN re-derivation",
+          span["span_days"] == expect, f"{span['span_days']} vs {expect}")
+
+    # --- the caveat is DERIVED, both branches -----------------------------
+    # Window 30d from 2026-01-01 ends 2026-01-31, inside [01-01, 02-10]: COVERED.
+    covered = pb.power_table_caveat(span, "2026-01-01", 30)
+    check("T22 covered window: caveat quotes the MEASURED span",
+          "40 days" in covered and "2026-01-01 .. 2026-02-10" in covered, covered)
+    check("T22 covered window: caveat says the window lies INSIDE the archive",
+          "INSIDE" in covered, covered)
+    check("T22 covered window: caveat does NOT claim it supports no verdict",
+          "supports no verdict" not in covered, covered)
+    # Window 90d from 2026-01-01 ends 2026-04-01, past 02-10: NOT covered.
+    uncovered = pb.power_table_caveat(span, "2026-01-01", 90)
+    check("T22 uncovered window: caveat says the archive does NOT cover it",
+          "does NOT cover" in uncovered and "supports no verdict" in uncovered,
+          uncovered)
+    check("T22 the two branches are different text on the SAME archive",
+          covered != uncovered)
+
+    # Fixture 2: a DIFFERENT span. A hardcoded number survives one fixture; it
+    # cannot survive two that disagree.
+    db4 = tmp / "t22_4.sqlite"
+    make_db(db4, [("2026-07-16", "A", "A", 1.00), ("2026-07-20", "A", "A", 1.10)])
+    conn4 = pb.connect_readonly(db4)
+    span4 = pb.archive_span(conn4)
+    check("T22 second fixture reports its OWN span (hand: 4)",
+          span4["span_days"] == 4, str(span4))
+    cav4 = pb.power_table_caveat(span4, "2026-07-16", 21)
+    check("T22 caveat text tracks the archive it was given",
+          "4 days" in cav4 and "40 days" not in cav4, cav4)
+    check("T22 the same (t0, window) yields DIFFERENT caveats on the two "
+          "archives -- so the text cannot be a constant",
+          pb.power_table_caveat(span, "2026-01-01", 30)
+          != pb.power_table_caveat(span4, "2026-01-01", 30))
+
+    # --- power_table CARRIES both, and the caveat matches its own archive ---
+    pt = pb.power_table(conn, ["A"], "2026-01-01", window_days=40, ks=(1,), r=10,
+                        tolerance_days=0)
+    check("T22 power_table emits the measured archive block",
+          pt["archive"] == span, str(pt.get("archive")))
+    check("T22 power_table's caveat is the derived one, not a literal",
+          pt["caveat"] == pb.power_table_caveat(span, "2026-01-01", 40), pt["caveat"])
+    check("T22 the rendered header shows the measured span",
+          "40 days" in pb.format_power_table(pt))
+
+    # --- empty archive is 'no snapshots', not 'a zero-length span' ---------
+    dbe = tmp / "t22_empty.sqlite"
+    make_db(dbe, [])
+    conne = pb.connect_readonly(dbe)
+    spane = pb.archive_span(conne)
+    check("T22 empty archive reports None endpoints and span None (not 0)",
+          spane["first_snapshot"] is None and spane["span_days"] is None
+          and spane["snapshot_count"] == 0, str(spane))
+    check("T22 empty archive caveat says it describes nothing",
+          "NO snapshots" in pb.power_table_caveat(spane, "2026-01-01", 21),
+          pb.power_table_caveat(spane, "2026-01-01", 21))
+
+    # --- the stale literal is UNREACHABLE from any code path ---------------
+    # A direct revert-killer for D-2026-08-27-9: the sentence that shipped
+    # inside the committed R2 artifact must not be EMITTABLE. Scanned by AST
+    # rather than by substring, because the phrase legitimately appears in
+    # prose -- the docstrings explaining why it was removed, and this comment.
+    # What must not exist is a string LITERAL, outside a docstring, that could
+    # reach an artifact. (A non-docstring literal byte-identical to some
+    # docstring in the file would slip through; nothing in this module is.)
+    import ast as _ast
+    tree = _ast.parse(Path(pb.__file__).read_text(encoding="utf-8"))
+    doc_nodes = set()
+    for node in _ast.walk(tree):
+        body_ = getattr(node, "body", None)
+        if isinstance(node, (_ast.Module, _ast.FunctionDef, _ast.AsyncFunctionDef,
+                             _ast.ClassDef)) and body_:
+            head = body_[0]
+            if (isinstance(head, _ast.Expr)
+                    and isinstance(head.value, _ast.Constant)
+                    and isinstance(head.value.value, str)):
+                doc_nodes.add(id(head.value))
+    emittable = [n.value for n in _ast.walk(tree)
+                 if isinstance(n, _ast.Constant) and isinstance(n.value, str)
+                 and id(n) not in doc_nodes]
+    # Both phrasings the module actually used: "a 4-day archive" in the three
+    # notes, and "the live archive holds 4 days" in the CLI epilog. The epilog
+    # was missed by a "4-day"-only scan on the first pass -- widened here rather
+    # than left to the next reader to find.
+    stale = [v for v in emittable if "4-day" in v or "holds 4 days" in v]
+    check("T22 no EMITTABLE string literal in ppr_backtest asserts a hardcoded "
+          "archive span", not stale, str(stale))
+    # ...and no archive we can construct produces that phrasing.
+    check("T22 no derived caveat contains a hardcoded span",
+          all("4-day archive" not in pb.power_table_caveat(sp, "2026-01-01", w)
+              for sp in (span, span4, spane) for w in (3, 21, 90)))
+    conn.close(); conn4.close(); conne.close()
+
 # T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
 # live archive filename may appear below it (in the CLI default and this note)
 # without tripping the abstention check. The live DB is named
@@ -2169,6 +2348,7 @@ def main() -> int:
         t18_wiring(tmp)
         t19_runner(tmp)
         t20_node_manifest(tmp)
+        t22_archive_span(tmp)
 
     print("\n" + "=" * 70)
     if FAILURES:
