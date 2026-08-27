@@ -74,12 +74,33 @@ def load_first_printing(default_cards: Path) -> dict[str, str]:
 
 
 def load_legalities(oracle_cards: Path) -> dict[str, dict[str, str]]:
-    """Legalities per oracle_id. `oracle_cards.json` is correct for THIS -- the
-    representative-printing caveat applies to dates, not to legality."""
-    with open(oracle_cards, encoding="utf-8") as fh:
-        cards = json.load(fh)
-    return {c["oracle_id"]: (c.get("legalities") or {})
-            for c in cards if c.get("oracle_id")}
+    """
+    Legalities per oracle_id, streamed from `oracle_cards.json` via the shared
+    `scryfall_bulk.iter_bulk_records`.
+
+    `oracle_cards.json` is the correct SOURCE for this -- the
+    representative-printing caveat applies to dates, not to legality. What was
+    wrong was the READ: a whole-file `json.load` of the 202 MB array peaked at
+    1,051 MB, which is the entire memory cost of an R2 run and the last
+    remaining whole-file load on the Commit-2 path (bulk-reader family sweep,
+    D-2026-08-27-10). Same defect family as the OOM in `load_first_printing`,
+    just below the threshold that killed the process.
+
+    Only the two fields the pool builder needs are retained, so peak memory is
+    bounded by one record plus the accumulating dict rather than by the whole
+    parsed document.
+    """
+    legal: dict[str, dict[str, str]] = {}
+    for c in iter_bulk_records(oracle_cards):
+        oid = c.get("oracle_id")
+        if oid:
+            # `or {}` preserves the pre-existing contract exactly: a card with a
+            # null or absent `legalities` maps to {}, and `build_b_random_pool`
+            # then fails it closed. T19 pins that -- do not "simplify" it to a
+            # skip, which would drop the key and change nothing visibly until a
+            # caller distinguishes absent from empty.
+            legal[oid] = c.get("legalities") or {}
+    return legal
 
 
 def load_graph_nodes(root: Path) -> set[str]:
