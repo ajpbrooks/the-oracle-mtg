@@ -1,10 +1,13 @@
 # Code Kickoff — R2 Reproducibility + Bulk-Reader Family Sweep
 
 **Drafted:** 2026-08-27 (Cowork, PM role) · **Model:** Opus 4.8 · **Gate:** oracle-validator
-**Follows:** `bulk-iterator-streaming-fix` (`ae19544` → `72580c8`) — **merge that first, `--no-ff`, then branch from master.**
+**Amended:** 2026-08-27, before handover — **§2b deferred past `t1`.** See §2b and D-2026-08-27-10.
+**Follows:** `bulk-iterator-streaming-fix`, merged to master at **`f4d76d3`** and pushed. Branch from master.
 **Priority: §1 is Commit-2-blocking.** Hard deadline before `t1` on **2026-09-05**.
 
 **Origin:** flags 1, 2, 3 and 5 from Code's own bulk-iterator report. All four were correctly raised and correctly not acted on. Two of them are worse than their position in that list suggests, and this brief says why.
+
+**Scope in one line: §1a, §1b and §2a are in scope. §2b is NOT — do not touch `price_snapshotter.py`.**
 
 ---
 
@@ -34,17 +37,28 @@ Compute the span from the archive. **P-4 test:** assert the emitted span matches
 
 ---
 
-## §2 — P1, same family, cheap while the reader is fresh
+## §2 — the bulk-reader family
 
-Both are the identical whole-file-load pattern the shared reader now solves. Neither is layout-fragile, which is why they were correctly outside the last brief's scope.
+Both are the identical whole-file-load pattern the shared reader now solves. Neither is layout-fragile, which is why they were correctly outside the last brief's scope. **Only 2a is in scope.**
 
-**2a. `load_legalities` — 1,051 MB peak on the 202 MB `oracle_cards.json`.** It is the entire memory cost of the R2 run, which is on the Commit-2 path. Route it through the shared reader.
+### 2a. `load_legalities` — IN SCOPE
 
-**2b. `price_snapshotter.rows_from_bulk` — the daily job.** Treat this as the highest-*consequence* item in the brief even though it is not deadline-blocking.
+1,051 MB peak on the 202 MB `oracle_cards.json`. It is the entire memory cost of the R2 run, which is on the Commit-2 path. Route it through the shared reader. **P-4:** bounded-RSS assertion on a large synthetic fixture, upper-bound timing only.
 
-It currently runs against `oracle_cards` (~202 MB → ~1 GB peak) and survives. Under `--bulk default_cards` it is ~3.2 GB. This is the same failure family as the incident that silently froze the archive for nine days and cost one pre-registration window — and the liveness monitor that would *detect* that failure is still unbuilt. One set release, or one flag change, and the daily job is back in the failure mode we are still paying for.
+### 2b. `price_snapshotter.rows_from_bulk` — DEFERRED until after 2026-09-05. DO NOT TOUCH.
 
-Route it through the shared reader. **P-4:** bounded-RSS assertion on a large synthetic fixture, upper-bound timing only.
+This was originally scoped here as "cheap while the reader is fresh." **That was a Cowork misjudgement and is corrected before handover.**
+
+`price_snapshotter.py` is **the daily job**. It runs at 09:00 and it is the only thing keeping the live forward test alive through the `t0` → `t1` window. A regression there costs **unrecoverable days**, during the measurement period, with the liveness monitor that would detect it still unbuilt.
+
+The asymmetry is one-sided:
+
+- **Risk of not fixing it before 09-05: near zero.** The Task Scheduler config is fixed and runs against `oracle_cards` (~202 MB → ~1 GB peak), which survives. Nothing will flip it to `default_cards` on its own in nine days.
+- **Risk of touching it: small but real, and the downside is permanent.** This project has already lost nine days of price history to a silent snapshotter failure, and that loss cost a full pre-registration window.
+
+The underlying defect is real and stays queued — under `--bulk default_cards` it is ~3.2 GB, and it is the same failure family as the incident that froze the archive. **Fix it after `t1` (2026-09-05)**, in its own branch, with a demonstrated successful live run before it is left to run unattended overnight.
+
+If you believe there is a reason this cannot wait, **flag and stop** — do not proceed on your own judgement.
 
 ---
 
@@ -58,6 +72,7 @@ Route it through the shared reader. **P-4:** bounded-RSS assertion on a large sy
 
 ## §4 — Out of scope, flag and stop
 
+- **`price_snapshotter.py` — see §2b.** Deferred past 2026-09-05, not merely deprioritised.
 - D-1..D-5 from `pipeline_integrity_brief_2026-07-10.md`. **Especially D-3** — still decide-don't-patch, and §1b is explicitly *not* a precedent for it.
 - The liveness monitor (`snapshotter_liveness_monitor_code_kickoff_2026-08-27.md`) — separately briefed and queued next.
 - Any recalibration. As before: if any change here perturbs a scoring output, **stop immediately and report.** The byte-identical `--window 3` reproduction from the last branch is the baseline that must continue to hold; re-run it as a canary.
@@ -76,6 +91,6 @@ Per item: what ran, artifact path, commit SHA, validator verdict, and failing-be
 
 **D-2026-08-27-9 — `archive_span_days` ruled a provenance defect, not a decide-don't-patch case.** Zero calibration blast radius; the artifact currently makes a false statement about itself that a pre-registration reader may quote. Fixed with a derived-value test. Explicitly **not** a precedent for D-3.
 
-**D-2026-08-27-10 — bulk-reader family sweep.** `load_legalities` and `price_snapshotter.rows_from_bulk` routed through the shared reader. The second is the daily job and shares a failure family with the 9-day archive freeze; prioritised on consequence, not deadline.
+**D-2026-08-27-10 — bulk-reader family sweep, split by risk.** `load_legalities` proceeds now (it is on the Commit-2 path). **`price_snapshotter.rows_from_bulk` is deferred until after `t1` on 2026-09-05** — Cowork initially scoped it as cheap-while-fresh and corrected that before handover. It is the daily job sustaining the live measurement window; the cost of not touching it for nine days is near zero, the cost of a regression is permanent data loss, and the monitor that would detect one is unbuilt. Risk asymmetry, not priority.
 
 **D-2026-08-27-11 — acceptance-manifest split deferred.** PPR-BULK-1..4 stay in the profiler manifest until after Reality Fracture (Rule-4, Cowork-recommended, Anthony to ratify).
