@@ -32,6 +32,7 @@ content-identical to the legacy download_uri file.
 from __future__ import annotations
 
 import gzip
+import json
 import os
 import time
 from pathlib import Path
@@ -174,3 +175,189 @@ def download_bulk_as_json_array(
         "count": count,
         "size_mb": round(dest.stat().st_size / 1e6, 1),
     }
+
+
+# ---------------------------------------------------------------------------
+# Reading a materialized bulk file back (shared, 2026-08-27)
+# ---------------------------------------------------------------------------
+#
+# WHY THIS LIVES HERE
+# -------------------
+# `_materialize_array` above writes the array as a SINGLE LINE — every record
+# concatenated between `[` and `]` with no newlines, because it copies each JSONL
+# record verbatim and JSONL records contain no raw newlines. That is correct and
+# deliberate. But two readers (`ppr_power_table_run`, `revival_extractor`) were
+# written against the PRE-migration layout, which was pretty-printed one-object-
+# per-line, and both used the same line-streaming idiom with a whole-file
+# `json.load` fallback. On the single-line layout the line pass yields nothing,
+# so the fallback always fires and allocates the entire 623 MB document — an OOM
+# on a 4 GB machine, and a silent wrong answer in the older variant.
+#
+# The writer and the reader of this layout now live in one module, so the idiom
+# cannot drift away from the format again.
+#
+# CONTRACT
+# --------
+#   * Streams a single-line `[{...},{...}]` array in bounded memory.
+#   * Also handles the legacy layouts: pretty-printed array (one object per line)
+#     and bare JSONL (no enclosing brackets).
+#   * FAILS LOUDLY on anything it cannot parse, and NEVER returns an empty
+#     iterator for a file that has content. Silent-empty is the root cause of
+#     both the original migration incident (frozen price archive) and this one.
+
+_WHITESPACE = " \t\r\n"
+
+# Refuse to grow the buffer past this for a single record. A malformed file would
+# otherwise be re-parsed against an ever-larger buffer all the way to EOF (O(n^2)
+# on a 623 MB file). Counted in characters, not bytes -- the distinction does not
+# matter at this magnitude: no Scryfall card object comes within three orders of
+# magnitude of it.
+_MAX_RECORD_CHARS = 1 << 26  # 64 M chars
+
+
+class ScryfallBulkLayoutError(ValueError):
+    """A bulk file could not be parsed as a Scryfall bulk payload."""
+
+
+def iter_bulk_records(path, chunk_size: int = 1 << 20):
+    """
+    Yield the card objects of a Scryfall bulk file, streaming, in bounded memory.
+
+    Accepts every layout this project has shipped:
+
+      * single-line JSON array   `[{...},{...},...]`   <- what `_materialize_array`
+        writes, and what `default-cards.json` has been since 2026-08-06
+      * pretty-printed JSON array (one object per line, trailing commas)
+        <- the pre-migration `download_uri` payload
+      * bare JSON Lines (one object per line, no enclosing brackets)
+
+    Memory is bounded by `chunk_size` plus one record, NOT by file size: the file
+    is read in chunks and objects are pulled off the front of the buffer with
+    `JSONDecoder.raw_decode`, discarding what has been consumed. The layout is
+    detected from the first non-whitespace character, not guessed from whether a
+    first pass happened to produce anything.
+
+    Raises `ScryfallBulkLayoutError` — never returns quietly — when the file is
+    empty or whitespace-only, when the array is unterminated (a truncated
+    download), when a top-level element is not a JSON object, when there is
+    trailing content after the closing `]`, or when zero records were produced.
+    """
+    path = Path(path)
+    decoder = json.JSONDecoder()
+    buf = ""
+    pos = 0
+    at_eof = False
+    count = 0
+
+    with open(path, "r", encoding="utf-8") as fh:
+
+        def refill() -> bool:
+            """Drop the consumed prefix, append the next chunk. False at EOF."""
+            nonlocal buf, pos, at_eof
+            if at_eof:
+                return False
+            chunk = fh.read(chunk_size)
+            if not chunk:
+                at_eof = True
+                return False
+            buf = buf[pos:] + chunk
+            pos = 0
+            return True
+
+        def skip_whitespace() -> bool:
+            """Advance to the next non-whitespace char. False if the file ends first."""
+            nonlocal pos
+            while True:
+                while pos < len(buf) and buf[pos] in _WHITESPACE:
+                    pos += 1
+                if pos < len(buf):
+                    return True
+                if not refill():
+                    return False
+
+        def fail(what: str) -> "ScryfallBulkLayoutError":
+            near = buf[pos:pos + 80].replace("\n", "\n")
+            return ScryfallBulkLayoutError(
+                f"{path}: {what} (record #{count + 1}, near: {near!r}). "
+                "Expected a Scryfall bulk payload: a JSON array of card objects "
+                "(single-line or pretty-printed) or bare JSON Lines."
+            )
+
+        def decode_record():
+            """raw_decode one object off the buffer, refilling on truncation."""
+            nonlocal pos
+            while True:
+                try:
+                    obj, end = decoder.raw_decode(buf, pos)
+                except ValueError:
+                    if len(buf) - pos > _MAX_RECORD_CHARS:
+                        raise fail(
+                            f"no complete JSON object within {_MAX_RECORD_CHARS:,} characters"
+                        ) from None
+                    if not refill():
+                        raise fail("truncated or malformed JSON object") from None
+                    continue
+                pos = end
+                return obj
+
+        if not skip_whitespace():
+            raise ScryfallBulkLayoutError(
+                f"{path}: file is empty or whitespace-only — refusing to return an "
+                "empty iterator, which is how the 2026-07 price-archive freeze "
+                "went unnoticed for nine days."
+            )
+
+        array_mode = buf[pos] == "["
+        if array_mode:
+            pos += 1
+        closed = not array_mode  # bare JSONL needs no terminator
+        need_separator = False
+
+        while True:
+            if not skip_whitespace():
+                break
+            if array_mode and buf[pos] == "]":
+                pos += 1
+                closed = True
+                if skip_whitespace():
+                    raise fail("trailing content after the closing ']'")
+                break
+            if array_mode and need_separator:
+                if buf[pos] != ",":
+                    raise fail("expected ',' or ']' between array elements")
+                pos += 1
+                if not skip_whitespace():
+                    raise fail("array ends after ',' — truncated")
+            if buf[pos] != "{":
+                raise fail("expected a JSON object '{'")
+            record = decode_record()
+            if not isinstance(record, dict):
+                raise fail(f"top-level element is {type(record).__name__}, not an object")
+            if count == 0 and isinstance(record.get("data"), list):
+                # A saved Scryfall API RESPONSE, not a bulk payload: the envelope
+                # is `{"object":"list","data":[...]}`. No card object has a
+                # list-valued `data` key, so this is unambiguous. Without the
+                # guard the envelope is yielded as if it were a card, every
+                # `.get("oracle_id")` downstream returns None, and the caller ends
+                # up with an empty table -- the silent-empty shape by another
+                # route. Checked on the first record only.
+                raise fail(
+                    "this looks like a saved Scryfall API response "
+                    "({\"object\":\"list\",\"data\":[...]}), not a bulk payload; "
+                    "pass the bulk file itself"
+                )
+            need_separator = True
+            count += 1
+            yield record
+
+    if not closed:
+        raise ScryfallBulkLayoutError(
+            f"{path}: JSON array is unterminated after {count:,} record(s) — the "
+            "file is truncated. Re-download the bulk payload."
+        )
+    if count == 0:
+        raise ScryfallBulkLayoutError(
+            f"{path}: parsed successfully but produced ZERO records. Refusing to "
+            "return an empty iterator for a non-empty file — a silently empty "
+            "bulk read is the failure mode this reader exists to prevent."
+        )
