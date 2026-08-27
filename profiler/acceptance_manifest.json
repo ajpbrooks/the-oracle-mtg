@@ -238,17 +238,18 @@
     },
     {
       "criterion_id": "PPR-BULK-2",
-      "claim": "ppr_power_table_run.py reads the bulk file through the SHARED helper, not a private line-streaming copy",
+      "claim": "ppr_power_table_run.py reads BOTH bulk files through the SHARED helper, not a private line-streaming copy and not a whole-file json.load",
       "artifact_glob": "ppr_power_table_run.py",
       "exclude_pattern": null,
       "must_be_committed": true,
       "mechanically_checkable": true,
       "required_fields": [
         "contains:from scryfall_bulk import iter_bulk_records",
-        "contains:for c in iter_bulk_records(default_cards)"
+        "contains:for c in iter_bulk_records(default_cards)",
+        "contains:for c in iter_bulk_records(oracle_cards)"
       ],
       "unmutated_source_pattern": null,
-      "notes": "THIS is the file the 2026-08-06 merge left behind. Its committed loop handed the whole 623 MB array string to json.loads and then called .get on the resulting list (AttributeError on the real file, verified); the orphaned working-tree edit replaced that with a whole-file json.load, i.e. an OOM. Closes the 2026-08-27 acceptance-manifest gap (D-2026-08-27-3 section 4). The 2026-08-06 JSONL migration was merged INCOMPLETELY: the sibling edits landed (9fe6ce8 -> 8d8b61c) but ppr_power_table_run.py was left behind for three weeks, and the gap was invisible because NO criterion in this manifest touched the file. The PPR-BULK-* criteria make an incomplete merge of the bulk-reader idiom mechanically visible instead of depending on someone forcing a look. SCOPE NOTE for Anthony (Rule-4): this manifest's phase/description are profiler-workflow; these four entries are price-track. They fit the schema exactly (a 'contains:' spec reads any committed blob and artifact_glob is a plain fnmatch over the git tree), but whether the price track should eventually get its OWN manifest is a design call, deliberately not improvised here."
+      "notes": "THIS is the file the 2026-08-06 merge left behind. Its committed loop handed the whole 623 MB array string to json.loads and then called .get on the resulting list (AttributeError on the real file, verified); the orphaned working-tree edit replaced that with a whole-file json.load, i.e. an OOM. Closes the 2026-08-27 acceptance-manifest gap (D-2026-08-27-3 section 4). The 2026-08-06 JSONL migration was merged INCOMPLETELY: the sibling edits landed (9fe6ce8 -> 8d8b61c) but ppr_power_table_run.py was left behind for three weeks, and the gap was invisible because NO criterion in this manifest touched the file. The PPR-BULK-* criteria make an incomplete merge of the bulk-reader idiom mechanically visible instead of depending on someone forcing a look. SCOPE NOTE for Anthony (Rule-4): this manifest's phase/description are profiler-workflow; these four entries are price-track. They fit the schema exactly (a 'contains:' spec reads any committed blob and artifact_glob is a plain fnmatch over the git tree), but whether the price track should eventually get its OWN manifest is a design call, deliberately not improvised here. UPDATED 2026-08-27 (R2 reproducibility brief section 2a, D-2026-08-27-10): `load_legalities` was the LAST whole-file `json.load` on the Commit-2 path -- 1,051 MB peak on the 202 MB `oracle_cards.json`, i.e. the entire memory cost of an R2 run. Unlike `load_first_printing` it never crashed and never returned a wrong answer, so only a memory measurement could find it. The third required_field makes an incomplete revert of that sweep mechanically visible the same way the second one does for `default-cards.json`."
     },
     {
       "criterion_id": "PPR-BULK-3",
@@ -275,11 +276,12 @@
         "contains:B1  single-line array",
         "contains:B3  unparseable",
         "contains:B5  bounded memory",
-        "contains:B7  both call sites",
+        "contains:B7  the call sites",
+        "contains:B8  load_legalities bounded memory",
         "contains:def peak_rss_bytes"
       ],
       "unmutated_source_pattern": null,
-      "notes": "Presence-and-shape only: the pass/fail verdict comes from running `python tests/test_bulk_iterator.py` (exit 0 = PASS). This entry stops the gate itself from being quietly gutted, which is the same failure class as a file being quietly left out of a merge. Closes the 2026-08-27 acceptance-manifest gap (D-2026-08-27-3 section 4). The 2026-08-06 JSONL migration was merged INCOMPLETELY: the sibling edits landed (9fe6ce8 -> 8d8b61c) but ppr_power_table_run.py was left behind for three weeks, and the gap was invisible because NO criterion in this manifest touched the file. The PPR-BULK-* criteria make an incomplete merge of the bulk-reader idiom mechanically visible instead of depending on someone forcing a look. SCOPE NOTE for Anthony (Rule-4): this manifest's phase/description are profiler-workflow; these four entries are price-track. They fit the schema exactly (a 'contains:' spec reads any committed blob and artifact_glob is a plain fnmatch over the git tree), but whether the price track should eventually get its OWN manifest is a design call, deliberately not improvised here."
+      "notes": "Presence-and-shape only: the pass/fail verdict comes from running `python tests/test_bulk_iterator.py` (exit 0 = PASS). This entry stops the gate itself from being quietly gutted, which is the same failure class as a file being quietly left out of a merge. Closes the 2026-08-27 acceptance-manifest gap (D-2026-08-27-3 section 4). The 2026-08-06 JSONL migration was merged INCOMPLETELY: the sibling edits landed (9fe6ce8 -> 8d8b61c) but ppr_power_table_run.py was left behind for three weeks, and the gap was invisible because NO criterion in this manifest touched the file. The PPR-BULK-* criteria make an incomplete merge of the bulk-reader idiom mechanically visible instead of depending on someone forcing a look. SCOPE NOTE for Anthony (Rule-4): this manifest's phase/description are profiler-workflow; these four entries are price-track. They fit the schema exactly (a 'contains:' spec reads any committed blob and artifact_glob is a plain fnmatch over the git tree), but whether the price track should eventually get its OWN manifest is a design call, deliberately not improvised here. UPDATED 2026-08-27 (R2 reproducibility brief section 2a, D-2026-08-27-10): the bulk-reader family sweep added `ppr_power_table_run.load_legalities` as a THIRD call site, so the B7 claim line no longer says 'both' and this criterion was RETARGETED to match. The docstring was NOT reverted to keep the old string match alive: that would restore a literally false word to satisfy a gate, which is the defect class D-2026-08-27-9 rules on. B8 (load_legalities bounded memory) is pinned alongside it so the new gate cannot be quietly gutted either. Per section 3 of that brief the PPR-BULK-* entries STAY in this profiler-workflow manifest; retargeting a criterion is not the manifest split deferred by D-2026-08-27-11."
     }
   ]
 }
