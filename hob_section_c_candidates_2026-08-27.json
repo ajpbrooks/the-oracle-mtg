@@ -1,0 +1,1833 @@
+[
+ {
+  "oracle_id": "629133e2-af20-4107-bc82-11ba32d5e2a6",
+  "name": "Chronomantic Escape",
+  "price_t0": 2.92,
+  "type_line": "Sorcery",
+  "ci": "W",
+  "cmc": 6.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Until your next turn, creatures can't attack you. Exile Chronomantic Escape with three time counters on it.\nSuspend 3\u2014{2}{W} (Rather than cast this card from your hand, you may pay {2}{W} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the la",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "84e84532-498b-40ea-9510-46fb2403939b",
+  "name": "Sorin of House Markov // Sorin, Ravenous Neonate",
+  "price_t0": 2.91,
+  "type_line": "Legendary Creature \u2014 Human Noble // Legendary Planeswalker \u2014 Sorin",
+  "ci": "BW",
+  "cmc": 2.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": " // Lifelink\nExtort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nAt the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under hi",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "2cb1c213-b3f2-4433-8f89-6a3b4c3d2795",
+  "name": "Kroxa, Titan of Death's Hunger",
+  "price_t0": 2.88,
+  "type_line": "Legendary Creature \u2014 Elder Giant",
+  "ci": "BR",
+  "cmc": 2.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When Kroxa enters, sacrifice it unless it escaped.\nWhenever Kroxa enters or attacks, each opponent discards a card, then each opponent who didn't discard a nonland card this way loses 3 life.\nEscape\u2014{B}{B}{R}{R}, Exile five other cards from your graveyard. (You may cast this card from your graveyard",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "20591a83-7138-4876-b088-035bd3788be3",
+  "name": "Tamiyo's Journal",
+  "price_t0": 2.87,
+  "type_line": "Legendary Artifact \u2014 Book",
+  "ci": "C",
+  "cmc": 5.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "At the beginning of your upkeep, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\n{T}, Sacrifice three Clues: Search your library for a card, put that card into your hand, then shuffle.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "eee6c02b-7d6a-4445-ad27-8b03176147d4",
+  "name": "Scurry Oak",
+  "price_t0": 2.84,
+  "type_line": "Creature \u2014 Treefolk",
+  "ci": "G",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever one or more +1/+1 counters are put on this creature, you may create a 1/1 green Squirrel creature token.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "9fb8cd81-403a-4988-8f1c-b8eccf8abd9c",
+  "name": "Karn's Bastion",
+  "price_t0": 2.79,
+  "type_line": "Land",
+  "ci": "C",
+  "cmc": 0.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "{T}: Add {C}.\n{4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "bc2d0702-b140-4b78-8a8f-3a6d19073b59",
+  "name": "Poppet Stitcher // Poppet Factory",
+  "price_t0": 2.77,
+  "type_line": "Creature \u2014 Human Wizard // Artifact",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": " // Whenever you cast an instant or sorcery spell, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)\nAt the beginning of your upkeep, if you control three or more creature tokens, you may transform this creature. // Creature toke",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3fad7072-21e3-446e-a28f-615038c8bfea",
+  "name": "Sidisi, Brood Tyrant",
+  "price_t0": 2.69,
+  "type_line": "Legendary Creature \u2014 Snake Shaman",
+  "ci": "BGU",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever Sidisi enters or attacks, mill three cards.\nWhenever one or more creature cards are put into your graveyard from your library, create a 2/2 black Zombie creature token.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "befb211f-37ca-4083-98d4-9ff1f28be3f2",
+  "name": "Goreclaw, Terror of Qal Sisma",
+  "price_t0": 2.61,
+  "type_line": "Legendary Creature \u2014 Bear",
+  "ci": "G",
+  "cmc": 4.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Creature spells you cast with power 4 or greater cost {2} less to cast.\nWhenever Goreclaw attacks, each creature you control with power 4 or greater gets +1/+1 and gains trample until end of turn.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "4d23b22b-31a5-4eec-b894-2dd5a7138c5a",
+  "name": "The Kami War // O-Kagachi Made Manifest",
+  "price_t0": 2.6,
+  "type_line": "Enchantment \u2014 Saga // Enchantment Creature \u2014 Dragon Spirit",
+  "ci": "BGRUW",
+  "cmc": 6.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": " // (As this Saga enters and after your draw step, add a lore counter.)\nI \u2014 Exile target nonland permanent an opponent controls.\nII \u2014 Return up to one other target nonland permanent to its owner's hand. Then each opponent discards a card.\nIII \u2014 Exile this Saga, then return it to the battlefield tran",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "7ce37c26-91ea-493f-bfc3-a890d4538bc1",
+  "name": "Samwise Gamgee",
+  "price_t0": 2.51,
+  "type_line": "Legendary Creature \u2014 Halfling Peasant",
+  "ci": "GW",
+  "cmc": 2.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "ee8c0b4c-03c5-4da5-b4f1-028c845384af",
+  "name": "Dreamtide Whale",
+  "price_t0": 2.51,
+  "type_line": "Creature \u2014 Whale",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhenever a player casts their second spell each turn, proliferate. (Choose any number of permanents and/or players, then give each ",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "af42079b-a3c0-448c-9bb2-b915252e87a9",
+  "name": "Animation Module",
+  "price_t0": 2.35,
+  "type_line": "Artifact",
+  "ci": "C",
+  "cmc": 1.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever one or more +1/+1 counters are put on a permanent you control, you may pay {1}. If you do, create a 1/1 colorless Servo artifact creature token.\n{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "176f5ba8-6e7b-4234-a298-b6164f51656f",
+  "name": "Inti, Seneschal of the Sun",
+  "price_t0": 2.26,
+  "type_line": "Legendary Creature \u2014 Human Knight",
+  "ci": "R",
+  "cmc": 2.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever you attack, you may discard a card. When you do, put a +1/+1 counter on target attacking creature. It gains trample until end of turn.\nWhenever you discard one or more cards, exile the top card of your library. You may play that card until your next end step.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "30367a59-a812-41d4-a451-80d9071dd4a4",
+  "name": "Dusk Legion Duelist",
+  "price_t0": 2.22,
+  "type_line": "Creature \u2014 Vampire Soldier",
+  "ci": "W",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Vigilance\nWhenever one or more +1/+1 counters are put on this creature, draw a card. This ability triggers only once each turn.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "9d5917d5-4fb3-4f37-9278-e08c1f73aae5",
+  "name": "Forensic Gadgeteer",
+  "price_t0": 2.19,
+  "type_line": "Creature \u2014 Vedalken Artificer Detective",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever you cast an artifact spell, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nActivated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "137b5708-50a9-4f4c-84e6-9043be9f1989",
+  "name": "Anathemancer",
+  "price_t0": 2.13,
+  "type_line": "Creature \u2014 Zombie Wizard",
+  "ci": "BR",
+  "cmc": 3.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this creature enters, it deals damage to target player equal to the number of nonbasic lands that player controls.\nUnearth {5}{B}{R} ({5}{B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battl",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "c75add5e-4e9d-4c68-a8ad-b878b1dbc0a4",
+  "name": "One Ring to Rule Them All",
+  "price_t0": 2.12,
+  "type_line": "Enchantment \u2014 Saga",
+  "ci": "B",
+  "cmc": 4.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI \u2014 The Ring tempts you, then each player mills cards equal to your Ring-bearer's power.\nII \u2014 Destroy all nonlegendary creatures.\nIII \u2014 Each opponent loses 1 life for each creature card in that player's graveyar",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "05e6b243-48a6-4a42-bc5f-413441de9c33",
+  "name": "Elspeth, Sun's Champion",
+  "price_t0": 2.1,
+  "type_line": "Legendary Planeswalker \u2014 Elspeth",
+  "ci": "W",
+  "cmc": 6.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "+1: Create three 1/1 white Soldier creature tokens.\n\u22123: Destroy all creatures with power 4 or greater.\n\u22127: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3b1647d1-9aec-454f-a215-e28633cb7a2d",
+  "name": "Viral Drake",
+  "price_t0": 2.07,
+  "type_line": "Creature \u2014 Phyrexian Drake",
+  "ci": "U",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "0c016ccc-a341-4b76-87ba-69c639d2746d",
+  "name": "Dragon's Rage Channeler",
+  "price_t0": 2.06,
+  "type_line": "Creature \u2014 Human Shaman",
+  "ci": "R",
+  "cmc": 1.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium \u2014 As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3b03358d-f87e-4939-afc9-5ee3f044146a",
+  "name": "God-Eternal Oketra",
+  "price_t0": 2.05,
+  "type_line": "Legendary Creature \u2014 Zombie God",
+  "ci": "W",
+  "cmc": 5.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Double strike\nWhenever you cast a creature spell, create a 4/4 black Zombie Warrior creature token with vigilance.\nWhen God-Eternal Oketra dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "e376702a-f56e-4e47-aa8c-3f80384d12a9",
+  "name": "War of the Last Alliance",
+  "price_t0": 1.91,
+  "type_line": "Enchantment \u2014 Saga",
+  "ci": "W",
+  "cmc": 4.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II \u2014 Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\nIII \u2014 Creatures you control gain double strike until end of turn. The Ring tempts you.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "05d1e797-bda2-4411-a546-919493768650",
+  "name": "Unnatural Restoration",
+  "price_t0": 1.88,
+  "type_line": "Sorcery",
+  "ci": "G",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Return target permanent card from your graveyard to your hand. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "7e16595f-bdeb-422e-b99a-bfc0ed52e9f8",
+  "name": "Restless Cottage",
+  "price_t0": 1.83,
+  "type_line": "Land",
+  "ci": "BG",
+  "cmc": 0.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "This land enters tapped.\n{T}: Add {B} or {G}.\n{2}{B}{G}: This land becomes a 4/4 black and green Horror creature until end of turn. It's still a land.\nWhenever this land attacks, create a Food token and exile up to one target card from a graveyard.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "d16fcb45-7fe7-4640-a325-badb64cadd62",
+  "name": "Terisian Mindbreaker",
+  "price_t0": 1.82,
+  "type_line": "Artifact Creature \u2014 Juggernaut",
+  "ci": "U",
+  "cmc": 7.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever this creature attacks, defending player mills half their library, rounded up.\nUnearth {1}{U}{U}{U} ({1}{U}{U}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a s",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "d2aa50d2-d22d-495e-afc9-23a51c8c8f32",
+  "name": "Assault on Osgiliath",
+  "price_t0": 1.59,
+  "type_line": "Sorcery",
+  "ci": "R",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Amass Orcs X, then Goblins and Orcs you control gain double strike and haste until end of turn. (To amass Orcs X, put X +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "75d667ec-86f4-4850-a3b6-e7a9fc7053b0",
+  "name": "Army of the Damned",
+  "price_t0": 1.57,
+  "type_line": "Sorcery",
+  "ci": "B",
+  "cmc": 8.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Create thirteen tapped 2/2 black Zombie creature tokens.\nFlashback {7}{B}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "1f361ae9-98a2-40ff-a579-fa5b9f510df4",
+  "name": "Rotting Rats",
+  "price_t0": 1.49,
+  "type_line": "Creature \u2014 Zombie Rat",
+  "ci": "B",
+  "cmc": 2.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this creature enters, each player discards a card.\nUnearth {1}{B} ({1}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8",
+  "name": "Tekuthal, Inquiry Dominus",
+  "price_t0": 1.49,
+  "type_line": "Legendary Creature \u2014 Phyrexian Horror",
+  "ci": "U",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Flying\nIf you would proliferate, proliferate twice instead.\n{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "4893a301-29a8-4a0e-845c-8ddb5cb8db25",
+  "name": "Darksteel Juggernaut",
+  "price_t0": 1.48,
+  "type_line": "Artifact Creature \u2014 Juggernaut",
+  "ci": "C",
+  "cmc": 5.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Indestructible\nDarksteel Juggernaut's power and toughness are each equal to the number of artifacts you control.\nThis creature attacks each combat if able.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3635e4e5-e655-45f4-a444-39756f55129a",
+  "name": "Eldrazi Conscription",
+  "price_t0": 1.43,
+  "type_line": "Kindred Enchantment \u2014 Eldrazi Aura",
+  "ci": "C",
+  "cmc": 8.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Enchant creature\nEnchanted creature gets +10/+10 and has trample and annihilator 2. (Whenever it attacks, defending player sacrifices two permanents of their choice.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "8bed92cc-b3f8-4201-bcbc-44535ff1bd96",
+  "name": "Tainted Adversary",
+  "price_t0": 1.41,
+  "type_line": "Creature \u2014 Zombie",
+  "ci": "B",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Deathtouch\nWhen this creature enters, you may pay {2}{B} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then create twice that many 2/2 black Zombie creature tokens with decayed. (A creature with decayed can't block. When it attacks, sac",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "a62e6cf4-1adb-4c28-b24b-91287bb23e96",
+  "name": "Geralf, the Fleshwright",
+  "price_t0": 1.33,
+  "type_line": "Legendary Creature \u2014 Human Warlock",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever you cast a spell during your turn other than your first spell that turn, create a 2/2 blue and black Zombie Rogue creature token.\nWhenever a Zombie you control enters, put a +1/+1 counter on it for each other Zombie that entered the battlefield under your control this turn.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "cb70a360-898e-443a-b053-38e35ea2baa2",
+  "name": "Emperor of Bones",
+  "price_t0": 1.31,
+  "type_line": "Creature \u2014 Skeleton Noble",
+  "ci": "B",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "At the beginning of combat on your turn, exile up to one target card from a graveyard.\n{1}{B}: Adapt 2.\nWhenever one or more +1/+1 counters are put on this creature, put a creature card exiled with this creature onto the battlefield under your control with a finality counter on it. It gains haste. S",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "d1d171de-1c6d-4fb9-817a-9c689c709f3d",
+  "name": "Shamanic Revelation",
+  "price_t0": 1.29,
+  "type_line": "Sorcery",
+  "ci": "G",
+  "cmc": 5.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Draw a card for each creature you control.\nFerocious \u2014 You gain 4 life for each creature you control with power 4 or greater.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3e44226b-51a2-4099-aff8-a5befab720cb",
+  "name": "Bristlebud Farmer",
+  "price_t0": 1.28,
+  "type_line": "Creature \u2014 Plant Druid",
+  "ci": "G",
+  "cmc": 4.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Trample\nWhen this creature enters, create two Food tokens. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever this creature attacks, you may sacrifice a Food. If you do, mill three cards. You may put a permanent card from among them into your hand.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "fb3defc0-c93a-4423-9ff9-c399f8a8ef1f",
+  "name": "Jadar, Ghoulcaller of Nephalia",
+  "price_t0": 1.27,
+  "type_line": "Legendary Creature \u2014 Human Wizard",
+  "ci": "B",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "At the beginning of your end step, if you control no creatures with decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "f1b26eb1-6337-42d6-a475-53ad6427f00f",
+  "name": "Flourishing Defenses",
+  "price_t0": 1.23,
+  "type_line": "Enchantment",
+  "ci": "G",
+  "cmc": 5.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever a -1/-1 counter is put on a creature, you may create a 1/1 green Elf Warrior creature token.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "022b42a6-ee0f-4080-b973-c1b68938c3be",
+  "name": "Phyrexian Dragon Engine",
+  "price_t0": 1.21,
+  "type_line": "Artifact Creature \u2014 Phyrexian Dragon",
+  "ci": "R",
+  "cmc": 3.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Double strike\nWhen this creature enters from your graveyard, you may discard your hand. If you do, draw three cards.\nUnearth {3}{R}{R}\n(Melds with Mishra, Claimed by Gix.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "16f75a65-d067-4f79-81b9-833c373cf4d2",
+  "name": "Cryptbreaker",
+  "price_t0": 1.2,
+  "type_line": "Creature \u2014 Zombie",
+  "ci": "B",
+  "cmc": 1.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "{1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.\nTap three untapped Zombies you control: You draw a card and you lose 1 life.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "a5a024a5-16a8-4083-9157-5905c5e96d76",
+  "name": "General Kudro of Drannith",
+  "price_t0": 1.19,
+  "type_line": "Legendary Creature \u2014 Human Soldier",
+  "ci": "BW",
+  "cmc": 3.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Other Humans you control get +1/+1.\nWhenever General Kudro or another Human you control enters, exile target card from an opponent's graveyard.\n{2}, Sacrifice two Humans: Destroy target creature with power 4 or greater.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "48054407-b5e1-431c-ad03-c12a31d0d9a8",
+  "name": "Sedris, the Traitor King",
+  "price_t0": 1.15,
+  "type_line": "Legendary Creature \u2014 Zombie Warrior",
+  "ci": "BRU",
+  "cmc": 6.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Each creature card in your graveyard has unearth {2}{B}. ({2}{B}: Return the card to the battlefield. The creature gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3a06f4c1-2af1-495f-914f-1ac4e26f87d4",
+  "name": "Widespread Brutality",
+  "price_t0": 1.12,
+  "type_line": "Sorcery",
+  "ci": "BR",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Amass Zombies 2, then the Army you amassed deals damage equal to its power to each non-Army creature. (To amass Zombies 2, put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "8fa0fe02-2452-4386-8e0c-165757b0f0a3",
+  "name": "Witch's Oven",
+  "price_t0": 1.1,
+  "type_line": "Artifact",
+  "ci": "C",
+  "cmc": 1.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "{T}, Sacrifice a creature: Create a Food token. If the sacrificed creature's toughness was 4 or greater, create two Food tokens instead. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3b5ff623-c44e-4f2d-8ab7-ee6b11f1deee",
+  "name": "Outcaster Trailblazer",
+  "price_t0": 1.09,
+  "type_line": "Creature \u2014 Human Druid",
+  "ci": "G",
+  "cmc": 3.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this creature enters, add one mana of any color.\nWhenever another creature you control with power 4 or greater enters, draw a card.\nPlot {2}{G} (You may pay {2}{G} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "428cc1cb-a491-4cc4-9436-28ee8acc37d6",
+  "name": "Broodstar",
+  "price_t0": 1.08,
+  "type_line": "Creature \u2014 Beast",
+  "ci": "U",
+  "cmc": 10.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying\nBroodstar's power and toughness are each equal to the number of artifacts you control.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "63c1dfcc-9d47-4dee-b4e6-1f50e716cf9e",
+  "name": "Intrepid Hero",
+  "price_t0": 1.08,
+  "type_line": "Creature \u2014 Human Soldier",
+  "ci": "W",
+  "cmc": 3.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "{T}: Destroy target creature with power 4 or greater.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "e4912bc3-bee9-4a2f-a13e-3a99018f8a65",
+  "name": "Drown in Ichor",
+  "price_t0": 1.08,
+  "type_line": "Sorcery",
+  "ci": "B",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Target creature gets -4/-4 until end of turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "01deabbb-af6a-4998-99a7-35b7cfa9ef77",
+  "name": "Dreadhorde Invasion",
+  "price_t0": 1.07,
+  "type_line": "Enchantment",
+  "ci": "B",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "At the beginning of your upkeep, you lose 1 life and amass Zombies 1. (Put a +1/+1 counter on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)\nWhenever a Zombie token you control with power 6 or greater attacks, it gains lif",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "e70ac420-8540-4a69-820f-ae3e0274ca1a",
+  "name": "Jugan Defends the Temple // Remnant of the Rising Star",
+  "price_t0": 1.05,
+  "type_line": "Enchantment \u2014 Saga // Enchantment Creature \u2014 Dragon Spirit",
+  "ci": "G",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": " // (As this Saga enters and after your draw step, add a lore counter.)\nI \u2014 Create a 1/1 green Human Monk creature token with \"{T}: Add {G}.\"\nII \u2014 Put a +1/+1 counter on each of up to two target creatures.\nIII \u2014 Exile this Saga, then return it to the battlefield transformed under your control. // Fl",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "0a0743b0-07c2-4e11-8b30-6b1b8156bdd0",
+  "name": "Geralf, Visionary Stitcher",
+  "price_t0": 1.02,
+  "type_line": "Legendary Creature \u2014 Human Wizard",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Zombies you control have flying.\n{U}, {T}, Sacrifice another nontoken creature: Create an X/X blue Zombie creature token, where X is the sacrificed creature's toughness.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "4f87eb3c-c261-4d92-a260-4b20daddb601",
+  "name": "Shaman of the Great Hunt",
+  "price_t0": 1.01,
+  "type_line": "Creature \u2014 Orc Shaman",
+  "ci": "GRU",
+  "cmc": 4.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Haste\nWhenever a creature you control deals combat damage to a player, put a +1/+1 counter on it.\nFerocious \u2014 {2}{G/U}{G/U}: Draw a card for each creature you control with power 4 or greater.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "b9f4f96b-6e54-4fe6-8df7-623e0fc72409",
+  "name": "Mentor of the Meek",
+  "price_t0": 1.0,
+  "type_line": "Creature \u2014 Human Soldier",
+  "ci": "W",
+  "cmc": 3.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "cffec16f-373b-43e7-a04c-4452987d7e02",
+  "name": "Ezuri, Stalker of Spheres",
+  "price_t0": 0.97,
+  "type_line": "Legendary Creature \u2014 Phyrexian Elf Warrior",
+  "ci": "GU",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When Ezuri enters, you may pay {3}. If you do, proliferate twice.\nWhenever you proliferate, draw a card.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "330f97ee-6bb2-4a4b-a8bc-411659dc4260",
+  "name": "Guildpact Informant",
+  "price_t0": 0.91,
+  "type_line": "Creature \u2014 Faerie Rogue",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Flying\nWhenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "55765934-07be-4f03-a2e8-8292c0b601ae",
+  "name": "Fatestitcher",
+  "price_t0": 0.91,
+  "type_line": "Creature \u2014 Zombie Wizard",
+  "ci": "U",
+  "cmc": 4.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "{T}: You may tap or untap another target permanent.\nUnearth {U} ({U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "af23d348-adc9-451e-af08-bf9b1986c591",
+  "name": "Planewide Celebration",
+  "price_t0": 0.91,
+  "type_line": "Sorcery",
+  "ci": "G",
+  "cmc": 7.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Choose four. You may choose the same mode more than once.\n\u2022 Create a 2/2 Citizen creature token that's all colors.\n\u2022 Return target permanent card from your graveyard to your hand.\n\u2022 Proliferate.\n\u2022 You gain 4 life.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "fab29bc7-1f0a-4df4-b8f1-c008ce5583d2",
+  "name": "Search for Glory",
+  "price_t0": 0.9,
+  "type_line": "Snow Sorcery",
+  "ci": "W",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Search your library for a snow permanent card, a legendary card, or a Saga card, reveal it, put it into your hand, then shuffle. You gain 1 life for each {S} spent to cast this spell. ({S} is mana from a snow source.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "40c88392-2aa7-4e12-86a4-8d680219e670",
+  "name": "Elspeth Conquers Death",
+  "price_t0": 0.89,
+  "type_line": "Enchantment \u2014 Saga",
+  "ci": "W",
+  "cmc": 5.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI \u2014 Exile target permanent an opponent controls with mana value 3 or greater.\nII \u2014 Noncreature spells your opponents cast cost {2} more to cast until your next turn.\nIII \u2014 Return target creature or planeswalker ",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "4bcf4f12-470e-4f73-a19a-643a20084e16",
+  "name": "Night of the Sweets' Revenge",
+  "price_t0": 0.89,
+  "type_line": "Enchantment",
+  "ci": "G",
+  "cmc": 4.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this enchantment enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nFoods you control have \"{T}: Add {G}.\"\n{5}{G}{G}, Sacrifice this enchantment: Creatures you control get +X/+X until end of turn, where X is the number of Foods you control. A",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "ca0cc02b-b106-4eca-9388-d4b48dd3be49",
+  "name": "Corpsejack Menace",
+  "price_t0": 0.89,
+  "type_line": "Creature \u2014 Fungus",
+  "ci": "BG",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on it instead.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "aefea339-8a0d-4531-8a62-afaecc88d078",
+  "name": "Scavenger's Talent",
+  "price_t0": 0.88,
+  "type_line": "Enchantment \u2014 Class",
+  "ci": "B",
+  "cmc": 1.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(Gain the next level as a sorcery to add its ability.)\nWhenever one or more creatures you control die, create a Food token. This ability triggers only once each turn.\n{1}{B}: Level 2\nWhenever you sacrifice a permanent, target player mills two cards.\n{2}{B}: Level 3\nAt the beginning of your end step,",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "c15bb7eb-aaaa-4468-9641-8f706d6137e8",
+  "name": "History of Benalia",
+  "price_t0": 0.83,
+  "type_line": "Enchantment \u2014 Saga",
+  "ci": "W",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II \u2014 Create a 2/2 white Knight creature token with vigilance.\nIII \u2014 Knights you control get +2/+1 until end of turn.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "6f4861f4-1b3b-4dbc-b55b-196075d0a693",
+  "name": "Ishkanah, Grafwidow",
+  "price_t0": 0.81,
+  "type_line": "Legendary Creature \u2014 Spider",
+  "ci": "BG",
+  "cmc": 5.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Reach\nDelirium \u2014 When Ishkanah enters, if there are four or more card types among cards in your graveyard, create three 1/2 green Spider creature tokens with reach.\n{6}{B}: Target opponent loses 1 life for each Spider you control.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "11173ad3-c007-478f-bce0-d756eac07ccb",
+  "name": "Phyrexian Scriptures",
+  "price_t0": 0.8,
+  "type_line": "Enchantment \u2014 Saga",
+  "ci": "B",
+  "cmc": 4.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI \u2014 Put a +1/+1 counter on up to one target creature. That creature becomes an artifact in addition to its other types.\nII \u2014 Destroy all nonartifact creatures.\nIII \u2014 Exile all opponents' graveyards.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "62a3f892-11cf-4064-8186-381ae0f9aa23",
+  "name": "Serum Tank",
+  "price_t0": 0.79,
+  "type_line": "Artifact",
+  "ci": "C",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever this artifact or another artifact enters, put a charge counter on this artifact.\n{3}, {T}, Remove a charge counter from this artifact: Draw a card.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "22113051-c971-4108-953b-95356d21323a",
+  "name": "Ox of Agonas",
+  "price_t0": 0.78,
+  "type_line": "Creature \u2014 Ox",
+  "ci": "R",
+  "cmc": 5.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this creature enters, discard your hand, then draw three cards.\nEscape\u2014{R}{R}, Exile eight other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with a +1/+1 counter on it.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "faf296b0-59e5-4ec9-9912-e5e21c0ce9f5",
+  "name": "Elspeth, Sun's Nemesis",
+  "price_t0": 0.78,
+  "type_line": "Legendary Planeswalker \u2014 Elspeth",
+  "ci": "W",
+  "cmc": 4.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "\u22121: Up to two target creatures you control each get +2/+1 until end of turn.\n\u22122: Create two 1/1 white Human Soldier creature tokens.\n\u22123: You gain 5 life.\nEscape\u2014{4}{W}{W}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "fca2fcab-4f17-448d-bf6d-f6c913159df8",
+  "name": "Where Ancients Tread",
+  "price_t0": 0.78,
+  "type_line": "Enchantment",
+  "ci": "R",
+  "cmc": 5.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever a creature you control with power 5 or greater enters, you may have this enchantment deal 5 damage to any target.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "089d91cf-ed7a-4859-8967-cad975a5127e",
+  "name": "Empty the Pits",
+  "price_t0": 0.76,
+  "type_line": "Instant",
+  "ci": "B",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nCreate X tapped 2/2 black Zombie creature tokens.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3807e6fe-0555-4b09-aef2-efd58abaf669",
+  "name": "Undead Alchemist",
+  "price_t0": 0.74,
+  "type_line": "Creature \u2014 Zombie",
+  "ci": "U",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "If a Zombie you control would deal combat damage to a player, instead that player mills that many cards.\nWhenever a creature card is put into an opponent's graveyard from their library, exile that card and create a 2/2 black Zombie creature token.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "649e7237-b38b-43e9-83f4-763751fb1bea",
+  "name": "Polukranos, Unchained",
+  "price_t0": 0.74,
+  "type_line": "Legendary Creature \u2014 Zombie Hydra",
+  "ci": "BG",
+  "cmc": 4.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Polukranos enters with six +1/+1 counters on it. It escapes with twelve +1/+1 counters on it instead.\nIf damage would be dealt to Polukranos while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from it.\n{1}{B}{G}: Polukranos fights another target creature.\nEsca",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "6f0c6876-dcae-46e5-8c62-6929733c3525",
+  "name": "Feasting Troll King",
+  "price_t0": 0.74,
+  "type_line": "Creature \u2014 Troll Noble",
+  "ci": "G",
+  "cmc": 6.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Vigilance, trample\nWhen this creature enters, if you cast it from your hand, create three Food tokens. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice three Foods: Return this card from your graveyard to the battlefield. Activate only during your turn.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "1efe485e-6874-4f4c-b981-e10f41670865",
+  "name": "Kiora, Behemoth Beckoner",
+  "price_t0": 0.73,
+  "type_line": "Legendary Planeswalker \u2014 Kiora",
+  "ci": "GU",
+  "cmc": 3.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever a creature you control with power 4 or greater enters, draw a card.\n\u22121: Untap target permanent.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "49d64ecb-3a4f-4013-9a34-8b1539a91e96",
+  "name": "Tezzeret the Schemer",
+  "price_t0": 0.73,
+  "type_line": "Legendary Planeswalker \u2014 Tezzeret",
+  "ci": "BU",
+  "cmc": 4.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "+1: Create a colorless artifact token named Etherium Cell with \"{T}, Sacrifice this token: Add one mana of any color.\"\n\u22122: Target creature gets +X/-X until end of turn, where X is the number of artifacts you control.\n\u22127: You get an emblem with \"At the beginning of combat on your turn, target artifac",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "a2fe5937-212c-4e71-8d6e-f408b38100aa",
+  "name": "Conclave Mentor",
+  "price_t0": 0.73,
+  "type_line": "Creature \u2014 Centaur Cleric",
+  "ci": "GW",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on that creature instead.\nWhen this creature dies, you gain life equal to its power.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "0ad44727-41c3-471c-b038-1bf43c5f296a",
+  "name": "Core Prowler",
+  "price_t0": 0.71,
+  "type_line": "Artifact Creature \u2014 Phyrexian Horror",
+  "ci": "C",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhen this creature dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "5b8be856-c08d-4356-925d-fce843565189",
+  "name": "Hidetsugu Consumes All // Vessel of the All-Consuming",
+  "price_t0": 0.67,
+  "type_line": "Enchantment \u2014 Saga // Enchantment Creature \u2014 Ogre Shaman",
+  "ci": "BR",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": " // (As this Saga enters and after your draw step, add a lore counter.)\nI \u2014 Destroy each nonland permanent with mana value 1 or less.\nII \u2014 Exile all graveyards.\nIII \u2014 Exile this Saga, then return it to the battlefield transformed under your control. // Trample\nWhenever this creature deals damage, pu",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "13279222-422d-4447-9451-2463b0c714c6",
+  "name": "Garruk's Packleader",
+  "price_t0": 0.65,
+  "type_line": "Creature \u2014 Beast",
+  "ci": "G",
+  "cmc": 5.0,
+  "hooks": [
+   "Ferocious (power 4+ matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever another creature you control with power 3 or greater enters, you may draw a card.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "181e6b3e-c33e-49e7-acb8-67473289a856",
+  "name": "Master of Etherium",
+  "price_t0": 0.65,
+  "type_line": "Artifact Creature \u2014 Vedalken Wizard",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Master of Etherium's power and toughness are each equal to the number of artifacts you control.\nOther artifact creatures you control get +1/+1.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "93d0e129-e3b5-4aff-9e50-f34771ed00ff",
+  "name": "Fathom Mage",
+  "price_t0": 0.64,
+  "type_line": "Creature \u2014 Human Wizard",
+  "ci": "GU",
+  "cmc": 4.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever a +1/+1 counter is put on this creature, you may draw a card.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "28778958-a1f9-4fea-b551-c193d1257f18",
+  "name": "Open the Graves",
+  "price_t0": 0.62,
+  "type_line": "Enchantment",
+  "ci": "B",
+  "cmc": 5.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Whenever a nontoken creature you control dies, create a 2/2 black Zombie creature token.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "339c39d9-7e10-458e-b602-4f0550840436",
+  "name": "Platoon Dispenser",
+  "price_t0": 0.62,
+  "type_line": "Artifact Creature \u2014 Construct",
+  "ci": "W",
+  "cmc": 5.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "At the beginning of your end step, if you control two or more other creatures, draw a card.\n{3}{W}: Create a 1/1 colorless Soldier artifact creature token.\nUnearth {2}{W}{W}",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "aa9a45a5-0250-465b-962e-f2d45dea26f9",
+  "name": "Scroll of Isildur",
+  "price_t0": 0.62,
+  "type_line": "Enchantment \u2014 Saga",
+  "ci": "U",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI \u2014 Gain control of up to one target artifact for as long as you control this Saga. The Ring tempts you.\nII \u2014 Tap up to two target creatures. Put a stun counter on each of them.\nIII \u2014 Draw a card for each tapped",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "d5b80895-621a-40df-bf48-6c7295658f21",
+  "name": "Cankerbloom",
+  "price_t0": 0.62,
+  "type_line": "Creature \u2014 Phyrexian Fungus",
+  "ci": "G",
+  "cmc": 2.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "{1}, Sacrifice this creature: Choose one \u2014\n\u2022 Destroy target artifact.\n\u2022 Destroy target enchantment.\n\u2022 Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "ee4b7aca-31dd-4369-8e85-b300892b9b41",
+  "name": "Perennial Behemoth",
+  "price_t0": 0.61,
+  "type_line": "Artifact Creature \u2014 Beast",
+  "ci": "G",
+  "cmc": 5.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "You may play lands from your graveyard.\nUnearth {G}{G} ({G}{G}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "0998768a-1632-4da1-8310-352582501c4b",
+  "name": "Rise of the Dread Marn",
+  "price_t0": 0.59,
+  "type_line": "Instant",
+  "ci": "B",
+  "cmc": 3.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Create X 2/2 black Zombie Berserker creature tokens, where X is the number of nontoken creatures that died this turn.\nForetell {B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "3d2bd4f6-174d-411a-b930-9161aeefd33a",
+  "name": "Tinybones Joins Up",
+  "price_t0": 0.58,
+  "type_line": "Legendary Enchantment",
+  "ci": "B",
+  "cmc": 1.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When Tinybones Joins Up enters, any number of target players each discard a card.\nWhenever a legendary creature you control enters, any number of target players each mill a card and lose 1 life.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "f5c2b700-da52-4436-b234-e32ba7759e17",
+  "name": "Dark Salvation",
+  "price_t0": 0.58,
+  "type_line": "Sorcery",
+  "ci": "B",
+  "cmc": 1.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "Target player creates X 2/2 black Zombie creature tokens, then up to one target creature gets -1/-1 until end of turn for each Zombie that player controls.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "9103f01f-e60b-4cda-9102-edc4aef74cc3",
+  "name": "Necromancer's Covenant",
+  "price_t0": 0.57,
+  "type_line": "Enchantment",
+  "ci": "BW",
+  "cmc": 6.0,
+  "hooks": [
+   "Amass (Army / +1+1 counters / proliferate)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this enchantment enters, exile all creature cards from target player's graveyard, then create a 2/2 black Zombie creature token for each card exiled this way.\nZombies you control have lifelink.",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "edf459c0-53e4-47e8-8098-105656f9b49c",
+  "name": "Kederekt Leviathan",
+  "price_t0": 0.55,
+  "type_line": "Creature \u2014 Leviathan",
+  "ci": "U",
+  "cmc": 8.0,
+  "hooks": [
+   "Recruit (loot / discard-matters)"
+  ],
+  "formats": [
+   "modern",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": "When this creature enters, return all other nonland permanents to their owners' hands.\nUnearth {6}{U} ({6}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "score": 2.0
+ },
+ {
+  "oracle_id": "9d9b52b2-2edc-4f7f-a8d9-e024b1398847",
+  "name": "The Restoration of Eiganjo // Architect of Restoration",
+  "price_t0": 0.54,
+  "type_line": "Enchantment \u2014 Saga // Enchantment Creature \u2014 Fox Monk",
+  "ci": "W",
+  "cmc": 3.0,
+  "hooks": [
+   "Storied (artifacts/legends/Sagas matter)"
+  ],
+  "formats": [
+   "modern",
+   "pioneer",
+   "legacy",
+   "vintage"
+  ],
+  "n_hooks": 1,
+  "text": " // (As this Saga enters and after your draw step, add a lore counter.)\nI \u2014 Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.\nII \u2014 You may discard a card. When you do, return target permanent card with mana value 2 or less from your graveyard to the battlef",
+  "score": 2.0
+ }
+]

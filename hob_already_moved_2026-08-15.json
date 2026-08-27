@@ -1,0 +1,978 @@
+{
+ "generated": "2026-08-27",
+ "generated_by": "Cowork read-only verification run (NOT the Code artifact of record)",
+ "spec": "REL>=50% AND ABS>=$0.25 between 2026-08-06 and 2026-08-15; usd<$3.00 non-NULL at t0; set_code != hob",
+ "n": 97,
+ "cards": [
+  {
+   "oracle_id": "b543bfa2-0174-4dd8-9ee6-09b92fb44934",
+   "name": "Prime Speaker Vannifar",
+   "p0": 2.15,
+   "p1": 18.43,
+   "abs_delta": 16.28,
+   "rel_delta": 7.5721,
+   "set_code": "rna",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "5554db95-9676-4c24-b82a-8173513d7927",
+   "name": "Fisk Tower",
+   "p0": 0.17,
+   "p1": 1.02,
+   "abs_delta": 0.85,
+   "rel_delta": 5.0,
+   "set_code": "msh",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "4d165c0f-3e40-45ad-92a1-53b13c07b34d",
+   "name": "Knucklebone Witch",
+   "p0": 2.29,
+   "p1": 11.85,
+   "abs_delta": 9.56,
+   "rel_delta": 4.1747,
+   "set_code": "lrw",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "74d85903-6404-41d9-bc00-81c6b2f61bb0",
+   "name": "Armored Skaab",
+   "p0": 0.11,
+   "p1": 0.42,
+   "abs_delta": 0.31,
+   "rel_delta": 2.8182,
+   "set_code": "isd",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "1232c461-643c-40a3-901e-09b665f817da",
+   "name": "Noxious Newt",
+   "p0": 0.32,
+   "p1": 1.09,
+   "abs_delta": 0.77,
+   "rel_delta": 2.4062,
+   "set_code": "sos",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "dfec65a0-6fb6-463d-aa62-e84a427db217",
+   "name": "Arahbo, the First Fang",
+   "p0": 0.75,
+   "p1": 2.4,
+   "abs_delta": 1.65,
+   "rel_delta": 2.2,
+   "set_code": "fdn",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "169918f0-a29d-429a-b236-ecc4d5cf028f",
+   "name": "Tom van de Logt Bio (2001)",
+   "p0": 0.72,
+   "p1": 2.09,
+   "abs_delta": 1.37,
+   "rel_delta": 1.9028,
+   "set_code": "wc01",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "fc50e254-71bc-46b3-93e6-c6eb820a3473",
+   "name": "Bloatfly Swarm",
+   "p0": 0.68,
+   "p1": 1.75,
+   "abs_delta": 1.07,
+   "rel_delta": 1.5735,
+   "set_code": "pip",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "40f664d8-4c73-44aa-8fb1-d38771a42520",
+   "name": "Mysterio, Master of Illusion",
+   "p0": 0.28,
+   "p1": 0.68,
+   "abs_delta": 0.4,
+   "rel_delta": 1.4286,
+   "set_code": "spm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "34493cf5-7586-48ef-806d-57273b2ab034",
+   "name": "Avengers Disassembled",
+   "p0": 0.94,
+   "p1": 2.27,
+   "abs_delta": 1.33,
+   "rel_delta": 1.4149,
+   "set_code": "msh",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "058917c1-21ab-488a-9f9c-591c55f3c596",
+   "name": "Diabolic Edict",
+   "p0": 0.23,
+   "p1": 0.55,
+   "abs_delta": 0.32,
+   "rel_delta": 1.3913,
+   "set_code": "mh1",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "7fd2beb8-f823-4723-beec-e59b62127490",
+   "name": "Magda, the Hoardmaster",
+   "p0": 1.17,
+   "p1": 2.75,
+   "abs_delta": 1.58,
+   "rel_delta": 1.3504,
+   "set_code": "otj",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "5e6faa98-cf55-430d-87ce-8085f68aa20a",
+   "name": "Price of Freedom",
+   "p0": 0.39,
+   "p1": 0.9,
+   "abs_delta": 0.51,
+   "rel_delta": 1.3077,
+   "set_code": "tla",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "3509171e-8d7d-4e9e-97a1-58e6c7d225ed",
+   "name": "Summon: Fenrir",
+   "p0": 0.3,
+   "p1": 0.67,
+   "abs_delta": 0.37,
+   "rel_delta": 1.2333,
+   "set_code": "fin",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "4709f11c-aef8-45ac-b2bf-e640c568dfac",
+   "name": "Mayhem Devil",
+   "p0": 0.29,
+   "p1": 0.64,
+   "abs_delta": 0.35,
+   "rel_delta": 1.2069,
+   "set_code": "eoc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "3918eaa7-5a34-4d6a-be93-a95e733d041b",
+   "name": "Merchant of Venom",
+   "p0": 0.27,
+   "p1": 0.59,
+   "abs_delta": 0.32,
+   "rel_delta": 1.1852,
+   "set_code": "soc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "c27b771d-b5ec-459a-a101-f078cb8d0184",
+   "name": "Contaminated Aquifer",
+   "p0": 0.3,
+   "p1": 0.65,
+   "abs_delta": 0.35,
+   "rel_delta": 1.1667,
+   "set_code": "tdc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "a08f79b7-d66f-47da-9670-afd7409c0c5c",
+   "name": "Rydia, Summoner of Mist",
+   "p0": 0.28,
+   "p1": 0.6,
+   "abs_delta": 0.32,
+   "rel_delta": 1.1429,
+   "set_code": "fin",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "a4fc174e-7fa6-41a8-ae03-255f226840f9",
+   "name": "Billiard Room",
+   "p0": 0.3,
+   "p1": 0.64,
+   "abs_delta": 0.34,
+   "rel_delta": 1.1333,
+   "set_code": "clu",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "d5770b0f-4493-42e9-a2d7-0e74a28da4ba",
+   "name": "The Earth King",
+   "p0": 1.1,
+   "p1": 2.31,
+   "abs_delta": 1.21,
+   "rel_delta": 1.1,
+   "set_code": "tla",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "16aba9af-7a12-4c3d-87eb-06278921cb7c",
+   "name": "Merfolk Sovereign",
+   "p0": 0.34,
+   "p1": 0.71,
+   "abs_delta": 0.37,
+   "rel_delta": 1.0882,
+   "set_code": "lcc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "f8536726-993b-4100-918c-e3c7177d4c65",
+   "name": "Spectral Denial",
+   "p0": 0.3,
+   "p1": 0.62,
+   "abs_delta": 0.32,
+   "rel_delta": 1.0667,
+   "set_code": "tdm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "f2a54e85-dd8b-462c-a811-c9553dc349a5",
+   "name": "Bloodline Necromancer",
+   "p0": 0.31,
+   "p1": 0.64,
+   "abs_delta": 0.33,
+   "rel_delta": 1.0645,
+   "set_code": "lcc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "0f5f6f3e-1b3c-43e2-b11d-bd454366845c",
+   "name": "Bronzebeak Foragers",
+   "p0": 0.45,
+   "p1": 0.92,
+   "abs_delta": 0.47,
+   "rel_delta": 1.0444,
+   "set_code": "lcc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "cb806239-32bf-4850-be65-239444c347a5",
+   "name": "Iname, Life Aspect",
+   "p0": 0.45,
+   "p1": 0.9,
+   "abs_delta": 0.45,
+   "rel_delta": 1.0,
+   "set_code": "chk",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "e5fcbbaf-9431-4fa8-ac11-12ace1f2054c",
+   "name": "Become the Avalanche",
+   "p0": 0.33,
+   "p1": 0.65,
+   "abs_delta": 0.32,
+   "rel_delta": 0.9697,
+   "set_code": "tdc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "eff0a1ad-ecc6-416f-a4ae-96b26cd8a905",
+   "name": "The Elderspell",
+   "p0": 0.33,
+   "p1": 0.65,
+   "abs_delta": 0.32,
+   "rel_delta": 0.9697,
+   "set_code": "war",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "56314980-5f18-4b93-a9a0-6002ee8a880c",
+   "name": "Shriekwood Devourer",
+   "p0": 0.35,
+   "p1": 0.68,
+   "abs_delta": 0.33,
+   "rel_delta": 0.9429,
+   "set_code": "dsc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "cb91e842-9f06-4863-a328-2cabe1bcfe27",
+   "name": "Ballroom",
+   "p0": 0.35,
+   "p1": 0.68,
+   "abs_delta": 0.33,
+   "rel_delta": 0.9429,
+   "set_code": "clu",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "c5f52c7f-5dba-4d4c-8acc-068732964031",
+   "name": "Monstrosity of the Lake",
+   "p0": 0.34,
+   "p1": 0.66,
+   "abs_delta": 0.32,
+   "rel_delta": 0.9412,
+   "set_code": "ltc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "f0ef48e1-c3d7-4ce2-8f7c-653342778cae",
+   "name": "Strong, the Brutish Thespian",
+   "p0": 0.34,
+   "p1": 0.66,
+   "abs_delta": 0.32,
+   "rel_delta": 0.9412,
+   "set_code": "pip",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "7fb88a5d-9b72-4da9-ade4-d09cadd7e1cb",
+   "name": "Nuka-Nuke Launcher",
+   "p0": 0.35,
+   "p1": 0.66,
+   "abs_delta": 0.31,
+   "rel_delta": 0.8857,
+   "set_code": "pip",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "a52a06aa-56fc-4845-bbcd-a54f16369b34",
+   "name": "Timeless Witness",
+   "p0": 0.35,
+   "p1": 0.66,
+   "abs_delta": 0.31,
+   "rel_delta": 0.8857,
+   "set_code": "tdc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "fb2d7c3d-b68f-410e-9a73-cfcbfe702ade",
+   "name": "Ashcloud Phoenix",
+   "p0": 0.33,
+   "p1": 0.62,
+   "abs_delta": 0.29,
+   "rel_delta": 0.8788,
+   "set_code": "mkc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "40544d12-0391-4a61-af95-9b8ec01ed8fc",
+   "name": "Vernal Fen",
+   "p0": 0.54,
+   "p1": 1.01,
+   "abs_delta": 0.47,
+   "rel_delta": 0.8704,
+   "set_code": "soc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "f1e03d99-024a-430b-9342-ffd2268bd103",
+   "name": "Mariposa Military Base",
+   "p0": 0.35,
+   "p1": 0.65,
+   "abs_delta": 0.3,
+   "rel_delta": 0.8571,
+   "set_code": "pip",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "357ed28b-899f-404b-94ff-6fb2ef81d87b",
+   "name": "Alchemist's Refuge",
+   "p0": 0.38,
+   "p1": 0.7,
+   "abs_delta": 0.32,
+   "rel_delta": 0.8421,
+   "set_code": "soc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "8a1e8435-16f2-475b-a8a9-7b9f0cf4594a",
+   "name": "Gerrard, Weatherlight Hero",
+   "p0": 0.44,
+   "p1": 0.81,
+   "abs_delta": 0.37,
+   "rel_delta": 0.8409,
+   "set_code": "c19",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "0be907b2-54f9-4c8c-b6af-7c0093892e42",
+   "name": "Curiosity Crafter",
+   "p0": 0.36,
+   "p1": 0.66,
+   "abs_delta": 0.3,
+   "rel_delta": 0.8333,
+   "set_code": "soc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "ed202f1d-3511-45f4-bfbc-e6b76d4311d1",
+   "name": "The Valeyard",
+   "p0": 0.4,
+   "p1": 0.73,
+   "abs_delta": 0.33,
+   "rel_delta": 0.825,
+   "set_code": "who",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "ce6b6869-e4d7-4156-b66d-57fc224e4b20",
+   "name": "Palani's Hatcher",
+   "p0": 0.85,
+   "p1": 1.55,
+   "abs_delta": 0.7,
+   "rel_delta": 0.8235,
+   "set_code": "lci",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "80e9a42e-f4f4-4bfc-91a2-ad124737dca2",
+   "name": "Deep Forest Hermit",
+   "p0": 0.61,
+   "p1": 1.11,
+   "abs_delta": 0.5,
+   "rel_delta": 0.8197,
+   "set_code": "mh1",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "d0ecea04-9768-4b09-8718-dd59135251e3",
+   "name": "Harold and Bob, First Numens",
+   "p0": 0.37,
+   "p1": 0.67,
+   "abs_delta": 0.3,
+   "rel_delta": 0.8108,
+   "set_code": "pip",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "4d60dae0-7be4-4859-99ac-781a27bcfd93",
+   "name": "Thickest in the Thicket",
+   "p0": 0.41,
+   "p1": 0.74,
+   "abs_delta": 0.33,
+   "rel_delta": 0.8049,
+   "set_code": "blc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "3dc71e16-b935-4ad7-b3f7-945ac2c179a7",
+   "name": "Chrome Dome",
+   "p0": 0.87,
+   "p1": 1.57,
+   "abs_delta": 0.7,
+   "rel_delta": 0.8046,
+   "set_code": "tmt",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "10d8f29a-d483-4f06-bc13-d41d62847ffe",
+   "name": "Senator Peacock",
+   "p0": 0.4,
+   "p1": 0.72,
+   "abs_delta": 0.32,
+   "rel_delta": 0.8,
+   "set_code": "clu",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "fbfd7f38-be9a-49bf-8769-79e1e7e8dfdc",
+   "name": "Combat Research",
+   "p0": 0.65,
+   "p1": 1.17,
+   "abs_delta": 0.52,
+   "rel_delta": 0.8,
+   "set_code": "dmu",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "3d4bec90-7bbc-4385-a2b8-303c7a8d0a0f",
+   "name": "Virulent Emissary",
+   "p0": 1.02,
+   "p1": 1.82,
+   "abs_delta": 0.8,
+   "rel_delta": 0.7843,
+   "set_code": "ecl",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "4b8736e2-fc41-4a25-bb6c-7351afc40981",
+   "name": "Pensive Professor",
+   "p0": 0.41,
+   "p1": 0.73,
+   "abs_delta": 0.32,
+   "rel_delta": 0.7805,
+   "set_code": "sos",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "e1976b6c-7e43-4f4a-b082-f95495a1b260",
+   "name": "Singularity Rupture",
+   "p0": 0.41,
+   "p1": 0.73,
+   "abs_delta": 0.32,
+   "rel_delta": 0.7805,
+   "set_code": "eoe",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "f955bc96-d602-4142-a9a2-87009cc7028c",
+   "name": "Awakening Zone",
+   "p0": 0.4,
+   "p1": 0.71,
+   "abs_delta": 0.31,
+   "rel_delta": 0.775,
+   "set_code": "soc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "ffe13100-99dd-41e3-82ba-eaead6fd0113",
+   "name": "Rootcast Apprenticeship",
+   "p0": 0.44,
+   "p1": 0.78,
+   "abs_delta": 0.34,
+   "rel_delta": 0.7727,
+   "set_code": "blc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "2b76f9e9-cd28-4eaf-8674-215c34263f96",
+   "name": "Return of the Wildspeaker",
+   "p0": 2.26,
+   "p1": 3.99,
+   "abs_delta": 1.73,
+   "rel_delta": 0.7655,
+   "set_code": "ecc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "05c7d88d-c081-411b-a530-969b5816d792",
+   "name": "Kill! Maim! Burn!",
+   "p0": 0.38,
+   "p1": 0.67,
+   "abs_delta": 0.29,
+   "rel_delta": 0.7632,
+   "set_code": "40k",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "926d52a5-4db1-46ce-9567-17c28bf56ae7",
+   "name": "Weftstalker Ardent",
+   "p0": 0.92,
+   "p1": 1.62,
+   "abs_delta": 0.7,
+   "rel_delta": 0.7609,
+   "set_code": "eoe",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "71d785a9-ddc8-472e-a778-a551b444a4bd",
+   "name": "Selfless Spirit",
+   "p0": 0.41,
+   "p1": 0.72,
+   "abs_delta": 0.31,
+   "rel_delta": 0.7561,
+   "set_code": "soc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "5ad8963b-8091-4787-9147-20a1fe7bf0fb",
+   "name": "The Wondrous Wasp",
+   "p0": 0.77,
+   "p1": 1.35,
+   "abs_delta": 0.58,
+   "rel_delta": 0.7532,
+   "set_code": "msh",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "afacc200-16ff-40f3-9d43-268438131d24",
+   "name": "Kellan, the Kid",
+   "p0": 1.01,
+   "p1": 1.76,
+   "abs_delta": 0.75,
+   "rel_delta": 0.7426,
+   "set_code": "otj",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "1f266fa4-6667-49db-9d24-dfbabf1449ca",
+   "name": "Uchuulon",
+   "p0": 2.52,
+   "p1": 4.36,
+   "abs_delta": 1.84,
+   "rel_delta": 0.7302,
+   "set_code": "clb",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "4eedf21c-0ad1-48da-a9fe-2ffdbf8371e9",
+   "name": "Pain for All",
+   "p0": 0.74,
+   "p1": 1.28,
+   "abs_delta": 0.54,
+   "rel_delta": 0.7297,
+   "set_code": "eoe",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "cdf41cf4-4e77-453d-be5b-0abbbd358934",
+   "name": "Castle Vantress",
+   "p0": 0.37,
+   "p1": 0.64,
+   "abs_delta": 0.27,
+   "rel_delta": 0.7297,
+   "set_code": "dsc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "be5138fd-3e92-42b9-93c5-311e66bd443f",
+   "name": "Perennation",
+   "p0": 0.46,
+   "p1": 0.79,
+   "abs_delta": 0.33,
+   "rel_delta": 0.7174,
+   "set_code": "tdm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "9f6d6e90-7462-46e5-bf2f-725b4badc394",
+   "name": "Gathering Stone",
+   "p0": 0.58,
+   "p1": 0.99,
+   "abs_delta": 0.41,
+   "rel_delta": 0.7069,
+   "set_code": "ecl",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "3ecaefc8-ead2-47a3-a7ea-b030faab65a7",
+   "name": "Quirion Ranger",
+   "p0": 1.47,
+   "p1": 2.5,
+   "abs_delta": 1.03,
+   "rel_delta": 0.7007,
+   "set_code": "mh2",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "68418069-f615-40ef-ae0d-764192acae00",
+   "name": "Krenko, Mob Boss",
+   "p0": 1.67,
+   "p1": 2.84,
+   "abs_delta": 1.17,
+   "rel_delta": 0.7006,
+   "set_code": "fdn",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "0ba3b1e0-1790-4247-93ab-72a43e8fb580",
+   "name": "Wizard Replica",
+   "p0": 0.4,
+   "p1": 0.68,
+   "abs_delta": 0.28,
+   "rel_delta": 0.7,
+   "set_code": "hop",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "a4630da0-fe9b-4ead-9621-eac4b7825c35",
+   "name": "Wash Away",
+   "p0": 0.52,
+   "p1": 0.88,
+   "abs_delta": 0.36,
+   "rel_delta": 0.6923,
+   "set_code": "vow",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "529178e8-425e-4d59-948c-ca7d0663f6ff",
+   "name": "Mikey & Don, Party Planners",
+   "p0": 0.38,
+   "p1": 0.64,
+   "abs_delta": 0.26,
+   "rel_delta": 0.6842,
+   "set_code": "tmt",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "a79d2fc8-467f-464d-9e73-2dae4b059628",
+   "name": "Ayula, Queen Among Bears",
+   "p0": 1.78,
+   "p1": 2.98,
+   "abs_delta": 1.2,
+   "rel_delta": 0.6742,
+   "set_code": "mh1",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "1b26a54f-6c27-4940-b77e-2a66175c5eff",
+   "name": "Grasp of Fate",
+   "p0": 0.5,
+   "p1": 0.83,
+   "abs_delta": 0.33,
+   "rel_delta": 0.66,
+   "set_code": "cmm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "eda16b31-33db-4ad2-901a-80fbe6273733",
+   "name": "Requiting Hex",
+   "p0": 0.47,
+   "p1": 0.78,
+   "abs_delta": 0.31,
+   "rel_delta": 0.6596,
+   "set_code": "ecl",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "35e2f82e-7ca3-4a92-9134-b7999eef5337",
+   "name": "Mana Sculpt",
+   "p0": 0.97,
+   "p1": 1.6,
+   "abs_delta": 0.63,
+   "rel_delta": 0.6495,
+   "set_code": "sos",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "7351fca5-8672-4ba3-a015-bd4b6b289efc",
+   "name": "Maximum Carnage",
+   "p0": 0.53,
+   "p1": 0.87,
+   "abs_delta": 0.34,
+   "rel_delta": 0.6415,
+   "set_code": "spm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "e07297c7-83bc-4162-bbb1-362bc737efe0",
+   "name": "Open the Way",
+   "p0": 0.61,
+   "p1": 0.98,
+   "abs_delta": 0.37,
+   "rel_delta": 0.6066,
+   "set_code": "soc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "ce19b337-9266-471d-bec3-49eb7f0e62ac",
+   "name": "Selfless Safewright",
+   "p0": 0.52,
+   "p1": 0.83,
+   "abs_delta": 0.31,
+   "rel_delta": 0.5962,
+   "set_code": "ecl",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "3dfb006f-6620-4602-ac3c-d40a5a15a981",
+   "name": "The Council of Four",
+   "p0": 2.4,
+   "p1": 3.81,
+   "abs_delta": 1.41,
+   "rel_delta": 0.5875,
+   "set_code": "clb",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "e1b6cc44-41b6-43d0-9fe9-722cebb1c47b",
+   "name": "Liliana, Death Wielder",
+   "p0": 0.46,
+   "p1": 0.73,
+   "abs_delta": 0.27,
+   "rel_delta": 0.587,
+   "set_code": "ecc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "983caa3f-7089-4e66-825d-4086a5adb9bb",
+   "name": "Delay",
+   "p0": 2.44,
+   "p1": 3.85,
+   "abs_delta": 1.41,
+   "rel_delta": 0.5779,
+   "set_code": "tsr",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "28f3c157-e004-4fd3-9302-f18ab0bf18ed",
+   "name": "Adorned Pouncer",
+   "p0": 1.48,
+   "p1": 2.33,
+   "abs_delta": 0.85,
+   "rel_delta": 0.5743,
+   "set_code": "thou",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "fbfef028-b10c-4ade-9503-d9af5b0c211b",
+   "name": "Toph, the First Metalbender",
+   "p0": 1.63,
+   "p1": 2.56,
+   "abs_delta": 0.93,
+   "rel_delta": 0.5706,
+   "set_code": "tla",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "fd335b2f-e6a2-45ac-949e-a67278b21cb6",
+   "name": "Tinybones, Bauble Burglar",
+   "p0": 1.12,
+   "p1": 1.75,
+   "abs_delta": 0.63,
+   "rel_delta": 0.5625,
+   "set_code": "fdn",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "7555c429-5f2d-4171-b6b0-8e3c8da7f314",
+   "name": "Satoru, the Infiltrator",
+   "p0": 0.59,
+   "p1": 0.92,
+   "abs_delta": 0.33,
+   "rel_delta": 0.5593,
+   "set_code": "otj",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "e510eaaf-6497-480f-baa8-f4796b5f1086",
+   "name": "Whelming Wave",
+   "p0": 1.18,
+   "p1": 1.84,
+   "abs_delta": 0.66,
+   "rel_delta": 0.5593,
+   "set_code": "cmr",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "a814d4c7-2ec0-4278-8704-23b39dcead4e",
+   "name": "Howling Moon",
+   "p0": 1.66,
+   "p1": 2.58,
+   "abs_delta": 0.92,
+   "rel_delta": 0.5542,
+   "set_code": "vow",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0",
+   "name": "Clarion Conqueror",
+   "p0": 1.25,
+   "p1": 1.93,
+   "abs_delta": 0.68,
+   "rel_delta": 0.544,
+   "set_code": "tdm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "997bdec5-f67b-4822-a3ba-c636e2685e8a",
+   "name": "Cruel Somnophage // Can't Wake Up",
+   "p0": 0.94,
+   "p1": 1.45,
+   "abs_delta": 0.51,
+   "rel_delta": 0.5426,
+   "set_code": "woe",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "57f39ce2-ecbb-4262-8140-03aba5c4303f",
+   "name": "Raph & Leo, Sibling Rivals",
+   "p0": 0.65,
+   "p1": 1.0,
+   "abs_delta": 0.35,
+   "rel_delta": 0.5385,
+   "set_code": "tmt",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "af38d683-77a3-4599-ad2a-1c293ae01d45",
+   "name": "Scuzzback Scrounger",
+   "p0": 0.65,
+   "p1": 1.0,
+   "abs_delta": 0.35,
+   "rel_delta": 0.5385,
+   "set_code": "ecl",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "dc857129-533c-41d1-8e8b-1c0443030d69",
+   "name": "Day of Black Sun",
+   "p0": 0.91,
+   "p1": 1.4,
+   "abs_delta": 0.49,
+   "rel_delta": 0.5385,
+   "set_code": "tla",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "48220e6c-5752-46e0-9b7f-f0eef274d929",
+   "name": "Star of Extinction",
+   "p0": 1.8,
+   "p1": 2.76,
+   "abs_delta": 0.96,
+   "rel_delta": 0.5333,
+   "set_code": "cmm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "c9fe1383-1331-4a58-a45a-3320250221a9",
+   "name": "Woodland Cemetery",
+   "p0": 0.6,
+   "p1": 0.92,
+   "abs_delta": 0.32,
+   "rel_delta": 0.5333,
+   "set_code": "soc",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "14f6fcb0-bed4-4a38-b7df-1e438d81bedb",
+   "name": "Chainer, Nightmare Adept",
+   "p0": 0.83,
+   "p1": 1.27,
+   "abs_delta": 0.44,
+   "rel_delta": 0.5301,
+   "set_code": "mh2",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "35c60b66-8c85-432e-90fe-99c19d21ed15",
+   "name": "Cori Mountain Monastery",
+   "p0": 0.91,
+   "p1": 1.39,
+   "abs_delta": 0.48,
+   "rel_delta": 0.5275,
+   "set_code": "tdm",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "1b704798-0c69-4c18-ac7e-42933ce90028",
+   "name": "Pest Infestation",
+   "p0": 0.56,
+   "p1": 0.85,
+   "abs_delta": 0.29,
+   "rel_delta": 0.5179,
+   "set_code": "soc",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "30377bd5-99ab-4888-9ea7-e5a069b527e8",
+   "name": "Return the Favor",
+   "p0": 0.6,
+   "p1": 0.91,
+   "abs_delta": 0.31,
+   "rel_delta": 0.5167,
+   "set_code": "otj",
+   "in_section_A_universe": true
+  },
+  {
+   "oracle_id": "41785f7b-3d02-4b7f-86ff-b381f626142e",
+   "name": "Absolute Grace",
+   "p0": 0.51,
+   "p1": 0.77,
+   "abs_delta": 0.26,
+   "rel_delta": 0.5098,
+   "set_code": "usg",
+   "in_section_A_universe": false
+  },
+  {
+   "oracle_id": "848c2b8f-8086-4047-8ad0-24b701dc4d0d",
+   "name": "Tyvar, Jubilant Brawler",
+   "p0": 2.47,
+   "p1": 3.71,
+   "abs_delta": 1.24,
+   "rel_delta": 0.502,
+   "set_code": "one",
+   "in_section_A_universe": true
+  }
+ ]
+}
