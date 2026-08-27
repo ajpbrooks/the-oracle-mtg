@@ -39,13 +39,20 @@ import sys
 from pathlib import Path
 
 import ppr_backtest as pb
+from scryfall_bulk import iter_bulk_records
 
 
 def load_first_printing(default_cards: Path) -> dict[str, str]:
     """
     TRUE first-printing date per oracle_id = min(released_at) over PAPER,
-    non-digital printings, streamed from `default-cards.json` (one JSON object
-    per line).
+    non-digital printings, streamed from `default-cards.json` via the shared
+    `scryfall_bulk.iter_bulk_records`.
+
+    The layout is NOT one-object-per-line any more. Since the 2026-08-06 JSONL
+    migration `scryfall_bulk._materialize_array` writes the array as a SINGLE
+    623 MB line, so the line-streaming idiom this function used to carry read
+    nothing. Reading and writing that layout now live in one module, and the
+    reader fails loudly rather than returning an empty iterator.
 
     Must NOT come from `oracle_cards.json`: that file's `released_at` is the
     REPRESENTATIVE printing's date, so Lightning Bolt reads as released
@@ -55,19 +62,14 @@ def load_first_printing(default_cards: Path) -> dict[str, str]:
     recovered 1,048 cards and dropped none).
     """
     first: dict[str, str] = {}
-    with open(default_cards, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip().rstrip(",")
-            if not line or line in ("[", "]"):
-                continue
-            c = json.loads(line)
-            oid, ra = c.get("oracle_id"), c.get("released_at")
-            if not oid or not ra or c.get("digital"):
-                continue
-            if "paper" not in (c.get("games") or []):
-                continue
-            if oid not in first or ra < first[oid]:
-                first[oid] = ra
+    for c in iter_bulk_records(default_cards):
+        oid, ra = c.get("oracle_id"), c.get("released_at")
+        if not oid or not ra or c.get("digital"):
+            continue
+        if "paper" not in (c.get("games") or []):
+            continue
+        if oid not in first or ra < first[oid]:
+            first[oid] = ra
     return first
 
 

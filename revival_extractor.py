@@ -116,6 +116,7 @@ from pathlib import Path
 
 import role_taxonomy as rt
 import synergy_graph as sg
+from scryfall_bulk import iter_bulk_records
 
 # --------------------------------------------------------------------------
 # Constants reused from the pipeline (never redefined — imported by reference)
@@ -232,36 +233,10 @@ class BulkIndex:
     target_oids: set[str] = field(default_factory=set)
 
 
-def _iter_bulk(path: Path):
-    """
-    Yield card objects from a Scryfall bulk file.
-
-    The bulk is a pretty-printed JSON array (one object per line), so we stream
-    it line-by-line to avoid holding ~550MB of parsed JSON in memory. Falls back
-    to a whole-file json.load if the layout isn't one-object-per-line.
-    """
-    ok = False
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip().rstrip(",")
-            if not line.startswith("{"):
-                continue
-            try:
-                card = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            ok = True
-            yield card
-    if not ok:
-        with open(path, encoding="utf-8") as f:
-            for card in json.load(f):
-                yield card
-
-
 def load_bulk(path: Path, target_set: str) -> BulkIndex:
     idx = BulkIndex()
     target_set = target_set.lower()
-    for card in _iter_bulk(path):
+    for card in iter_bulk_records(path):
         oid = card.get("oracle_id")
         if not oid:
             continue
