@@ -13,9 +13,18 @@ Kept SEPARATE from `ppr_backtest.py` on purpose: the metric module takes the poo
 as plain data, so it stays pure, fast and unit-testable. The heavy I/O (streaming
 a 547MB bulk file) lives here.
 
-  !! THE ARCHIVE HOLDS FOUR DAYS. This output calibrates the INSTRUMENT and
-  !! demonstrates the pipeline end to end. It is NOT a null estimate for a
-  !! 21-day metric and supports NO thesis verdict (brief §2).
+  !! WHAT THE ARCHIVE HOLDS IS MEASURED, NOT ASSERTED. This banner used to name
+  !! a day count, and it stayed true for about that many days. The emitted
+  !! artifact now derives its own caveat from the archive's actual MIN/MAX
+  !! snapshot range (`ppr_backtest.power_table_caveat`) and says whether the
+  !! requested window fits inside it. Read the caveat in the artifact; do not
+  !! read a date range out of this docstring.
+  !!
+  !! NOTE THIS DOCSTRING IS ITSELF A USER-FACING SURFACE: `main()` passes it as
+  !! `description=__doc__`, so it prints at every --help. That is why the old
+  !! sentence is described here rather than quoted -- a quoted stale literal on
+  !! an emitted surface is still a stale literal on an emitted surface, and
+  !! T22's guard treats it as one.
 
 RULE-1 FLAG RESOLVED 2026-07-20 (Anthony ratified the manifest option).
 This file previously imported the sealed `synergy_graph` module and mutated
@@ -74,12 +83,33 @@ def load_first_printing(default_cards: Path) -> dict[str, str]:
 
 
 def load_legalities(oracle_cards: Path) -> dict[str, dict[str, str]]:
-    """Legalities per oracle_id. `oracle_cards.json` is correct for THIS -- the
-    representative-printing caveat applies to dates, not to legality."""
-    with open(oracle_cards, encoding="utf-8") as fh:
-        cards = json.load(fh)
-    return {c["oracle_id"]: (c.get("legalities") or {})
-            for c in cards if c.get("oracle_id")}
+    """
+    Legalities per oracle_id, streamed from `oracle_cards.json` via the shared
+    `scryfall_bulk.iter_bulk_records`.
+
+    `oracle_cards.json` is the correct SOURCE for this -- the
+    representative-printing caveat applies to dates, not to legality. What was
+    wrong was the READ: a whole-file `json.load` of the 202 MB array peaked at
+    1,051 MB, which is the entire memory cost of an R2 run and the last
+    remaining whole-file load on the Commit-2 path (bulk-reader family sweep,
+    D-2026-08-27-10). Same defect family as the OOM in `load_first_printing`,
+    just below the threshold that killed the process.
+
+    Only the two fields the pool builder needs are retained, so peak memory is
+    bounded by one record plus the accumulating dict rather than by the whole
+    parsed document.
+    """
+    legal: dict[str, dict[str, str]] = {}
+    for c in iter_bulk_records(oracle_cards):
+        oid = c.get("oracle_id")
+        if oid:
+            # `or {}` preserves the pre-existing contract exactly: a card with a
+            # null or absent `legalities` maps to {}, and `build_b_random_pool`
+            # then fails it closed. T19 pins that -- do not "simplify" it to a
+            # skip, which would drop the key and change nothing visibly until a
+            # caller distinguishes absent from empty.
+            legal[oid] = c.get("legalities") or {}
+    return legal
 
 
 def load_graph_nodes(root: Path) -> set[str]:
@@ -103,7 +133,13 @@ def main(argv=None) -> int:
     ap.add_argument("--db", default="price_history.sqlite")
     ap.add_argument("--t0", required=True)
     ap.add_argument("--window", type=int, default=3,
-                    help="days; the archive only spans 4, so 3 is the max real window")
+                    # NOT "the archive only spans 4" -- that help text was the
+                    # same stale literal as the provenance field, printed at
+                    # every --help. The emitted caveat reports whether the
+                    # window actually fits; the default stays 3 for continuity
+                    # with the reproduction canary.
+                    help="days in the measurement window. The emitted caveat "
+                         "reports whether the archive actually covers it.")
     ap.add_argument("--tolerance", type=int, default=pb.DEFAULT_TOLERANCE_DAYS)
     ap.add_argument("--r", type=int, default=pb.DEFAULT_BOOTSTRAP_R)
     ap.add_argument("--seed", type=int, default=pb.DEFAULT_SEED)
@@ -165,6 +201,10 @@ def main(argv=None) -> int:
     finally:
         conn.close()
 
+    # Single source of truth for the archive facts: whatever `power_table`
+    # measured and built its caveat from. `.get` with a default keeps the runner
+    # working against a power table that predates the block.
+    archive = pt.get("archive") or {}
     pt["provenance"] = {
         "generator": "ppr_power_table_run.py",
         # DERIVED from the values actually used, never hardcoded prose -- a
@@ -186,35 +226,83 @@ def main(argv=None) -> int:
         "pool_size": len(pool),
         "first_printing_source": "default-cards.json min(released_at), paper non-digital",
         "legality_source": "oracle_cards.json",
-        "archive_span_days": 4,
+        # DERIVED, like every other field above it. This read `4` -- a literal
+        # written when the archive held four days -- and shipped inside the
+        # committed R2 artifact while the archive spanned 42, alongside a
+        # caveat saying the table "supports no verdict". A pre-registration
+        # reader quoting that would have been right to conclude it supports
+        # nothing (D-2026-08-27-9). The value comes off the power table's own
+        # `archive` block rather than a second query, so the provenance line and
+        # the caveat cannot disagree.
+        "archive_span_days": archive.get("span_days"),
+        "archive_first_snapshot": archive.get("first_snapshot"),
+        "archive_last_snapshot": archive.get("last_snapshot"),
+        "archive_snapshot_count": archive.get("snapshot_count"),
     }
     # A reader must not mistake "required margin +0.0000" for "any positive move
-    # wins". It is an artifact of the horizon: on a 3-day window ~57% of cards
-    # move exactly 0.00%, so the median of a 20-card draw is 0.00 in almost every
+    # wins". It is an artifact of the horizon: when most of the pool moves exactly
+    # 0.00% over the window, the median of a K-card draw is 0.00 in almost every
     # resample and the median-uplift statistic has NO RESOLUTION at that K. That
-    # is a real, reportable property of the instrument at this horizon -- and
-    # exactly what the power table exists to expose before a threshold is frozen.
+    # is a real, reportable property of the instrument -- and exactly what the
+    # power table exists to expose before a threshold is frozen.
+    #
+    # FIFTH INSTANCE of D-2026-08-27-9 (found while verifying the §1a artifact).
+    # These two warnings were measured on a 3-day run and then emitted VERBATIM
+    # -- "most cards move exactly 0.00% over 3 days", "hits are so rare (<0.3%)",
+    # "with a REAL 21-day window these distributions should spread out" -- inside
+    # `hob_power_table_21d_v2.json`, which IS a 21-day run whose worst cell hits
+    # at 2.37%. Every clause was false of the artifact carrying it, and that
+    # artifact was the figure of record for the pre-registration's primary bar.
+    #
+    # Both warnings are now CONDITIONAL on the state they describe and quote
+    # MEASURED values. A run where the condition does not hold says so, instead
+    # of warning about something that is not happening.
     zero_margin = [c for c in pt["cells"]
                    if "skipped" not in c and c["required_uplift_margin"] == 0.0]
+    scored = [c for c in pt["cells"] if "skipped" not in c]
+    max_hit = max((c["null_hit_rate"] for c in scored), default=0.0)
+    zero_p95 = [c for c in scored if c["null_precision_at_k_p95"] == 0.0]
+    flat_share = pt.get("pool_flat_share")
+    horizon = (f"{pt['pool_flat_share']:.1%} of the measurable pool moved exactly "
+               f"0.00% over the {pt['window_days']}-day window "
+               f"({pt['pool_flat_count']:,} of {pt['pool_measurable']:,})"
+               if flat_share is not None else
+               "the flat-share statistic is absent from this power table")
     pt["interpretation"] = {
         "cells_with_zero_required_margin": len(zero_margin),
+        "cells_with_zero_null_precision_p95": len(zero_p95),
+        "scored_cells": len(scored),
+        "max_null_hit_rate": max_hit,
+        "horizon_flatness": horizon,
         "warning": (
             "A required_uplift_margin of 0.0000 does NOT mean 'any positive move "
-            "clears the null'. It means the median-uplift statistic has no "
-            "resolution at that K on this window: most cards move exactly 0.00% "
-            "over 3 days, so most resampled medians are exactly 0.00. Do not "
-            "freeze a threshold off a zero-margin cell -- it is a horizon "
-            "artifact, not a low bar."),
+            f"clears the null'. It means the median-uplift statistic has no "
+            f"resolution at that K on this window: {horizon}, so most resampled "
+            "medians are exactly 0.00. Do not freeze a threshold off a "
+            "zero-margin cell -- it is a horizon artifact, not a low bar."
+            if zero_margin else
+            f"No cell has a required_uplift_margin of 0.0000 ({horizon}), so the "
+            "median-uplift statistic has resolution at every K on this grid. The "
+            "zero-margin horizon artifact this field exists to warn about is NOT "
+            "present in this run."),
         "null_precision_p95_mostly_zero": (
-            "Likewise null precision@K p95 = 0.0000 in most cells: hits are so "
-            "rare (<0.3%) that a size-K draw usually contains none. With a real "
-            "21-day window these distributions should spread out; if they do "
-            "not, the metric is not measuring anything at that K."),
+            f"Null precision@K p95 = 0.0000 in {len(zero_p95)} of {len(scored)} "
+            f"scored cells: hits are rare enough (max nullHit {max_hit:.4%}) that "
+            "a size-K draw usually contains none. If that does not spread out on "
+            "a longer window, the metric is not measuring anything at that K."
+            if zero_p95 else
+            f"Null precision@K p95 is non-zero in every scored cell (max nullHit "
+            f"{max_hit:.4%}), so the precision null has spread at every K on this "
+            "grid."),
     }
     Path(a.json_out).write_text(
         json.dumps(pt, indent=2, sort_keys=True), encoding="utf-8")
     txt = pb.format_power_table(pt)
-    txt += ("\n\n  COLUMN LEGEND\n"
+    # Heading says WHICH grid: `format_power_table` now renders the
+    # p0-floor block (with its own legend) between the main table and
+    # this one, so a bare "COLUMN LEGEND" here would read as the floor
+    # grid's legend.
+    txt += ("\n\n  COLUMN LEGEND -- MAIN (REL x ABS x K) GRID\n"
             "  nullHit    share of the B-random pool that HITS at this "
             "(REL AND ABS) -- the base rate.\n"
             "  minT0      ABS/REL: the t0 price a card needs to clear ABS on a "

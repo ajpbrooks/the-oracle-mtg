@@ -15,9 +15,19 @@ and no sealed-pipeline module is imported or modified.
 =============================================================================
 WHAT THIS CAN AND CANNOT TELL YOU  (brief §2 -- read before trusting a number)
 =============================================================================
-The live archive currently holds FOUR consecutive days (2026-07-16 .. 07-19).
-**There is no signal in four days.** This module is the instrument; the archive
-is what the instrument was built and sanity-checked against. Real reads come
+THE ARCHIVE'S EXTENT IS MEASURED, NOT STATED HERE. This banner used to name a
+date range and a day count; it was written when the archive held four days and
+was still asserting that when it held forty-two. Every emitted artifact now
+derives its own coverage sentence from the archive's actual MIN/MAX snapshot
+range (`archive_coverage_note`), including whether the requested window fits
+inside it. Read the caveat in the artifact.
+
+Short windows are a separate matter from short archives, and the two were
+conflated by the sentence this replaced: a window can sit entirely inside the
+archive and STILL have no resolution, because most cards move exactly 0.00%
+over a few days. `power_table`'s `interpretation` block measures that
+separately. This module is the instrument; the archive is what the instrument
+was built and sanity-checked against. Real reads come
 from the forward drops (Hobbit, Reality Fracture). Do NOT produce a thesis
 verdict from the current archive -- §4E exists precisely so that any future
 "edge" claim is stated as *"beats the resampled B-random null at the
@@ -87,6 +97,26 @@ DEFAULT_BOOTSTRAP_R = 2000
 POWER_GRID_ABS = (0.10, 0.25, 0.50, 0.75, 1.00)
 POWER_GRID_REL = (0.25, 0.50, 1.00, 2.00)
 
+# The `p0`-FLOOR dimension (R2 reproducibility brief §1a, 2026-08-27). The same
+# joint bar re-evaluated on the sub-pool priced at or above a floor at t0.
+#
+# WHY IT IS COMMITTED CODE AND NOT A HELPER SCRIPT. Both R2 runs -- Cowork's
+# cross-check and Code's -- computed these columns OUT OF BAND with uncommitted
+# helpers. The pre-registration's primary bar (50% ^ $0.25 with p0 >= $0.50) is
+# frozen off a null that lives in that grid, so as it stood Commit 2 would
+# pre-register a threshold against a figure nobody could regenerate from the
+# repo. On readout day "where did that number come from?" must not answer "a
+# script that no longer exists" (D-2026-08-27-8).
+#
+# `None` = no floor, and it is FIRST on purpose: the unfloored row is what the
+# floored rows have to be read against.
+POWER_GRID_P0_FLOORS: tuple[float | None, ...] = (None, 0.50, 1.00)
+
+# The four bars the pre-registration actually names. A SUBSET of the full
+# REL x ABS grid, deliberately -- crossing the floor dimension with all 20 cells
+# would triple the table and bury the four that carry a decision.
+POWER_GRID_FLOOR_BARS = ((0.25, 0.10), (0.50, 0.25), (1.00, 0.25), (1.00, 0.50))
+
 # Drop reasons (§3.2 clause 3). Stable strings -- tests and reports key on them.
 REASON_NO_T0 = "no_t0"
 REASON_NO_T1 = "no_t1"
@@ -148,6 +178,109 @@ def price_series(conn: sqlite3.Connection, oracle_id: str) -> list[tuple[str, fl
     return [(d, None if u is None else float(u)) for d, u in conn.execute(
         "SELECT snapshot_date, usd FROM price_history WHERE oracle_id = ? "
         "ORDER BY snapshot_date", (oracle_id,))]
+
+
+def archive_span(conn: sqlite3.Connection) -> dict[str, Any]:
+    """
+    What the archive ACTUALLY holds: first and last `snapshot_date`, the span
+    between them in days, and how many distinct snapshot dates fall inside it.
+
+    EXISTS BECAUSE A HARDCODED `4` OUTLIVED THE FACT IT DESCRIBED. `power_table`'s
+    caveat and `ppr_power_table_run`'s provenance both carried the literal `4`,
+    written when the archive held four days. The archive now spans 42, and the
+    committed R2 artifact -- the one the pre-registration's primary bar is frozen
+    off -- was disclaiming itself into meaninglessness with a false statement,
+    which a reader (future Anthony, the validator, Grok on a review pass) could
+    quote verbatim and correctly conclude the table supports nothing
+    (D-2026-08-27-9).
+
+    `span_days` is MAX - MIN, so a single-snapshot archive reports 0, not 1.
+    `snapshot_count` is reported ALONGSIDE it because the two are different
+    facts: a 42-day span holding 33 snapshots has gaps, and a caveat quoting
+    only the span would hide them.
+
+    Returns None endpoints on an empty archive rather than inventing dates --
+    the caller must be able to tell "no snapshots" from "a zero-length span".
+    """
+    row = conn.execute(
+        "SELECT MIN(snapshot_date), MAX(snapshot_date), "
+        "COUNT(DISTINCT snapshot_date) FROM price_history").fetchone()
+    lo, hi, n = row if row else (None, None, 0)
+    if not lo or not hi:
+        return {"first_snapshot": None, "last_snapshot": None,
+                "span_days": None, "snapshot_count": 0}
+    return {"first_snapshot": lo, "last_snapshot": hi,
+            "span_days": (_parse_date(hi) - _parse_date(lo)).days,
+            "snapshot_count": int(n or 0)}
+
+
+def archive_coverage_note(span: dict[str, Any], drop_date: str,
+                          window_days: int) -> str:
+    """
+    One DERIVED sentence: does the archive actually cover [t0, t0 + window]?
+
+    Shared by every note that describes the archive to a reader. FOUR places in
+    this module asserted a four-day archive: the power table's caveat (the one
+    D-2026-08-27-9 ruled on, and the one that reached the committed R2
+    artifact), `compare_to_null`'s note, `reprint_sanity_check`'s note, and
+    `main`'s --help epilog. All four were written against the same four-day
+    archive and all four were false once it spanned 42 days. Fixing one and
+    leaving three would have left the identical false statement reachable
+    through a different artifact, so the three that CAN be derived now share
+    this function -- one place to go stale instead of three. (The epilog cannot:
+    argparse builds it before any database is open, so it asserts no span at
+    all and points the reader at the artifact.)
+
+    The distinction that matters is COVERAGE, not length: if the requested
+    interval lies inside the snapshot range, both endpoints are real
+    observations. This deliberately says nothing about whether the HORIZON has
+    RESOLUTION -- a separate property, reported separately in the power table's
+    `interpretation` block. Conflating the two is how the old sentence managed
+    to be wrong and reassuring at once.
+    """
+    t1 = (_parse_date(drop_date) + _dt.timedelta(days=window_days)).isoformat()
+    lo, hi = span.get("first_snapshot"), span.get("last_snapshot")
+    if not lo or not hi:
+        return "The archive holds NO snapshots at all, so this describes nothing."
+    where = (f"The archive spans {span['span_days']} days "
+             f"({lo} .. {hi}, {span['snapshot_count']} snapshots)")
+    if lo <= drop_date and t1 <= hi:
+        return (where + f" and the {window_days}-day window {drop_date} -> {t1} "
+                "lies INSIDE it, so both endpoints are real observations rather "
+                "than an extrapolation.")
+    return (where + f", which does NOT cover the {window_days}-day window "
+            f"{drop_date} -> {t1}, so this is instrument calibration and "
+            "supports no verdict.")
+
+
+def power_table_caveat(span: dict[str, Any], drop_date: str,
+                       window_days: int) -> str:
+    """
+    The power table's self-description, DERIVED from what the archive holds.
+
+    Never a hardcoded sentence. The one this replaced ("With a 4-day archive
+    ... supports no verdict") survived the archive growing to 42 days and
+    shipped inside the committed R2 artifact -- the provenance defect ruled in
+    D-2026-08-27-9. `ppr_power_table_run`'s own comment already said a hardcoded
+    provenance string "would lie precisely when it mattered most"; this is what
+    makes that comment true.
+
+    The distinction that matters is COVERAGE, not length: does the requested
+    [t0, t0 + window] interval lie inside the archive's snapshot range? If it
+    does, both endpoints are real observations and the null is a real
+    window-length null. If it does not, the table calibrates the instrument and
+    nothing more. Note this deliberately says nothing about whether the HORIZON
+    has resolution -- that is a separate property, reported separately in
+    `interpretation`, and conflating the two is how the old caveat managed to be
+    both wrong and reassuring at once.
+    """
+    note = archive_coverage_note(span, drop_date, window_days)
+    head = "Null estimated on the archive's own B-random pool. "
+    if "INSIDE" not in note:
+        return head + note
+    return (head + note + " It remains a null over THIS archive's universe -- "
+            "a base rate for this pool over this window, not a general market "
+            "null.")
 
 
 # ==========================================================================
@@ -554,6 +687,59 @@ def percentile_of(sorted_xs: Sequence[float], value: float) -> float:
     return sum(1 for x in sorted_xs if x <= value) / len(sorted_xs) * 100.0
 
 
+# The floor inversion, stated once. Referenced by `p0_floor_grid`, carried on
+# the returned dict, and rendered into the emitted .txt -- because the brief is
+# right that a reader meeting it cold reads it as a sign error and reaches for a
+# fix. It has to travel WITH the numbers, not live only in a docstring.
+P0_FLOOR_INVERSION_NOTE = (
+    "A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign."
+)
+
+
+def p0_floor_grid(base: Sequence[dict[str, Any]],
+                  bars: Sequence[tuple[float, float]] = POWER_GRID_FLOOR_BARS,
+                  floors: Sequence[float | None] = POWER_GRID_P0_FLOORS,
+                  ) -> list[dict[str, Any]]:
+    """
+    The `p0`-floor dimension: each joint (REL, ABS) bar re-evaluated on the
+    sub-pool priced at or above a `p0` floor at t0.
+
+    PURE. Takes the ALREADY-COMPUTED measurable deltas as plain data, so it adds
+    no archive I/O to `power_table` (the deltas are computed once per card and
+    reused, exactly as the cell grid does) and is unit-testable with no sqlite
+    at all.
+
+    Per cell: `pool_n` (measurable cards at or above the floor), `hits`, and
+    `null_hit_rate = hits / pool_n`. A floor that empties the pool reports
+    `pool_n = 0` and `null_hit_rate = None` -- never 0.0, which would read as
+    "we measured, and nothing hit" (the same empty-vs-zero distinction
+    `precision_at_k` makes).
+
+    The floor is applied INCLUSIVELY (`t0_price >= floor`), matching `is_hit`'s
+    inclusive boundaries and `structurally_eligible`'s `>= need_t0`, so a card
+    sitting exactly on $0.50 is inside the $0.50 floor.
+
+    !! A p0 floor RAISES nullHit, and that is arithmetic, not a bug. A joint REL AND ABS bar can only be cleared from t0 >= ABS/REL on a bare-threshold move, so the UNFLOORED pool is diluted with cards priced too low to ever qualify. Removing them shrinks the denominator faster than the numerator and the base rate goes UP. Do not 'correct' the sign.
+    """
+    out: list[dict[str, Any]] = []
+    for floor in floors:
+        sub = [d for d in base if floor is None or d["t0_price"] >= floor]
+        for rel, absf in bars:
+            hits = sum(1 for d in sub
+                       if is_hit(d["pct_change"], d["abs_change"], rel, absf))
+            out.append({
+                "p0_floor": floor,
+                "rel_threshold": rel,
+                "abs_floor": absf,
+                "pool_n": len(sub),
+                "hits": hits,
+                "null_hit_rate": (hits / len(sub)) if sub else None,
+                "min_t0_for_bare_threshold_hit": (absf / rel) if rel > 0
+                                                 else float("inf"),
+            })
+    return out
+
+
 def power_table(conn: sqlite3.Connection,
                 pool: Sequence[str],
                 drop_date: str,
@@ -563,7 +749,10 @@ def power_table(conn: sqlite3.Connection,
                 abss: Sequence[float] = POWER_GRID_ABS,
                 r: int = DEFAULT_BOOTSTRAP_R,
                 seed: int = DEFAULT_SEED,
-                tolerance_days: int = DEFAULT_TOLERANCE_DAYS) -> dict[str, Any]:
+                tolerance_days: int = DEFAULT_TOLERANCE_DAYS,
+                floor_bars: Sequence[tuple[float, float]] = POWER_GRID_FLOOR_BARS,
+                p0_floors: Sequence[float | None] = POWER_GRID_P0_FLOORS,
+                ) -> dict[str, Any]:
     """
     §4E power table -- the artifact the §6 go/no-go numbers get frozen off.
 
@@ -600,7 +789,21 @@ def power_table(conn: sqlite3.Connection,
     the classification changes per cell. Every cell uses the SAME seed, so the
     resampled index sets are identical across cells -- a deliberate paired
     comparison, not an oversight.
+
+    TWO BLOCKS ADDED 2026-08-27 (R2 reproducibility brief §1a/§1b):
+
+      * `p0_floor_grid` -- the floor dimension the pre-registration's primary
+        bar depends on. It rides on the SAME delta pass, which is why it lives
+        here rather than in a second function that would re-walk the archive.
+      * `archive` + a DERIVED `caveat` -- the table now states what the archive
+        actually holds instead of a literal `4` written when it held four days.
+
+    Neither touches a single existing cell value: `cells`, `uplift_null_by_k`
+    and every number in them are computed exactly as before. That invariance is
+    the point -- the R2 numbers of record must not move because a provenance
+    string got fixed -- and it is pinned by the `--window 3` reproduction canary.
     """
+    span = archive_span(conn)
     base, dropped = [], []
     for oid in sorted(set(pool)):
         d = delta(conn, oid, drop_date, window_days, tolerance_days)
@@ -614,6 +817,14 @@ def power_table(conn: sqlite3.Connection,
 
     pcts = [d["pct_change"] for d in base]
     t0s = [d["t0_price"] for d in base]
+
+    # Descriptive only -- neither value enters a cell, a null or a threshold.
+    # They exist because `ppr_power_table_run`'s `interpretation` warnings used
+    # to ASSERT them ("~57% of cards move exactly 0.00% over 3 days"), which was
+    # measured once on a 3-day run and then emitted verbatim into the 21-day R2
+    # artifact of record. Same defect as the archive span: a number that was true
+    # when written, printed long after it stopped being (D-2026-08-27-9).
+    n_flat = sum(1 for p in pcts if p == 0.0)
 
     # Median-uplift null: K-ONLY (see the asymmetry note above). Computed once
     # per K with a threshold-independent hit vector, then reused.
@@ -661,6 +872,9 @@ def power_table(conn: sqlite3.Connection,
         "tolerance_days": tolerance_days, "seed": seed, "r": r,
         "pool_requested": len(set(pool)), "pool_measurable": len(base),
         "pool_dropped": len(dropped), "drop_census": dict(sorted(census.items())),
+        # MEASURED, for the interpretation warnings to quote rather than recall.
+        "pool_flat_count": n_flat,
+        "pool_flat_share": n_flat / len(base),
         "grid_rel": list(rels), "grid_abs": list(abss), "grid_k": list(ks),
         "uplift_null_by_k": {str(k): v for k, v in sorted(uplift_by_k.items())},
         "uplift_null_note": ("The median-uplift null depends on K ALONE -- no "
@@ -671,9 +885,16 @@ def power_table(conn: sqlite3.Connection,
                       "resample identical index sets -- a deliberate paired "
                       "comparison across the grid."),
         "cells": cells,
-        "caveat": ("Null estimated on the archive's own B-random pool. With a "
-                   "4-day archive this calibrates the INSTRUMENT; it is not a "
-                   "null estimate for a 21-day metric and supports no verdict."),
+        # The floor dimension, off the same delta pass. `bars` is echoed so the
+        # artifact records WHICH four bars were crossed with the floors rather
+        # than leaving a reader to infer it from the rows present.
+        "p0_floor_grid": p0_floor_grid(base, bars=floor_bars, floors=p0_floors),
+        "p0_floor_grid_bars": [list(b) for b in floor_bars],
+        "p0_floor_grid_floors": list(p0_floors),
+        "p0_floor_grid_note": P0_FLOOR_INVERSION_NOTE,
+        # What the archive actually holds, and a caveat DERIVED from it.
+        "archive": span,
+        "caveat": power_table_caveat(span, drop_date, window_days),
     }
 
 
@@ -808,10 +1029,16 @@ def compare_to_null(conn: sqlite3.Connection,
         "median_uplift": (None if w_up is None
                           else percentile_of(nb_u["_uplifts"], w_up)),
     }
+    # DERIVED, for the same reason power_table's caveat is: this note used to
+    # end "On a 4-day archive this is instrument calibration and supports no
+    # verdict", which stopped being true the moment the archive outgrew four
+    # days -- and it is emitted into the edge-claim artifact, where a reader
+    # would quote it (D-2026-08-27-9, same defect, second instance).
     out["note"] = ("Percentiles are the share of the resampled null at or below "
                    "the observed value. An edge claim is a percentile, not a "
-                   "direction. On a 4-day archive this is instrument "
-                   "calibration and supports no verdict.")
+                   "direction. "
+                   + archive_coverage_note(archive_span(conn), drop_date,
+                                           window_days))
     return out
 
 
@@ -835,8 +1062,13 @@ def reprint_sanity_check(conn: sqlite3.Connection,
     drift rather than revival -- a cheap, early red flag.
 
     `inverted_signal_flag` is raised when watchlist median uplift <= reprint
-    median uplift. It is a FLAG, not a verdict: on a 4-day archive with 57% of
-    cards moving exactly 0.00% it will fire on noise. Read it as "look here".
+    median uplift. It is a FLAG, not a verdict: wherever most cards move exactly
+    0.00% over the window -- which is what a short horizon looks like -- ties are
+    the norm and this will fire on noise. Read it as "look here".
+
+    The emitted `note` reports the archive's ACTUAL coverage of the window
+    rather than the hardcoded "on a 4-day archive" it used to carry: the third
+    of four instances of the D-2026-08-27-9 provenance defect in this module.
     """
     rep = score_pool(conn, reprint_ids, drop_date, window_days,
                      rel_threshold, abs_floor, tolerance_days)
@@ -849,8 +1081,11 @@ def reprint_sanity_check(conn: sqlite3.Connection,
         "reprint_median_uplift": r_up,
         "reprints_fell_as_predicted": (r_up < 0) if r_up is not None else None,
         "inverted_signal_flag": inverted,
-        "note": ("Flag, not verdict. On a 4-day archive most cards move exactly "
-                 "0.00%, so ties are expected and this can fire on noise."),
+        "note": ("Flag, not verdict. "
+                 + archive_coverage_note(archive_span(conn), drop_date,
+                                         window_days)
+                 + " Ties are the norm wherever most cards move exactly "
+                 "0.00% over the window, so this can fire on noise."),
     }
 
 
@@ -1035,7 +1270,42 @@ def format_power_table(pt: dict[str, Any]) -> str:
                  f"{c['structurally_eligible_share']:>7.1%} "
                  f"{c['null_precision_at_k_p95']:>12.4f} "
                  f"{c['required_uplift_margin']:>+11.4f}")
+    L += _format_p0_floor_grid(pt)
     return "\n".join(L)
+
+
+def _format_p0_floor_grid(pt: dict[str, Any]) -> list[str]:
+    """
+    Render the `p0`-floor block, one row per (floor, bar), with the inversion
+    note attached BELOW the numbers where a reader meets it in the same glance.
+
+    Returns [] when the block is absent, so a power table serialized before
+    2026-08-27 still renders. Printing a heading over nothing would read as "the
+    grid was computed and came back empty" -- the silent-empty shape this
+    project keeps having to design against.
+    """
+    grid = pt.get("p0_floor_grid")
+    if not grid:
+        return []
+    L = ["", "",
+         "  p0-FLOOR GRID -- the pre-registration's bars x a t0 price floor",
+         f"  {'p0floor':>8} {'REL':>6} {'ABS':>7} {'poolN':>8} {'hits':>6} "
+         f"{'nullHit':>9}"]
+    for c in grid:
+        floor = "none" if c["p0_floor"] is None else f"${c['p0_floor']:.2f}"
+        rate = ("      n/a" if c["null_hit_rate"] is None
+                else f"{c['null_hit_rate']:>9.4%}")
+        L.append(f"  {floor:>8} {c['rel_threshold']:>5.0%} "
+                 f"{c['abs_floor']:>7.2f} {c['pool_n']:>8} {c['hits']:>6} "
+                 f"{rate}")
+    L += ["",
+          "  poolN      measurable cards priced >= the floor at t0 -- the DENOMINATOR.",
+          "  hits       cards in that sub-pool clearing this joint (REL AND ABS).",
+          "  nullHit    hits / poolN. 'n/a' means the floor emptied the pool, which is",
+          "             NOT the same as a measured zero.",
+          "",
+          f"  !! {P0_FLOOR_INVERSION_NOTE}"]
+    return L
 
 
 # ==========================================================================
@@ -1049,8 +1319,16 @@ def _json_default(o: Any) -> Any:
 def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description="PPR price-instrumentation harness (read-only).",
-        epilog="The live archive holds 4 days. This calibrates the instrument; "
-               "it supports no thesis verdict.")
+        # Fourth and last instance of the stale-span defect: this epilog read
+        # "The live archive holds 4 days" and printed it at every --help long
+        # after the archive spanned 42 (D-2026-08-27-9). It cannot be DERIVED --
+        # argparse builds the epilog before any database is open -- so it now
+        # asserts no span at all and points at the artifact, which measures one.
+        # The old sentence is quoted here in a COMMENT, never in a literal, so
+        # T22's AST guard stays meaningful.
+        epilog="Every emitted artifact states the archive's ACTUAL snapshot "
+               "range and whether it covers the requested window; read the "
+               "caveat there. This help text deliberately asserts no span.")
     p.add_argument("--db", default="price_history.sqlite")
     p.add_argument("--mode", choices=("movers", "watchlist", "edge"),
                    default="movers",

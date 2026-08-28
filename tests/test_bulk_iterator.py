@@ -45,9 +45,22 @@ Claims covered:
   B6  UPPER-BOUND wall clock on the same large fixture. Upper bound, never lower —
       a lower-bound assertion passes by waiting longer (the unwired-timeout lesson
       from the 2026-07 snapshotter lock work).
-  B7  both call sites, thinly: `ppr_power_table_run.load_first_printing` and
-      `revival_extractor.load_bulk` each produce correct output from a single-line
-      fixture, and each is wired to the SHARED helper rather than a private copy.
+  B7  the call sites, thinly: `ppr_power_table_run.load_first_printing`,
+      `ppr_power_table_run.load_legalities` and `revival_extractor.load_bulk`
+      each produce correct output from a single-line fixture, and each is wired
+      to the SHARED helper rather than a private copy.
+  B8  `load_legalities` bounded memory (D-2026-08-27-10, the bulk-reader family
+      sweep). It was the LAST whole-file `json.load` on the Commit-2 path: 1,051
+      MB peak on the 202 MB `oracle_cards.json`, i.e. the entire memory cost of
+      an R2 run. Same measurement shape as B5/B6 -- child process, peak RSS
+      against a ceiling the committed-before idiom is shown to BREACH, and an
+      UPPER-bound wall clock only.
+
+      Note what B8 does NOT claim: `load_legalities` retains one entry per
+      oracle_id by construction, so its floor is O(distinct cards), not O(1).
+      The claim is that peak tracks the RETAINED TABLE rather than the whole
+      parsed document -- which is the difference between 1,051 MB and the
+      measured figure the run prints.
 
 Usage:
     python tests/test_bulk_iterator.py
@@ -129,6 +142,14 @@ def _child_main(mode: str, path: str) -> int:
     mode 'jsonload' — the legacy fallback verbatim: whole-file `json.load`. This
                       is what the orphaned 2026-08-06 edit and the committed
                       `revival_extractor._iter_bulk` did on every single-line file.
+    mode 'legalities'      — `ppr_power_table_run.load_legalities` AS SHIPPED (B8).
+    mode 'legalities_load' — the same function's committed-before body: whole-file
+                      `json.load` + dict comprehension. The B8 ceiling's teeth.
+
+    The two `legalities` modes measure the REAL function, not a reimplementation
+    of it, so a fix that lands in the test's copy and not in the module cannot
+    pass -- the "the function is tested, the caller never calls it" shape that
+    has broken this workstream four times.
     """
     t0 = time.perf_counter()
     if mode == "stream":
@@ -141,6 +162,14 @@ def _child_main(mode: str, path: str) -> int:
     elif mode == "jsonload":
         with open(path, encoding="utf-8") as fh:
             count = sum(1 for c in json.load(fh) if c.get("oracle_id"))
+    elif mode == "legalities":
+        import ppr_power_table_run as _pptr
+        count = len(_pptr.load_legalities(Path(path)))
+    elif mode == "legalities_load":
+        with open(path, encoding="utf-8") as fh:
+            cards = json.load(fh)
+        count = len({c["oracle_id"]: (c.get("legalities") or {})
+                     for c in cards if c.get("oracle_id")})
     else:
         print(f"unknown child mode {mode!r}", file=sys.stderr)
         return 2
@@ -285,6 +314,29 @@ def legacy_fallback_idiom(path):
         with open(path, encoding="utf-8") as f:
             for card in json.load(f):
                 yield card
+
+
+def legacy_legalities_idiom(oracle_cards):
+    """
+    `ppr_power_table_run.load_legalities` as committed before the family sweep,
+    copied exactly: whole-file `json.load`, then a dict comprehension over the
+    fully materialized list.
+
+    It is CORRECT -- and that is the point. Unlike `load_first_printing` it never
+    crashed and never returned a wrong answer, so no test could have caught it
+    and no user could have noticed until the machine ran out of memory. Its
+    defect is measured (B8), not asserted.
+    """
+    with open(oracle_cards, encoding="utf-8") as fh:
+        cards = json.load(fh)
+    return {c["oracle_id"]: (c.get("legalities") or {})
+            for c in cards if c.get("oracle_id")}
+
+
+def expected_legalities():
+    """What `load_legalities` must produce from RECORDS."""
+    return {c["oracle_id"]: (c.get("legalities") or {})
+            for c in RECORDS if c.get("oracle_id")}
 
 
 def expected_first_printings():
@@ -529,12 +581,99 @@ check("revival_extractor.load_bulk agrees across all three layouts",
       == rv.load_bulk(BARE_JSONL, "tst").target_oids
       == idx.target_oids)
 
-# Both call sites must go through the SHARED helper, not a private copy — that is
+# --- load_legalities: the second reader in the same module (D-2026-08-27-10) ---
+check("ppr_power_table_run.load_legalities on a single-line bulk",
+      pptr.load_legalities(SINGLE_LINE) == expected_legalities())
+check("load_legalities agrees across all three layouts",
+      pptr.load_legalities(LINE_ARRAY)
+      == pptr.load_legalities(BARE_JSONL)
+      == pptr.load_legalities(SINGLE_LINE))
+# Behaviour parity with the committed-before implementation: the sweep changed
+# HOW the file is read, and must not have changed WHAT the function returns.
+# `build_b_random_pool` fails a card closed on an empty legalities dict, so the
+# absent-key vs empty-dict distinction is load-bearing downstream.
+check("load_legalities is byte-for-byte what the committed-before idiom returned",
+      pptr.load_legalities(LINE_ARRAY) == legacy_legalities_idiom(LINE_ARRAY))
+missing_legalities = write(
+    "no_legalities.json",
+    "[" + json.dumps({"oracle_id": "bare-oid"}) + ","
+    + json.dumps({"oracle_id": "null-oid", "legalities": None}) + ","
+    + json.dumps({"name": "no oracle_id at all"}) + "]")
+got_missing = pptr.load_legalities(missing_legalities)
+check("load_legalities maps absent/null legalities to {} (fails closed "
+      "downstream) and drops records with no oracle_id",
+      got_missing == {"bare-oid": {}, "null-oid": {}}, str(got_missing))
+
+# The call sites must go through the SHARED helper, not a private copy — that is
 # what stops the idiom drifting away from the writer again.
 check("ppr_power_table_run is wired to the shared helper",
       pptr.iter_bulk_records is sb.iter_bulk_records)
 check("revival_extractor is wired to the shared helper",
       rv.iter_bulk_records is sb.iter_bulk_records)
+# ...and specifically that load_legalities uses it, rather than merely living in
+# a module that imports it. Structural, because a whole-file json.load inside
+# this one function returns the right answer and would pass every check above --
+# only the memory measurement in B8 would notice, and only on a fixture large
+# enough. Read by AST rather than substring: the function's own docstring names
+# `json.load` while explaining why it no longer calls it.
+import ast as _ast  # noqa: E402 — after sys.path setup
+import inspect  # noqa: E402
+import textwrap  # noqa: E402
+
+_leg_tree = _ast.parse(textwrap.dedent(inspect.getsource(pptr.load_legalities)))
+_calls = {_ast.unparse(n.func) for n in _ast.walk(_leg_tree)
+          if isinstance(n, _ast.Call)}
+check("load_legalities CALLS the shared streaming reader",
+      "iter_bulk_records" in _calls, str(sorted(_calls)))
+check("load_legalities makes no whole-file json.load/json.loads call",
+      not {c for c in _calls if c in ("json.load", "json.loads")},
+      str(sorted(_calls)))
+
+
+# ---------------------------------------------------------------------------
+# B8 — load_legalities: bounded memory, upper-bound wall clock
+# ---------------------------------------------------------------------------
+
+section("B8  load_legalities bounded memory (the last whole-file load on the "
+        "Commit-2 path)")
+
+# A separate ceiling from B5's, and deliberately looser: `load_legalities`
+# RETAINS a table (oracle_id -> legalities dict) for every card in the file,
+# so its floor is O(distinct cards) where the B5 subject holds nothing at all.
+# The claim is not "flat" — it is "bounded by the retained table, not by the
+# whole parsed document". The run prints both figures so the margin is visible
+# rather than asserted.
+LEG_RSS_CEILING = 400_000_000        # 400 MB peak working set
+LEG_WALL_CEILING_S = 120.0           # UPPER bound only — never a lower bound
+
+leg_count, leg_peak, leg_wall = run_child("legalities")
+print(f"  legalities:      count={leg_count:,} peak_rss={leg_peak / 1e6:.0f} MB "
+      f"wall={leg_wall:.1f}s")
+check("load_legalities read every record on the large single-line fixture",
+      leg_count == n_large, f"{leg_count} vs {n_large}")
+check(f"B8 peak RSS on {large_mb:.0f} MB stays under "
+      f"{LEG_RSS_CEILING / 1e6:.0f} MB",
+      0 < leg_peak < LEG_RSS_CEILING, f"peak={leg_peak / 1e6:.0f} MB")
+check(f"B8 wall clock UNDER {LEG_WALL_CEILING_S:.0f}s (upper bound)",
+      0 <= leg_wall < LEG_WALL_CEILING_S, f"wall={leg_wall:.1f}s")
+
+# Teeth. A ceiling nothing breaches proves nothing — the same lesson as the
+# unwired-timeout finding in the 2026-07 snapshotter lock work, where a
+# lower-bound-only assertion passed by waiting longer.
+legl_count, legl_peak, legl_wall = run_child("legalities_load")
+print(f"  legalities_load: count={legl_count:,} peak_rss={legl_peak / 1e6:.0f} MB "
+      f"wall={legl_wall:.1f}s")
+check("the committed-before whole-file idiom returns the SAME count "
+      "(its defect is memory alone)",
+      legl_count == leg_count, f"{legl_count} vs {leg_count}")
+check("B8 the committed-before whole-file idiom BREACHES the same ceiling on "
+      "the same file (so the ceiling is not vacuous)",
+      legl_peak > LEG_RSS_CEILING,
+      f"peak={legl_peak / 1e6:.0f} MB vs ceiling {LEG_RSS_CEILING / 1e6:.0f} MB")
+if leg_peak > 0 and legl_peak > 0:
+    print(f"  peak-RSS ratio before/after = {legl_peak / leg_peak:.1f}x on a "
+          f"{large_mb:.0f} MB file ({large_mb / 202.8:.2f}x the real "
+          f"oracle_cards.json)")
 
 
 # ---------------------------------------------------------------------------

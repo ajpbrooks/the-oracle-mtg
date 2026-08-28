@@ -32,6 +32,9 @@ What it checks (all HARD -- any failure sets the exit code):
   T18 WIRING -- renderers, loaders, CLI mode=edge (the part that had none)
   T19 ppr_power_table_run.py -- pool threading with NON-default values
   T20 node manifest -- decoupling (AST), toggle, fail-loud, committed
+  T21 §1a p0-floor grid: hand-computed math, THE INVERSION, wiring, note
+  T22 §1b archive span measured from the DB; caveat DERIVED, not literal
+  T23 §1b interpretation DERIVED + CONDITIONAL (the 3-day text in a 21-day run)
 
 COMPANION GATE: tests/test_ppr_manifest_parity.py holds the LIVE-DATA manifest
 parity checks (manifest set == live .pkl set; pool 15,793 on / 23,453 off).
@@ -814,6 +817,14 @@ def t14_reprint(tmp: Path) -> None:
           abs(sc["reprint_median_uplift"] + 0.45) < 1e-12,
           str(sc["reprint_median_uplift"]))
     check("T14 reprints fell as predicted", sc["reprints_fell_as_predicted"] is True)
+    # D-2026-08-27-9, instance 3 of 3. This note used to assert "on a 4-day
+    # archive" no matter what the archive held. The fixture spans
+    # 2026-01-01..01-04 = 3 days, so a DERIVED note says 3 and the old hardcoded
+    # one fails here.
+    check("T14 note reports the MEASURED archive span (fixture: 3 days), not a "
+          "hardcoded '4-day archive'",
+          "The archive spans 3 days" in sc["note"] and "4-day" not in sc["note"],
+          sc["note"])
     check("T14 no inverted-signal flag when watchlist beats reprints",
           sc["inverted_signal_flag"] is False)
     # Inverted case: watchlist that behaves like the reprints must raise the flag.
@@ -1138,6 +1149,15 @@ def t16_compare_to_null(tmp: Path) -> None:
         tolerance_days=0)
     check("T16 comparison is byte-identical under the same seed",
           json.dumps(cmp_, sort_keys=True) == json.dumps(cmp_2, sort_keys=True))
+    # D-2026-08-27-9, instance 2 of 3: the note used to end "On a 4-day archive
+    # this is instrument calibration and supports no verdict" on EVERY archive,
+    # and it is emitted into the edge-claim artifact where a reader would quote
+    # it. This fixture spans 2026-01-01..01-04 = 3 days and the 3-day window fits.
+    check("T16 compare_to_null note reports the MEASURED archive coverage",
+          "The archive spans 3 days" in cmp_["note"] and "4-day" not in cmp_["note"],
+          cmp_["note"])
+    check("T16 and reports the window as covered (it is: 01-01 -> 01-04)",
+          "INSIDE" in cmp_["note"], cmp_["note"])
     # THE DIVERGENT CASE (auditor finding): when n_measurable > k, the two
     # statistics need DIFFERENT null sizes, and getting this half-right is worse
     # than not doing it -- an n-sample median compared against a distribution of
@@ -1552,7 +1572,15 @@ def t19_runner(tmp: Path) -> None:
             "r": kw.get("r"), "drop_date": t0, "window_days": kw.get("window_days"),
             "tolerance_days": kw.get("tolerance_days"), "grid_rel": [],
             "grid_abs": [], "grid_k": [], "uplift_null_by_k": {},
-            "uplift_null_note": "", "seed_note": "", "caveat": ""}
+            "uplift_null_note": "", "seed_note": "", "caveat": "",
+            # SENTINEL span. The runner's provenance must read the archive facts
+            # off the power table's own `archive` block -- the same block the
+            # caveat is derived from -- so the two can never disagree. 4242 is
+            # unreachable from this fixture archive, so a hardcoded literal or an
+            # independent re-query would both fail here (D-2026-08-27-9).
+            "archive": {"first_snapshot": "2020-01-01",
+                        "last_snapshot": "2031-08-09",
+                        "span_days": 4242, "snapshot_count": 77}}
         rc = run.main(["--root", str(tmp), "--db", "t19.sqlite",
                        "--t0", "2026-01-10", "--window", "3",
                        "--price-ceiling", "7.25", "--min-age-days", "111",
@@ -1589,6 +1617,19 @@ def t19_runner(tmp: Path) -> None:
               and "111d" in prov["pool_definition"]
               and "legacy|vintage" in prov["pool_definition"],
               prov["pool_definition"])
+        # §1b. `archive_span_days` was the literal `4` and it shipped inside the
+        # committed R2 artifact while the archive spanned 42 days, next to a
+        # caveat saying the table supports no verdict. It must now be DERIVED --
+        # from the power table's own archive block, so the provenance line and
+        # the caveat cannot disagree about the same archive.
+        check("T19 provenance archive_span_days is DERIVED from the power "
+              "table's archive block (sentinel 4242, not a hardcoded 4)",
+              prov["archive_span_days"] == 4242, str(prov.get("archive_span_days")))
+        check("T19 provenance carries the archive endpoints and snapshot count",
+              prov["archive_first_snapshot"] == "2020-01-01"
+              and prov["archive_last_snapshot"] == "2031-08-09"
+              and prov["archive_snapshot_count"] == 77,
+              str({k: v for k, v in prov.items() if k.startswith("archive")}))
     finally:
         pb.build_b_random_pool, pb.power_table = real_pool, real_pt
         run.load_graph_nodes = real_graph
@@ -2087,7 +2128,15 @@ def t20_node_manifest(tmp: Path) -> None:
             "r": kw.get("r"), "drop_date": t0, "window_days": kw.get("window_days"),
             "tolerance_days": kw.get("tolerance_days"), "grid_rel": [],
             "grid_abs": [], "grid_k": [], "uplift_null_by_k": {},
-            "uplift_null_note": "", "seed_note": "", "caveat": ""}
+            "uplift_null_note": "", "seed_note": "", "caveat": "",
+            # SENTINEL span. The runner's provenance must read the archive facts
+            # off the power table's own `archive` block -- the same block the
+            # caveat is derived from -- so the two can never disagree. 4242 is
+            # unreachable from this fixture archive, so a hardcoded literal or an
+            # independent re-query would both fail here (D-2026-08-27-9).
+            "archive": {"first_snapshot": "2020-01-01",
+                        "last_snapshot": "2031-08-09",
+                        "span_days": 4242, "snapshot_count": 77}}
         # Synthetic bulk so the runner's loaders have something to read.
         (tmp / "default-cards.json").write_text(
             "[\n" + json.dumps({"oracle_id": "IN1", "released_at": "1995-01-01",
@@ -2137,6 +2186,493 @@ def t20_node_manifest(tmp: Path) -> None:
         run.load_graph_nodes = real_nodes
 
 
+# --------------------------------------------------------------------------
+# T21 -- §1a the p0-floor grid (R2 reproducibility brief, D-2026-08-27-8)
+# --------------------------------------------------------------------------
+def t21_p0_floor_grid(tmp: Path) -> None:
+    """
+    The floor grid is the block the pre-registration's PRIMARY bar is frozen
+    off, and until now it was computed out-of-band by uncommitted helpers in
+    both R2 runs. Every number below is hand-computed in the comment beside it.
+
+    The load-bearing behaviour is the INVERSION -- a floor RAISES nullHit --
+    because that is the result a reader is most likely to "fix". So it is
+    asserted directionally on a fixture where the arithmetic is visible, not
+    merely smoke-tested.
+    """
+    print("\nT21 -- §1a p0-floor grid: math, inversion, wiring, note")
+
+    # HAND-AUTHORED measurable deltas. p0_floor_grid is PURE -- it takes the
+    # already-computed delta dicts, so no sqlite is needed to pin its math.
+    #   A  0.10 -> 0.40   abs +0.30   pct +300%
+    #   B  1.00 -> 2.00   abs +1.00   pct +100%
+    #   C  0.05 -> 0.05   abs  0.00   pct    0%
+    #   D  0.60 -> 0.60   abs  0.00   pct    0%
+    #   E  0.50 -> 0.80   abs +0.30   pct  +60%   <- sits EXACTLY on the $0.50 floor
+    base = [
+        {"oracle_id": "A", "t0_price": 0.10, "abs_change": 0.30, "pct_change": 3.00},
+        {"oracle_id": "B", "t0_price": 1.00, "abs_change": 1.00, "pct_change": 1.00},
+        {"oracle_id": "C", "t0_price": 0.05, "abs_change": 0.00, "pct_change": 0.00},
+        {"oracle_id": "D", "t0_price": 0.60, "abs_change": 0.00, "pct_change": 0.00},
+        {"oracle_id": "E", "t0_price": 0.50, "abs_change": 0.30, "pct_change": 0.60},
+    ]
+    grid = pb.p0_floor_grid(base)
+    cell = {(c["p0_floor"], c["rel_threshold"], c["abs_floor"]): c for c in grid}
+
+    check("T21 grid is floors x bars, one row each",
+          len(grid) == len(pb.POWER_GRID_P0_FLOORS) * len(pb.POWER_GRID_FLOOR_BARS),
+          f"{len(grid)} rows")
+
+    # --- 100% ^ $0.50, no floor -------------------------------------------
+    # A: pct 300% >= 100% but abs $0.30 < $0.50 -> MISS (the penny-stock trap)
+    # B: pct 100% >= 100% and abs $1.00 >= $0.50 -> HIT
+    # C, D: no move -> MISS.  E: pct 60% < 100% -> MISS
+    # => pool 5, hits 1, nullHit = 1/5 = 0.20
+    c = cell[(None, 1.00, 0.50)]
+    check("T21 unfloored 100%^$0.50: pool 5, hits 1, rate 0.20",
+          c["pool_n"] == 5 and c["hits"] == 1 and abs(c["null_hit_rate"] - 0.20) < 1e-12,
+          str(c))
+
+    # --- THE INVERSION: same bar, $0.50 floor -----------------------------
+    # Sub-pool at t0 >= $0.50 is {B 1.00, D 0.60, E 0.50} = 3 cards. A ($0.10)
+    # and C ($0.05) leave -- and NEITHER could ever have cleared a $0.50 ABS leg
+    # on a bare-threshold move (they needed t0 >= 0.50/1.00 = $0.50). Hits still
+    # 1 (B). nullHit = 1/3 = 0.3333 -- HIGHER than the unfloored 0.20.
+    cf = cell[(0.50, 1.00, 0.50)]
+    check("T21 $0.50-floored 100%^$0.50: pool 3, hits 1, rate 1/3",
+          cf["pool_n"] == 3 and cf["hits"] == 1
+          and abs(cf["null_hit_rate"] - 1 / 3) < 1e-12, str(cf))
+    check("T21 THE INVERSION: a p0 floor RAISES nullHit (0.20 -> 0.3333)",
+          cf["null_hit_rate"] > c["null_hit_rate"],
+          f"{c['null_hit_rate']} -> {cf['null_hit_rate']}")
+
+    # --- floor boundary is INCLUSIVE --------------------------------------
+    # E is priced at EXACTLY $0.50. It must be INSIDE the $0.50 floor, matching
+    # is_hit's inclusive arms and structurally_eligible's `>= need_t0`. An
+    # exclusive `>` would report pool 2 here, and would silently shift every
+    # floored denominator in the committed artifact.
+    check("T21 floor boundary is inclusive (t0 == floor is IN the sub-pool)",
+          cf["pool_n"] == 3,
+          f"pool_n={cf['pool_n']}, expected 3 -- an exclusive `>` gives 2")
+
+    # --- 25% ^ $0.10 ------------------------------------------------------
+    # A: 300% / +$0.30 HIT. B: 100% / +$1.00 HIT. E: 60% / +$0.30 HIT.
+    # C, D: no move. => unfloored 3/5 = 0.60; $0.50-floored {B,D,E} 2/3.
+    check("T21 unfloored 25%^$0.10: pool 5, hits 3",
+          cell[(None, 0.25, 0.10)]["pool_n"] == 5
+          and cell[(None, 0.25, 0.10)]["hits"] == 3, str(cell[(None, 0.25, 0.10)]))
+    check("T21 $0.50-floored 25%^$0.10: pool 3, hits 2",
+          cell[(0.50, 0.25, 0.10)]["pool_n"] == 3
+          and cell[(0.50, 0.25, 0.10)]["hits"] == 2, str(cell[(0.50, 0.25, 0.10)]))
+
+    # --- $1.00 floor ------------------------------------------------------
+    # Sub-pool {B} = 1 card, which hits every bar. nullHit = 1.0.
+    check("T21 $1.00-floored sub-pool is {B}, rate 1.0",
+          cell[(1.00, 1.00, 0.50)]["pool_n"] == 1
+          and cell[(1.00, 1.00, 0.50)]["null_hit_rate"] == 1.0,
+          str(cell[(1.00, 1.00, 0.50)]))
+
+    # --- empty sub-pool is None, NOT 0.0 ----------------------------------
+    # "we measured, and nothing hit" and "there was nothing to measure" are
+    # different claims. A $50 floor empties this pool.
+    empty = pb.p0_floor_grid(base, floors=(50.00,))
+    check("T21 a floor that empties the pool reports rate None, not 0.0",
+          all(e["pool_n"] == 0 and e["null_hit_rate"] is None for e in empty),
+          str(empty[0]))
+
+    # --- the bars and floors are PARAMETERS, not a frozen grid -------------
+    # Non-default values throughout, so a hardcoded grid inside the function
+    # would fail here rather than pass by coincidence.
+    custom = pb.p0_floor_grid(base, bars=((2.00, 0.05),), floors=(None, 0.60))
+    check("T21 bars/floors are threaded (custom grid is 1 bar x 2 floors)",
+          len(custom) == 2 and custom[0]["rel_threshold"] == 2.00
+          and custom[0]["abs_floor"] == 0.05, str(custom))
+    # 200% ^ $0.05, no floor: A (300%, +$0.30) HIT; B (100%) MISS; E (60%) MISS
+    # => 1/5. With a $0.60 floor the sub-pool is {B 1.00, D 0.60} -> 0/2.
+    check("T21 custom bar 200%^$0.05 unfloored: 1 hit of 5",
+          custom[0]["hits"] == 1 and custom[0]["pool_n"] == 5, str(custom[0]))
+    check("T21 custom $0.60 floor: sub-pool {B,D}, zero hits (a MEASURED zero)",
+          custom[1]["pool_n"] == 2 and custom[1]["hits"] == 0
+          and custom[1]["null_hit_rate"] == 0.0, str(custom[1]))
+
+    # --- power_table WIRING -----------------------------------------------
+    # Computing the grid correctly and EMITTING it are different things; this
+    # workstream's recurring defect is "the function is tested, the caller never
+    # calls it". Drive power_table end to end on a real fixture archive.
+    db = tmp / "t21.sqlite"
+    make_db(db, [("2026-01-01", "A", "A", 0.10), ("2026-01-11", "A", "A", 0.40),
+                 ("2026-01-01", "B", "B", 1.00), ("2026-01-11", "B", "B", 2.00),
+                 ("2026-01-01", "C", "C", 0.05), ("2026-01-11", "C", "C", 0.05),
+                 ("2026-01-01", "D", "D", 0.60), ("2026-01-11", "D", "D", 0.60),
+                 ("2026-01-01", "E", "E", 0.50), ("2026-01-11", "E", "E", 0.80)])
+    conn = pb.connect_readonly(db)
+    pt = pb.power_table(conn, ["A", "B", "C", "D", "E"], "2026-01-01",
+                        window_days=10, ks=(2,), r=25, tolerance_days=0)
+    check("T21 power_table EMITS p0_floor_grid",
+          isinstance(pt.get("p0_floor_grid"), list) and pt["p0_floor_grid"],
+          str(type(pt.get("p0_floor_grid"))))
+    wired = {(c["p0_floor"], c["rel_threshold"], c["abs_floor"]): c
+             for c in pt["p0_floor_grid"]}
+    check("T21 the wired grid reproduces the hand-computed inversion",
+          wired[(None, 1.00, 0.50)]["null_hit_rate"] == 0.20
+          and abs(wired[(0.50, 1.00, 0.50)]["null_hit_rate"] - 1 / 3) < 1e-12,
+          f"{wired[(None, 1.00, 0.50)]['null_hit_rate']} -> "
+          f"{wired[(0.50, 1.00, 0.50)]['null_hit_rate']}")
+    check("T21 artifact records WHICH bars and floors were crossed",
+          pt["p0_floor_grid_bars"] == [list(b) for b in pb.POWER_GRID_FLOOR_BARS]
+          and pt["p0_floor_grid_floors"] == list(pb.POWER_GRID_P0_FLOORS),
+          str(pt.get("p0_floor_grid_bars")))
+
+    # --- floor params are threaded THROUGH power_table --------------------
+    pt_custom = pb.power_table(conn, ["A", "B", "C", "D", "E"], "2026-01-01",
+                               window_days=10, ks=(2,), r=25, tolerance_days=0,
+                               floor_bars=((2.00, 0.05),), p0_floors=(None, 0.60))
+    check("T21 power_table THREADS floor_bars/p0_floors (not a fixed grid)",
+          len(pt_custom["p0_floor_grid"]) == 2
+          and pt_custom["p0_floor_grid"][0]["rel_threshold"] == 2.00,
+          str(pt_custom["p0_floor_grid_bars"]))
+
+    # --- CELL INVARIANCE: the new block moved NO existing number -----------
+    # The R2 numbers of record must not shift because a floor grid was added.
+    # Same seed, same pool, different floor parameters -> byte-identical cells.
+    check("T21 adding/changing the floor grid leaves every existing cell "
+          "byte-identical",
+          json.dumps(pt["cells"], sort_keys=True)
+          == json.dumps(pt_custom["cells"], sort_keys=True))
+    check("T21 and leaves uplift_null_by_k byte-identical",
+          json.dumps(pt["uplift_null_by_k"], sort_keys=True)
+          == json.dumps(pt_custom["uplift_null_by_k"], sort_keys=True))
+
+    # --- the inversion note TRAVELS WITH THE NUMBERS ----------------------
+    # The brief's actual requirement: a one-line note in the EMITTED .txt, so a
+    # future reader (or Grok on a review pass) does not "correct" the sign.
+    txt = pb.format_power_table(pt)
+    check("T21 rendered table contains the p0-FLOOR GRID block",
+          "p0-FLOOR GRID" in txt)
+    check("T21 rendered table carries the inversion note",
+          pb.P0_FLOOR_INVERSION_NOTE in txt)
+    check("T21 the note says the inversion is arithmetic, not a bug",
+          "not a bug" in pb.P0_FLOOR_INVERSION_NOTE
+          and "Do not 'correct' the sign" in pb.P0_FLOOR_INVERSION_NOTE,
+          pb.P0_FLOOR_INVERSION_NOTE)
+    check("T21 rendered rows show the floored denominators",
+          "$0.50" in txt and "$1.00" in txt and "none" in txt)
+    # A power table serialized BEFORE this block existed must still render.
+    legacy = {k: v for k, v in pt.items() if not k.startswith("p0_floor_grid")}
+    check("T21 renderer degrades cleanly on a pre-2026-08-27 power table",
+          "p0-FLOOR GRID" not in pb.format_power_table(legacy))
+    conn.close()
+
+
+# --------------------------------------------------------------------------
+# T22 -- §1b archive span + DERIVED caveat (D-2026-08-27-9)
+# --------------------------------------------------------------------------
+def t22_archive_span(tmp: Path) -> None:
+    """
+    The committed R2 artifact said `archive_span_days: 4` and carried a caveat
+    reading "With a 4-day archive ... supports no verdict", while the archive
+    spanned 42 days and both 21-day endpoints were present. A reader quoting
+    that caveat would correctly conclude the artifact supports nothing.
+
+    So the test is not "does a span get emitted" -- it is "is the emitted span
+    the DB's own MAX - MIN, and is the caveat DERIVED from it". A hardcoded
+    literal that happens to match one fixture is killed by using two fixtures
+    with different spans and asserting the text changes.
+    """
+    print("\nT22 -- §1b archive span measured, caveat derived")
+
+    # Fixture 1: 40-day span, 3 snapshot dates inside it.
+    db40 = tmp / "t22_40.sqlite"
+    make_db(db40, [("2026-01-01", "A", "A", 1.00),
+                   ("2026-01-20", "A", "A", 1.50),
+                   ("2026-02-10", "A", "A", 2.00)])
+    conn = pb.connect_readonly(db40)
+    span = pb.archive_span(conn)
+    # HAND: 2026-01-01 -> 2026-02-10 is 30 (Jan) + 10 = 40 days.
+    check("T22 span_days == MAX - MIN (hand: 40)", span["span_days"] == 40, str(span))
+    check("T22 endpoints are the archive's own MIN/MAX",
+          span["first_snapshot"] == "2026-01-01"
+          and span["last_snapshot"] == "2026-02-10", str(span))
+    check("T22 snapshot_count is distinct dates, reported separately from span",
+          span["snapshot_count"] == 3, str(span))
+
+    # Independent re-derivation: the test computes MAX - MIN itself, from its
+    # OWN query, rather than trusting the value the module reports.
+    lo, hi = conn.execute("SELECT MIN(snapshot_date), MAX(snapshot_date) "
+                          "FROM price_history").fetchone()
+    import datetime as _d
+    expect = (_d.date.fromisoformat(hi) - _d.date.fromisoformat(lo)).days
+    check("T22 emitted span matches an INDEPENDENT MAX-MIN re-derivation",
+          span["span_days"] == expect, f"{span['span_days']} vs {expect}")
+
+    # --- the caveat is DERIVED, both branches -----------------------------
+    # Window 30d from 2026-01-01 ends 2026-01-31, inside [01-01, 02-10]: COVERED.
+    covered = pb.power_table_caveat(span, "2026-01-01", 30)
+    check("T22 covered window: caveat quotes the MEASURED span",
+          "40 days" in covered and "2026-01-01 .. 2026-02-10" in covered, covered)
+    check("T22 covered window: caveat says the window lies INSIDE the archive",
+          "INSIDE" in covered, covered)
+    check("T22 covered window: caveat does NOT claim it supports no verdict",
+          "supports no verdict" not in covered, covered)
+    # Window 90d from 2026-01-01 ends 2026-04-01, past 02-10: NOT covered.
+    uncovered = pb.power_table_caveat(span, "2026-01-01", 90)
+    check("T22 uncovered window: caveat says the archive does NOT cover it",
+          "does NOT cover" in uncovered and "supports no verdict" in uncovered,
+          uncovered)
+    check("T22 the two branches are different text on the SAME archive",
+          covered != uncovered)
+
+    # Fixture 2: a DIFFERENT span. A hardcoded number survives one fixture; it
+    # cannot survive two that disagree.
+    db4 = tmp / "t22_4.sqlite"
+    make_db(db4, [("2026-07-16", "A", "A", 1.00), ("2026-07-20", "A", "A", 1.10)])
+    conn4 = pb.connect_readonly(db4)
+    span4 = pb.archive_span(conn4)
+    check("T22 second fixture reports its OWN span (hand: 4)",
+          span4["span_days"] == 4, str(span4))
+    cav4 = pb.power_table_caveat(span4, "2026-07-16", 21)
+    check("T22 caveat text tracks the archive it was given",
+          "4 days" in cav4 and "40 days" not in cav4, cav4)
+    check("T22 the same (t0, window) yields DIFFERENT caveats on the two "
+          "archives -- so the text cannot be a constant",
+          pb.power_table_caveat(span, "2026-01-01", 30)
+          != pb.power_table_caveat(span4, "2026-01-01", 30))
+
+    # --- power_table CARRIES both, and the caveat matches its own archive ---
+    pt = pb.power_table(conn, ["A"], "2026-01-01", window_days=40, ks=(1,), r=10,
+                        tolerance_days=0)
+    check("T22 power_table emits the measured archive block",
+          pt["archive"] == span, str(pt.get("archive")))
+    check("T22 power_table's caveat is the derived one, not a literal",
+          pt["caveat"] == pb.power_table_caveat(span, "2026-01-01", 40), pt["caveat"])
+    check("T22 the rendered header shows the measured span",
+          "40 days" in pb.format_power_table(pt))
+
+    # --- empty archive is 'no snapshots', not 'a zero-length span' ---------
+    dbe = tmp / "t22_empty.sqlite"
+    make_db(dbe, [])
+    conne = pb.connect_readonly(dbe)
+    spane = pb.archive_span(conne)
+    check("T22 empty archive reports None endpoints and span None (not 0)",
+          spane["first_snapshot"] is None and spane["span_days"] is None
+          and spane["snapshot_count"] == 0, str(spane))
+    check("T22 empty archive caveat says it describes nothing",
+          "NO snapshots" in pb.power_table_caveat(spane, "2026-01-01", 21),
+          pb.power_table_caveat(spane, "2026-01-01", 21))
+
+    # --- the stale literal is UNREACHABLE from any code path ---------------
+    # A direct revert-killer for D-2026-08-27-9: the sentence that shipped
+    # inside the committed R2 artifact must not be EMITTABLE. Scanned by AST
+    # rather than by substring, because the phrase legitimately appears in
+    # prose -- the docstrings explaining why it was removed, and this comment.
+    # What must not exist is a string LITERAL, outside a docstring, that could
+    # reach an artifact. (A non-docstring literal byte-identical to some
+    # docstring in the file would slip through; nothing in this module is.)
+    import ast as _ast
+    import ppr_power_table_run as _run
+
+    def _emittable_literals(module, docstrings_are_emitted: bool):
+        """
+        Every string literal in `module` that can reach a user or an artifact.
+
+        `docstrings_are_emitted` is the whole point of the parameter. In
+        `ppr_backtest` docstrings are NOT emitted -- `main()` passes a literal
+        `description=`, not `__doc__` -- so they are excluded, which is what lets
+        the docstrings there explain the removed sentence by quoting it. In
+        `ppr_power_table_run` they ARE: `main()` passes `description=__doc__`, so
+        the module docstring prints at every --help alongside every `help=`
+        string. Scoping the first pass to ppr_backtest-with-docstrings-excluded
+        left the runner's entire help surface undefended: oracle-validator
+        reintroduced a stale span in the `--window` help text and the module
+        banner, and NOTHING failed (2026-08-27 validation, Note 2).
+        """
+        tree = _ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
+        skip = set()
+        if not docstrings_are_emitted:
+            for node in _ast.walk(tree):
+                body_ = getattr(node, "body", None)
+                if isinstance(node, (_ast.Module, _ast.FunctionDef,
+                                     _ast.AsyncFunctionDef, _ast.ClassDef)) and body_:
+                    head = body_[0]
+                    if (isinstance(head, _ast.Expr)
+                            and isinstance(head.value, _ast.Constant)
+                            and isinstance(head.value.value, str)):
+                        skip.add(id(head.value))
+        return [n.value for n in _ast.walk(tree)
+                if isinstance(n, _ast.Constant) and isinstance(n.value, str)
+                and id(n) not in skip]
+
+    # The premise the ppr_backtest exclusion rests on, asserted rather than
+    # assumed: if that module ever starts passing `description=__doc__`, its
+    # docstrings become emittable and this exclusion silently goes wrong.
+    _pb_src = Path(pb.__file__).read_text(encoding="utf-8")
+    check("T22 ppr_backtest does NOT put its docstring on the --help surface "
+          "(the premise the docstring exclusion rests on)",
+          "description=__doc__" not in _pb_src)
+    _run_src = Path(_run.__file__).read_text(encoding="utf-8")
+    check("T22 ppr_power_table_run DOES put its docstring on --help, so its "
+          "docstrings are scanned too", "description=__doc__" in _run_src)
+
+    # Every phrasing these two modules actually used: "a 4-day archive" in the
+    # three ppr_backtest notes, "the live archive holds 4 days" in its epilog,
+    # and "the archive only spans 4" / "HOLDS FOUR DAYS" in the runner's help
+    # text and banner. Each was missed by the previous pass's narrower scan;
+    # widened here rather than left for the next reader to find.
+    STALE_SPAN_PHRASES = ("4-day", "holds 4 days", "only spans 4", "FOUR DAYS",
+                          "four consecutive days", "FOUR CONSECUTIVE DAYS")
+    for _mod, _docs_emitted in ((pb, False), (_run, True)):
+        _stale = [v for v in _emittable_literals(_mod, _docs_emitted)
+                  if any(ph in v for ph in STALE_SPAN_PHRASES)]
+        check(f"T22 no EMITTABLE string literal in {_mod.__name__} asserts a "
+              "hardcoded archive span", not _stale, str(_stale))
+    # ...and no archive we can construct produces that phrasing.
+    check("T22 no derived caveat contains a hardcoded span",
+          all("4-day archive" not in pb.power_table_caveat(sp, "2026-01-01", w)
+              for sp in (span, span4, spane) for w in (3, 21, 90)))
+    conn.close(); conn4.close(); conne.close()
+
+# --------------------------------------------------------------------------
+# T23 -- §1b instance 5: the `interpretation` block is DERIVED and CONDITIONAL
+# --------------------------------------------------------------------------
+def t23_interpretation_derived(tmp: Path) -> None:
+    """
+    The fifth and worst instance of D-2026-08-27-9, found while verifying the
+    §1a artifact and independently confirmed by oracle-validator.
+
+    `ppr_power_table_run` emitted two `interpretation` warnings measured on a
+    3-day run, VERBATIM, into `hob_power_table_21d_v2.json` -- the 21-day figure
+    of record for the pre-registration's primary bar. Every clause was false of
+    the artifact carrying it:
+
+      * "most cards move exactly 0.00% over 3 days"  -- the run is 21 days
+      * "hits are so rare (<0.3%)"                   -- worst cell hits at 2.37%
+      * "With a REAL 21-day window these distributions should spread out"
+                                                     -- this IS the 21-day window
+      * and `cells_with_zero_required_margin` was 0, so the zero-margin warning
+        described a condition that did not obtain.
+
+    The test drives `run.main()` end to end at TWO window lengths on ONE fixture,
+    with the real `power_table`. Same archive, same pool, same seed -- so
+    anything that stays identical across the two runs is a constant, and a
+    constant is exactly what the defect was.
+    """
+    print("\nT23 -- §1b interpretation derived from the run, not remembered")
+    import ppr_power_table_run as run
+
+    root = tmp / "t23"
+    root.mkdir()
+    oids = ["FLAT1", "FLAT2", "FLAT3", "MOVER"]
+    (root / "default-cards.json").write_text(
+        "[" + ",".join(json.dumps({"oracle_id": o, "released_at": "2000-01-01",
+                                   "games": ["paper"]}) for o in oids) + "]",
+        encoding="utf-8")
+    (root / "oracle_cards.json").write_text(
+        "[" + ",".join(json.dumps({"oracle_id": o,
+                                   "legalities": {"commander": "legal"}})
+                       for o in oids) + "]", encoding="utf-8")
+    # Snapshots at t0, t0+3 and t0+21 exactly, so both windows resolve without
+    # tolerance slack. HAND: over 3 days ALL FOUR cards are flat (4/4 = 100%);
+    # over 21 days MOVER goes 1.00 -> 3.00, so three of four are flat (75%).
+    # One fixture, two genuinely different horizons.
+    rows = []
+    for o in ("FLAT1", "FLAT2", "FLAT3"):
+        rows += [("2026-01-01", o, o, 1.00), ("2026-01-04", o, o, 1.00),
+                 ("2026-01-22", o, o, 1.00)]
+    rows += [("2026-01-01", "MOVER", "M", 1.00), ("2026-01-04", "MOVER", "M", 1.00),
+             ("2026-01-22", "MOVER", "M", 3.00)]
+    make_db(root / "t23.sqlite", rows)
+
+    real_nodes = run.load_graph_nodes
+    out = {}
+    try:
+        run.load_graph_nodes = lambda r: set(oids)
+        for w in (3, 21):
+            rc = run.main(["--root", str(root), "--db", "t23.sqlite",
+                           "--t0", "2026-01-01", "--window", str(w),
+                           "--ks", "2", "--r", "50", "--tolerance", "0",
+                           "--json-out", str(root / f"w{w}.json"),
+                           "--txt-out", str(root / f"w{w}.txt")])
+            check(f"T23 runner main() exits 0 at window {w}", rc == 0, str(rc))
+            out[w] = json.loads((root / f"w{w}.json").read_text(encoding="utf-8"))
+    finally:
+        run.load_graph_nodes = real_nodes
+
+    i3, i21 = out[3]["interpretation"], out[21]["interpretation"]
+
+    # --- the measured flat share, and the ACTUAL window --------------------
+    # HAND: window 3 -> 4 of 4 flat = 100.0%; window 21 -> 3 of 4 = 75.0%.
+    check("T23 power_table MEASURES the flat share (window 3: 4/4)",
+          out[3]["pool_flat_count"] == 4 and out[3]["pool_flat_share"] == 1.0,
+          f"{out[3].get('pool_flat_count')}/{out[3].get('pool_measurable')}")
+    check("T23 power_table MEASURES the flat share (window 21: 3/4)",
+          out[21]["pool_flat_count"] == 3 and out[21]["pool_flat_share"] == 0.75,
+          f"{out[21].get('pool_flat_count')}/{out[21].get('pool_measurable')}")
+    check("T23 horizon_flatness quotes the MEASURED share and the ACTUAL window",
+          "100.0%" in i3["horizon_flatness"] and "3-day window" in i3["horizon_flatness"]
+          and "75.0%" in i21["horizon_flatness"] and "21-day window" in i21["horizon_flatness"],
+          f"{i3['horizon_flatness']!r} / {i21['horizon_flatness']!r}")
+
+    # --- THE DEFECT: the text was a CONSTANT across every window ------------
+    # This is the assertion the old code fails. Its two warnings were byte-
+    # identical no matter what was run, which is how a 3-day sentence ended up
+    # inside the 21-day artifact of record.
+    check("T23 the warning is NOT a constant across window lengths",
+          i3["warning"] != i21["warning"],
+          "identical text at 3d and 21d would be the original defect")
+    check("T23 no warning asserts a window the run did not use",
+          "over 3 days" not in i21["warning"]
+          and "real 21-day window" not in i3["null_precision_p95_mostly_zero"],
+          f"{i21['warning']!r}")
+
+    # --- the warnings are CONDITIONAL on the state they describe ------------
+    # Stated as a consistency invariant rather than a predicted branch, so it
+    # holds whatever the bootstrap does: the affirmative "do not freeze a
+    # threshold off a zero-margin cell" text may appear IF AND ONLY IF such a
+    # cell exists. Emitting it over zero zero-margin cells is the v2 defect.
+    for w, block in ((3, i3), (21, i21)):
+        warns = "Do not freeze a threshold off a zero-margin cell" in block["warning"]
+        check(f"T23 window {w}: the zero-margin warning appears iff a "
+              f"zero-margin cell exists ({block['cells_with_zero_required_margin']})",
+              warns == (block["cells_with_zero_required_margin"] > 0),
+              f"warns={warns} count={block['cells_with_zero_required_margin']}")
+        rare = "hits are rare enough" in block["null_precision_p95_mostly_zero"]
+        check(f"T23 window {w}: the rare-hits warning appears iff a zero-p95 "
+              f"cell exists ({block['cells_with_zero_null_precision_p95']})",
+              rare == (block["cells_with_zero_null_precision_p95"] > 0),
+              f"rare={rare} count={block['cells_with_zero_null_precision_p95']}")
+
+    # BOTH branches must actually be exercised, or "conditional" is untested:
+    # over 3 days every card is flat, so every median-uplift null is 0.00 and
+    # every cell has a zero margin; over 21 days MOVER gives the null spread.
+    check("T23 window 3 (all flat) HAS zero-margin cells",
+          i3["cells_with_zero_required_margin"] > 0,
+          str(i3["cells_with_zero_required_margin"]))
+    check("T23 window 21 (MOVER present) has NONE -- so both branches of the "
+          "conditional are exercised by this fixture",
+          i21["cells_with_zero_required_margin"] == 0,
+          str(i21["cells_with_zero_required_margin"]))
+    check("T23 the no-zero-margin branch says so explicitly rather than warning "
+          "about a condition that does not obtain",
+          "is NOT" in i21["warning"] and "resolution at every K" in i21["warning"],
+          i21["warning"])
+
+    # --- max_null_hit_rate is measured, not the remembered "<0.3%" ----------
+    # HAND at window 21: MOVER is +200%/+$2.00, so it clears every bar on the
+    # grid -> 1 of 4 = 25.0000%. The old text asserted "<0.3%".
+    check("T23 max_null_hit_rate is measured (window 21: 1 of 4 = 25%)",
+          abs(i21["max_null_hit_rate"] - 0.25) < 1e-12, str(i21["max_null_hit_rate"]))
+    check("T23 the rare-hits text quotes that measured rate, not '<0.3%'",
+          "0.3%" not in i21["null_precision_p95_mostly_zero"]
+          and "25.0000%" in i21["null_precision_p95_mostly_zero"],
+          i21["null_precision_p95_mostly_zero"])
+
+    # --- and it reaches the .txt a reader actually opens --------------------
+    txt21 = (root / "w21.txt").read_text(encoding="utf-8")
+    check("T23 the derived interpretation is rendered into the emitted .txt",
+          i21["warning"] in txt21
+          and i21["null_precision_p95_mostly_zero"] in txt21)
+
+
 # T13 STRING GUARD SENTINEL -- T13 scans only the text ABOVE this marker, so the
 # live archive filename may appear below it (in the CLI default and this note)
 # without tripping the abstention check. The live DB is named
@@ -2169,6 +2705,9 @@ def main() -> int:
         t18_wiring(tmp)
         t19_runner(tmp)
         t20_node_manifest(tmp)
+        t21_p0_floor_grid(tmp)
+        t22_archive_span(tmp)
+        t23_interpretation_derived(tmp)
 
     print("\n" + "=" * 70)
     if FAILURES:

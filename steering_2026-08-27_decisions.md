@@ -129,3 +129,43 @@ Code reports `origin/master` was at **`a51e0cb`** (~2026-07-22) while local `HEA
 **Root cause is identical to every other finding today: pushes only happen when a session happens.** The `price_history.sqlite` archive has an automated two-tier backup (local SYSTEM task + Drive mirror). **The code has no equivalent** — its off-site copy depends entirely on a human remembering to push.
 
 **Carried as an open item, not decided:** whether to automate a push (or at least a staleness alarm on `origin/master`). Cowork notes this is a natural second tripwire for the liveness monitor already briefed — same failure shape, same detection pattern, marginal extra cost.
+
+---
+
+## D-2026-08-27-11 — Commit 1: watchlist LOCKED at N=15, UNRANKED
+
+**Decision (Anthony).** Lock now rather than widen further. `hob_prereg_2026-08-15.md` §B filled and locked 2026-08-27.
+
+**Tranche 2 returned nothing.** 71 Equipment/Hone + Treasure candidates at identical filters → **1 keep → that keep failed §D** (Chainsaw, `dsk`, first paper printing 2024-09-27, 43 days inside the 2-year cutoff; `reprint: false`, so no earlier printing exists). **Net zero.** The age filter could not be applied at generation time — `default-cards.json` (623 MB) exceeds the file-transfer cap and the device shell was down — which is exactly the drop the tranche was over-generated (71, not 30) to absorb.
+
+**N = 15.** Power at the primary bar: **34.7% at 5× lift**, 3 hits needed for p<0.05.
+
+**UNRANKED, and precision@5 retired.** A conviction ranking produced on 08-27 would be formed with 12 days of post-`t0` movement visible, making it *more* hindsight-exposed than no ranking. `K = 15`, aggregate hit rate only. **This was Cowork's call, offered to Anthony for overrule.**
+
+**The finding worth keeping — evergreen axes cannot produce revival.** Across 164 candidates Anthony cut 148, and the dominant reason was not *"no synergy"* but ***"this card already has a home"*** (*Commander voltron staple*, *Modern Hammer Time*, *NEO already had this home*, *that set already was the Treasure home*). Equipment payoffs have been continuously supported for twenty years, so HOB printing 12 Equipment cards revives nothing. **Revival requires a capability that was under-supported and is now supported.**
+
+**The inverse is the working generator — the SUPPLY GAP.** HOB prints **14 Amass cards and zero proliferate**; **8 of the 15** locked entries are proliferate / counter-doubling effects filling that hole. This principle is **Anthony's, not the tool's** — the generator matched shared oracle text and produced 1,894 candidates of which the overwhelming majority were correctly cut. **Carry the supply-gap principle forward as the primary generator for Reality Fracture**, where it gets five weeks of runway instead of nine days.
+
+---
+
+## D-2026-08-27-12 — Oct 2 KILL CRITERION: RATIFIED
+
+**Decision (Anthony, Rule 4).** Ratified in the form Cowork recommended — **a single properly-powered null kills the track**:
+
+> If **Reality Fracture (Oct 2)** is pre-registered on time at **N ≥ 50 with ≥ 80% power**, and the watchlist **fails to beat the §A null at `50% ∧ $0.25`**, the price-to-power thesis is **put down like sealed was**, and the price archive continues only as a cheap standing asset.
+
+**Why the power precondition is load-bearing.** It cuts both ways deliberately: an under-powered run counts as *no evidence in either direction*, so a weak run cannot be scored as a pass — and, critically, a **powered** null cannot afterwards be re-scoped into *"the test was weak."* That re-scoping is the exact mechanism by which this project has already lost two windows, and an unfalsifiable thesis is worth less than a falsified one.
+
+**Rejected alternatives, on record:** requiring two consecutive powered nulls (defers any verdict into 2027 and keeps the archive and Anthony's attention committed throughout); and a null merely triggering a decision point (maximally exposed to the re-scoping pattern above).
+
+**HOB remains non-kill-eligible** — it is a protocol rehearsal at 34.7% power. Nothing it returns on 09-05 bears on this criterion.
+
+---
+
+## D-2026-08-27-13 — Session close-out priority
+
+**Rule applied:** *finish everything with a deadline first.* The diagnosed failure mode (D-5) is not sloppiness inside sessions but deadline-bound work slipping through the gaps **between** them — the mechanism that killed both prior pre-registration windows.
+
+Ordering: merge `r2-reproducibility-and-bulk-sweep` (unblocks Commit 2 — `hob_power_table_21d_v3.txt` is not on master until then) → **Commit 2 §D thresholds before 09-05** → liveness monitor handed to Code **in parallel**, not after, since it costs Anthony one paste and has already slipped three weeks on "medium priority, non-blocking."
+
+**Cowork will not draft §C/§D with placeholder figures ahead of the merge.** A pre-registration asserting numbers it cannot back is the same defect class as `archive_span_days: 4` (D-9). §C is fillable immediately post-merge: **B-reprint does not block the freeze** (derived from static printing history, uncorruptible by post-`t0` information, producible at readout); **B-obvious** seeds from the 97 already-moved cards; **B-random** is R=2000, K=15 at the committed seed.
