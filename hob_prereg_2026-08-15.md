@@ -76,22 +76,49 @@ Per `ppr_backtest_s3_findings.md` §3.5. Rebuild the pool at `t0` — never cach
 
 ---
 
-## §B Watchlist (RANKED — fill from `hob_watchlist_curation_worksheet_2026-08-15.md`)
+## §B Watchlist (LOCKED 2026-08-27 — N=15, UNRANKED)
 
-Target **10–15** entries. Generator: `revival_extractor.py` over refreshed HOB oracle text — **candidate generator only, not ranker** (earned negative, 2026-07-18). Ranking is Anthony (lived HOB draft/sealed read, Rule 4) + Grok domain pass.
+**Locked:** 2026-08-27 · **N = 15** · all entries `p0` ≥ $0.50, Modern- or Pioneer-legal, single-hook, non-tribal, §D-filtered, not on the 97-card already-moved list.
 
-| # | Old card | oracle_id | HOB support card(s) | Synergy rationale | Format where support matters | Price @ t0 | Conviction |
-|---|---|---|---|---|---|---|---|
-| 1 | `«FILL»` | `«FILL»` | `«FILL»` | `«FILL»` | `«FILL»` | `«FILL»` | `«FILL»` |
-| … | | | | | | | |
+**Generation (superseding the original note).** `revival_extractor.py` was **not** used — its earned negative (2026-07-18) established it measures connectivity, not revival. Candidates were generated mechanically from HOB oracle text + keyword/type overlap + the synergy graph over the §A pool (15,924 → 1,894 hook matches → 201 tight-filtered → 93 shown), then culled by Anthony against a mandatory mispricing rationale. A second tranche of 71 Equipment/Treasure candidates was generated and culled to **zero valid additions** — see §B-note.
 
-**K for precision@K:** `«FILL: watchlist length»` · **plus precision@5** for the high-conviction head.
+**UNRANKED, deliberately.** The pre-reg originally called for a conviction ranking and precision@5 over the high-conviction head. **Both are dropped.** A ranking produced on 2026-08-27 would be formed with 12 days of post-`t0` price movement visible, making it *more* hindsight-exposed than no ranking at all. Pre-registering an unranked list is the weaker claim and the honest one.
+
+**Consequence for §D:** **precision@5 is retired for this run.** `K = 15` (whole list). Aggregate hit rate against the §A null is the only §B metric.
+
+| # | Old card | oracle_id | HOB support / mechanism | Mispricing rationale (Anthony, Rule 4) | Format | $ @ t0 |
+|---|---|---|---|---|---|---|
+| 1 | Sorin of House Markov // Sorin, Ravenous Neonate | `84e84532-498b-40ea-9510-46fb2403939b` | Storied | possibly because token created is food and not treasure, HOB set has better synergies with treasure tokens | modern,legacy,vintage | 2.91 |
+| 2 | Kroxa, Titan of Death's Hunger | `2cb1c213-b3f2-4433-8f89-6a3b4c3d2795` | Recruit | decent card, but doesn't synergize too great with black red goblins gameplan | modern,pioneer,legacy,vintage | 2.88 |
+| 3 | Karn's Bastion | `9fb8cd81-403a-4988-8f1c-b8eccf8abd9c` | Amass | HOB prints zero proliferate, so a land that grows the Goblin Army is a real RB add. Challenge: WAR/ONE already knew Bastion next to Thrummingbird and Inexorable Tide. | modern,pioneer,legacy,vintage | 2.79 |
+| 4 | Dreamtide Whale | `ee8c0b4c-03c5-4da5-b4f1-028c845384af` | Amass | 3-mana proliferate is a missing Amass add; blue splash off RB. Challenge: MH3 Thrummingbird / Flux Channeler already priced spell proliferate. | modern,legacy,vintage | 2.51 |
+| 5 | Animation Module | `af42079b-a3c0-448c-9bb2-b915252e87a9` | Amass | 1-mana artifact that spits Servos when Amass puts a counter; HOB has no equivalent. Challenge: KLD Modules + Hardened Scales already knew counter-to-token. | modern,pioneer,legacy,vintage | 2.35 |
+| 6 | War of the Last Alliance | `e376702a-f56e-4e47-aa8c-3f80384d12a9` | Storied | White Saga that Amasses then dumps two legends; HOB Sagas do not tutor creatures and WR is a legend pile. Challenge: LTR twice-tutor, same job as Captain Sisay. | modern,legacy,vintage | 1.91 |
+| 7 | Assault on Osgiliath | `d2aa50d2-d22d-495e-afc9-23a51c8c8f32` | Amass | Printed Amass that pumps Goblins, HOB's Army type; Tidings of War only Amasses. Challenge: LTR already printed this Goblin/Orc pump-Amass. | modern,legacy,vintage | 1.59 |
+| 8 | Tekuthal, Inquiry Dominus | `4716ab91-30e6-4c63-8389-a9db8f9414d8` | Amass | Double proliferate is the missing Amass lord; UU is Grixis, not RB. Challenge: ONE proliferate lord next to Vorinclex. | modern,pioneer,legacy,vintage | 1.49 |
+| 9 | Widespread Brutality | `3a06f4c1-2af1-495f-914f-1ac4e26f87d4` | Amass | RB spell that Amasses then the Army wraths; Bolg is single-target. Challenge: WAR Amass wrath with Dreadhorde Invasion. | modern,pioneer,legacy,vintage | 1.12 |
+| 10 | Witch's Oven | `8fa0fe02-2452-4386-8e0c-165757b0f0a3` | Storied | 1-mana artifact Food clock HOB does not print; Food vs Treasure is the same miss as Sorin. ELD home is Cat-Oven with Cauldron Familiar, not a Storied Treasure clock. | modern,pioneer,legacy,vintage | 1.10 |
+| 11 | Drown in Ichor | `e4912bc3-bee9-4a2f-a13e-3a99018f8a65` | Amass | Black removal that proliferates the Army; Azog destroys but does not grow it. Challenge: ONE proliferate removal next to Experimental Augury. | modern,pioneer,legacy,vintage | 1.08 |
+| 12 | Dreadhorde Invasion | `01deabbb-af6a-4998-99a7-35b7cfa9ef77` | Amass | Upkeep Amass 1 is the constructed clock; HOB Amass is spell/ETB/attack/death, not a free every-turn trigger. Challenge: WAR Amass clock, Bitterblossom analog. | modern,pioneer,legacy,vintage | 1.07 |
+| 13 | Search for Glory | `fab29bc7-1f0a-4df4-b8f1-c008ce5583d2` | Storied | White tutor for a legend or a Saga; Roads Go Ever tutors Plains, not Storied types. Challenge: KHM legend/Saga tutor, same job as Sisay. | modern,pioneer,legacy,vintage | 0.90 |
+| 14 | Corpsejack Menace | `ca0cc02b-b106-4eca-9388-d4b48dd3be49` | Amass | Doubling Army counters is a job HOB does not print (The Great Goblin even pays you for it); BG splash off RB. Challenge: Commander Ghave hub; Pioneer had WAR Amass and left it. | modern,pioneer,legacy,vintage | 0.89 |
+| 15 | Tinybones Joins Up | `3d2bd4f6-174d-411a-b930-9161aeefd33a` | Storied | 1-mana legend-ETB drain is a job Storied statics do not do; black, and WR wins without draining. Challenge: OTJ 4c Legends drain was already that set's home. | modern,pioneer,legacy,vintage | 0.58 |
+
+### §B-note — the second tranche returned nothing, and that is a finding
+
+71 Equipment/Hone + Treasure candidates were generated at identical filters and culled to **1 keep, which then failed §D** (Chainsaw, `dsk`, first paper printing 2024-09-27 — 43 days inside the 2-year cutoff; `reprint: false`, so no earlier printing exists). **Net: zero.**
+
+The veto reasoning is consistent and worth recording, because it is a constraint on the thesis rather than an absence of effort. The dominant cut was not *"no synergy"* — it was ***"this card already has a home"***: *Commander voltron staple*, *Modern Hammer Time*, *NEO already had this home*, *that set already was the Treasure home*.
+
+**Structural read: Equipment and Treasure are evergreen axes and cannot produce revival.** Revival requires a capability that was **under-supported and is now supported**. Equipment payoffs have been continuously supported for twenty years, so HOB printing twelve Equipment cards revives nothing.
+
+**The axis that did produce keeps is the inverse — a capability HOB's mechanics demand but HOB does not print.** HOB prints **14 Amass cards and zero proliferate**; 8 of the 15 locked entries are proliferate / counter-doubling effects filling that gap. This *supply-gap* principle is Anthony's, not the generator's — the tool matched shared text, which is exactly why it produced 1,894 candidates of which 148 were correctly cut. **Carry it forward as the primary generator for Reality Fracture (Oct 2).**
 
 ### §B-excl — Mandatory exclusion rule (new in this re-anchor)
 
-Any card that **already cleared 50% ∧ $0.25 between 2026-08-06 and 2026-08-15** is **barred from the watchlist**. Including one is hindsight, not prediction. The 97-card list is generated by the §0-meas query and must be materialised as a committed artifact before locking: `«FILL: artifact path»`.
+Any card that **already cleared 50% ∧ $0.25 between 2026-08-06 and 2026-08-15** is **barred from the watchlist**. Including one is hindsight, not prediction. Materialised artifact: **`hob_already_moved_2026-08-15.json`** (n = **97**; also n = 25 at 100%∧$0.25 — both reconcile exactly with the §0-meas proxy). Applied mechanically to the candidate pool before curation, not by attestation.
 
-If Anthony believes an already-moved card still has substantial upside left, it goes in **§C B-obvious**, not §B — it is by definition something the market has already noticed.
+If Anthony believes an already-moved card still has substantial upside left, it goes in **§C B-obvious**, not §B.
 
 ---
 
