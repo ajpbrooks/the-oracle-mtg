@@ -169,3 +169,25 @@ Code reports `origin/master` was at **`a51e0cb`** (~2026-07-22) while local `HEA
 Ordering: merge `r2-reproducibility-and-bulk-sweep` (unblocks Commit 2 — `hob_power_table_21d_v3.txt` is not on master until then) → **Commit 2 §D thresholds before 09-05** → liveness monitor handed to Code **in parallel**, not after, since it costs Anthony one paste and has already slipped three weeks on "medium priority, non-blocking."
 
 **Cowork will not draft §C/§D with placeholder figures ahead of the merge.** A pre-registration asserting numbers it cannot back is the same defect class as `archive_span_days: 4` (D-9). §C is fillable immediately post-merge: **B-reprint does not block the freeze** (derived from static printing history, uncorruptible by post-`t0` information, producible at readout); **B-obvious** seeds from the 97 already-moved cards; **B-random** is R=2000, K=15 at the committed seed.
+
+---
+
+## D-2026-08-27-14 — Kill criterion AMENDED: an unassemblable watchlist is itself the verdict
+
+**Origin.** Cowork identified a logic defect in **D-2026-08-27-12**, ratified hours earlier and drafted by Cowork. Surfaced before it could do damage; the fix is ratified here.
+
+**The defect.** D-12 fires only if Reality Fracture is *"pre-registered on time at N ≥ 50 with ≥ 80% power."* **Commit 1 demonstrated that assembling N ≥ 50 is the hard part** — two tranches, 164 candidates, a ~90% cut rate, final **N = 15**; N = 30 was unreachable, let alone 50.
+
+If Reality Fracture also caps out near 15, **the antecedent never fires.** Nothing is put down, no verdict is ever reached, and the thesis survives indefinitely on *"the run wasn't properly powered."* That is exactly the unfalsifiability D-12 exists to prevent — the escape hatch was simply moved from the readout to the setup.
+
+**Amendment (ratified, Anthony, Rule 4).** D-12 gains a second, independent trigger:
+
+> **If N ≥ 50 cannot be assembled for Reality Fracture by the lock date** — using the supply-gap generator (D-11) and the same mispricing bar — **that is itself the verdict.** A thesis whose candidate space is too thin to test at an economically meaningful bar is not a tradeable edge. The track is put down on **insufficient testable surface**, not left open pending a larger list.
+
+**Both directions now terminate:** too few *hits* is decisive, and too few *candidates* is decisive. There is no state in which the run simply defers.
+
+**Guard against the obvious loophole:** N ≥ 50 must be reached at the **same** bar and the **same** mispricing standard used for HOB. Padding the list by relaxing the cull to clear a headcount converts the kill criterion into a formality — it would manufacture the antecedent rather than satisfy it.
+
+**Reachability is genuinely uncertain, not hopeless — and that is the point of testing it early.** At the observed ~10% keep rate, N = 50 needs ~500 candidates through the tight filter; tranche 1 produced 201. Two reasons for cautious optimism: the **supply-gap generator selects for the property actually being tested** rather than for shared oracle-text vocabulary, so its keep rate should be far higher than the text-matcher's; and Reality Fracture is **in-universe rather than a licensed reskin**, so it may open more genuine capability gaps than HOB's largely evergreen mechanics did.
+
+**Scheduling consequence:** build the supply-gap generator and run it against Reality Fracture spoilers **as they appear in September**, not in the final week. Whether N ≥ 50 is reachable must be known in early September — while there is still time to react — rather than discovered on Oct 1.

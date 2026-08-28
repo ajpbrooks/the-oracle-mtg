@@ -12,7 +12,7 @@ description: >
 
 # The Oracle — Project Context Skill
 
-**Last updated: 2026-07-10.** *This skill is durable orientation; `PROJECT_STATE.md` is canonical for live phase status — read it first.* (**Current state:** Phase 10c shipped the archetype-type classifier instrumentation + onboarded Marvel (`msh`, 10/10 typed). **Marvel Phase B CLOSED (2026-07-10):** Phase A set-agnostic engine seam shipped on master (`engines_for(set_code)`, SOS byte-identical); the full-strength quality question is answered — the 22% engine-capture baseline is bound by the **one-archetype-per-pair taxonomy**; theme-refactor (+80pp cluster-size confound) and base-quality-floor (+0pp) both falsified by pre-registered gates → Marvel rests (`marvel_phase_b_decision_record_2026-07-10.md`). **In flight:** the **Pipeline Integrity** brief (`pipeline_integrity_brief_2026-07-10.md`) — an external (Fable) review, Cowork-verified, surfaced verified LP/parsing correctness defects + a determinism regime + demo-safety gaps + zero Stage-1 parsing test coverage. Tier 1 (determinism + demo safety) unblocks the friend demo; parsing fixes are §3b-blast-radius-gated because Phases 7-10 were calibrated with the defects present. Prior history: `phase_10b_decisions.md`, `phase_10c_decisions.md`, `phase_10b_2_transfer_prior_gate_decision.md` §5.)
+**Last updated: 2026-08-28.** *This skill is durable orientation; `PROJECT_STATE.md` is canonical for live phase status — read it first.* (**Current state:** the active track is the **PPR price forward-test**, not sealed. **Sealed optimizer is DONE-FOR-NOW** (2026-07-16) with a mapped, taxonomy-bound ceiling; **symbolic revival detection is an EARNED NEGATIVE** (2026-07-18) — leave both down. **HOB (Hobbit) forward test:** pre-registration **fully locked 2026-08-27** — §B watchlist N=15 unranked, §C/§D frozen from `hob_power_table_21d_v3`; primary bar `50%∧$0.25` at `p0`≥$0.50, null **2.7789%**, 3 hits needed, **34.7% power at 5×**. Pre-registered as underpowered: **a null on 2026-09-05 is not evidence against the thesis.** HOB is a non-kill-eligible protocol rehearsal. **Reality Fracture (Oct 2) is decisive**, and its kill criterion is RATIFIED (D-2026-08-27-12/14): a single properly-powered null puts the price-to-power thesis down — **and so does failure to assemble N≥50 at the same bar.** Prior history: `steering_2026-08-27_decisions.md`, `phase_10c_decisions.md`, `phase_10b_decisions.md`.)
 
 ## What The Oracle Is
 
@@ -249,6 +249,11 @@ This preserves objective quality grounding (Stage 1's base_quality framework rem
 - **Validate relentlessly.** Held-out anchors, real-play pools, regression gates, validator subagent on every "passed" claim. **And verify the committed artifact, not the reported claim** (Phase 10a A6 lesson).
 - **Verify code correctness, not only reports and artifacts** (Pipeline Integrity lesson, 2026-07-10). The validator/committed-artifact discipline gates *what was claimed*, not *whether the code is right* — an external review found 4 verified LP/parsing defects (phantom splash cap, constraint-dropping fallback, dead ETB regex, any-target burn invisible to removal) that survived every calibration phase because nothing unit-tested the parsing layer. **Definition of Done: any change touching a regex, an LP constraint, or a cross-stage field ships with a unit test in the same commit.** Standing Stage-1 golden-card fixture suite (`tests/test_stage1_parsing.py`) is the regression net against Scryfall re-templating.
 - **A dead-code defect is a decision, not an auto-fix.** When a bonus/pattern has been dead through calibration (e.g. the ETB-damage regex), "fixing" it is a scoring change nobody chose and perturbs gates for no validated gain. Decide delete-vs-fix-and-recalibrate deliberately; never let a red/green test ritual smuggle it in.
+- **A ratification is not evidence.** Ratifying a spec that has never been probed against reality ratifies an *assumption*. Twice on 2026-08-27: the "migration-robust idiom" was ratified without being run against the layout it was written for (D-3), and two of the three ratified liveness-monitor behaviours turned out to be unimplementable as specified (byte-identical gzip comparison can never fire; `stat()` succeeds on files you cannot read). Prefer specs grounded in measurement over specs grounded in reasoning, and probe before ratifying.
+- **A merged fix is not necessarily a complete one** (D-2026-08-27-3). The JSONL migration was merged and gate-verified while one file's fix sat uncommitted in the working tree for three weeks — invisible because no acceptance criterion covered that file. When a fix spans several files, assert a criterion per file.
+- **True statements expire.** `archive_span_days: 4` and "~57% of cards move exactly 0.00% over 3 days" were both *correct when written* and became false as the archive grew — and nobody caught them because they were right where they came from. **Any provenance string describing the shape of moving data must be derived from that data, not authored beside it.** For a log rather than code, annotate as superseded; never rewrite history.
+- **Revival requires a supply gap, not a shared keyword** (D-2026-08-27-11, Anthony's principle). Evergreen axes — Equipment, Treasure, tribal — cannot produce revival, because nothing was ever dormant: across 164 HOB candidates the dominant cut was *"this card already has a home"*. The axis that works is the inverse: a capability the new set's mechanics **demand but do not print** (HOB shipped 14 Amass cards and zero proliferate; 8 of 15 locked entries fill that hole). Generate on supply gaps; text overlap produces hubs and false positives.
+- **State power before the readout, not after.** Every forward test declares its detectable effect size in advance, so a null cannot be re-read as "the test was weak" and a weak run cannot be scored as a pass. A test that cannot reach significance at any plausible effect size should be re-specified or abandoned, not run.
 - **Cold hard truth over optimism.** Surface problems early.
 - **Anthony's reference decks are the calibration baseline FOR `quality_sum` AND `must_include`** (Phase 8 principle). Universal numbers drift from this and produce unvalidated structural targets.
 - **must_include selection is inherently subjective** (Phase 9 principle). Anthony's specific choices are one defensible answer; LLM profiler nominations are another. The framework respects both by screening profiler output through Stage 1 base_quality (objective floor) and accepting LLM judgment at the subjective margin via light human edit pass.
@@ -339,33 +344,34 @@ The AI Tool Governance section defines roles, rules, and flow. This section capt
 
 ---
 
-## Next Priorities (as of 2026-06-11)
+## Next Priorities (as of 2026-08-28)
 
-1. **Pipeline Integrity (NEAR-TERM, in flight).** `pipeline_integrity_brief_2026-07-10.md`. Tier 1 (determinism D-6 + demo safety D-7) unblocks the friend demo and is the only work that gates it. Tier 2 LP integrity (D-1 splash cap, D-2 hard-fail fallback, D-5 layout allowlist). Tier 3 parsing (D-4 burn-as-removal, D-3 dead ETB — decide-don't-patch) is §3b-blast-radius-gated then recalibrated. Ratify policies P-1 (parameter freeze), P-2 (engine-capture north-star), P-3 (CI), P-4 (test-with-every-change). Awaiting Anthony §8 confirm → §3-only Code kickoff. *(Phase 10b/10c CLOSED: 10b validator-gate integrity + directional priors; 10c archetype-type classifier instrumentation shipped + Marvel onboarded. Marvel Phase B closed — taxonomy-bound quality ceiling, rests. See `PROJECT_STATE.md`.)*
+**The active track is the PPR price forward-test. Sealed and symbolic revival are both deliberately down — do not restart either without a Rule-4 decision.**
 
-2. **Cheap legacy revival follow-ons.** Deck Builder is PASS (use as-is). Synergy Finder + Bridge Cards revived (merge `efe2723`). PPR Scanner + Card Database + Cross-Engine need a small adapter layer over Phase 10 profile data (deferred — see `PROJECT_STATE.md` parked items; the "Phase 10 produces sweeps as byproduct" framing was corrected 2026-05-29).
+1. **Snapshotter liveness monitor — BUILT, NOT LIVE.** Branch `snapshotter-liveness-monitor`, gate-verified, validator CONFIRMED. **It protects nothing until it is merged and registered** (`schtasks /RU SYSTEM`, machine-level `setx /M` mail vars, `--selftest-email`). Tripwire B is unverified in production until then, and alarms degrade to `UNDELIVERABLE` + sentinel — the exact July surface that failed. **This is the only item on the board whose failure mode is permanent:** a dead archive between now and Oct 2 cannot be recovered, because Scryfall bulk is current-snapshot-only.
+2. **Reality Fracture (Oct 2) runway — the decisive run.** Build the **supply-gap generator** (D-11) and run it against RF spoilers *as they appear in September*. The ratified kill criterion needs **N ≥ 50 at ≥ 80% power**, and D-14 makes failure to assemble that list *itself* a verdict — so reachability must be known in early September, not on Oct 1. Lock the watchlist **before spoilers**, on a date set in advance; both prior windows died because the lock depended on a session happening.
+3. **HOB readout 2026-09-05.** Mechanical. Score the locked N=15 list at all three bars vs `nullHit` and B-obvious. **Expect nothing** — 34.7% power at 5×. Carry the honesty clause; it bears on no verdict.
+4. **R3 B-reprint artifact** (owed by Code from `hob_prereg_code_kickoff_2026-08-15.md`). Not blocking — static pre-`t0` data, producible at readout.
+5. **`price_snapshotter.rows_from_bulk`** — deferred past `t1` (D-10). Same whole-file-load family as the fixed iterator; ~3.2 GB under `--bulk default_cards`. Fix after 2026-09-05, own branch, demonstrated live run before leaving it unattended.
+6. **Stage-2 archetype-signal re-weight** (D10c-16) — the standing sealed lead if sealed ever reopens. Gates set-agnostic/profiler-adapter revival.
+7. **Friend Tier-1 demo** — armed passive loop since June, still unanswered. **No user has yet said they would use the sealed tool.** Any resumption of sealed build work should be gated on this.
 
-3. **Stage 2 Silverquill over-firing fix — MERGED (2026-06-25, 4/6 deployment-true).** De-degeneration + Pool_6 Lorehold fix hold; Pool_3/Pool_5 routed to label-review. The standing lead is the **Stage-2 archetype-signal re-weight** (D10c-16: `ALPHA_ARCHETYPE_PREM` out-voted by generic removal/quality terms) — gates set-agnostic/profiler-adapter revival.
+**The open strategic question, still unanswered:** *what is a validated PPR scanner actually worth to Anthony* — a personal tool used a few times a year, or something others pay for? Every downstream scope decision depends on it and nothing in the repo answers it (`oracle_go_no_go_assessment_2026-08-27.md` §5).
 
-4. **`role_coverage_bonus` implementation (Stage 3 v1.1).** Independent of Phase 10.
-
-5. **Legacy cleanup decisions** (remaining items + Gen archive). Cheap operational decisions; small dedicated session.
-
-6. **Mode A orchestrator design.** Depends on Phase 10 producing a working per-set workflow (now validated) + Mode B design decisions.
-
-7. **Friend-group involvement design.** Not blocking; review board for architecture/feature milestones.
+**The diagnosed failure mode (`oracle_go_no_go_assessment_2026-08-27.md`):** the analytical discipline is excellent; **the operating cadence is where this project fails.** Work happens in intense bursts separated by weeks, but a live archive feeding time-boxed forward tests against release dates requires continuity. Two pre-registration windows, nine days of unrecoverable price history, and a five-week-stale remote were all lost in the gaps between sessions — not inside them. **Finish deadline-bound work in the session you start it.**
 
 **Held / not blocking:**
-- Streamlit deprecation (`use_container_width` past 2025-12-31 cutoff; only blocks if Streamlit is upgraded).
-- Legacy diag scripts (archived to `legacy/diag_2026-05-pre-rebuild/`).
+- Streamlit deprecation (`use_container_width`; only blocks if Streamlit is upgraded).
 - Bottom-up archetype discovery (Louvain clustering, seed-card expansion).
 - `hamming_distance() //2` math, splash key/no-key triage.
-- Worktree cleanup: `the-oracle-mtg-phase-8/9/legacy-archaeology` safe to `git worktree remove`; `the-oracle-mtg-phase-10a` removable once the Phase 10a merge is confirmed.
+- Acceptance-manifest split (PPR-BULK-* live in the profiler manifest; revisit after Oct 2 — D-11 in the R2 kickoff appendix).
+- Worktree cleanup: phase-8/9/10a/legacy-archaeology plus `the-oracle-mtg-bulk-iterator`, all safe to `git worktree remove`.
+- **Git hygiene, learned the hard way 2026-08-27:** `git merge` **always with `-m`** (a bare merge opens vim); **`git branch -v` after every merge** — the main checkout was left on a feature branch and Commit 1 silently landed there, with `git push origin master` reporting success while pushing nothing.
 
 **Recently completed (audit trail):**
-- 2026-06-05: **Phase 10a COMPLETE — §5 PASS / Branch A** on TMNT (post-cutoff generalization validated). A1–A6 all PASS/remediated; A3 by Rule-4 ruling. Independent Cowork verification overturned an erroneous Code Branch-B report. Structural-priors-as-directional reframe decided (D10a-11, Grok-triangulated). `phase_10a_report.md`; Phase 10b promoted. D10a-9/10/11 filed.
-- 2026-05-29: PROJECT_STATE refresh + calibration framework v2 reframe + D10a-1–8 audit sweep.
-- 2026-05-28: Phase 10a §3+§4 (profiler production, base_quality screen, §3e priors, v3 corrective); A7 PASS 5/6.
-- 2026-05-22: Legacy features archaeology merged at `b61eb2c`; Phase 10a brief + 10b stub committed `c7171c1`; ideas backlog consolidated `878ae03`.
-- 2026-05-21: Phase 9 LLM profiler viability merged at `42fd62d` (Build outcome); AI tool governance finalized; `PROJECT_STATE.md` established.
-- 2026-05-14: Phase 8 LP coefficient calibration merged at `57b011f` (D1-D7); Phase 6.5 must_include + four-axis harness; Phase 7 hard LP must_include + Stage 1 `is_removal`.
+- **2026-08-27/28:** HOB pre-registration **fully locked** (§B N=15 unranked; §C/§D frozen from `hob_power_table_21d_v3`); Oct 2 kill criterion **ratified + amended** (D-12/D-14); bulk-iterator OOM found, re-derived, gate-verified, merged; liveness monitor built (not yet live); 21-day commit backlog cleared; five-week-stale `origin/master` fixed. Record: `steering_2026-08-27_decisions.md` (D-1..D-14).
+- 2026-07-20: PPR price-instrumentation harness shipped + merged (`c96b8d5`).
+- 2026-07-18: Symbolic revival extractor — **EARNED NEGATIVE**, rested like sealed.
+- 2026-07-16: Sealed optimizer **DONE-FOR-NOW**; §5 calendar gate retired.
+- 2026-07-10: Marvel Phase B CLOSED (22% capture, taxonomy-bound); Pipeline Integrity brief filed (D-1..D-5 still open).
+- 2026-06-05 → 05-14: Phases 10a/10b/10c, Phase 9 profiler viability, Phase 8 LP calibration. See `phase_*_decisions.md`.
