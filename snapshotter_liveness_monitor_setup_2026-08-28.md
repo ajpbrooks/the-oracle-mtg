@@ -65,6 +65,12 @@ schtasks /Create /TN "OraclePriceLivenessCheck" /TR "C:\dev\the-oracle-mtg\do_li
 09:45 sits after the 09:00 snapshot and the 09:15 / 09:30 backup pair, so on a healthy
 morning everything the monitor inspects already exists.
 
+In the task's properties, tick **"Run task as soon as possible after a scheduled start is
+missed"**. Without it, a machine that is off or asleep at 09:45 simply skips the day, and
+the outage is only reported on the next morning that happens to be up. `HOST_DOWN` is
+informational either way, but a same-day catch-up run is what keeps the heartbeat log — and
+therefore the `HOST_DOWN` / `JOB_BROKEN` distinction — as accurate as it can be.
+
 Force one run and read the result:
 
 ```
@@ -99,7 +105,7 @@ ever read.
 |---|---|---|
 | 0 | OK | nothing |
 | 1 | ALARM | you will have an email. Check Task Scheduler's last result for the 09:00 snapshot task, then `backup.log`. |
-| 2 | UNKNOWN | `HOST_DOWN` (PC was off — informational, the gap is unrecoverable but nothing is broken), or `NO_BASELINE` / not enough history yet. Never means healthy. |
+| 2 | UNKNOWN | `HOST_DOWN` (the host was unavailable — off, asleep, or the tasks disabled; informational, the gap is unrecoverable but nothing is broken), or `NO_BASELINE` / not enough history yet. Never means healthy. |
 | 3 | monitor broke | read `liveness_runner.log` |
 
 ## Verifying it still has teeth later

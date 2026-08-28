@@ -284,8 +284,9 @@ def classify_staleness(
     if not covered:
         return Finding("A/liveness", "HOST_DOWN", INFO,
                        f"archive is {staleness}d stale and the monitor was down for the same "
-                       f"days ({gap_days[0]}..{gap_days[-1]}) — the PC was off. Informational; "
-                       "the gap is unrecoverable but nothing is broken.", common)
+                       f"days ({gap_days[0]}..{gap_days[-1]}) — the host was unavailable (off, "
+                       "asleep, or the tasks disabled). Informational; the gap is unrecoverable "
+                       "but nothing here is broken.", common)
     return Finding("A/liveness", "JOB_BROKEN", ALARM,
                    f"archive is {staleness}d stale while the monitor was UP on "
                    f"{', '.join(d.isoformat() for d in covered)} — the snapshot job ran or "
@@ -514,12 +515,15 @@ def clear_sentinel(path: Path) -> None:
     """Healthy run: the sentinel comes down, so its presence always means 'right now'.
 
     Safe because email is the durable record; the sentinel is the second surface, not the
-    archive of what happened.
+    archive of what happened. A sentinel we cannot remove is a stale alarm left standing,
+    so that is reported rather than swallowed.
     """
     try:
         path.unlink()
-    except (FileNotFoundError, OSError):
+    except FileNotFoundError:
         pass
+    except OSError as exc:
+        print(f"  WARN stale alarm sentinel could not be cleared: {exc}", file=sys.stderr)
 
 
 # --------------------------------------------------------------------------------------- #
@@ -658,7 +662,11 @@ def main(argv: list[str] | None = None) -> int:
                 delivery = f"UNDELIVERABLE — {exc.__class__.__name__}: {exc}"
                 print(f"  {delivery}", file=sys.stderr)
         print(f"  email: {delivery}")
-        write_sentinel(args.sentinel, subject, body, delivery)
+        try:
+            write_sentinel(args.sentinel, subject, body, delivery)
+        except OSError as exc:
+            # Never let the SECOND surface failing take down the run that already alarmed.
+            print(f"  WARN could not write alarm sentinel: {exc}", file=sys.stderr)
     else:
         clear_sentinel(args.sentinel)
 
