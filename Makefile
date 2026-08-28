@@ -8,6 +8,7 @@
 #   make verify REF=abc123   # check a specific ref
 #   make verify-teeth     # teeth test: run against pre-remediation ref to confirm FAIL
 #   make verify-gitignore # gitignore guard test
+#   make verify-liveness  # price-archive liveness monitor: P-4 gate + mutation harness
 #
 # Exit codes: 0 = all checks pass, 1 = any check failed.
 # The --no-ff merge should only proceed if `make verify` exits 0.
@@ -15,7 +16,7 @@
 REF ?= HEAD
 TEETH_REF ?= 8f6daea
 
-.PHONY: verify verify-teeth verify-gitignore
+.PHONY: verify verify-teeth verify-gitignore verify-liveness
 
 verify:
 	@echo "=== Pre-merge acceptance check against committed ref '$(REF)' ==="
@@ -34,3 +35,13 @@ verify-teeth:
 verify-gitignore:
 	@echo "=== Gitignore guard test ==="
 	python tests/test_gitignore_guard.py
+
+# Price-archive liveness monitor. Two targets on purpose: the gate says the monitor works,
+# the harness says the gate would notice if it stopped. D-2026-08-27-3's lesson was that a
+# file with no acceptance criterion covering it can sit broken for three weeks unnoticed --
+# so the monitor guarding the non-regenerable archive gets an explicit, named target.
+verify-liveness:
+	@echo "=== Price-archive liveness monitor: P-4 gate ==="
+	python tests/test_snapshotter_liveness_monitor.py
+	@echo "=== Price-archive liveness monitor: mutation harness (does the gate have teeth?) ==="
+	python tests/mutation_harness_liveness_monitor.py
