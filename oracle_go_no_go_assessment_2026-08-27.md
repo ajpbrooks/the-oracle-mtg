@@ -44,9 +44,11 @@ The question is malformed. There are three projects here and they have different
 
 ## 4. What continuing should actually mean
 
-**A pre-committed kill criterion for the whole PPR track, decided now, not on Oct 3.**
+**A pre-committed kill criterion for the whole PPR track — RATIFIED 2026-08-27 (D-2026-08-27-12), not left to Oct 3.**
 
 > Reality Fracture (Oct 2) is pre-registered on time and properly powered per `hob_power_table_and_bar_recommendation_2026-08-27.md` §4. If the watchlist fails to beat the §A null at **50% ∧ $0.25** — the primary bar, N ≈ 50 — the price-to-power thesis is **put down like sealed was**, and the archive continues only as a cheap standing asset.
+
+**Ratified in exactly this form, with the power precondition explicit** — it cuts both ways: an under-powered run is no evidence either way, and a *powered* null cannot afterwards be re-scoped. Rejected: requiring two consecutive nulls (defers a verdict into 2027); a null merely triggering a decision point (maximally exposed to re-scoping).
 
 Without that written down in advance, a null on Oct 3 will get re-scoped into "the test was weak" — which is exactly what happened to HOB twice, and it is the mechanism by which a project becomes unfalsifiable.
 
