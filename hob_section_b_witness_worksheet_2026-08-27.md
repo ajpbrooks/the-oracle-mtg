@@ -39,14 +39,14 @@ Tribes by volume: **Dwarf 19 · Elf 15 · Goblin 12 · Soldier 12 · Human 11 ·
 
 | Pair | Claimed identity | What it actually played like |
 |---|---|---|
-| WU | Humans | `«fill»` |
-| WR | Dwarves + Storied | `«fill»` |
-| GU | Elves + landfall | `«fill»` |
-| RB | Goblins + Amass | `«fill»` |
-| BG | Ferocious | `«fill»` |
+| WU | Humans | `weaker than Dwarves and Goblins, not fast enough to compete` |
+| WR | Dwarves + Storied | `storied was strong and dwarf synergy was strong as well` |
+| GU | Elves + landfall | `seemingly strong cards, but not fast enough to compete` |
+| RB | Goblins + Amass | `very strong and fast, hard to answer early` |
+| BG | Ferocious | `middle of the pack -- stronger than humans but weaker than dwarves and goblins` |
 
 **One extra question the data raised:** Wolf shows up 11 times — as many as Human — but appears in none of the claimed guild identities. Did Wolves play as a real tribe, or are they scattered filler?
-`«fill»`
+`wolves felt like more of scattered fillers`
 
 ---
 
@@ -56,28 +56,28 @@ Tribes by volume: **Dwarf 19 · Elf 15 · Goblin 12 · Soldier 12 · Human 11 ·
 
 **1. Which HOB cards did you see win a game more or less on their own?**
 Not "which are best" — which ones did you *watch end games*.
-`«fill»`
+`Smaug the Magnificent, An Unexpected Party, Dain Ironfoot, Beorn the Fierce, Fili the Pathfinder, Stone-Giant of High Pass`
 
 **2. Which mechanic showed up in the decks that beat you?**
 You don't need to rate it. Just name what kept happening.
-`«fill»`
+`Storied`
 
 **3. Which mechanic did you see people build around and then lose with anyway?**
 These are the false-positive traps. The "obvious" revivals attached to them get **actively excluded**.
-`«fill»`
+`Landfall`
 
 **4. Did you ever wish you had a specific card from an older set while playing a HOB deck?**
 Even a vague one — *"something that makes tokens cheaper"*, *"a cheap way to proliferate"*.
 **This is the closest thing to a direct read of the thesis, and it does not require being good at the game.** If you answer only one question, make it this one.
-`«fill»`
+`cheaper counter spells`
 
 **5. Which guild pair did you see winning most often?**
 A count of what you observed, not an assessment.
-`«fill»`
+`White/Red`
 
 **6. What surprised you?**
 Anything that didn't play the way the card text reads. Surprise is exactly what constructed players discover in weeks two and three — **the second wave this run is testing**.
-`«fill»`
+`With the amount of Elf cards available, the speed of the format never allowed for me to get the deck going`
 
 ---
 
