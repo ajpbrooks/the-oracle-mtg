@@ -37,6 +37,8 @@ Covered (each bullet in the kickoff's §4, plus the teeth the design needed):
       -timeout lesson from the 2026-07-16 lock-resilience follow-up).
   R1  read-only — the fixture archive is byte-identical after a run, and the connection URI
       is asserted to carry mode=ro
+  Z1  suite-wide: every production path (live archive, live backup dir, state, sentinel,
+      status file) is fingerprinted at import and re-checked once everything has run
 
 Everything runs offline against temp fixtures. The live price_history.sqlite, the live
 backup directory, and the live state/sentinel files are never opened, let alone written.
@@ -67,6 +69,33 @@ TODAY = _dt.date(2026, 8, 28)          # fixed "today" everywhere; no wall-clock
 BASE_ROWS = 38_626                     # the live archive's real per-day row count
 
 failures: list[str] = []
+
+# Every path the monitor would touch in production, fingerprinted at import time and
+# re-checked after the whole suite has run (Z1). This exists because the first version of
+# the read-only guard was a per-test "...or its mtime is more than 5s old" check, which a
+# stale write slips straight past — flagged by oracle-validator on 2026-08-28. Fingerprinting
+# the real paths across the ENTIRE suite is the claim that actually matters: not "this one
+# test behaved" but "nothing in here went near the precious archive".
+LIVE_PATHS = (slm.DEFAULT_DB, slm.DEFAULT_BACKUP_DIR, slm.DEFAULT_STATE,
+              slm.DEFAULT_SENTINEL, slm.DEFAULT_STATUS_FILE)
+
+
+def fingerprint_live_paths(paths=LIVE_PATHS) -> dict:
+    out = {}
+    for path in paths:
+        try:
+            if not path.exists():
+                out[str(path)] = ("absent",)
+            else:
+                st = path.stat()
+                out[str(path)] = ("present", st.st_mtime_ns,
+                                  st.st_size if path.is_file() else None)
+        except OSError as exc:
+            out[str(path)] = ("unstattable", exc.__class__.__name__)
+    return out
+
+
+LIVE_BEFORE = fingerprint_live_paths()
 
 
 def check(label: str, ok: bool, detail: str = "") -> None:
@@ -786,12 +815,36 @@ def test_r1_read_only_against_the_archive(tmp: Path) -> None:
         conn.close()
     check("a write through the monitor's URI is refused by SQLite", refused)
 
-    check("no state/sentinel/status file was written outside the temp dir",
-          not slm.DEFAULT_STATE.exists() or slm.DEFAULT_STATE.stat().st_mtime < time.time() - 5,
-          "default state path must not be touched by the suite")
+    # The suite-wide version of this claim is Z1, which fingerprints every production path.
 
 
 # --------------------------------------------------------------------------------------- #
+
+def test_z1_live_paths_untouched() -> None:
+    """Suite-wide: after everything above has run, every production path is exactly as it was.
+
+    Covers the live archive, the live backup directory, and the three files the monitor
+    writes in production — not only the one path the read-only test happened to look at."""
+    print("\nZ1 — no production path was touched by the whole suite")
+    after = fingerprint_live_paths()
+    for path, before in LIVE_BEFORE.items():
+        check(f"unchanged: {path}", after.get(path) == before,
+              f"before={before} after={after.get(path)}")
+
+    # Teeth for the fingerprint itself, exercised through the SAME function, on a throwaway
+    # file — an equality check that cannot detect inequality would report "untouched"
+    # forever. Never pointed at a live path.
+    with tempfile.TemporaryDirectory() as td:
+        probe = Path(td) / "probe.bin"
+        check("absent is distinguishable", fingerprint_live_paths([probe])[str(probe)]
+              == ("absent",))
+        probe.write_bytes(b"before")
+        first = fingerprint_live_paths([probe])
+        check("creating the file changes the fingerprint", first != {str(probe): ("absent",)})
+        probe.write_bytes(b"after-and-rather-longer")
+        check("writing to the file changes the fingerprint",
+              fingerprint_live_paths([probe]) != first)
+
 
 def main() -> int:
     print("\nPRICE-ARCHIVE LIVENESS MONITOR — P-4 GATE (kickoff 2026-08-27 §4)")
@@ -826,6 +879,8 @@ def main() -> int:
         test_t1_upper_bound_timing_and_no_wasted_work(tmp)
         test_u1_survives_an_unattended_console_codepage(tmp)
         test_r1_read_only_against_the_archive(tmp)
+
+    test_z1_live_paths_untouched()
 
     print("\n" + "=" * 78)
     if failures:

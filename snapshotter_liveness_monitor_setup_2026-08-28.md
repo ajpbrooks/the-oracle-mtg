@@ -111,12 +111,26 @@ ever read.
 ## Verifying it still has teeth later
 
 ```
+make verify-liveness
+```
+
+Two things, deliberately. The **gate** (114 checks, exit 0) says the monitor works: each
+alarm claim is paired with its negative case, and the two tripwire designs the brief
+originally specified are shown **silent** on the inputs they were meant to catch before the
+real ones are shown alarming (`A4`, `B3`, `B5`). The **mutation harness** (9 mutations, all
+caught) says the gate would notice if the monitor stopped working — because a green suite
+over a broken implementation is the same failure shape as a backup that faithfully
+re-archives a frozen DB.
+
+If `make` is not on your PATH, run the two directly:
+
+```
 python C:\dev\the-oracle-mtg\tests\test_snapshotter_liveness_monitor.py
 ```
 
-107 checks, exit 0. Each alarm claim is paired with the negative case, and the two tripwire
-designs the brief originally specified are shown **silent** on the inputs they were meant to
-catch before the real ones are shown alarming (`A4`, `B3`, `B5`).
+```
+python C:\dev\the-oracle-mtg\tests\mutation_harness_liveness_monitor.py
+```
 
 ## Known limits — stated, not papered over
 
