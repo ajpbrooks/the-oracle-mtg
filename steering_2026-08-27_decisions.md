@@ -191,3 +191,112 @@ If Reality Fracture also caps out near 15, **the antecedent never fires.** Nothi
 **Reachability is genuinely uncertain, not hopeless — and that is the point of testing it early.** At the observed ~10% keep rate, N = 50 needs ~500 candidates through the tight filter; tranche 1 produced 201. Two reasons for cautious optimism: the **supply-gap generator selects for the property actually being tested** rather than for shared oracle-text vocabulary, so its keep rate should be far higher than the text-matcher's; and Reality Fracture is **in-universe rather than a licensed reskin**, so it may open more genuine capability gaps than HOB's largely evergreen mechanics did.
 
 **Scheduling consequence:** build the supply-gap generator and run it against Reality Fracture spoilers **as they appear in September**, not in the final week. Whether N ≥ 50 is reachable must be known in early September — while there is still time to react — rather than discovered on Oct 1.
+
+---
+
+## D-2026-08-27-15 — Alarm channel SUPERSEDED: off-host cloud check replaces email
+
+**Amends D-2026-08-27-2**, which ratified *"email-on-alarm as primary, sentinel file secondary"* earlier the same day. **The email channel is dropped.** No SMTP credential is configured, `--selftest-email` is not run, and `setx /M` Step 1 of the setup runbook is **skipped**.
+
+**Decision (Anthony, Rule 4).** Anthony declined to create and store an SMTP app password. Reasonable on its own terms — a machine-level env var is readable by any local administrator, and it is one more credential to hold and revoke.
+
+**The monitor is unaffected.** It runs without any mail configuration; alarms simply record `UNDELIVERABLE` and fall back to the sentinel. Step 2 (`schtasks /RU SYSTEM /ST 09:45`) needs no credential and is the only registration step required.
+
+**Replacement channel — a daily OFF-HOST check.** A Cowork scheduled task (`trig_01PSxZ4nFRRM8oCnAhtpDKQY`, `30 14 * * *` UTC = **10:30 America/New_York**, bound to `ajp-desktop`, push notifications on) reads `price_archive_status.json` and the sentinel through the device bridge, **independently cross-checks `price_history.sqlite` itself** (max `snapshot_date`, staleness in days, newest-day row count vs the trailing-7 median), and reports. Healthy → one line. ALARM / exit 3 / `JOB_BROKEN` / status-file-disagrees-with-archive → escalated loudly.
+
+**This is better than email, not merely equivalent, and for a specific reason.** D-2 recorded the design hole that *a monitor on the host cannot alarm about the host being down* — when the PC is off, job and monitor are both off. **A check that runs off the host does not have that blind spot.** "Could not reach `ajp-desktop`" is an observation the on-host monitor structurally cannot make, and the task is instructed never to report it as healthy.
+
+It also applies the standing discipline to the monitor itself: it **verifies the archive, not only the monitor's report** — a status file claiming health is a *reported claim*, and D-3's lesson is that reported claims are not evidence of correctness. A disagreement between the two is flagged as a finding in its own right.
+
+**Honest limits, recorded so they are not rediscovered:**
+- It depends on the desktop app being connected when it fires; an unreachable machine yields *"no verdict"*, not a green light.
+- It is one more moving part between the archive and Anthony, and it is itself unmonitored.
+- **The two halves are now separately owned** — local detection (Code, in-repo, gate-tested) and off-host delivery (a Cowork scheduled task, outside the repo and outside `make verify-liveness`). The repo's gate cannot prove the alarm reaches anyone. If the channel is ever silently lost, nothing in the repo will notice — the same class of gap as an acceptance manifest that covers no criterion for a file (D-3).
+
+**Standing check:** if no liveness report has arrived for several consecutive days, treat the *absence* of reports as suspicious rather than reassuring. A quiet channel is not a live one.
+
+---
+
+## D-2026-08-27-16 — Monitor registered; two silent gaps found; interior-gap blind spot recorded
+
+**Registration complete (2026-08-28).** `OraclePriceLivenessCheck` registered as SYSTEM, `/RL HIGHEST`, 09:45 daily. First forced run returned **OK** in 0.19s: A/liveness FRESH (0d behind), A/row-floor ROWS_OK (38,626 rows = 100% of trailing median), B/backup BACKUP_PROGRESSING.
+
+**SYSTEM requirement confirmed live, from both directions.** The `.bat` header asserted the interactive user cannot read the SYSTEM-owned `.gz` backups. Confirmed: the Cowork Linux mount gets `Permission denied` on every backup `.gz`, while the monitor running as SYSTEM read their exact byte sizes (91,621,711 vs 88,920,507). Tripwire B is functional only as SYSTEM. **Do not downgrade this task's account** — under a user account it alarms `BACKUP_UNREADABLE` daily, which trains the operator to ignore it.
+
+**Full task inventory (was previously undocumented):**
+
+| Task | Time | Script |
+|---|---|---|
+| `OraclePriceSnapshot` | 09:00 | `run_price_snapshot.bat` |
+| `OraclePriceBackupLocal` | 09:15 | `do_local_backup.bat` |
+| `OraclePriceBackupMirror` | 09:30 | `mirror_to_gdrive.bat` |
+| `OraclePriceLivenessCheck` | 09:45 | `do_liveness_check.bat` |
+
+All four now have **"Wake the computer to run this task"** and **"Run task as soon as possible after a scheduled start is missed"** enabled, and **"Enable All Tasks History"** was turned on machine-wide (it had been **disabled**, so no scheduler history exists for anything before 2026-08-28).
+
+### FINDING — two silent single-day gaps, cause unknown
+
+Independent audit of `price_history.sqlite` (not of the monitor's report) found **34 snapshot dates across a 44-day span; 10 days missing** in three runs:
+
+- `2026-07-29 .. 2026-08-05` (8 days) — the known outage. Logged `ERROR during snapshot: 'download_uri'` ×8. **Ran and failed loudly.**
+- `2026-08-12` (1 day) — **no log entry whatsoever.**
+- `2026-08-26` (1 day) — **no log entry whatsoever.**
+
+The snapshotter writes its first log line at 09:00:02 on start, so an absent line means **the process never started**, not that it started and failed. Cause is **not established**. The initial hypothesis (missed start on a sleeping desktop) is weakened by the creator's report that the machine does not sleep, and **scheduler history was disabled**, so the evidence needed to settle it was never recorded. Treat this as **open and unexplained**, not fixed.
+
+Implied silent-failure rate: **~4.5% of days** (2 of 44 outside the known outage).
+
+### BLIND SPOT — the monitor cannot see interior gaps
+
+Every current tripwire is a **head-of-series** check: `MAX(snapshot_date)` staleness, newest-day row count, newest backup size. **A day that fails and is followed by a success leaves the head perfectly fresh, so interior holes are invisible by construction — permanently.** Neither Aug 12 nor Aug 26 would have been caught by the monitor as built. They were found only by an ad-hoc audit.
+
+Second blind spot: row count is **constant at 38,626 every single day**, so A/row-floor is a **cliff detector, not a drift detector**. If the snapshotter ever rewrote stale prices for the same card set, row count would not move and every tripwire would stay green.
+
+### Risk to Reality Fracture (2026-10-02)
+
+Analysis tolerates a 3-day backward-only snap, so isolated holes are absorbed and neither gap invalidates existing work. The exposure is **correlated failures**: at ~4.5%/day an observation window will likely contain a hole, and **two adjacent holes breach the 3-day tolerance and silently drop cards from the panel** — a selection effect on a pre-registered result, with no alarm.
+
+### Open items
+1. **Interior-gap check** — add a missing-date-run tripwire to the monitor. Cheap query, closes the blind spot that hid both gaps. *Not yet built.*
+2. **Diagnose Aug 12 / Aug 26** — System-log boot/uptime evidence may still exist even though scheduler history does not.
+3. **`OraclePriceBackupMirror` is unwatched** — Tripwire B checks only local `.gz` backups, not the Drive mirror.
+4. **Stale comment** in `do_liveness_check.bat` still instructs `setx /M` email setup, abandoned by D-15.
+5. **D-15 and D-16 uncommitted.**
+
+---
+
+## D-2026-08-27-17 — Tripwire C (interior gaps) built; closes the blind spot from D-16
+
+**Closes D-16 open item 1.** `check_interior_gaps()` added to `snapshotter_liveness_monitor.py`, wired into `run_checks`, reported as tripwire **`C/gaps`**. New CLI flag `--gap-window-days` (default 30). `make verify-liveness` passes: **7 new gate tests (C1-C7) and 10/10 mutations caught, including the new M10.**
+
+**What it detects.** Missing calendar days strictly between the window start and the newest snapshot. Days *after* the newest belong to Tripwire A and are deliberately not counted (C7), so a stale archive still fires exactly one alarm rather than two.
+
+**Escalation is deliberately narrow, and this is the central design decision.** Missed price days are **non-recoverable** — Scryfall serves only the current snapshot — so a gap is news exactly once. An alarm that fires every morning about a hole nobody can fill is how an operator learns to ignore the monitor, which is the *precise* failure that cost nine days in July. So:
+
+- **New** gaps escalate; gaps already recorded in `liveness_state.json` (`known_gaps`) become a standing note in the OK headline. The information never disappears — only the escalation does (C4).
+- Persisted **after** classification, same ordering rule as the heartbeat, so a run can never acknowledge a gap it has not yet reported.
+
+**Each gap is classified against the heartbeat log**, which makes this diagnostic rather than a counter:
+
+| Evidence | Class | Escalates? |
+|---|---|---|
+| Heartbeat present that day | `job_miss` — host was up at 09:45, snapshot absent anyway | **ALARM** |
+| Heartbeat absent, inside heartbeat history | `host_down` — unrecoverable, nothing broken | no |
+| Earlier than heartbeat history | `unverifiable` — we hold no record and refuse to guess | no |
+
+`job_miss` is the **Aug-12 / Aug-26 signature** and the class this was built for. Claiming "host was down" about a day we have no record of would be inventing evidence; the monitor does not do that (C5).
+
+**One escalation is cause-independent:** a missing **run** of `SNAP_TOLERANCE_DAYS` (3) or more alarms even when the cause was a benign host-down (C6), because it breaks the backward-only snap regardless of why it happened and silently drops cards from any run covering it. That is the Reality Fracture risk from D-16, now instrumented.
+
+**Verified against the live archive (read-only, no state write).** Correctly found all three runs: `2026-07-30..08-05` (7 days, clipped by the 30-day window), `2026-08-12`, `2026-08-26` — all `unverifiable`, since heartbeat history began 2026-08-28.
+
+**C3 is the teeth test:** on a fixture with one interior hole, A/liveness, A/row-floor and B/backup are all green and only C fires. If A or B ever catches an interior hole on its own, C3 starts failing and C is redundant.
+
+**Expect one alarm on the next scheduled run.** The July run is new and exceeds tolerance, so 2026-08-29 09:45 will fire `GAP_RUN_EXCEEDS_TOLERANCE`, write the sentinel, and be picked up by the 10:30 off-host check. It self-acknowledges, so 08-30 goes quiet. **This is a free live end-to-end test of the whole alarm path** — sentinel, status file, off-host read, push — on a finding already understood. Treat a *silent* 08-29 as suspicious, not reassuring.
+
+**Limits, recorded honestly:**
+- Self-acknowledgment means an alarm raised while nobody is looking still clears itself. Mitigated only by the status JSON carrying the full `known_gaps` list every day, and by the off-host check reading it.
+- The window ages gaps out: the July run leaves the 30-day window around 2026-09-04 and stops being counted at all.
+- Still blind to a **content** failure — the same 38,626 rows rewritten with stale prices moves no count and trips nothing.
+
+**Remaining open:** D-16 items 2-5 (diagnose Aug 12/26 from the System log, `OraclePriceBackupMirror` unwatched, stale `setx /M` comment, and D-15/16/17 uncommitted).

@@ -92,6 +92,13 @@ def crashes_on_narrow_codepage(s: str) -> str:
     return s.replace('            _stream.reconfigure(errors="replace")', "            pass")
 
 
+def gap_blind(s: str) -> str:
+    """M10 — restore the original blind spot: interior holes never reported. This is the exact
+    state the monitor shipped in on 2026-08-28, under which 2026-08-12 and 2026-08-26 sat
+    undetected in the live archive behind three green tripwires."""
+    return s.replace("    if not missing:", "    if True:")
+
+
 MUTATIONS = [
     ("M1 Tripwire B hashes the .gz FILE (the brief's literal design)", digest_to_file_hash),
     ("M2 stale archive always alarms (no HOST_DOWN mitigation)", heartbeat_blind),
@@ -102,6 +109,7 @@ MUTATIONS = [
     ("M7 undeliverable alarm downgraded to quiet", undeliverable_is_quiet),
     ("M8 threshold tightened to 0 days (fires every overnight shutdown)", one_day_hair_trigger),
     ("M9 no unattended-console hardening (dies printing its own verdict)", crashes_on_narrow_codepage),
+    ("M10 interior gaps never reported (the original blind spot)", gap_blind),
 ]
 
 

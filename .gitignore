@@ -87,3 +87,8 @@ price_snapshot.log
 
 # price-archive backups — never commit; they live in C:\dev\oracle-backups (outside the repo)
 *.sqlite.gz
+
+# @LeylineLedger content export — generated daily, mirrored to Drive, not repo content
+artifacts/ledger/
+leylineledger_export.log
+leylineledger_mirror.log

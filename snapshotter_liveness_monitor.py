@@ -108,6 +108,7 @@ import socket
 import sqlite3
 import sys
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from email.message import EmailMessage
 from pathlib import Path
@@ -132,6 +133,9 @@ MAX_STALENESS_DAYS   = 1        # ratified 2026-08-27: alarm when staleness > 1 
 ROW_FLOOR_FRACTION   = 0.90     # ratified: newest day must hold >= 90% of the trailing median
 ROW_FLOOR_WINDOW     = 7        # ...median over the 7 snapshot days before the newest
 ROW_FLOOR_MIN_DAYS   = 3        # fewer than this = no baseline; say UNKNOWN, never OK
+INTERIOR_GAP_WINDOW_DAYS = 30   # ratified 2026-08-28: how far back Tripwire C looks for holes
+SNAP_TOLERANCE_DAYS      = 3    # the analysis tolerates a 3-day backward-only snap; a missing
+                                # RUN this long breaks it regardless of what caused the run
 HEARTBEAT_KEEP_DAYS  = 180      # bounded state file
 STATE_VERSION        = 1
 # ----------------------------------------------------------------------------------------
@@ -194,16 +198,31 @@ def heartbeat_dates(state: dict) -> set[_dt.date]:
     return out
 
 
-def record_heartbeat(state: dict, today: _dt.date, now_iso: str) -> dict:
+def record_heartbeat(state: dict, today: _dt.date, now_iso: str,
+                    gap_dates: list[str] | None = None) -> dict:
     """Append today's heartbeat and bound the history. Called AFTER classification, so the
-    current run can never vouch for itself across the gap it is judging."""
+    current run can never vouch for itself across the gap it is judging.
+
+    `gap_dates` are the interior gaps Tripwire C saw THIS run. Persisting them is what makes a
+    gap news exactly once. Same ordering rule as the heartbeat: recorded only after the verdict
+    is formed, never before, or a run would acknowledge a gap it had not yet reported."""
     dates = heartbeat_dates(state)
     dates.add(today)
     cutoff = today - _dt.timedelta(days=HEARTBEAT_KEEP_DAYS)
     kept = sorted(d for d in dates if d >= cutoff)
+
+    gaps = known_gap_dates(state)
+    for g in (gap_dates or []):
+        try:
+            gaps.add(_dt.date.fromisoformat(str(g)))
+        except ValueError:
+            continue
+    gaps_kept = sorted(d for d in gaps if d >= cutoff)
+
     return {
         "version": STATE_VERSION,
         "heartbeats": [d.isoformat() for d in kept],
+        "known_gaps": [d.isoformat() for d in gaps_kept],
         "first_run_utc": state.get("first_run_utc") or now_iso,
         "last_run_utc": now_iso,
         "host": socket.gethostname(),
@@ -326,6 +345,142 @@ def check_row_floor(day_counts: list[tuple[_dt.date, int]], fraction: float) -> 
     return Finding("A/row-floor", "ROWS_OK", OK,
                    f"{newest_date} wrote {newest_rows} rows ({newest_rows / med:.1%} of trailing "
                    f"median {med:g})", detail)
+
+
+# --------------------------------------------------------------------------------------- #
+# Tripwire C — interior gaps (days missing INSIDE the series)
+# --------------------------------------------------------------------------------------- #
+
+def known_gap_dates(state: dict) -> set[_dt.date]:
+    """Gap days already reported by a previous run. Junk entries are dropped, never guessed at."""
+    out: set[_dt.date] = set()
+    for s in state.get("known_gaps", []):
+        try:
+            out.add(_dt.date.fromisoformat(str(s)))
+        except ValueError:
+            continue
+    return out
+
+
+def consecutive_runs(days: list[_dt.date]) -> list[list[_dt.date]]:
+    """Group dates into runs of consecutive calendar days. Run LENGTH is what breaks the
+    backward-only snap, so it is the unit that matters, not the raw count of missing days."""
+    runs: list[list[_dt.date]] = []
+    for d in sorted(days):
+        if runs and (d - runs[-1][-1]).days == 1:
+            runs[-1].append(d)
+        else:
+            runs.append([d])
+    return runs
+
+
+def check_interior_gaps(day_counts: list[tuple[_dt.date, int]], state: dict,
+                        today: _dt.date, window_days: int) -> Finding:
+    """Missing days inside the series — the blind spot every other tripwire shares.
+
+    A and B are HEAD-OF-SERIES checks: staleness reads MAX(snapshot_date), the row floor reads
+    the newest day, backup progress reads the newest .gz. A day that fails and is followed by a
+    success therefore leaves all of them perfectly green. Two such holes (2026-08-12 and
+    2026-08-26) sat undetected in the live archive until an ad-hoc audit on 2026-08-28 found
+    them. Nothing in this monitor would ever have surfaced them.
+
+    Escalation is deliberately narrow. Missed price days are NON-RECOVERABLE — Scryfall serves
+    only the current snapshot — so a gap is news exactly once, and an alarm that fires every
+    morning about a hole nobody can fill is precisely how an operator learns to ignore the
+    monitor. That is the failure this whole system exists to prevent. New gaps escalate; gaps
+    already recorded in state stay visible in the headline and detail, and stop shouting.
+
+    Each gap is classified against the heartbeat log, which is what makes this diagnostic
+    rather than a bare counter:
+      * heartbeat present that day -> the host was up at 09:45 and the snapshot still is not
+        there. JOB MISS. This is the alarming class, and it is Aug 12 / Aug 26's signature.
+      * heartbeat absent, but inside heartbeat history -> the host was down. Unrecoverable,
+        but nothing is broken.
+      * earlier than heartbeat history -> UNVERIFIABLE. We refuse to guess. Claiming "host was
+        down" about a day we hold no record of would be inventing evidence, and this program
+        does not do that.
+    """
+    present = {d for d, _ in day_counts}
+    if len(present) < 2:
+        return Finding("C/gaps", "INSUFFICIENT_HISTORY", INFO,
+                       f"only {len(present)} snapshot day(s) — too few for a gap to be "
+                       "meaningful. NOT a health verdict.", {"snapshot_days": len(present)})
+
+    newest = max(present)
+    # Never look past the head: everything after `newest` is staleness, and Tripwire A owns it.
+    window_start = max(min(present), today - _dt.timedelta(days=window_days - 1))
+    missing: list[_dt.date] = []
+    cur = window_start
+    while cur <= newest:
+        if cur not in present:
+            missing.append(cur)
+        cur += _dt.timedelta(days=1)
+
+    hb = heartbeat_dates(state)
+    earliest_hb = min(hb) if hb else None
+    known = known_gap_dates(state)
+
+    def classify(d: _dt.date) -> str:
+        if earliest_hb is None or d < earliest_hb:
+            return "unverifiable"
+        return "job_miss" if d in hb else "host_down"
+
+    classes = {d.isoformat(): classify(d) for d in missing}
+    new = [d for d in missing if d not in known]
+    runs = consecutive_runs(missing)
+    detail = {
+        "window_days": window_days,
+        "window_start": window_start.isoformat(),
+        "newest_snapshot": newest.isoformat(),
+        "missing": [d.isoformat() for d in missing],
+        "missing_count": len(missing),
+        "new_count": len(new),
+        "classification": classes,
+        "runs": [{"start": r[0].isoformat(), "end": r[-1].isoformat(), "days": len(r)}
+                 for r in runs],
+        "snap_tolerance_days": SNAP_TOLERANCE_DAYS,
+    }
+
+    if not missing:
+        return Finding("C/gaps", "NO_GAPS", OK,
+                       f"no interior gaps in the last {window_days}d "
+                       f"({window_start} .. {newest} contiguous)", detail)
+
+    # A run at or beyond the snap tolerance breaks the analysis no matter WHY it happened, so
+    # it escalates even when the cause is a benign host-down. Only a run containing something
+    # new escalates -- an already-reported run has already been news.
+    long_new = [r for r in runs
+                if len(r) >= SNAP_TOLERANCE_DAYS and any(d not in known for d in r)]
+    if long_new:
+        w = long_new[0]
+        return Finding("C/gaps", "GAP_RUN_EXCEEDS_TOLERANCE", ALARM,
+                       f"{len(w)} consecutive days missing ({w[0]} .. {w[-1]}) — at or beyond "
+                       f"the {SNAP_TOLERANCE_DAYS}-day backward-snap tolerance, so cards will be "
+                       "DROPPED from any run covering this window, silently", detail)
+
+    new_job_miss = [d for d in new if classes[d.isoformat()] == "job_miss"]
+    if new_job_miss:
+        return Finding("C/gaps", "GAP_JOB_MISS", ALARM,
+                       f"{len(new_job_miss)} new gap day(s) with the host demonstrably UP "
+                       f"({', '.join(d.isoformat() for d in new_job_miss)}) — the job did not "
+                       "run or did not write, and the machine was not the reason", detail)
+
+    tally = Counter(classes.values())
+    breakdown = ", ".join(f"{v} {k}" for k, v in sorted(tally.items()))
+    newness = f"{len(new)} new" if new else "none new"
+    return Finding("C/gaps", "GAPS_KNOWN", OK,
+                   f"{len(missing)} gap day(s) in the last {window_days}d "
+                   f"({breakdown}; {newness}) — already reported, and unrecoverable, so this "
+                   "is a standing note rather than an alarm", detail)
+
+
+def gaps_from_findings(findings: list[Finding]) -> list[str]:
+    """Pull the in-window gap list back out so main() can persist it AFTER classification."""
+    for f in findings:
+        if f.tripwire == "C/gaps":
+            got = f.detail.get("missing", [])
+            return [str(x) for x in got] if isinstance(got, list) else []
+    return []
 
 
 # --------------------------------------------------------------------------------------- #
@@ -531,7 +686,8 @@ def clear_sentinel(path: Path) -> None:
 # --------------------------------------------------------------------------------------- #
 
 def run_checks(db: Path, backup_dir: Path, state: dict, today: _dt.date,
-               threshold_days: int, fraction: float) -> list[Finding]:
+               threshold_days: int, fraction: float,
+               gap_window: int = INTERIOR_GAP_WINDOW_DAYS) -> list[Finding]:
     findings: list[Finding] = []
     if not db.exists():
         findings.append(Finding("A/liveness", "ARCHIVE_MISSING", ALARM,
@@ -555,6 +711,7 @@ def run_checks(db: Path, backup_dir: Path, state: dict, today: _dt.date,
                 findings.append(classify_staleness(counts[0][0], today, heartbeat_dates(state),
                                                    threshold_days, have_state))
                 findings.append(check_row_floor(counts, fraction))
+                findings.append(check_interior_gaps(counts, state, today, gap_window))
     findings.append(check_backups(backup_dir))
     return findings
 
@@ -585,6 +742,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--row-floor-fraction", type=float, default=ROW_FLOOR_FRACTION,
                     help="newest day must hold this share of the trailing median "
                          f"(default {ROW_FLOOR_FRACTION})")
+    ap.add_argument("--gap-window-days", type=int, default=INTERIOR_GAP_WINDOW_DAYS,
+                    help="how far back Tripwire C looks for interior gaps "
+                         f"(default {INTERIOR_GAP_WINDOW_DAYS})")
     ap.add_argument("--no-email", action="store_true", help="evaluate and report; never send")
     ap.add_argument("--no-state-write", action="store_true", help="do not record a heartbeat")
     ap.add_argument("--json", action="store_true", help="print the status object")
@@ -632,7 +792,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         state = load_state(args.state)
         findings = run_checks(args.db, args.backup_dir, state, today,
-                              args.max_staleness_days, args.row_floor_fraction)
+                              args.max_staleness_days, args.row_floor_fraction,
+                              args.gap_window_days)
     except Exception as exc:                                        # noqa: BLE001
         print(f"MONITOR FAILURE: {exc.__class__.__name__}: {exc}", file=sys.stderr)
         return 3
@@ -684,7 +845,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.no_state_write:
         try:
-            write_state(args.state, record_heartbeat(state, today, now_iso))
+            write_state(args.state, record_heartbeat(state, today, now_iso,
+                                                      gaps_from_findings(findings)))
         except OSError as exc:
             print(f"  WARN could not write heartbeat state: {exc}", file=sys.stderr)
 

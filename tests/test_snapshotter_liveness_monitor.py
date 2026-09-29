@@ -819,6 +819,140 @@ def test_r1_read_only_against_the_archive(tmp: Path) -> None:
 
 
 # --------------------------------------------------------------------------------------- #
+# C — interior gaps: the blind spot A and B structurally share
+# --------------------------------------------------------------------------------------- #
+
+def gap_archive(tmp: Path, name: str, missing: list[_dt.date],
+                span: int = 10, newest: _dt.date = TODAY) -> Path:
+    """A contiguous span ending at `newest`, minus the days in `missing`."""
+    days = [(newest - _dt.timedelta(days=span - 1 - i), 40) for i in range(span)]
+    return make_archive(tmp / name, [(d, r) for d, r in days if d not in missing])
+
+
+def test_c1_interior_gap_with_host_up_alarms(tmp: Path) -> None:
+    """The Aug-12 / Aug-26 signature: one hole, host demonstrably up, head perfectly fresh."""
+    print("\nC1 - an interior hole with the host up is a JOB MISS")
+    hole = TODAY - _dt.timedelta(days=2)
+    db = gap_archive(tmp, "c1.sqlite", [hole])
+    state = make_state(tmp / "c1_state.json",
+                       [TODAY - _dt.timedelta(days=i) for i in range(1, 8)])
+    code, out = run_monitor(tmp, db, healthy_backups(tmp / "c1_bk"), state,
+                            "--no-email", "--no-state-write")
+    c = finding(out, "C/gaps")
+    check("C1 interior gap alarms", c.get("code") == "GAP_JOB_MISS", str(c.get("code")))
+    check("C1 exit code is 1", code == 1, f"exit {code}")
+    check("C1 names the day", hole.isoformat() in c.get("headline", ""), c.get("headline", ""))
+    check("C1 classified as job_miss",
+          c.get("detail", {}).get("classification", {}).get(hole.isoformat()) == "job_miss",
+          str(c.get("detail", {}).get("classification")))
+
+
+def test_c2_contiguous_is_silent(tmp: Path) -> None:
+    print("\nC2 - a contiguous archive says nothing")
+    db = gap_archive(tmp, "c2.sqlite", [])
+    state = make_state(tmp / "c2_state.json",
+                       [TODAY - _dt.timedelta(days=i) for i in range(1, 8)])
+    code, out = run_monitor(tmp, db, healthy_backups(tmp / "c2_bk"), state,
+                            "--no-email", "--no-state-write")
+    c = finding(out, "C/gaps")
+    check("C2 contiguous archive is NO_GAPS", c.get("code") == "NO_GAPS", str(c.get("code")))
+    check("C2 stays exit 0", code == 0, f"exit {code}")
+
+
+def test_c3_teeth_head_checks_are_blind_to_it(tmp: Path) -> None:
+    """THE NEGATIVE. Without C this archive reads perfectly healthy. If A or B ever catches an
+    interior hole on its own, C is redundant and this test should start failing."""
+    print("\nC3 - TEETH: every head-of-series check is green on the same fixture")
+    hole = TODAY - _dt.timedelta(days=2)
+    db = gap_archive(tmp, "c3.sqlite", [hole])
+    state = make_state(tmp / "c3_state.json",
+                       [TODAY - _dt.timedelta(days=i) for i in range(1, 8)])
+    _, out = run_monitor(tmp, db, healthy_backups(tmp / "c3_bk"), state,
+                         "--no-email", "--no-state-write")
+    check("C3 A/liveness is blind to the hole",
+          finding(out, "A/liveness").get("severity") == "OK", str(finding(out, "A/liveness")))
+    check("C3 A/row-floor is blind to the hole",
+          finding(out, "A/row-floor").get("severity") == "OK", str(finding(out, "A/row-floor")))
+    check("C3 B/backup is blind to the hole",
+          finding(out, "B/backup").get("severity") == "OK", str(finding(out, "B/backup")))
+    check("C3 only C sees it", finding(out, "C/gaps").get("severity") == "ALARM",
+          str(finding(out, "C/gaps")))
+
+
+def test_c4_a_known_gap_stops_shouting(tmp: Path) -> None:
+    """A hole nobody can fill is news exactly once. An alarm that repeats forever is how an
+    operator learns to ignore the monitor - the failure this whole system exists to prevent."""
+    print("\nC4 - a gap is news once, then stays visible without shouting")
+    hole = TODAY - _dt.timedelta(days=2)
+    db = gap_archive(tmp, "c4.sqlite", [hole])
+    state = make_state(tmp / "c4_state.json",
+                       [TODAY - _dt.timedelta(days=i) for i in range(1, 8)])
+    bk = healthy_backups(tmp / "c4_bk")
+    code1, out1 = run_monitor(tmp, db, bk, state, "--no-email")
+    code2, out2 = run_monitor(tmp, db, bk, state, "--no-email", "--no-state-write")
+    c1, c2 = finding(out1, "C/gaps"), finding(out2, "C/gaps")
+    check("C4 first sighting alarms", code1 == 1 and c1.get("severity") == "ALARM", str(c1))
+    check("C4 second run is quiet", c2.get("code") == "GAPS_KNOWN", str(c2.get("code")))
+    check("C4 second run exits 0", code2 == 0, f"exit {code2}")
+    check("C4 the gap stays visible", "1 gap day" in c2.get("headline", ""),
+          c2.get("headline", ""))
+    check("C4 state persisted the gap",
+          hole.isoformat() in json.loads(state.read_text(encoding="utf-8")).get("known_gaps", []),
+          state.read_text(encoding="utf-8"))
+
+
+def test_c5_before_heartbeat_history_is_unverifiable_not_invented(tmp: Path) -> None:
+    """We refuse to call a day 'host down' when we hold no record of that day at all."""
+    print("\nC5 - a gap older than the heartbeat log is UNVERIFIABLE, never guessed at")
+    hole = TODAY - _dt.timedelta(days=5)
+    db = gap_archive(tmp, "c5.sqlite", [hole])
+    state = make_state(tmp / "c5_state.json", [TODAY - _dt.timedelta(days=1)])
+    code, out = run_monitor(tmp, db, healthy_backups(tmp / "c5_bk"), state,
+                            "--no-email", "--no-state-write")
+    c = finding(out, "C/gaps")
+    check("C5 unverifiable, not job_miss",
+          c.get("detail", {}).get("classification", {}).get(hole.isoformat()) == "unverifiable",
+          str(c.get("detail", {}).get("classification")))
+    check("C5 no alarm on one unverifiable day", code == 0, f"exit {code}")
+
+
+def test_c6_long_run_alarms_even_when_the_host_was_down(tmp: Path) -> None:
+    """A 3-day hole breaks the backward-only snap no matter WHY it happened. Benign cause,
+    real consequence: cards get dropped from any run covering it."""
+    print("\nC6 - a run at the snap tolerance alarms even on a benign cause")
+    holes = [TODAY - _dt.timedelta(days=d) for d in (5, 4, 3)]
+    db = gap_archive(tmp, "c6.sqlite", holes)
+    hb = [TODAY - _dt.timedelta(days=d) for d in (9, 8, 7, 6, 2, 1)]
+    state = make_state(tmp / "c6_state.json", hb)
+    code, out = run_monitor(tmp, db, healthy_backups(tmp / "c6_bk"), state,
+                            "--no-email", "--no-state-write")
+    c = finding(out, "C/gaps")
+    check("C6 run at tolerance alarms", c.get("code") == "GAP_RUN_EXCEEDS_TOLERANCE",
+          str(c.get("code")))
+    check("C6 cause was host_down, not job_miss",
+          set(c.get("detail", {}).get("classification", {}).values()) == {"host_down"},
+          str(c.get("detail", {}).get("classification")))
+    check("C6 exits 1", code == 1, f"exit {code}")
+
+
+def test_c7_staleness_at_the_head_is_not_a_gap(tmp: Path) -> None:
+    """Days after the newest snapshot belong to Tripwire A. C must not double-count them, or a
+    stale archive would fire two alarms for one fault."""
+    print("\nC7 - the head belongs to Tripwire A; C does not double-count it")
+    newest = TODAY - _dt.timedelta(days=4)
+    db = gap_archive(tmp, "c7.sqlite", [], span=8, newest=newest)
+    state = make_state(tmp / "c7_state.json",
+                       [TODAY - _dt.timedelta(days=i) for i in range(0, 8)])
+    _, out = run_monitor(tmp, db, healthy_backups(tmp / "c7_bk"), state,
+                         "--no-email", "--no-state-write")
+    c = finding(out, "C/gaps")
+    check("C7 head staleness is not a gap", c.get("code") == "NO_GAPS", str(c.get("code")))
+    check("C7 A/liveness is the one that fires",
+          finding(out, "A/liveness").get("severity") == "ALARM",
+          str(finding(out, "A/liveness")))
+
+
+# --------------------------------------------------------------------------------------- #
 
 def test_z1_live_paths_untouched() -> None:
     """Suite-wide: after everything above has run, every production path is exactly as it was.
@@ -879,6 +1013,13 @@ def main() -> int:
         test_t1_upper_bound_timing_and_no_wasted_work(tmp)
         test_u1_survives_an_unattended_console_codepage(tmp)
         test_r1_read_only_against_the_archive(tmp)
+        test_c1_interior_gap_with_host_up_alarms(tmp)
+        test_c2_contiguous_is_silent(tmp)
+        test_c3_teeth_head_checks_are_blind_to_it(tmp)
+        test_c4_a_known_gap_stops_shouting(tmp)
+        test_c5_before_heartbeat_history_is_unverifiable_not_invented(tmp)
+        test_c6_long_run_alarms_even_when_the_host_was_down(tmp)
+        test_c7_staleness_at_the_head_is_not_a_gap(tmp)
 
     test_z1_live_paths_untouched()
 
@@ -888,8 +1029,9 @@ def main() -> int:
         for f in failures:
             print(f"  - {f}")
         return 1
-    print("OVERALL: PASS — A/B tripwires, HOST_DOWN vs JOB_BROKEN, row floor, first-install,")
-    print("alarm delivery, cost bound and read-only access all hold, each with a shown negative.")
+    print("OVERALL: PASS — A/B/C tripwires, HOST_DOWN vs JOB_BROKEN, row floor, interior gaps,")
+    print("first-install, alarm delivery, cost bound and read-only access all hold, each with a")
+    print("shown negative.")
     return 0
 
 
