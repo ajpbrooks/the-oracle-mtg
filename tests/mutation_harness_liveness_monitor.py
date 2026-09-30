@@ -99,6 +99,18 @@ def gap_blind(s: str) -> str:
     return s.replace("    if not missing:", "    if True:")
 
 
+def stall_learns_itself(s: str) -> str:
+    """M11 — let stalled days into their own baseline. Measured 2026-09-29: a sustained stall
+    then drags the median down and the tripwire goes quiet after day 5 of 10."""
+    return s.replace('        if span == 1 and not rec["stall"]:', "        if span == 1:")
+
+
+def content_blind(s: str) -> str:
+    """M12 — Tripwire D never fires: the exact state the monitor was in on 2026-09-26..28,
+    when three frozen days sat behind four green tripwires."""
+    return s.replace('"stall": changed < floor * med}', '"stall": False}')
+
+
 MUTATIONS = [
     ("M1 Tripwire B hashes the .gz FILE (the brief's literal design)", digest_to_file_hash),
     ("M2 stale archive always alarms (no HOST_DOWN mitigation)", heartbeat_blind),
@@ -110,6 +122,8 @@ MUTATIONS = [
     ("M8 threshold tightened to 0 days (fires every overnight shutdown)", one_day_hair_trigger),
     ("M9 no unattended-console hardening (dies printing its own verdict)", crashes_on_narrow_codepage),
     ("M10 interior gaps never reported (the original blind spot)", gap_blind),
+    ("M11 stalled days feed their own baseline (a long stall goes quiet)", stall_learns_itself),
+    ("M12 content stall never reported (the 2026-09-26..28 blind spot)", content_blind),
 ]
 
 
