@@ -18,7 +18,8 @@ WHAT IT PRODUCES (in --out-dir, default artifacts/ledger/ — fixed filenames, o
 every run, no date-stamping, so the bot layer always reads the current one)
 --------------------------------------------------------------------------------------
   price_snap_latest.json   Liveness only — no card data. snapshot_date, generated_at,
-                            row_count, source, gap_days[]. This is the file to check
+                            row_count, source, gap_days[], plus (2026-09-30) stall_days[],
+                            head_stalled, stall_source — see STALL FIELDS below. This is the file to check
                             before trusting anything in tape_movers_latest.json: the
                             archive has, historically, silently missed days (see
                             snapshotter_liveness_monitor_*.md — misses on 2026-08-26 and
@@ -65,10 +66,45 @@ FLAGS (per ratified definitions, 2026-09-17)
                   stale as new UB products release — check it when a new crossover set
                   drops, especially anything this project's own docs reference by
                   codename (HOB, Marvel/MSH) once those have real Scryfall set codes.
+  stall           (added 2026-09-30, D-2026-09-30-2) An ENDPOINT of the comparison
+                  window is a stalled snapshot day -- a day whose prices are copies of an
+                  earlier day (Scryfall regenerated its bulk file with frozen prices on
+                  2026-09-26..28). The window is labeled window_days but really measured
+                  window_days_effective. Archive-wide per run, like `gap`. A stall BETWEEN
+                  the endpoints does not set this: an endpoint-to-endpoint delta across it
+                  is exact.
   special_frame   DROPPED for now (ratified 2026-09-17) — detecting frame/border variants
                   needs default_cards (all-printings) data this archive doesn't carry.
                   Never appears in flags[]. Revisit only alongside a default_cards
                   migration, which is an explicit non-goal of this export script.
+
+STALL FIELDS (added 2026-09-30, D-2026-09-30-2 — additive; every old field is unchanged)
+------------------------------------------------------------------------------------------
+gap_days only sees days with NO rows. It cannot see the 2026-09-26..28 failure: rows,
+counts and dates all normal, prices frozen at 09-25. So both files now also carry:
+  stall_days[]          stalled snapshot dates in the same 14-day lookback as gap_days
+  stall_source          how they were determined: "computed" (normal) or "fallback"
+  price_snap_latest.json:
+    head_stalled        the snapshot this export is built on is itself stalled. If true,
+                        NOTHING in today's files reflects today's market.
+  tape_movers_latest.json:
+    window_stall_days[]         stalled dates inside [window_start, window_end]
+    window_contaminated         true iff window_start or window_end is a stalled day
+    window_start_effective /    the last NON-stalled snapshot at or before each endpoint --
+    window_end_effective        the day whose prices the endpoint actually carries
+    window_days_effective       the real span. 10-04's "7-day" window starting on stalled
+                                09-27 really measures 09-25 -> 10-04: 9 days.
+Reported, never acted on: no lookup changes, and the files are ALWAYS written. Flag,
+don't vanish -- a missing file reads as "pipeline down", not "data suspect".
+
+WHY STALLS ARE COMPUTED HERE, NOT READ FROM THE MONITOR'S STATE FILE. This export runs at
+~09:00 straight after the snapshot; the liveness monitor that records known_stalls runs
+at 09:45. Reading its state would label the FIRST morning of any new stall clean --
+exactly the file the bots would post from. So this imports the monitor's own
+archive_usd_churn/score_content (one definition of "stalled" in the codebase, the same
+50%-of-clean-baseline rule, D-2026-09-29-1) and runs it on the archive directly. The
+state file's known_stalls and the ratified quarantine list are unioned in as a
+fallback, and used ALONE only if the computation itself fails (stall_source="fallback").
 
 PRINTING BASIS (ratified 2026-09-17 — do NOT quietly "improve" this)
 ------------------------------------------------------------------------
@@ -109,6 +145,11 @@ TOP_N = 15
 FLOOR_MIN_USD_NOW = 1.00   # applies to all four lists
 FLOOR_MIN_REL_PCT = 0.15   # applies only to *_rel (fraction, i.e. 15%)
 FLOOR_MIN_ABS_USD = 0.50   # applies only to *_rel, on top of FLOOR_MIN_REL_PCT
+
+# Ratified quarantine (D-2026-09-29-1). Always part of the stall set, so these days stay
+# flagged even after they age out of the monitor's 30-snapshot lookback.
+QUARANTINED_STALL_DAYS = frozenset({"2026-09-26", "2026-09-27", "2026-09-28"})
+DEFAULT_LIVENESS_STATE = Path(r"C:\dev\oracle-backups\liveness_state.json")
 
 PRINTING_NOTE = "representative printing (oracle_cards)"
 SOURCE = "the-oracle-mtg/price_history.sqlite"
@@ -215,10 +256,51 @@ def window_has_gap(dates: list[str], from_date: str, to_date: str) -> bool:
 
 
 # --------------------------------------------------------------------------- #
+# Stall detection (2026-09-30) — see STALL FIELDS in the module docstring
+# --------------------------------------------------------------------------- #
+
+def stalled_dates(db_path: Path, state_path: Path | None) -> tuple[set[str], str, str | None]:
+    """(stalled snapshot dates, source, error-or-None). Never raises: a failure to compute
+    degrades to the fallback set and SAYS so, rather than crashing the daily export."""
+    fallback = set(QUARANTINED_STALL_DAYS)
+    if state_path is not None:
+        try:
+            state = json.loads(Path(state_path).read_text(encoding="utf-8"))
+            fallback |= {str(d) for d in state.get("known_stalls", [])}
+        except (OSError, ValueError):
+            pass                              # a missing/unreadable state file is not fatal
+    try:
+        import snapshotter_liveness_monitor as slm
+        churn = slm.archive_usd_churn(Path(db_path), slm.CONTENT_LOOKBACK_SNAPSHOTS)
+        scored = slm.score_content(churn, slm.CONTENT_FLOOR_FRACTION)
+        computed = {r["day"].isoformat() for r in scored if r["stall"]}
+        return computed | fallback, "computed", None
+    except Exception as exc:                  # noqa: BLE001 -- flag, don't vanish
+        return fallback, "fallback", f"{exc.__class__.__name__}: {exc}"
+
+
+def effective_date(dates: list[str], d: str | None, stalls: set[str]) -> str | None:
+    """The last NON-stalled snapshot date at or before `d`: whose prices `d` really carries."""
+    if d is None:
+        return None
+    for x in reversed([x for x in dates if x <= d]):
+        if x not in stalls:
+            return x
+    return None
+
+
+def stall_days_in_lookback(dates: list[str], stalls: set[str], as_of: str,
+                           lookback_days: int = GAP_LOOKBACK_DAYS) -> list[str]:
+    lo = (dt.date.fromisoformat(as_of) - dt.timedelta(days=lookback_days)).isoformat()
+    return sorted(d for d in dates if lo <= d <= as_of and d in stalls)
+
+
+# --------------------------------------------------------------------------- #
 # price_snap_latest.json — liveness only
 # --------------------------------------------------------------------------- #
 
-def build_price_snap(conn: sqlite3.Connection, dates: list[str], latest: str) -> dict:
+def build_price_snap(conn: sqlite3.Connection, dates: list[str], latest: str,
+                     stalls: set[str] = frozenset(), stall_source: str = "computed") -> dict:
     row_count = conn.execute(
         "SELECT COUNT(*) FROM price_history WHERE snapshot_date = ?", (latest,)
     ).fetchone()[0]
@@ -228,6 +310,9 @@ def build_price_snap(conn: sqlite3.Connection, dates: list[str], latest: str) ->
         "row_count": row_count,
         "source": SOURCE,
         "gap_days": gap_dates_in_window(dates, GAP_LOOKBACK_DAYS, latest),
+        "stall_days": stall_days_in_lookback(dates, stalls, latest),
+        "head_stalled": latest in stalls,
+        "stall_source": stall_source,
     }
 
 
@@ -269,11 +354,28 @@ def fetch_comparison_rows(conn: sqlite3.Connection, from_date: str, to_date: str
 
 def build_tape_movers(
     conn: sqlite3.Connection, dates: list[str], latest: str, window_days: int, top_n: int,
+    stalls: set[str] = frozenset(), stall_source: str = "computed",
 ) -> dict:
     target = (dt.date.fromisoformat(latest) - dt.timedelta(days=window_days)).isoformat()
     from_date = nearest_date_at_or_before(dates, target)
 
     empty_lists = {"gainers_rel": [], "losers_rel": [], "gainers_abs": [], "losers_abs": []}
+
+    start_eff = effective_date(dates, from_date, stalls)
+    end_eff = effective_date(dates, latest, stalls)
+    contaminated = (from_date in stalls) or (latest in stalls)
+    stall_fields = {
+        "stall_days": stall_days_in_lookback(dates, stalls, latest),
+        "stall_source": stall_source,
+        "window_stall_days": sorted(d for d in dates
+                                    if from_date and from_date <= d <= latest and d in stalls),
+        "window_contaminated": bool(contaminated),
+        "window_start_effective": start_eff,
+        "window_end_effective": end_eff,
+        "window_days_effective": ((dt.date.fromisoformat(end_eff)
+                                   - dt.date.fromisoformat(start_eff)).days
+                                  if start_eff and end_eff else None),
+    }
     if from_date is None or from_date == latest:
         return {
             "as_of": latest, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -285,6 +387,7 @@ def build_tape_movers(
                 "min_abs_usd": FLOOR_MIN_ABS_USD,
             },
             "note": "insufficient history for this window",
+            **stall_fields,
             **empty_lists,
         }
 
@@ -303,6 +406,8 @@ def build_tape_movers(
             flags.append("sub_dollar")
         if gap_in_window:
             flags.append("gap")
+        if contaminated:
+            flags.append("stall")
         if r["used_foil_fallback"]:
             flags.append("foil")
         if r["set_code"] and r["set_code"].lower() in UB_SET_CODES:
@@ -350,6 +455,7 @@ def build_tape_movers(
             "min_rel_pct": FLOOR_MIN_REL_PCT,
             "min_abs_usd": FLOOR_MIN_ABS_USD,
         },
+        **stall_fields,
         "gainers_rel": gainers_rel, "losers_rel": losers_rel,
         "gainers_abs": gainers_abs, "losers_abs": losers_abs,
     }
@@ -359,14 +465,19 @@ def build_tape_movers(
 # Main
 # --------------------------------------------------------------------------- #
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Daily content-feed export for @LeylineLedger")
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     ap.add_argument("--window-days", type=int, default=WINDOW_DAYS)
     ap.add_argument("--top-n", type=int, default=TOP_N)
     ap.add_argument("--dry-run", action="store_true", help="Compute and log, write nothing")
-    args = ap.parse_args()
+    ap.add_argument("--liveness-state", type=Path, default=DEFAULT_LIVENESS_STATE,
+                    help="monitor state file; its known_stalls are a FALLBACK only")
+    ap.add_argument("--as-of", default=None,
+                    help="build the files as of this snapshot_date instead of the newest "
+                         "(replay/testing; the archive is still read read-only)")
+    args = ap.parse_args(argv)
 
     t0 = time.time()
     conn = open_readonly(args.db)
@@ -375,10 +486,20 @@ def main() -> int:
         if not dates:
             log("ERROR: archive has no snapshots yet.")
             return 1
+        if args.as_of:
+            if args.as_of not in dates:
+                log(f"ERROR: --as-of {args.as_of} is not a snapshot_date in the archive.")
+                return 1
+            dates = [d for d in dates if d <= args.as_of]
         latest = dates[-1]
 
-        price_snap = build_price_snap(conn, dates, latest)
-        tape_movers = build_tape_movers(conn, dates, latest, args.window_days, args.top_n)
+        stalls, stall_source, stall_err = stalled_dates(args.db, args.liveness_state)
+        if stall_err:
+            log(f"WARN stall detection fell back to the known list ({stall_err})")
+
+        price_snap = build_price_snap(conn, dates, latest, stalls, stall_source)
+        tape_movers = build_tape_movers(conn, dates, latest, args.window_days, args.top_n,
+                                        stalls, stall_source)
 
         log(f"snapshot_date={latest}  row_count={price_snap['row_count']}  "
             f"gap_days(14d)={price_snap['gap_days']}")
@@ -387,6 +508,12 @@ def main() -> int:
         window_gap = any("gap" in row.get("flags", []) for row in any_rows)
         log(f"tape window: {tape_movers['window_start']} -> {tape_movers['window_end']}  "
             f"(gap_in_window={window_gap})")
+        log(f"  stalls({stall_source}): stall_days(14d)={price_snap['stall_days']}  "
+            f"head_stalled={price_snap['head_stalled']}  "
+            f"window_contaminated={tape_movers['window_contaminated']}  "
+            f"effective {tape_movers['window_start_effective']} -> "
+            f"{tape_movers['window_end_effective']} "
+            f"({tape_movers['window_days_effective']}d)")
         log(f"  gainers_rel={len(tape_movers.get('gainers_rel', []))}  "
             f"losers_rel={len(tape_movers.get('losers_rel', []))}  "
             f"gainers_abs={len(tape_movers.get('gainers_abs', []))}  "
