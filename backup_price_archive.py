@@ -51,6 +51,8 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import gzip
+import json
+import os
 import shutil
 import sqlite3
 import sys
@@ -231,8 +233,30 @@ def mirror_offsite(local_gz: Path, offsite: Path | None, logfile: Path | None, d
         except OSError as e:
             log(f"  OFF-SITE FAILED: {e}", logfile)
             return False
+        log(f"  off-site OK: {dst.name} ({dst.stat().st_size:,} B)", logfile)
+        write_offsite_marker(local_gz.parent, dst, logfile)
         prune(offsite, logfile, dry_run)
     return True
+
+
+OFFSITE_MARKER = "offsite_last_ok.json"
+
+
+def write_offsite_marker(local_dir: Path, dst: Path, logfile: Path | None) -> None:
+    """Record the last SUCCESSFUL off-site copy next to the local backups.
+
+    Written by the user-account mirror task into the local backup dir, where the SYSTEM
+    liveness monitor can read it. The monitor cannot see Google Drive itself, so without
+    this marker nothing on the host can tell a working off-site leg from one that has
+    failed for two months -- which is exactly what happened (2026-07-23 .. 09-30).
+    A marker that cannot be written is logged, never fatal: the copy itself succeeded.
+    """
+    payload = {"file": dst.name, "bytes": dst.stat().st_size, "offsite_dir": str(dst.parent),
+               "copied_utc": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    try:
+        (local_dir / OFFSITE_MARKER).write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    except OSError as e:
+        log(f"  WARN could not write {OFFSITE_MARKER}: {e}", logfile)
 
 
 def mirror_only(dest: Path, offsite: Path, logfile: Path | None, dry_run: bool) -> int:
@@ -318,15 +342,40 @@ def run_backup(src: Path, dest: Path, offsite: Path | None, logfile: Path | None
             return 1
         log(f"  verified OK (integrity_check ok; {rows:,} rows).", logfile)
 
-        tmp_gz = Path(td) / "copy.sqlite.gz"
-        gzip_file(raw, tmp_gz)
-        shutil.move(str(tmp_gz), str(final_gz))          # atomic-ish rename into place
+        # Compress straight into DEST under a temporary name, then rename in place.
+        #
+        # NOT gzip-into-the-temp-dir-then-move, which is what this did until 2026-09-30.
+        # Python's TemporaryDirectory on Windows is created with an explicit ACL restricted
+        # to its creator (SYSTEM, Administrators, OWNER RIGHTS -- the CVE-2024-4030
+        # hardening), and a same-volume move KEEPS a file's security descriptor. Every
+        # scheduled backup therefore landed in DEST readable only by SYSTEM, the
+        # user-account mirror task got "Permission denied" on 67 consecutive days
+        # (2026-07-23 .. 09-30), and no off-site copy was made. A file CREATED in DEST
+        # inherits DEST's ACL instead; os.replace within one directory preserves it.
+        # The ".part" suffix keeps a half-written file out of the rotation glob.
+        part_gz = dest / (final_gz.name + ".part")
+        try:
+            gzip_file(raw, part_gz)
+            os.replace(part_gz, final_gz)
+        finally:
+            if part_gz.exists():
+                try:
+                    part_gz.unlink()
+                except OSError:
+                    pass
     log(f"  wrote {final_gz.name}  ({final_gz.stat().st_size / 1e6:.1f} MB compressed)", logfile)
 
     offsite_ok = mirror_offsite(final_gz, offsite, logfile, dry_run=False)
     prune(dest, logfile, dry_run=False)
 
-    log(f"backup done: local OK, off-site {'OK' if offsite_ok else 'NOT DONE (see above)'}.", logfile)
+    # Say what actually happened. This line read "off-site OK" every day for 67 days while
+    # the leg was DISABLED in this task and failing in the mirror task -- a disabled leg is
+    # not a successful one.
+    if offsite is None:
+        offsite_msg = "NOT RUN HERE (disabled in this task; the user-account mirror task ships it)"
+    else:
+        offsite_msg = "OK" if offsite_ok else "NOT DONE (see above)"
+    log(f"backup done: local OK, off-site {offsite_msg}.", logfile)
     # Off-site failure is a real problem for durability but the local backup succeeded,
     # so exit 0 if local is good; the log line makes an off-site miss visible.
     return 0
