@@ -37,6 +37,12 @@ Covered (each bullet in the kickoff's §4, plus the teeth the design needed):
       -timeout lesson from the 2026-07-16 lock-resilience follow-up).
   R1  read-only — the fixture archive is byte-identical after a run, and the connection URI
       is asserted to carry mode=ro
+  D1  REGRESSION: the 2026-09-26..28 stall replayed morning by morning -> CONTENT_STALL on
+      each stalled morning while A/B/C are all green; catch-up morning quiet, stall persisted
+  D2  a catch-up day after a missing day                   -> not a stall (lower bound only)
+  D3  floor boundary: 55% of baseline churn passes, 45% alarms
+  D4  a 10-day stall is flagged on EVERY day (stalls are kept out of their own baseline)
+  D5  too little history for a churn median                -> UNKNOWN, never OK
   Z1  suite-wide: every production path (live archive, live backup dir, state, sentinel,
       status file) is fingerprinted at import and re-checked once everything has run
 
@@ -125,16 +131,46 @@ CREATE TABLE IF NOT EXISTS price_history (
 """
 
 
-def make_archive(path: Path, day_rows: list[tuple[_dt.date, int]]) -> Path:
-    """Build an archive holding exactly `rows` rows on each given snapshot day."""
+def fixture_price(i: int, price_day: _dt.date) -> float:
+    """Deterministic price that MOVES every day for every card. Real prices churn (~9,500 of
+    ~38,700 usd values change on a normal day), so a fixture with constant prices would be a
+    permanently stalled archive -- and Tripwire D would rightly refuse to call it healthy."""
+    return round(1.0 + ((i + price_day.toordinal()) % 5) * 0.01, 2)
+
+
+def _price_day(i: int, day: _dt.date, last_live: _dt.date, rows: int, leak: int,
+               moved_share: dict | None) -> _dt.date:
+    """Which day's price card `i` shows on `day`."""
+    if i < leak:
+        return day
+    if moved_share and day in moved_share and i >= int(rows * moved_share[day]):
+        return day - _dt.timedelta(days=1)          # this card did not move today
+    return last_live
+
+
+def make_archive(path: Path, day_rows: list[tuple[_dt.date, int]],
+                 stalled: set[_dt.date] | frozenset = frozenset(), leak: int = 0,
+                 moved_share: dict | None = None) -> Path:
+    """Build an archive holding exactly `rows` rows on each given snapshot day.
+
+    `stalled` days carry the prices of the most recent NON-stalled day before them -- the
+    2026-09-26..28 shape: rows present, count normal, dates contiguous, prices frozen.
+    `leak` cards keep live prices even on stalled days (the real stall still moved 155, 13 and
+    6 values). `moved_share` {day: fraction} makes only that share of cards move on a day,
+    for boundary tests of the floor."""
     conn = sqlite3.connect(path)
     try:
         conn.execute(DDL)
-        for day, rows in day_rows:
+        last_live = None
+        for day, rows in sorted(day_rows):
+            if day not in stalled or last_live is None:
+                last_live = day
             conn.executemany(
                 "INSERT OR REPLACE INTO price_history "
                 "(snapshot_date, oracle_id, name, usd) VALUES (?,?,?,?)",
-                [(day.isoformat(), f"oid-{i}", f"Card {i}", 1.0) for i in range(rows)],
+                [(day.isoformat(), f"oid-{i}", f"Card {i}",
+                  fixture_price(i, _price_day(i, day, last_live, rows, leak, moved_share)))
+                 for i in range(rows)],
             )
         conn.commit()
     finally:
@@ -952,6 +988,117 @@ def test_c7_staleness_at_the_head_is_not_a_gap(tmp: Path) -> None:
           str(finding(out, "A/liveness")))
 
 
+
+# --------------------------------------------------------------------------------------- #
+# D — content stall: prices frozen while rows, counts, dates and backups all look healthy
+# --------------------------------------------------------------------------------------- #
+
+def stall_archive(tmp: Path, name: str, newest: _dt.date, stalled: list[_dt.date],
+                  span: int = 20, rows: int = 200, leak: int = 3,
+                  missing: list[_dt.date] | None = None, moved_share: dict | None = None) -> Path:
+    days = [newest - _dt.timedelta(days=span - 1 - i) for i in range(span)]
+    days = [d for d in days if d not in (missing or [])]
+    return make_archive(tmp / name, [(d, rows) for d in days], stalled=set(stalled),
+                        leak=leak, moved_share=moved_share)
+
+
+def test_d1_regression_replays_sep_26_28(tmp: Path) -> None:
+    """THE REGRESSION TEST. Replays the 2026-09-26..28 shape morning by morning: three days
+    whose prices are copies of the day before them (a few cards still leak through, as 155/13/6
+    did), then a catch-up day. Each stalled morning must alarm, and only D may see it; the
+    catch-up morning must go quiet and keep the stall visible as a standing note."""
+    print("\nD1 - REGRESSION: replay of the 2026-09-26..28 stall, one morning at a time")
+    d = tmp / "d1"; d.mkdir()
+    stall = [TODAY - _dt.timedelta(days=k) for k in (3, 2, 1)]
+    state = make_state(d / "state.json", [TODAY - _dt.timedelta(days=k) for k in range(4, 15)])
+    bk = healthy_backups(d / "bk")
+    for step, morning in enumerate(stall + [TODAY], start=1):
+        db = stall_archive(d, f"a{step}.sqlite", morning, [x for x in stall if x <= morning])
+        code, out = run_monitor(d, db, bk, state, "--no-email", today=morning)
+        dd = finding(out, "D/content")
+        if morning in stall:
+            check(f"D1 {morning} stalled morning alarms CONTENT_STALL",
+                  dd.get("code") == "CONTENT_STALL" and code == 1, f"{dd.get('code')} exit {code}")
+            check(f"D1 {morning} names the day", morning.isoformat() in dd.get("headline", ""),
+                  dd.get("headline", ""))
+            check(f"D1 {morning} TEETH: A/B/C are all green on the same morning",
+                  all(finding(out, t).get("severity") == "OK"
+                      for t in ("A/liveness", "A/row-floor", "C/gaps", "B/backup")),
+                  str([(t, finding(out, t).get("code"))
+                       for t in ("A/liveness", "A/row-floor", "C/gaps", "B/backup")]))
+        else:
+            check("D1 catch-up morning is quiet (exit 0)", code == 0, f"exit {code} {dd}")
+            check("D1 catch-up morning keeps the stall visible",
+                  dd.get("code") == "CONTENT_STALLS_KNOWN"
+                  and all(x.isoformat() in dd.get("headline", "") for x in stall),
+                  dd.get("headline", ""))
+    persisted = json.loads(state.read_text(encoding="utf-8")).get("known_stalls", [])
+    check("D1 all three stalled days persisted in known_stalls",
+          all(x.isoformat() in persisted for x in stall), str(persisted))
+
+
+def test_d2_catch_up_after_a_gap_is_not_a_stall(tmp: Path) -> None:
+    """A day after a missing day spans two days of movement. The tripwire is a LOWER bound, so
+    that can never trip it, and the multi-day interval is kept out of the baseline."""
+    print("\nD2 - a catch-up day after a host-down gap is not a stall")
+    d = tmp / "d2"; d.mkdir()
+    hole = TODAY - _dt.timedelta(days=1)
+    db = stall_archive(d, "a.sqlite", TODAY, [], missing=[hole])
+    state = make_state(d / "state.json", [TODAY - _dt.timedelta(days=k) for k in range(2, 15)])
+    _, out = run_monitor(d, db, healthy_backups(d / "bk"), state, "--no-email", "--no-state-write")
+    dd = finding(out, "D/content")
+    check("D2 catch-up interval is CONTENT_OK", dd.get("code") == "CONTENT_OK", str(dd.get("code")))
+    check("D2 newest interval really spans 2 days",
+          (dd.get("detail", {}).get("newest") or {}).get("span_days") == 2,
+          str(dd.get("detail", {}).get("newest")))
+
+
+def test_d3_floor_boundary(tmp: Path) -> None:
+    """The floor with a shown negative on each side: a quiet-but-real day at 55% of normal
+    churn is fine; 45% is a stall. (Live archive: lowest legitimate day 0.90x, stall 0.017x.)"""
+    print("\nD3 - floor boundary: 55% of baseline churn passes, 45% alarms")
+    for share, want in ((0.55, "CONTENT_OK"), (0.45, "CONTENT_STALL")):
+        d = tmp / f"d3_{int(share * 100)}"; d.mkdir()
+        db = stall_archive(d, "a.sqlite", TODAY, [], leak=0, moved_share={TODAY: share})
+        state = make_state(d / "state.json", [TODAY - _dt.timedelta(days=k) for k in range(1, 15)])
+        _, out = run_monitor(d, db, healthy_backups(d / "bk"), state, "--no-email",
+                             "--no-state-write")
+        dd = finding(out, "D/content")
+        check(f"D3 {share:.0%} of normal churn -> {want}", dd.get("code") == want,
+              f"{dd.get('code')} {(dd.get('detail') or {}).get('newest')}")
+
+
+def test_d4_sustained_stall_keeps_alarming(tmp: Path) -> None:
+    """Measured 2026-09-29: if stalled days are allowed into the baseline, a long stall drags
+    its own median down and the tripwire stops firing after day 5 of 10. Every one of ten
+    stalled days must still be flagged -- the monitor must never learn frozen data as normal."""
+    print("\nD4 - a 10-day stall is flagged on every day, not just the first five")
+    d = tmp / "d4"; d.mkdir()
+    stall = [TODAY - _dt.timedelta(days=k) for k in range(9, -1, -1)]
+    db = stall_archive(d, "a.sqlite", TODAY, stall, span=25)
+    state = make_state(d / "state.json", [TODAY - _dt.timedelta(days=k) for k in range(1, 26)])
+    code, out = run_monitor(d, db, healthy_backups(d / "bk"), state, "--no-email",
+                            "--no-state-write")
+    dd = finding(out, "D/content")
+    flagged = set(dd.get("detail", {}).get("stalled", []))
+    check("D4 all 10 stalled days flagged", all(x.isoformat() in flagged for x in stall),
+          f"{len(flagged)} flagged: {sorted(flagged)}")
+    check("D4 the newest (10th) stalled day alarms", code == 1 and dd.get("code") == "CONTENT_STALL",
+          f"{dd.get('code')} exit {code}")
+
+
+def test_d5_no_baseline_is_unknown_not_ok(tmp: Path) -> None:
+    print("\nD5 - too little history for a churn median is UNKNOWN, never OK")
+    d = tmp / "d5"; d.mkdir()
+    db = stall_archive(d, "a.sqlite", TODAY, [], span=4)
+    state = make_state(d / "state.json", [TODAY - _dt.timedelta(days=k) for k in range(1, 5)])
+    code, out = run_monitor(d, db, healthy_backups(d / "bk"), state, "--no-email",
+                            "--no-state-write")
+    dd = finding(out, "D/content")
+    check("D5 CONTENT_NO_BASELINE", dd.get("code") == "CONTENT_NO_BASELINE", str(dd.get("code")))
+    check("D5 severity INFO, not OK", dd.get("severity") == "INFO", str(dd.get("severity")))
+    check("D5 overall exit is not 0", code != 0, f"exit {code}")
+
 # --------------------------------------------------------------------------------------- #
 
 def test_z1_live_paths_untouched() -> None:
@@ -1020,6 +1167,11 @@ def main() -> int:
         test_c5_before_heartbeat_history_is_unverifiable_not_invented(tmp)
         test_c6_long_run_alarms_even_when_the_host_was_down(tmp)
         test_c7_staleness_at_the_head_is_not_a_gap(tmp)
+        test_d1_regression_replays_sep_26_28(tmp)
+        test_d2_catch_up_after_a_gap_is_not_a_stall(tmp)
+        test_d3_floor_boundary(tmp)
+        test_d4_sustained_stall_keeps_alarming(tmp)
+        test_d5_no_baseline_is_unknown_not_ok(tmp)
 
     test_z1_live_paths_untouched()
 
@@ -1029,7 +1181,8 @@ def main() -> int:
         for f in failures:
             print(f"  - {f}")
         return 1
-    print("OVERALL: PASS — A/B/C tripwires, HOST_DOWN vs JOB_BROKEN, row floor, interior gaps,")
+    print("OVERALL: PASS — A/B/C/D tripwires, HOST_DOWN vs JOB_BROKEN, row floor, interior gaps,")
+    print("content stall (incl. the 2026-09-26..28 replay),")
     print("first-install, alarm delivery, cost bound and read-only access all hold, each with a")
     print("shown negative.")
     return 0

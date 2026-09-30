@@ -66,7 +66,28 @@ Early prices on newly revealed cards look like preorder listings, not trades. Ex
 ## Open items
 
 1. ~~Commit the uncommitted monitor work from 08-28 and 09-17~~ Done in `1af626c`. This file and Amendment A1 go in the next commit.
-2. P1: content tripwire (`D/content`) in `snapshotter_liveness_monitor.py`.
+2. ~~P1: content tripwire~~ Built as D-2026-09-29-5 (branch `content-tripwire`).
 3. P2: verify the off-site backup in `G:\My Drive\oracle-backups`. The `mirror-only` job has failed with `Permission denied` since 07-23.
 4. Identify the next in-universe set, its reveal and prerelease dates, and schedule the lock-date task.
 5. LeylineLedger: the tape-mover files for 09-26 to 09-28 were built on stalled prices and were mirrored to Drive. Nothing needs doing unless they were posted.
+
+---
+
+## D-2026-09-29-5 — Tripwire D (content stall) built. Closes the blind spot recorded in D-2026-08-27-16/17
+
+**What it detects.** Snapshot days whose prices barely moved. For each day it counts changed `usd` values against the previous snapshot day, then alarms when that count is below **50% of the median of the 7 most recent CLEAN single-day intervals**. It reads the newest 30 snapshot days read-only and scores every interval in that range, not just the newest, the same way Tripwire C does.
+
+**Two baseline exclusions. Both were measured and are load-bearing:**
+- **Stalled days are kept out of their own baseline.** If they are allowed in, a 10-day stall drags the median down and the tripwire goes quiet after day 5. Mutation M11 restores that bug, and gate test D4 catches it.
+- **Multi-day catch-up intervals are kept out.** They run 1.34× to 2.26× the median and would inflate it. The test is a lower bound only, so a catch-up day can never trigger an alarm.
+
+**Validation (read-only, live archive).** Across the 57 intervals that can be scored, the check fires on exactly 09-26, 09-27 and 09-28, at 0.017×, 0.001× and 0.001× of baseline, and on no other day. The lowest legitimate day is 0.90× (09-12), so any floor between about 0.2 and 0.85 behaves identically.
+
+**Conventions reused.** Codes: `CONTENT_OK`, `CONTENT_STALL` (ALARM), `CONTENT_STALLS_KNOWN` (OK, standing note), `CONTENT_NO_BASELINE` (INFO; never OK) and `CONTENT_UNREADABLE` (ALARM). Each stalled day is news once, recorded in `known_stalls` in `liveness_state.json` after classification, the same pattern as `known_gaps`. A stall that persists adds a new stalled day each morning, so it alarms every morning. Exit codes are unchanged. New flag: `--content-floor`.
+
+**Gate.** Tests D1–D5 were added: D1 replays the 09-26…28 stall one morning at a time, D2 covers catch-up after a gap, D3 checks the floor boundary (55% passes, 45% alarms), D4 covers a 10-day sustained stall, and D5 covers too little history. The shared fixture now uses prices that move every day, because constant prices would be a permanently stalled archive. Mutations M11 and M12 were added; **12/12 are caught.**
+
+**Cost.** About 2–3 s for the churn query on the live archive (the full run took 8 s from the Cowork VM). This is an honest regression from 0.2 s and acceptable for a once-a-day job.
+
+**Expected first live run.** The first scheduled run after merge will alarm once with `CONTENT_STALL` for 09-26…28. That stall has not yet been reported, so this is a free end-to-end test of the sentinel → status file → 10:30 off-host check → push path. The next morning should drop to `CONTENT_STALLS_KNOWN`. **Treat a silent first morning as suspicious.**
+

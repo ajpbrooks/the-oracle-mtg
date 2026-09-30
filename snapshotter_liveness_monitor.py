@@ -23,6 +23,14 @@ WHAT IT DOES (per run, read-only against everything precious)
   Tripwire B — backup non-progress (secondary, defense-in-depth).
       Alarm when the newest retained backup has the same CONTENT as the one before it.
       A watches the source, B watches the mirror; either failing alone is caught.
+  Tripwire C — interior gaps (days missing INSIDE the series). See check_interior_gaps.
+  Tripwire D — content stall (added 2026-09-29, D-2026-09-29-1).
+      Alarm when a snapshot day changed far fewer `usd` values than normal: fewer than 50%
+      of the median of the 7 prior CLEAN single-day intervals. On 2026-09-26..28 Scryfall
+      kept regenerating its bulk file (fresh `updated_at` every day) with prices frozen at
+      09-25; rows, counts, dates and backups were all perfect and A/B/C stayed green. The
+      bulk `updated_at` is a REGENERATION stamp, not a content stamp, so nothing upstream
+      can tell us a price feed stalled. Counting what actually changed is the only detector.
 
 HOST_DOWN vs JOB_BROKEN — the thing that decides whether this survives to October
   A monitor on this host cannot alarm about this host being down: when the PC is off, the
@@ -84,7 +92,8 @@ UNATTENDED-RUN NOTE
 
 EXIT CODES
   0  OK       — a positive health verdict: archive fresh, rows sane, backups progressing.
-  1  ALARM    — JOB_BROKEN / ROW_FLOOR / BACKUP_FROZEN / BACKUP_UNREADABLE / ARCHIVE_MISSING.
+  1  ALARM    — JOB_BROKEN / ROW_FLOOR / BACKUP_FROZEN / BACKUP_UNREADABLE / ARCHIVE_MISSING
+                / GAP_JOB_MISS / GAP_RUN_EXCEEDS_TOLERANCE / CONTENT_STALL.
   2  UNKNOWN  — HOST_DOWN, NO_BASELINE, or not enough history yet. Deliberately NOT 0:
                 "we could not tell" must never be encoded as "healthy".
   3  the monitor itself broke (bad path, unreadable state, unexpected exception).
@@ -136,6 +145,15 @@ ROW_FLOOR_MIN_DAYS   = 3        # fewer than this = no baseline; say UNKNOWN, ne
 INTERIOR_GAP_WINDOW_DAYS = 30   # ratified 2026-08-28: how far back Tripwire C looks for holes
 SNAP_TOLERANCE_DAYS      = 3    # the analysis tolerates a 3-day backward-only snap; a missing
                                 # RUN this long breaks it regardless of what caused the run
+# Tripwire D (content stall). Validated read-only against the live archive 2026-09-29: over
+# the 57 scoreable intervals 2026-07-24..09-29 this fires on exactly 09-26, 09-27 and 09-28
+# (0.017x / 0.001x / 0.001x of baseline) and nowhere else. The lowest legitimate day is
+# 0.90x (09-12), so any floor from ~0.2 to ~0.85 behaves identically; 0.50 sits mid-margin.
+# Catch-up days after a missing day run 1.34x-2.26x and can never trip a LOWER bound.
+CONTENT_FLOOR_FRACTION     = 0.50  # alarm when changed-usd < 50% of the baseline median
+CONTENT_BASELINE_WINDOW    = 7     # median over the 7 most recent CLEAN baseline intervals
+CONTENT_MIN_BASELINE       = 5     # fewer clean intervals than this = no baseline; never OK
+CONTENT_LOOKBACK_SNAPSHOTS = 30    # snapshot days read per run (~2 s on the live archive)
 HEARTBEAT_KEEP_DAYS  = 180      # bounded state file
 STATE_VERSION        = 1
 # ----------------------------------------------------------------------------------------
@@ -199,7 +217,8 @@ def heartbeat_dates(state: dict) -> set[_dt.date]:
 
 
 def record_heartbeat(state: dict, today: _dt.date, now_iso: str,
-                    gap_dates: list[str] | None = None) -> dict:
+                    gap_dates: list[str] | None = None,
+                    stall_dates: list[str] | None = None) -> dict:
     """Append today's heartbeat and bound the history. Called AFTER classification, so the
     current run can never vouch for itself across the gap it is judging.
 
@@ -219,10 +238,20 @@ def record_heartbeat(state: dict, today: _dt.date, now_iso: str,
             continue
     gaps_kept = sorted(d for d in gaps if d >= cutoff)
 
+    # Tripwire D's stalled days: same news-once rule, same after-the-verdict ordering.
+    stalls = known_stall_dates(state)
+    for g in (stall_dates or []):
+        try:
+            stalls.add(_dt.date.fromisoformat(str(g)))
+        except ValueError:
+            continue
+    stalls_kept = sorted(d for d in stalls if d >= cutoff)
+
     return {
         "version": STATE_VERSION,
         "heartbeats": [d.isoformat() for d in kept],
         "known_gaps": [d.isoformat() for d in gaps_kept],
+        "known_stalls": [d.isoformat() for d in stalls_kept],
         "first_run_utc": state.get("first_run_utc") or now_iso,
         "last_run_utc": now_iso,
         "host": socket.gethostname(),
@@ -484,6 +513,174 @@ def gaps_from_findings(findings: list[Finding]) -> list[str]:
 
 
 # --------------------------------------------------------------------------------------- #
+# Tripwire D — content stall (prices stopped moving while everything else looked healthy)
+# --------------------------------------------------------------------------------------- #
+
+def known_stall_dates(state: dict) -> set[_dt.date]:
+    """Stalled days already reported by a previous run. Junk entries are dropped."""
+    out: set[_dt.date] = set()
+    for s in state.get("known_stalls", []):
+        try:
+            out.add(_dt.date.fromisoformat(str(s)))
+        except ValueError:
+            continue
+    return out
+
+
+def archive_usd_churn(db: Path, lookback: int) -> list[tuple[_dt.date, _dt.date, int, int]]:
+    """(day, previous snapshot day, changed-usd count, cards compared), oldest-first.
+
+    One read-only query over the newest `lookback` snapshot days. Each day is compared with
+    the PREVIOUS SNAPSHOT DAY, not the previous calendar day, so an interval after a missing
+    day spans several days (and legitimately runs high). "Changed" is `usd IS NOT prev.usd`,
+    so a NULL -> price transition counts as movement, matching the 2026-09-29 briefing's counts.
+    Only cards present on both days are compared.
+    """
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        lo = conn.execute(
+            f"SELECT MIN(snapshot_date) FROM (SELECT DISTINCT snapshot_date FROM {TABLE} "
+            "ORDER BY snapshot_date DESC LIMIT ?)", (lookback,)).fetchone()[0]
+        if lo is None:
+            return []
+        rows = conn.execute(f"""
+            WITH d AS (SELECT DISTINCT snapshot_date FROM {TABLE} WHERE snapshot_date >= ?),
+                 dp AS (SELECT snapshot_date,
+                               LAG(snapshot_date) OVER (ORDER BY snapshot_date) AS prev
+                        FROM d)
+            SELECT dp.snapshot_date, dp.prev, SUM(a.usd IS NOT b.usd), COUNT(*)
+            FROM dp
+            JOIN {TABLE} a ON a.snapshot_date = dp.snapshot_date
+            JOIN {TABLE} b ON b.snapshot_date = dp.prev AND b.oracle_id = a.oracle_id
+            WHERE dp.prev IS NOT NULL
+            GROUP BY dp.snapshot_date, dp.prev
+            ORDER BY dp.snapshot_date""", (lo,)).fetchall()
+    finally:
+        conn.close()
+    out = []
+    for day, prev, changed, compared in rows:
+        try:
+            out.append((_dt.date.fromisoformat(str(day)), _dt.date.fromisoformat(str(prev)),
+                        int(changed or 0), int(compared or 0)))
+        except ValueError:
+            continue
+    return out
+
+
+def score_content(churn: list[tuple[_dt.date, _dt.date, int, int]],
+                  floor: float) -> list[dict]:
+    """Score every interval against the baseline built from the intervals BEFORE it. PURE.
+
+    The baseline is the median of the most recent CONTENT_BASELINE_WINDOW CLEAN intervals, and
+    two kinds of interval are kept OUT of it. Both exclusions are load-bearing:
+
+      * STALLED intervals. Measured 2026-09-29: if stalled days feed the baseline, a sustained
+        stall drags its own median down and the tripwire goes quiet after day 5 of a 10-day
+        stall -- the monitor would learn to accept frozen data as normal. Excluding them keeps
+        it firing every day for as long as the stall lasts.
+      * Multi-day (catch-up) intervals. They legitimately carry several days of movement
+        (1.34x-2.26x measured) and would inflate the median, making the floor harder to clear
+        after every host-down night.
+
+    The test is a LOWER bound only. A catch-up day is high by construction and is never an
+    alarm; neither is a volatile market day.
+    """
+    baseline: list[int] = []
+    scored = []
+    for day, prev, changed, compared in churn:
+        span = (day - prev).days
+        rec = {"day": day, "prev": prev, "span_days": span, "changed": changed,
+               "compared": compared, "baseline_n": len(baseline), "median": None,
+               "ratio": None, "stall": False, "scoreable": False}
+        if len(baseline) >= CONTENT_MIN_BASELINE:
+            med = median(baseline[-CONTENT_BASELINE_WINDOW:])
+            if med > 0:
+                rec |= {"median": med, "ratio": changed / med, "scoreable": True,
+                        "stall": changed < floor * med}
+        scored.append(rec)
+        if span == 1 and not rec["stall"]:
+            baseline.append(changed)
+    return scored
+
+
+def check_content(db: Path, state: dict, floor: float,
+                  lookback: int = CONTENT_LOOKBACK_SNAPSHOTS) -> Finding:
+    """Tripwire D. Every interval in the lookback is scored, not only the newest one, for the
+    same reason Tripwire C exists: a stalled day followed by a run the monitor missed (host
+    down at 09:45) would otherwise never be looked at.
+
+    Escalation mirrors C exactly. A stalled day is NON-RECOVERABLE -- Scryfall serves only the
+    current snapshot -- so each stalled day is news exactly once: new stall days ALARM, days
+    already recorded in `known_stalls` become a standing note in an OK headline. A stall that
+    persists produces a NEW stalled day every morning, so it keeps alarming every morning.
+    """
+    churn = archive_usd_churn(db, lookback)
+    scored = score_content(churn, floor)
+    known = known_stall_dates(state)
+    stalls = [r for r in scored if r["stall"]]
+    new = [r for r in stalls if r["day"] not in known]
+    newest = scored[-1] if scored else None
+
+    def fmt(r):
+        return {"day": r["day"].isoformat(), "prev": r["prev"].isoformat(),
+                "span_days": r["span_days"], "changed": r["changed"],
+                "baseline_median": r["median"],
+                "ratio": round(r["ratio"], 4) if r["ratio"] is not None else None}
+
+    detail = {"floor_fraction": floor, "baseline_window": CONTENT_BASELINE_WINDOW,
+              "lookback_snapshots": lookback, "intervals": len(scored),
+              "stalled": [r["day"].isoformat() for r in stalls],
+              "new_stalled": [r["day"].isoformat() for r in new],
+              "stall_intervals": [fmt(r) for r in stalls],
+              "newest": fmt(newest) if newest else None}
+
+    if new:
+        days = ", ".join(r["day"].isoformat() for r in new)
+        worst = min(new, key=lambda r: r["ratio"])
+        return Finding("D/content", "CONTENT_STALL", ALARM,
+                       f"{len(new)} snapshot day(s) with prices barely moving ({days}); worst "
+                       f"{worst['day']} changed {worst['changed']} usd values vs a baseline "
+                       f"median of {worst['median']:g} ({worst['ratio']:.1%}, floor "
+                       f"{floor:.0%}). Rows exist and look fresh, but the prices are copies of "
+                       "an earlier day. Treat these days as MISSING in every analysis "
+                       "(D-2026-09-29-1).", detail)
+
+    if newest is None or not newest["scoreable"]:
+        have = newest["baseline_n"] if newest else 0
+        if have >= CONTENT_MIN_BASELINE:
+            why = (f"the baseline median is 0 changed usd values across {have} clean "
+                   "interval(s) -- prices have not moved at all in the baseline, so a stall "
+                   "cannot be told from normal")
+        else:
+            why = (f"only {have} clean single-day interval(s) before the newest snapshot -- "
+                   f"need {CONTENT_MIN_BASELINE} before a churn median means anything")
+        return Finding("D/content", "CONTENT_NO_BASELINE", INFO,
+                       why + ". NOT a health verdict.", detail)
+
+    if stalls:
+        return Finding("D/content", "CONTENT_STALLS_KNOWN", OK,
+                       f"{newest['day']} changed {newest['changed']} usd values "
+                       f"({newest['ratio']:.0%} of baseline). {len(stalls)} earlier stalled "
+                       f"day(s) in the last {lookback} snapshots "
+                       f"({', '.join(r['day'].isoformat() for r in stalls)}) -- already "
+                       "reported, so this is a standing note rather than an alarm", detail)
+
+    return Finding("D/content", "CONTENT_OK", OK,
+                   f"{newest['day']} changed {newest['changed']} usd values "
+                   f"({newest['ratio']:.0%} of baseline median {newest['median']:g}; floor "
+                   f"{floor:.0%})", detail)
+
+
+def stalls_from_findings(findings: list[Finding]) -> list[str]:
+    """Pull the stalled-day list back out so main() can persist it AFTER classification."""
+    for f in findings:
+        if f.tripwire == "D/content":
+            got = f.detail.get("stalled", [])
+            return [str(x) for x in got] if isinstance(got, list) else []
+    return []
+
+
+# --------------------------------------------------------------------------------------- #
 # Tripwire B — backup non-progress
 # --------------------------------------------------------------------------------------- #
 
@@ -687,7 +884,8 @@ def clear_sentinel(path: Path) -> None:
 
 def run_checks(db: Path, backup_dir: Path, state: dict, today: _dt.date,
                threshold_days: int, fraction: float,
-               gap_window: int = INTERIOR_GAP_WINDOW_DAYS) -> list[Finding]:
+               gap_window: int = INTERIOR_GAP_WINDOW_DAYS,
+               content_floor: float = CONTENT_FLOOR_FRACTION) -> list[Finding]:
     findings: list[Finding] = []
     if not db.exists():
         findings.append(Finding("A/liveness", "ARCHIVE_MISSING", ALARM,
@@ -712,6 +910,12 @@ def run_checks(db: Path, backup_dir: Path, state: dict, today: _dt.date,
                                                    threshold_days, have_state))
                 findings.append(check_row_floor(counts, fraction))
                 findings.append(check_interior_gaps(counts, state, today, gap_window))
+                try:
+                    findings.append(check_content(db, state, content_floor))
+                except sqlite3.Error as exc:
+                    findings.append(Finding("D/content", "CONTENT_UNREADABLE", ALARM,
+                                            f"could not compute price churn from {db}: {exc}",
+                                            {"db": str(db), "error": str(exc)}))
     findings.append(check_backups(backup_dir))
     return findings
 
@@ -728,7 +932,8 @@ def overall(findings: list[Finding]) -> tuple[str, int]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="Liveness tripwires on the non-regenerable price archive "
-                    "(archive staleness + row floor + backup non-progress).")
+                    "(archive staleness + row floor + backup non-progress + interior gaps "
+                    "+ content stall).")
     ap.add_argument("--db", type=Path, default=DEFAULT_DB, help=f"archive (default {DEFAULT_DB})")
     ap.add_argument("--backup-dir", type=Path, default=DEFAULT_BACKUP_DIR,
                     help=f"rotated .sqlite.gz backups (default {DEFAULT_BACKUP_DIR})")
@@ -745,6 +950,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gap-window-days", type=int, default=INTERIOR_GAP_WINDOW_DAYS,
                     help="how far back Tripwire C looks for interior gaps "
                          f"(default {INTERIOR_GAP_WINDOW_DAYS})")
+    ap.add_argument("--content-floor", type=float, default=CONTENT_FLOOR_FRACTION,
+                    help="Tripwire D: alarm when a day's changed-usd count is below this share "
+                         f"of the clean baseline median (default {CONTENT_FLOOR_FRACTION})")
     ap.add_argument("--no-email", action="store_true", help="evaluate and report; never send")
     ap.add_argument("--no-state-write", action="store_true", help="do not record a heartbeat")
     ap.add_argument("--json", action="store_true", help="print the status object")
@@ -793,7 +1001,7 @@ def main(argv: list[str] | None = None) -> int:
         state = load_state(args.state)
         findings = run_checks(args.db, args.backup_dir, state, today,
                               args.max_staleness_days, args.row_floor_fraction,
-                              args.gap_window_days)
+                              args.gap_window_days, args.content_floor)
     except Exception as exc:                                        # noqa: BLE001
         print(f"MONITOR FAILURE: {exc.__class__.__name__}: {exc}", file=sys.stderr)
         return 3
@@ -846,7 +1054,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_state_write:
         try:
             write_state(args.state, record_heartbeat(state, today, now_iso,
-                                                      gaps_from_findings(findings)))
+                                                      gaps_from_findings(findings),
+                                                      stalls_from_findings(findings)))
         except OSError as exc:
             print(f"  WARN could not write heartbeat state: {exc}", file=sys.stderr)
 
